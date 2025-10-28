@@ -1,19 +1,24 @@
-import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
+import {ApplicationConfig, LOCALE_ID, provideZoneChangeDetection} from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { providePrimeNG } from 'primeng/config';
-import Aura from '@primeuix/themes/aura';
+import {provideTranslateService} from "@ngx-translate/core";
+import {provideTranslateHttpLoader} from "@ngx-translate/http-loader";
+import {provideHttpClient} from "@angular/common/http";
 
 import { routes } from './app.routes';
+import { DEFAULT_LOCALE } from "@core/services/locale.service";
+import {PresetDefault} from '../assets/presets/default';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes),
     provideAnimationsAsync(),
+    provideHttpClient(),
     providePrimeNG({
       theme: {
-        preset: Aura,
+        preset: PresetDefault,
         options: {
           darkModeSelector: '.dark',
           cssLayer: {
@@ -22,6 +27,17 @@ export const appConfig: ApplicationConfig = {
           }
         }
       }
-    })
+    }),
+    provideTranslateService({
+      loader: provideTranslateHttpLoader({
+        prefix: '/assets/i18n/',
+        suffix: '.json'
+      }),
+      fallbackLang: DEFAULT_LOCALE,
+      lang: DEFAULT_LOCALE
+    }),
+    {
+      provide: LOCALE_ID, useValue: DEFAULT_LOCALE
+    }
   ]
 };

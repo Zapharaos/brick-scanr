@@ -1,0 +1,9 @@
+{
+  "shared": {
+    "settings-dialog": {
+      "select-language": "Select language",
+      "switch-dark-light-mode": "Enable dark mode",
+      "title": "Settings"
+    }
+  }
+}

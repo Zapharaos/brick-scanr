@@ -1,0 +1,40 @@
+<p-dialog
+  [(visible)]="visible"
+  (onHide)="onDialogHide()"
+  [draggable]="false"
+  [modal]="true"
+  [style]="{ width: '25rem' }"
+  header="{{ 'shared.settings-dialog.title' | translate }}">
+
+  <div class="flex flex-col gap-4 mt-4">
+    <!-- Theme Toggle -->
+    <div class="flex items-center justify-between">
+      <label for="themeSwitch" class="font-medium text-sm mr-4">
+        {{ 'shared.settings-dialog.switch-dark-light-mode' | translate }}
+      </label>
+      <p-toggleswitch
+        id="themeSwitch"
+        [(ngModel)]="darkMode"
+        (onChange)="toggleTheme()"
+        class="ml-4">
+      </p-toggleswitch>
+    </div>
+
+    <!-- Language Selector -->
+    <div class="flex items-center justify-between">
+      <label for="languageSelect" class="font-medium text-sm mr-4">
+        {{ 'shared.settings-dialog.select-language' | translate }}
+      </label>
+      <p-select
+        id="languageSelect"
+        [options]="availableLocales"
+        [(ngModel)]="selectedLocale"
+        (onChange)="changeLanguage($event.value)"
+        appendTo="body"
+        optionLabel="label"
+        optionValue="code"
+        class="ml-4 min-w-[10rem]">
+      </p-select>
+    </div>
+  </div>
+</p-dialog>
