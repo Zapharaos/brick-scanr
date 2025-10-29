@@ -1,9 +1,16 @@
 {
+  "actions": {
+    "search": "Search"
+  },
   "shared": {
     "settings-dialog": {
       "select-language": "Select language",
       "switch-dark-light-mode": "Enable dark mode",
       "title": "Settings"
     }
+  },
+  "home": {
+    "headline": "The brick radar is ready.",
+    "search-placeholder": "Search for a LEGO® set"
   }
 }

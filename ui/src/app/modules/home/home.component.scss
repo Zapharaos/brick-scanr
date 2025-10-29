@@ -1,0 +1,24 @@
+.search-input {
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+  &:focus {
+    border-color: var(--p-button-primary-active-border-color);
+  }
+
+  &:hover:not(:focus) {
+    border-color: var(--p-button-primary-hover-border-color);
+  }
+}
+
+.search-container {
+  transition: min-height 0.5s ease-in-out;
+
+  &.default-mode {
+    min-height: 42svh;
+  }
+
+  &.query-mode {
+    min-height: 0;
+  }
+}

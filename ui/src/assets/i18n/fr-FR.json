@@ -1,9 +1,16 @@
 {
+  "actions": {
+    "search": "Rechercher"
+  },
   "shared": {
     "settings-dialog": {
       "select-language": "Sélectionner la langue",
       "switch-dark-light-mode": "Activer le mode sombre",
       "title": "Paramètres"
     }
+  },
+  "home": {
+    "headline": "Le radar des briques est prêt.",
+    "search-placeholder": "Rechercher un set LEGO®"
   }
 }

@@ -33,7 +33,7 @@ export class SettingsDialogComponent implements OnInit {
   ngOnInit(): void {
     // Check if dark theme is already applied
     const theme = localStorage.getItem('theme');
-    this.darkMode = theme === 'dark-theme';
+    this.darkMode = theme === 'dark';
 
     // Set language using determined locale
     this.selectedLocale = this.localeService.getLocale(this.translateService)
@@ -49,13 +49,12 @@ export class SettingsDialogComponent implements OnInit {
     if (!element) {
       return;
     }
-    this.darkMode = !this.darkMode;
     element.classList.toggle('dark');
 
     if (this.darkMode) {
-      localStorage.setItem('theme', 'dark-theme');
+      localStorage.setItem('theme', 'dark');
     } else {
-      localStorage.setItem('theme', 'light-theme');
+      localStorage.setItem('theme', 'light');
     }
   }
 

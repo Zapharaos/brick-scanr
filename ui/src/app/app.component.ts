@@ -21,27 +21,13 @@ export class AppComponent implements OnInit {
 
     // set theme
     const theme = localStorage.getItem('theme');
-    if (theme && theme === 'dark-theme') {
+    if (theme && theme === 'dark') {
       document.documentElement.classList.add('dark');
     }
 
     // set language
     const localeCode = this.localeService.getLocale(this.translateService);
     this.handleLocaleChange(localeCode);
-
-    window.addEventListener('storage', (event) => {
-      if (event.key === 'theme') {
-        const theme = event.newValue;
-        if (theme === 'dark-theme') {
-          document.documentElement.classList.add('dark');
-        } else {
-          document.documentElement.classList.remove('dark');
-        }
-      } else if (event.key === this.localeService.localStorageKey) {
-        this.handleLocaleChange(event.newValue);
-      }
-    });
-
   }
 
   handleLocaleChange(localeCode: string | null) {
