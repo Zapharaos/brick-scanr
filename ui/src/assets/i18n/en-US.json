@@ -1,4 +1,7 @@
 {
+  "app": {
+    "title": "BrickScanr"
+  },
   "actions": {
     "search": "Search"
   },

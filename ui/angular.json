@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "brick-scout-ui": {
+    "brick-scanr-ui": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -17,7 +17,7 @@
         "build": {
           "builder": "@angular-devkit/build-angular:application",
           "options": {
-            "outputPath": "dist/brick-scout-ui",
+            "outputPath": "dist/brick-scanr-ui",
             "index": "src/index.html",
             "browser": "src/main.ts",
             "polyfills": [
@@ -65,10 +65,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "brick-scout-ui:build:production"
+              "buildTarget": "brick-scanr-ui:build:production"
             },
             "development": {
-              "buildTarget": "brick-scout-ui:build:development"
+              "buildTarget": "brick-scanr-ui:build:development"
             }
           },
           "defaultConfiguration": "development"
