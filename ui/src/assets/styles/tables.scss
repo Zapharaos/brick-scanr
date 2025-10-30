@@ -1,0 +1,19 @@
+:root {
+  --p-datatable-header-background: transparent;
+  --p-datatable-header-cell-background: transparent;
+  --p-datatable-row-background: transparent;
+  --p-datatable-row-color: var(--p-text-muted-color);
+  --p-datatable-column-title-font-weight: 700;
+
+  // Light theme
+  --p-datatable-header-cell-selected-background: var(--p-primary-100);
+  --p-datatable-header-cell-hover-background: var(--p-surface-100);
+  --p-datatable-row-hover-background: var(--p-surface-100);
+  --p-paginator-background: transparent;
+}
+
+:root.dark {
+  --p-datatable-header-cell-selected-background: var(--p-primary-900);
+  --p-datatable-header-cell-hover-background: var(--p-surface-900);
+  --p-datatable-row-hover-background: var(--p-surface-900);
+}

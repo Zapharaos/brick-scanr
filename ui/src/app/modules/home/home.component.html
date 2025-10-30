@@ -24,5 +24,55 @@
     @if (isViewMode(ViewMode.NO_SETS_FOUND)) {
       <p class="text-light">{{ "home.search.no-results" | translate }}</p>
     }
+
+    @if (isViewMode(ViewMode.INVENTORY)) {
+      <!--    TODO : export -->
+      <p-table #dt
+               [value]="inventoryItems"
+               [globalFilterFields]="['color', 'color_code', 'description', 'item_no']"
+               [rowHover]="true"
+               [tableStyle]="{ 'min-width': '50rem' }">
+        <ng-template pTemplate="caption">
+          <div class="flex justify-between">
+            <p-iconfield iconPosition="left" styleClass="flex h-fit">
+              <p-inputicon>
+                <i class="pi pi-search"></i>
+              </p-inputicon>
+              <input
+                pInputText
+                type="text"
+                (input)="dt.filterGlobal(($any($event.target)).value, 'contains')"
+                placeholder="{{'shared.brick.search-placeholder' | translate}}"
+              />
+            </p-iconfield>
+            <div class="text-end pb-4">
+              <p-button icon="pi pi-external-link" label="{{'actions.export'|translate}}" (click)="dt.exportCSV()" disabled/>
+            </div>
+          </div>
+        </ng-template>
+        <ng-template pTemplate="header">
+          <tr>
+            <th>{{'shared.brick.image' | translate}}</th>
+            <th>{{'shared.brick.brick' | translate}}</th>
+            <th>{{'shared.brick.quantity' | translate}}</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-item>
+          <tr>
+            <td>
+              <div class="relative w-16 h-16">
+                <img [ngSrc]="item.image_url || ''" [alt]="item.description || ''" fill class="object-contain" priority="false" />
+              </div>
+            </td>
+            <td>
+              <p class="table-brick-name">{{ item.description }}</p>
+              <p>{{'shared.brick.design' | translate}}: {{ item.item_no }}</p>
+              <p>{{'shared.brick.element' | translate}}: {{ item.color_code }}</p>
+            </td>
+            <td>{{ item.quantity }}</td>
+          </tr>
+        </ng-template>
+      </p-table>
+    }
   </div>
 </app-basic-layout>

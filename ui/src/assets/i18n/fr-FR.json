@@ -3,6 +3,7 @@
     "title": "BrickScanr"
   },
   "actions": {
+    "export": "Export",
     "search": "Rechercher"
   },
   "errors": {
@@ -24,6 +25,14 @@
       "select-language": "Sélectionner la langue",
       "switch-dark-light-mode": "Activer le mode sombre",
       "title": "Paramètres"
+    },
+    "brick": {
+      "brick": "Brick",
+      "element": "Elément",
+      "design": "Design",
+      "quantity": "Quantité",
+      "image": "Image",
+      "search-placeholder": "Nom, couleur, design, element..."
     }
   }
 }

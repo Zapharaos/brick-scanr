@@ -2,11 +2,15 @@ import { Component } from '@angular/core';
 import {BasicLayoutComponent} from '@shared/layouts/basic-layout/basic-layout.component';
 import {InputText} from 'primeng/inputtext';
 import {FormsModule} from '@angular/forms';
-import {ButtonDirective, ButtonIcon} from 'primeng/button';
+import {Button, ButtonDirective, ButtonIcon} from 'primeng/button';
 import {TranslatePipe} from "@ngx-translate/core";
 import {BricklinkInventoryItem, BricklinkSearchItem, SetService} from '../../api';
 import {finalize} from 'rxjs';
 import {NotificationUtilsService} from '@shared/services/notification-utils.service';
+import {TableModule} from 'primeng/table';
+import {IconField} from 'primeng/iconfield';
+import {InputIcon} from 'primeng/inputicon';
+import {NgOptimizedImage} from '@angular/common';
 
 export enum ViewMode {
   DEFAULT = 'default',
@@ -24,6 +28,11 @@ export enum ViewMode {
     ButtonDirective,
     ButtonIcon,
     TranslatePipe,
+    TableModule,
+    IconField,
+    InputIcon,
+    Button,
+    NgOptimizedImage,
   ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
@@ -90,8 +99,6 @@ export class HomeComponent {
     this.setService.getSetInventory(id, itemNo).subscribe({
         next: inventory => {
           this.inventoryItems = inventory.items ?? [];
-          console.log(inventory);
-          // TODO : display table data
         },
         error: error => {
           this.toastService.showToastErrorWithTranslate('home.search.errors.inventory-fetch-failed', error);

@@ -1,4 +1,4 @@
-<div class="min-h-screen flex flex-col">
+<div class="min-h-screen flex flex-col overflow-y-auto" [ngStyle]="{'max-width': '100%', 'max-height': 'calc(100vh - 3.5rem)'}">
   <!-- Header -->
   <header class="fixed bg w-full z-10 touch-pan-x touch-pan-y mt-2">
     <div class="flex justify-between items-center px-6">
@@ -7,7 +7,7 @@
       <div class="flex items-center gap-3 hover:cursor-pointer" (click)="home()" (keydown.enter)="home()">
         <!-- Logo -->
         <img [ngSrc]="logoPath" alt="BrickStudio Logo" [width]="30" [height]="30"
-             tabindex="0" class="logo hover:cursor-pointer"/>
+             priority tabindex="0" class="logo hover:cursor-pointer"/>
         <!-- Title -->
         <h1 class="text-2xl font-bold">{{ "app.title" | translate }}</h1>
       </div>
