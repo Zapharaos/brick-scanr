@@ -1,0 +1,10 @@
+// Themes
+
+:root {
+  --text-secondary-color: var(--p-surface-500);
+}
+
+
+:root.p-dark {
+  --text-secondary-color: var(--p-surface-400);
+}

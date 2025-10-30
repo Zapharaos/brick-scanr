@@ -1,15 +1,17 @@
 <app-basic-layout>
   <div class="flex-1 items-center justify-end gap-7 container mx-auto px-6 py-8 flex flex-col search-container"
-       [class.default-mode]="viewMode === ViewMode.DEFAULT"
-       [class.query-mode]="viewMode === ViewMode.QUERY">
-    <h2 class="text-3xl font-semibold mb-4">{{ "home.headline" | translate }}</h2>
+       [class.default-mode]="isViewModeDefault()"
+       [class.query-mode]="!isViewModeDefault()">
+    @if (isViewModeDefault()) {
+      <h2 class="text-3xl font-semibold mb-4">{{ "home.headline" | translate }}</h2>
+    }
 
     <div class="flex w-full max-w-2xl m-0-auto relative">
       <input pInputText type="text" id="search"
              class="search-input rounded-full h-16 w-full px-6 py-5 border bg-[var(--p-surface-100)] dark:bg-[var(--p-surface-950)]"
              [(ngModel)]="searchTerm"
              (keyup.enter)="onSearch()"
-             placeholder="{{'home.search-placeholder' | translate}}"
+             placeholder="{{'home.search.placeholder' | translate}}"
       />
       <button pButton
               (click)="onSearch()"
@@ -18,5 +20,9 @@
         <i class="pi pi-search text-3xl" pButtonIcon></i>
       </button>
     </div>
+
+    @if (isViewMode(ViewMode.NO_SETS_FOUND)) {
+      <p class="text-light">{{ "home.search.no-results" | translate }}</p>
+    }
   </div>
 </app-basic-layout>

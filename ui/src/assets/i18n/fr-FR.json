@@ -5,15 +5,25 @@
   "actions": {
     "search": "Rechercher"
   },
+  "errors": {
+    "unknown": "Une erreur inconnue est survenue. Veuillez réessayer plus tard."
+  },
+  "home": {
+    "headline": "Le radar des briques est prêt.",
+    "search": {
+      "placeholder": "Rechercher un set LEGO®",
+      "no-results": "Aucun set trouvé pour votre recherche.",
+      "errors": {
+        "set-search-failed": "Échec de la recherche du set. Veuillez réessayer plus tard.",
+        "inventory-fetch-failed": "Échec de la récupération de l'inventaire. Veuillez réessayer plus tard."
+      }
+    }
+  },
   "shared": {
     "settings-dialog": {
       "select-language": "Sélectionner la langue",
       "switch-dark-light-mode": "Activer le mode sombre",
       "title": "Paramètres"
     }
-  },
-  "home": {
-    "headline": "Le radar des briques est prêt.",
-    "search-placeholder": "Rechercher un set LEGO®"
   }
 }

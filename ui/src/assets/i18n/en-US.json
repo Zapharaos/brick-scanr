@@ -5,15 +5,25 @@
   "actions": {
     "search": "Search"
   },
+  "errors": {
+    "unknown": "An unknown error occurred. Please try again later."
+  },
+  "home": {
+    "headline": "The brick radar is ready.",
+    "search": {
+      "placeholder": "Search for a LEGO® set",
+      "no-results": "No sets found for your search.",
+      "errors": {
+        "set-search-failed": "Set search failed. Please try again later.",
+        "inventory-fetch-failed": "Inventory fetch failed. Please try again later."
+      }
+    }
+  },
   "shared": {
     "settings-dialog": {
       "select-language": "Select language",
       "switch-dark-light-mode": "Enable dark mode",
       "title": "Settings"
     }
-  },
-  "home": {
-    "headline": "The brick radar is ready.",
-    "search-placeholder": "Search for a LEGO® set"
   }
 }
