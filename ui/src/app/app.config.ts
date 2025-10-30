@@ -9,6 +9,7 @@ import {provideHttpClient} from "@angular/common/http";
 import { routes } from './app.routes';
 import { DEFAULT_LOCALE } from "@core/services/locale.service";
 import {PresetDefault} from '../assets/presets/default';
+import {ConfirmationService, MessageService} from 'primeng/api';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -38,6 +39,8 @@ export const appConfig: ApplicationConfig = {
     }),
     {
       provide: LOCALE_ID, useValue: DEFAULT_LOCALE
-    }
+    },
+    MessageService,
+    ConfirmationService,
   ]
 };

@@ -3,10 +3,11 @@ import { RouterOutlet } from '@angular/router';
 import {PrimeNG} from "primeng/config";
 import {TranslateService} from "@ngx-translate/core";
 import {LocaleService} from "@core/services/locale.service";
+import {Toast} from 'primeng/toast';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, Toast],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })
