@@ -36,5 +36,28 @@
         class="ml-4 min-w-[10rem]">
       </p-select>
     </div>
+
+    <!-- Currency Selector -->
+    <div class="flex items-center justify-between">
+      <label for="currencySelect" class="font-medium text-sm mr-4">
+        {{ 'shared.settings-dialog.select-currency' | translate }}
+      </label>
+      <p-select
+        id="currencySelect"
+        [options]="availableCurrencies"
+        [(ngModel)]="selectedCurrency"
+        (onChange)="changeCurrency($event.value)"
+        appendTo="body"
+        optionLabel="label"
+        optionValue="code"
+        class="ml-4 min-w-[10rem]">
+        <ng-template let-currency pTemplate="item">
+          <div class="flex items-center gap-2">
+            <span>{{ currency.symbol }}</span>
+            <span>{{ currency.label }}</span>
+          </div>
+        </ng-template>
+      </p-select>
+    </div>
   </div>
 </p-dialog>
