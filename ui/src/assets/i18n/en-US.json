@@ -32,6 +32,7 @@
       "design": "Design",
       "quantity": "Quantity",
       "image": "Image",
+      "price-pickabrick": "Pick a Brick",
       "search-placeholder": "Name, color, design, element..."
     }
   }

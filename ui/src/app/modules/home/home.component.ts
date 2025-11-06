@@ -4,7 +4,7 @@ import {InputText} from 'primeng/inputtext';
 import {FormsModule} from '@angular/forms';
 import {Button, ButtonDirective, ButtonIcon} from 'primeng/button';
 import {TranslatePipe} from "@ngx-translate/core";
-import {BricklinkInventoryItem, BricklinkSearchItem, SetService} from '../../api';
+import {SetService, SetSet, SetBrick} from '../../api';
 import {finalize} from 'rxjs';
 import {NotificationUtilsService} from '@shared/services/notification-utils.service';
 import {TableModule} from 'primeng/table';
@@ -43,7 +43,8 @@ export class HomeComponent {
   searchTerm: string = '';
   loading: boolean = false; // TODO : loading animation
 
-  inventoryItems: BricklinkInventoryItem[] = [];
+  set: SetSet | undefined = undefined;
+  ws: string = '';
 
   constructor(
     private toastService: NotificationUtilsService,
@@ -82,8 +83,8 @@ export class HomeComponent {
             return
           }
 
-          // Only one set found, load its inventory directly
-          this.loadInventory(sets[0]);
+          // Only one set found, load its details directly
+          this.fetchDetails(sets[0]);
         },
         error: error => {
           this.toastService.showToastErrorWithTranslate('home.search.errors.set-search-failed', error);
@@ -92,18 +93,54 @@ export class HomeComponent {
     }
   }
 
-  loadInventory(item: BricklinkSearchItem): void {
+  fetchDetails(item: SetSet): void {
+    this.viewMode = ViewMode.INVENTORY
+    this.loading = true;
+
+    console.log(item)
+
+    this.setService.fetchSetDetails(item.id!).subscribe({
+      next: res => {
+        console.log('Set details fetch response : ', res);
+
+        // Set details fetching completed
+        if (res.completed) {
+          this.loading = false;
+          this.toastService.showToastSuccessWithTranslate('home.search.success.set-completed');
+          this.set = res.set
+          return;
+        }
+
+        // Set details still processing
+        this.ws = res.websocket_id || '';
+      },
+      error: error => {
+        this.toastService.showToastErrorWithTranslate('home.search.errors.set-details-failed', error);
+        this.viewMode = ViewMode.DEFAULT;
+      }
+    });
+  }
+
+  formatBrickIdsForDisplay(brick: SetBrick): string {
+    const ids: Array<string | number> = Array.isArray(brick.ids) ? brick.ids : [];
+    const filtered = ids.filter(id => id !== brick.main_id)
+    return filtered.map(id => `${id}`).join(', ');
+  }
+
+  /*loadInventory(item: BricklinkSearchItem): void {
     const id: string = item.idItem?.toString() || '';
     const itemNo: string = item.strItemNo || '';
     this.viewMode = ViewMode.INVENTORY
     this.setService.getSetInventory(id, itemNo).subscribe({
         next: inventory => {
           this.inventoryItems = inventory.items ?? [];
+
+          // TODO : load pickabrick prices
         },
         error: error => {
           this.toastService.showToastErrorWithTranslate('home.search.errors.inventory-fetch-failed', error);
         }
       }
     )
-  }
+  }*/
 }
