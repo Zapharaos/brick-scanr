@@ -14,15 +14,20 @@
     "search": {
       "placeholder": "Search for a LEGO® set",
       "no-results": "No sets found for your search.",
+      "success": {
+        "set-completed": "Set inventory loaded successfully!",
+        "set-loading-started": "Loading set inventory... Please wait."
+      },
       "errors": {
         "set-search-failed": "Set search failed. Please try again later.",
-        "inventory-fetch-failed": "Inventory fetch failed. Please try again later."
+        "set-details-failed": "Failed to load set details. Please try again later."
       }
     }
   },
   "shared": {
     "settings-dialog": {
       "select-language": "Select language",
+      "select-currency": "Select currency",
       "switch-dark-light-mode": "Enable dark mode",
       "title": "Settings"
     },
@@ -32,7 +37,7 @@
       "design": "Design",
       "quantity": "Quantity",
       "image": "Image",
-      "price-pickabrick": "Pick a Brick",
+      "price-pickabrick": "Unit price",
       "search-placeholder": "Name, color, design, element..."
     }
   }
