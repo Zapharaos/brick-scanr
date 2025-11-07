@@ -79,7 +79,7 @@
             <td class="text-center">{{ item.quantity }}</td>
             <td class="text-center">
               @if (item.price && item.price?.cent_amount !== 0) {
-                {{ formatPrice(item.price.cent_amount) }}
+                {{ formatPrice(item.price.cent_amount, item.price.currency) }}
               }
             </td>
           </tr>

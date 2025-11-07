@@ -10,7 +10,7 @@
     "unknown": "An unknown error occurred. Please try again later."
   },
   "home": {
-    "headline": "The brick radar is ready.",
+    "headline": "The brick scanner is ready.",
     "search": {
       "placeholder": "Search for a LEGO® set",
       "no-results": "No sets found for your search.",

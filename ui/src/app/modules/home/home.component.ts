@@ -7,12 +7,11 @@ import {TranslatePipe} from "@ngx-translate/core";
 import {SetService, SetSet, SetBrick} from '../../api';
 import {finalize} from 'rxjs';
 import {NotificationUtilsService} from '@shared/services/notification-utils.service';
-import {CurrencyService} from '@core/services/currency.service';
-import {LocaleService} from '@core/services/locale.service';
 import {PriceUtils} from '@shared/utils/price';
 import {TableModule} from 'primeng/table';
 import {IconField} from 'primeng/iconfield';
 import {InputIcon} from 'primeng/inputicon';
+import {CurrencyService} from '@core/services/currency.service';
 
 export enum ViewMode {
   DEFAULT = 'default',
@@ -44,9 +43,7 @@ export class HomeComponent {
   searchTerm: string = '';
   loading: boolean = false; // TODO : loading animation
 
-  // TODO : colonne URL vers pickabrick
-  // TODO : bouton pour afficher uniquement les pièces manquantes
-  // TODO : handle currency changes : server side ? client side?
+  // TODO : keep query in URL
 
   set: SetSet | undefined = undefined;
   ws: string = '';
@@ -55,7 +52,6 @@ export class HomeComponent {
     private toastService: NotificationUtilsService,
     private setService: SetService,
     private currencyService: CurrencyService,
-    private localeService: LocaleService
   ) {}
 
   isViewModeDefault(): boolean {
@@ -131,7 +127,7 @@ export class HomeComponent {
     return filtered.map(id => `${id}`).join(', ');
   }
 
-  formatPrice(centAmount: number | undefined): string {
-    return PriceUtils.formatPrice(centAmount, this.currencyService, this.localeService);
+  formatPrice(centAmount: number | undefined, currency: string | undefined): string {
+    return PriceUtils.formatPrice(centAmount, currency, this.currencyService);
   }
 }

@@ -2,8 +2,8 @@ import { Injectable } from '@angular/core';
 
 // Supported currency codes enum
 export enum SupportedCurrencies {
-  USD = 'USD',
-  EUR = 'EUR'
+  USD = 'en-US',
+  EUR = 'fr-FR'
 }
 
 // Default currency constant
