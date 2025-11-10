@@ -7,16 +7,22 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { SetruntimePacketInventoryBatch } from './setruntimePacketInventoryBatch';
 import { SetruntimePacketInit } from './setruntimePacketInit';
 import { SetruntimePacketError } from './setruntimePacketError';
+import { SetruntimePacketFatal } from './setruntimePacketFatal';
+import { SetruntimePacketSet } from './setruntimePacketSet';
 import { SetruntimePacketLog } from './setruntimePacketLog';
 import { SetruntimePacket } from './setruntimePacket';
 
 
-export interface SetruntimePacketSpec { 
+export interface SetruntimePacketSpec {
     packet?: SetruntimePacket;
     packetError?: SetruntimePacketError;
+    packetFatal?: SetruntimePacketFatal;
     packetInit?: SetruntimePacketInit;
+    packetInventoryBatch?: SetruntimePacketInventoryBatch;
     packetLog?: SetruntimePacketLog;
+    packetSet?: SetruntimePacketSet;
 }
 

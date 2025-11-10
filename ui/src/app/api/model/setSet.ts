@@ -7,14 +7,16 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { SetFetchError } from './setFetchError';
 import { SetFetchStatus } from './setFetchStatus';
 import { SetBrick } from './setBrick';
 
 
-export interface SetSet { 
+export interface SetSet {
     bricklink_id?: number;
     bricklink_number?: string;
     bricks?: Array<SetBrick>;
+    fetch_error?: SetFetchError;
     fetch_status?: SetFetchStatus;
     id?: string;
     image_url?: string;

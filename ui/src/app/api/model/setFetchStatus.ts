@@ -10,13 +10,10 @@
 
 
 export const SetFetchStatus = {
-    FetchStatusUnknown: 0,
-    FetchStatusStarting: 1,
-    FetchStatusFetching: 2,
-    FetchStatusFetchingInventory: 3,
-    FetchStatusFetchingInventoryPrices: 4,
-    FetchStatusCompleted: 5,
-    FetchStatusFailed: 6
+    FetchStatusPending: 0,
+    FetchStatusFetching: 1,
+    FetchStatusCompleted: 2,
+    FetchStatusFailed: 3
 } as const;
 export type SetFetchStatus = typeof SetFetchStatus[keyof typeof SetFetchStatus];
 

@@ -9,18 +9,18 @@
  */
 
 
-export interface RenderSetDetailsJobResponse { 
+export interface SetruntimeProgress {
     /**
-     * Completed indicates if the job is already done
+     * Items completed (sent in previous batches)
      */
-    completed?: boolean;
+    done?: number;
     /**
-     * JobID is the WebSocket UUID to connect to for updates
+     * Current batch items (can be any type)
      */
-    job_id?: string;
+    items?: Array<object>;
     /**
-     * Set contains the data if already completed, otherwise nil
+     * Total items to process
      */
-    set?: object;
+    total?: number;
 }
 

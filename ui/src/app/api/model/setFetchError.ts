@@ -7,10 +7,14 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { SetFetchErrorStep } from './setFetchErrorStep';
 
 
-export interface SetBrickID { 
-    id?: string;
-    main?: boolean;
+export interface SetFetchError {
+    message?: string;
+    step?: SetFetchErrorStep;
 }
+export namespace SetFetchError {
+}
+
 

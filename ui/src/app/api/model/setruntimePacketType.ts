@@ -13,8 +13,10 @@ export const SetruntimePacketType = {
     PacketTypeInit: 'init',
     PacketTypeLog: 'log',
     PacketTypeError: 'error',
+    PacketTypeFatal: 'fatal',
     PacketTypeSuccess: 'success',
-    PacketTypeClientDisconnect: 'clientDisconnect'
+    PacketTypeSet: 'set',
+    PacketTypeInventoryBatch: 'inventoryBatch'
 } as const;
 export type SetruntimePacketType = typeof SetruntimePacketType[keyof typeof SetruntimePacketType];
 
