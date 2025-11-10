@@ -15,12 +15,17 @@
       "placeholder": "Rechercher un set LEGO®",
       "no-results": "Aucun set trouvé pour votre recherche.",
       "success": {
-        "set-completed": "Inventaire du set chargé avec succès !",
-        "set-loading-started": "Chargement de l'inventaire du set... Veuillez patienter."
+        "set-completed": "Inventaire du set chargé avec succès !"
       },
       "errors": {
         "set-search-failed": "Échec de la recherche du set. Veuillez réessayer plus tard.",
         "set-details-failed": "Échec du chargement des détails du set. Veuillez réessayer plus tard."
+      }
+    },
+    "websocket": {
+      "error": {
+        "fetch": "Échec lors du chargement des composants. Veuillez réessayer plus tard.",
+        "internal": "Une erreur interne est survenue. Veuillez réessayer plus tard."
       }
     }
   },

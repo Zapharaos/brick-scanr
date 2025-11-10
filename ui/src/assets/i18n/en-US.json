@@ -15,12 +15,17 @@
       "placeholder": "Search for a LEGO® set",
       "no-results": "No sets found for your search.",
       "success": {
-        "set-completed": "Set inventory loaded successfully!",
-        "set-loading-started": "Loading set inventory... Please wait."
+        "set-completed": "Set inventory loaded successfully!"
       },
       "errors": {
         "set-search-failed": "Set search failed. Please try again later.",
         "set-details-failed": "Failed to load set details. Please try again later."
+      }
+    },
+    "websocket": {
+      "error": {
+        "fetch": "Failed to load components. Please try again later.",
+        "internal": "An internal error occurred. Please try again later."
       }
     }
   },

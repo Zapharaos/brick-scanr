@@ -28,7 +28,7 @@
     @if (isViewMode(ViewMode.INVENTORY)) {
       <!--    TODO : export -->
       <p-table #dt
-               [value]="set?.bricks ?? []"
+               [value]="getSet()?.bricks ?? []"
                [globalFilterFields]="['color', 'color_code', 'description', 'item_no']"
                [rowHover]="true"
                [tableStyle]="{ 'min-width': '50rem' }">
@@ -68,11 +68,7 @@
             <td>
               <p class="table-brick-name">{{ item.name }}</p>
               <p>{{'shared.brick.element' | translate}}:
-                @if (item.main_id && item.main_id !== '') {
-                  {{ item.main_id }}
-                } @else {
-                  {{ formatBrickIdsForDisplay(item) }}
-                }
+                {{ BrickUtils.formatIdsForDisplay(item) }}
               </p>
               <p>{{'shared.brick.design' | translate}}: {{ item.design_id }}</p>
             </td>

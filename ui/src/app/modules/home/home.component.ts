@@ -4,14 +4,18 @@ import {InputText} from 'primeng/inputtext';
 import {FormsModule} from '@angular/forms';
 import {Button, ButtonDirective, ButtonIcon} from 'primeng/button';
 import {TranslatePipe} from "@ngx-translate/core";
-import {SetService, SetSet, SetBrick} from '../../api';
 import {finalize} from 'rxjs';
 import {NotificationUtilsService} from '@shared/services/notification-utils.service';
+import {SetService as WsSetService} from '@shared/services/set.service';
 import {PriceUtils} from '@shared/utils/price';
 import {TableModule} from 'primeng/table';
 import {IconField} from 'primeng/iconfield';
 import {InputIcon} from 'primeng/inputicon';
 import {CurrencyService} from '@core/services/currency.service';
+import {SetSet} from '../../api/model/setSet';
+import {SetService} from '../../api/api/set.service';
+import {SetBrick} from '../../api/model/setBrick';
+import {BrickUtils} from '@shared/utils/brick';
 
 export enum ViewMode {
   DEFAULT = 'default',
@@ -43,7 +47,7 @@ export class HomeComponent {
   searchTerm: string = '';
   loading: boolean = false; // TODO : loading animation
 
-  // TODO : keep query in URL
+  // TODO : keep query in URL + set in memory
 
   set: SetSet | undefined = undefined;
   ws: string = '';
@@ -52,6 +56,7 @@ export class HomeComponent {
     private toastService: NotificationUtilsService,
     private setService: SetService,
     private currencyService: CurrencyService,
+    private wsSetService: WsSetService,
   ) {}
 
   isViewModeDefault(): boolean {
@@ -61,6 +66,10 @@ export class HomeComponent {
 
   isViewMode(mode: ViewMode): boolean {
     return this.viewMode === mode;
+  }
+
+  getSet(): SetSet | undefined {
+    return this.set ?? this.wsSetService.getSet()
   }
 
   onSearch(): void {
@@ -110,9 +119,12 @@ export class HomeComponent {
           return;
         }
 
+        // Reset any previous usage of the set
+        this.set = undefined
+
         // Set details still processing
-        this.toastService.showToastSuccessWithTranslate('home.search.success.set-loading-started');
         this.ws = res.websocket_id || '';
+        this.wsSetService.init(this.ws);
       },
       error: error => {
         this.toastService.showToastErrorWithTranslate('home.search.errors.set-details-failed', error);
@@ -121,13 +133,9 @@ export class HomeComponent {
     });
   }
 
-  formatBrickIdsForDisplay(brick: SetBrick): string {
-    const ids: Array<string | number> = Array.isArray(brick.ids) ? brick.ids : [];
-    const filtered = ids.filter(id => id !== brick.main_id)
-    return filtered.map(id => `${id}`).join(', ');
-  }
-
   formatPrice(centAmount: number | undefined, currency: string | undefined): string {
     return PriceUtils.formatPrice(centAmount, currency, this.currencyService);
   }
+
+  protected readonly BrickUtils = BrickUtils;
 }
