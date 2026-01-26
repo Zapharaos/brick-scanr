@@ -1,0 +1,28 @@
+@if (isDisplayMaximal()) {
+  <h2 class="text-center text-3xl font-semibold mb-4">{{ "home.headline" | translate }}</h2>
+}
+
+<div class="flex w-full max-w-2xl m-0-auto relative">
+  <input pInputText type="text" id="search"
+         class="search-input rounded-full h-16 w-full px-6 py-5 border bg-[var(--p-surface-100)] dark:bg-[var(--p-surface-950)]"
+         [(ngModel)]="input"
+         (keyup.enter)="onSearch()"
+         placeholder="{{'home.search.placeholder' | translate}}"
+  />
+  <button pButton
+          [disabled]="loading"
+          (click)="onSearch()"
+          [attr.aria-label]="'actions.search' | translate"
+          class="absolute top-0 right-0 h-16 w-16 p-0 p-button p-button-primary rounded-full">
+    @if (loading) {
+      <p-progress-spinner class="search-loader" strokeWidth="4" fill="transparent" animationDuration="1s" [style]="{ width: '30px', height: '30px' }" />
+    }
+    @else {
+      <i class="pi pi-search text-3xl" pButtonIcon></i>
+    }
+  </button>
+</div>
+
+@if (isDisplayNoResults()) {
+  <p class="text-light">{{ "home.search.no-results" | translate }}</p>
+}

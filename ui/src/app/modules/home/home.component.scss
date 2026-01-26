@@ -1,16 +1,3 @@
-.search-input {
-  transition: all 0.3s ease-in-out;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-
-  &:focus {
-    border-color: var(--p-button-primary-active-border-color);
-  }
-
-  &:hover:not(:focus) {
-    border-color: var(--p-button-primary-hover-border-color);
-  }
-}
-
 .search-container {
   transition: min-height 0.5s ease-in-out;
 
@@ -21,28 +8,4 @@
   &.query-mode {
     min-height: 0;
   }
-}
-
-.table-brick-name {
-  color: var(--p-text-hover-muted-color);
-}
-
-.loader-container {
-  position: relative;
-  overflow: clip;
-  border-radius: var(--p-progressbar-border-radius);
-}
-
-.search-loader {
-  --p-progressspinner-color-one: black;
-  --p-progressspinner-color-two: black;
-  --p-progressspinner-color-three: black;
-  --p-progressspinner-color-four: black;
-  display: flex;
-  align-items: center;
-}
-
-.link {
-  --p-button-padding-y: 0;
-  --p-button-padding-x: 0;
 }

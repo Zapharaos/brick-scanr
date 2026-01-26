@@ -17,54 +17,109 @@ import {
   SetruntimePacketInventoryBatch,
   SetruntimePacketSet, SetruntimeProgress
 } from '../../api';
+import {BehaviorSubject} from 'rxjs';
+
+interface SetSession {
+  wsId: string;
+  ws: WebSocketSubject<any>;
+  wsErrorsCount: number;
+  wsLastError?: Date;
+  runtimeProgress?: SetruntimeProgress;
+  loading: boolean;
+  currentState: SetState;
+  set?: SetSet;
+  packetHistory: { [key: string]: SetruntimePacket };
+  setSubject: BehaviorSubject<SetSet | undefined>;
+  stateSubject: BehaviorSubject<SetState>;
+  progressSubject: BehaviorSubject<SetruntimeProgress | undefined>;
+}
 
 @Injectable({
   providedIn: 'root'
 })
 export class SetService {
 
-  // WebSocket connection
-  private ws?: WebSocketSubject<any>
-  private wsErrorsCount = 0;
-  private wsLastError?: Date;
-  private intentionalDisconnect = false;
-
-  private runtimeProgress?: SetruntimeProgress = undefined;
-  private loading: boolean = false;
-  private currentState: SetState = SetState.WAITING_INIT;
-  set?: SetSet;
-
-  private packetHistory: { [key: string]: SetruntimePacket } = {};
+  // Map of active WebSocket sessions by websocket ID
+  private sessions: Map<string, SetSession> = new Map();
 
   constructor(private notificationUtilsService: NotificationUtilsService,
               private translateService: TranslateService,
               private router: Router) {
   }
 
-  getSet(): SetSet | undefined {
-    return this.set;
+  /**
+   * Get the set data observable for a specific WebSocket session
+   */
+  getSet$(wsId: string): BehaviorSubject<SetSet | undefined> {
+    const session = this.sessions.get(wsId);
+    if (!session) {
+      // Return empty subject if session doesn't exist
+      return new BehaviorSubject<SetSet | undefined>(undefined);
+    }
+    return session.setSubject;
   }
 
-  setState(state: SetState) {
-    this.currentState = state;
+  /**
+   * Get the current set data synchronously (for backward compatibility)
+   */
+  getSet(wsId?: string): SetSet | undefined {
+    if (!wsId) {
+      // Return the most recent session's set if no wsId specified
+      const sessions = Array.from(this.sessions.values());
+      return sessions.length > 0 ? sessions[sessions.length - 1].set : undefined;
+    }
+    return this.sessions.get(wsId)?.set;
   }
 
-  getStateLabel() {
+  /**
+   * Get the state observable for a specific WebSocket session
+   */
+  getState$(wsId: string): BehaviorSubject<SetState> {
+    const session = this.sessions.get(wsId);
+    if (!session) {
+      return new BehaviorSubject<SetState>(SetState.WAITING_INIT);
+    }
+    return session.stateSubject;
+  }
+
+  /**
+   * Get the progress observable for a specific WebSocket session
+   */
+  getProgress$(wsId: string): BehaviorSubject<SetruntimeProgress | undefined> {
+    const session = this.sessions.get(wsId);
+    if (!session) {
+      return new BehaviorSubject<SetruntimeProgress | undefined>(undefined);
+    }
+    return session.progressSubject;
+  }
+
+  private setState(wsId: string, state: SetState) {
+    const session = this.sessions.get(wsId);
+    if (session) {
+      session.currentState = state;
+      session.stateSubject.next(state);
+    }
+  }
+
+  getStateLabel(wsId?: string, state?: SetState, progress?: SetruntimeProgress) {
+    const currentState = state ?? this.sessions.get(wsId || '')?.currentState ?? SetState.WAITING_INIT;
+    const currentProgress = progress ?? this.sessions.get(wsId || '')?.runtimeProgress;
+
     let label = '';
-    switch (this.currentState) {
+    switch (currentState) {
       case SetState.RETRIEVING_DETAILS:
         label = this.translateService.instant('home.search.loading.set');
         break;
       case SetState.RETRIEVING_BRICKS:
         label = this.translateService.instant('home.search.loading.bricks');
-        if (this.runtimeProgress && this.runtimeProgress.total !== 0) {
-          label += ` (${this.runtimeProgress.done}/${this.runtimeProgress.total})`
+        if (currentProgress && currentProgress.total !== 0) {
+          label += ` (${currentProgress.done}/${currentProgress.total})`
         }
         break;
       case SetState.RETRIEVING_PRICES:
         label = this.translateService.instant('home.search.loading.prices');
-        if (this.runtimeProgress && this.runtimeProgress.total !== 0) {
-          label += ` (${this.runtimeProgress.done}/${this.runtimeProgress.total})`
+        if (currentProgress && currentProgress.total !== 0) {
+          label += ` (${currentProgress.done}/${currentProgress.total})`
         }
         break;
       default:
@@ -74,63 +129,102 @@ export class SetService {
     return label;
   }
 
-  isLoading() {
-    return this.loading;
+  isLoading(wsId: string) {
+    return this.sessions.get(wsId)?.loading ?? false;
   }
 
-  isCompleted() {
-    return this.currentState === SetState.COMPLETED;
+  isCompleted(wsId: string) {
+    return this.sessions.get(wsId)?.currentState === SetState.COMPLETED;
   }
 
-  init(ws: string) {
-    this.connect(ws);
+  init(wsId: string) {
+    this.connect(wsId);
   }
 
   // TODO: implement reconnect logic
 
-  connect(ws: string): void {
-    const url = `${environment.wsUrl}/api/v1/set/details/ws/${ws}`;
-    this.ws = new WebSocketSubject<any>(url);
+  connect(wsId: string): void {
+    // Clean up existing session if it exists
+    if (this.sessions.has(wsId)) {
+      this.disconnect(wsId);
+    }
 
-    this.ws.subscribe({
-      next: message => this.handleReceivedMessage(message),
-      error: error => this.handleReceivedError(error),
+    const url = `${environment.wsUrl}/api/v1/set/details/ws/${wsId}`;
+    const ws = new WebSocketSubject<any>(url);
+
+    // Create new session
+    const session: SetSession = {
+      wsId,
+      ws,
+      wsErrorsCount: 0,
+      loading: false,
+      currentState: SetState.WAITING_INIT,
+      packetHistory: {},
+      setSubject: new BehaviorSubject<SetSet | undefined>(undefined),
+      stateSubject: new BehaviorSubject<SetState>(SetState.WAITING_INIT),
+      progressSubject: new BehaviorSubject<SetruntimeProgress | undefined>(undefined),
+    };
+
+    this.sessions.set(wsId, session);
+
+    ws.subscribe({
+      next: message => this.handleReceivedMessage(wsId, message),
+      error: error => this.handleReceivedError(wsId, error),
       complete: () => {
-        if (this.currentState !== SetState.COMPLETED) {
-          this.setState(SetState.COMPLETED);
+        const session = this.sessions.get(wsId);
+        if (session && session.currentState !== SetState.COMPLETED) {
+          this.setState(wsId, SetState.COMPLETED);
         }
-        // Reset the flag
-        this.loading = false;
-        this.intentionalDisconnect = false;
+        // Reset the loading flag
+        if (session) {
+          session.loading = false;
+        }
       }
     });
   }
 
-  disconnect(): void {
-    if (this.ws) {
-      this.ws.complete();
+  disconnect(wsId?: string): void {
+    if (wsId) {
+      // Disconnect specific session
+      const session = this.sessions.get(wsId);
+      if (session?.ws) {
+        session.ws.complete();
+      }
+      this.sessions.delete(wsId);
+    } else {
+      // Disconnect all sessions
+      this.sessions.forEach((session) => {
+        if (session.ws) {
+          session.ws.complete();
+        }
+      });
+      this.sessions.clear();
     }
-
-    this.reset();
   }
 
-  private reset() {
-    this.loading = false;
-    this.set = undefined;
-    this.packetHistory = {};
+  private reset(wsId: string) {
+    const session = this.sessions.get(wsId);
+    if (session) {
+      session.loading = false;
+      session.set = undefined;
+      session.packetHistory = {};
+      session.setSubject.next(undefined);
+    }
   }
 
   private returnToLogin() {
     this.router.navigate(['/']);
   }
 
-  private sendPacket(packet: any) {
-    if (!this.ws) {
+  private sendPacket(wsId: string, packet: any) {
+    const session = this.sessions.get(wsId);
+    if (!session?.ws) {
       return;
     }
 
     this.generateHash().then(hash => {
-      if (!this.ws) {
+      const session = this.sessions.get(wsId);
+      if (!session?.ws) {
         return;
       }
 
@@ -138,10 +232,10 @@ export class SetService {
       packet.hash = hash;
 
       // store packet in history
-      this.packetHistory[hash] = packet;
+      session.packetHistory[hash] = packet;
 
       // send packet
-      this.ws.next(packet);
+      session.ws.next(packet);
     });
 
   }
@@ -185,85 +279,99 @@ export class SetService {
     return hash.substring(0, 32);
   }
 
-  private handleReceivedError(error: any) {
-    this.setState(SetState.WAITING_INIT);
+  private handleReceivedError(wsId: string, error: any) {
+    const session = this.sessions.get(wsId);
+    if (!session) {
+      return;
+    }
 
-    if (this.wsLastError && new Date().getTime() - this.wsLastError.getTime() < 10000) {
-      if (this.wsErrorsCount > 3) {
+    this.setState(wsId, SetState.WAITING_INIT);
+
+    if (session.wsLastError && new Date().getTime() - session.wsLastError.getTime() < 10000) {
+      if (session.wsErrorsCount > 3) {
         this.notificationUtilsService.showToastErrorWithTranslate('checkout.messages.failed.too-many-errors');
-        this.disconnect();
+        this.disconnect(wsId);
         this.returnToLogin();
         return;
       }
     } else {
-      this.wsErrorsCount = 0;
+      session.wsErrorsCount = 0;
       this.notificationUtilsService.showToastErrorWithTranslate('checkout.messages.failed.server-websocket', error);
     }
 
-    this.wsLastError = new Date();
-    this.wsErrorsCount++;
+    session.wsLastError = new Date();
+    session.wsErrorsCount++;
     // todo : connect again? how to get ws id again?
-    // this.connect();
+    // this.connect(wsId);
   }
 
-  private handleReceivedMessage(message: any) {
+  private handleReceivedMessage(wsId: string, message: any) {
     const packet = message as SetruntimePacket;
 
     switch (packet.type) {
       case SetruntimePacketType.PacketTypeInit:
-        this.handlePacketInit(packet as SetruntimePacketInit);
+        this.handlePacketInit(wsId, packet as SetruntimePacketInit);
         break
       case SetruntimePacketType.PacketTypeSuccess:
-        this.handlePacketSuccess(packet as SetruntimePacket);
+        this.handlePacketSuccess(wsId, packet as SetruntimePacket);
         break;
       case SetruntimePacketType.PacketTypeError:
-        this.handlePacketError(packet as SetruntimePacketError);
+        this.handlePacketError(wsId, packet as SetruntimePacketError);
         break;
       case SetruntimePacketType.PacketTypeFatal:
-        this.handlePacketFatal(packet as SetruntimePacket);
+        this.handlePacketFatal(wsId, packet as SetruntimePacketFatal);
         break;
       case SetruntimePacketType.PacketTypeSet:
-        this.handlePacketSet(packet as SetruntimePacketSet);
+        this.handlePacketSet(wsId, packet as SetruntimePacketSet);
         break;
       case SetruntimePacketType.PacketTypeInventoryBatch:
-        this.handlePacketBatch(packet as SetruntimePacketInventoryBatch);
+        this.handlePacketBatch(wsId, packet as SetruntimePacketInventoryBatch);
         break;
       default:
         console.error('Unknown packet type', packet);
     }
   }
 
-  private handlePacketInit(initPacket: SetruntimePacketInit) {
+  private handlePacketInit(wsId: string, initPacket: SetruntimePacketInit) {
+    const session = this.sessions.get(wsId);
+    if (!session) return;
+
     // set the session
-    this.set = initPacket.set;
-    this.loading = true
-    this.currentState = SetState.INITIALIZED
+    session.set = initPacket.set;
+    session.loading = true;
+    this.setState(wsId, SetState.INITIALIZED);
+    session.setSubject.next(session.set);
   }
 
-  private handlePacketSuccess(packet: SetruntimePacket) {
-    const foundPacket = this.packetHistory[packet.hash!];
+  private handlePacketSuccess(wsId: string, packet: SetruntimePacket) {
+    const session = this.sessions.get(wsId);
+    if (!session) return;
+
+    const foundPacket = session.packetHistory[packet.hash!];
     if (!foundPacket) {
       console.error('Unknown packet error', packet);
       return;
     }
 
-    delete this.packetHistory[packet.hash!];
+    delete session.packetHistory[packet.hash!];
 
     switch (foundPacket.type) {
       default:
         break;
     }
-
   }
 
-  private handlePacketError(packet: SetruntimePacketError) {
-    const foundPacket = this.packetHistory[packet.hash!];
+  private handlePacketError(wsId: string, packet: SetruntimePacketError) {
+    const session = this.sessions.get(wsId);
+    if (!session) return;
+
+    const foundPacket = session.packetHistory[packet.hash!];
     if (!foundPacket) {
       console.error('Unknown packet error', packet);
       return;
     }
 
-    delete this.packetHistory[packet.hash!];
+    delete session.packetHistory[packet.hash!];
 
     switch (foundPacket.type) {
       default:
@@ -276,57 +384,66 @@ export class SetService {
     }
   }
 
-  private handlePacketFatal(packet: SetruntimePacketFatal) {
+  private handlePacketFatal(wsId: string, packet: SetruntimePacketFatal) {
+    const session = this.sessions.get(wsId);
+    if (!session) return;
+
     switch (packet.step) {
       case SetFetchErrorStep.FetchErrorFetchInventory:
       case SetFetchErrorStep.FetchErrorFetchPrices:
-        this.loading = false;
+        session.loading = false;
         this.notificationUtilsService.showToastErrorWithTranslate('websocket.error.fetch');
-        this.disconnect();
+        this.disconnect(wsId);
         this.returnToLogin();
         break;
       case SetFetchErrorStep.FetchErrorInitCache:
       case SetFetchErrorStep.FetchErrorBatchCache:
       case SetFetchErrorStep.FetchErrorFinalCache:
       default:
-        this.loading = false;
+        session.loading = false;
         this.notificationUtilsService.showToastErrorWithTranslate('websocket.error.internal');
-        this.disconnect();
+        this.disconnect(wsId);
         this.returnToLogin();
         break;
     }
   }
 
-  private handlePacketSet(packet: SetruntimePacketSet) {
-    if (!packet.set) {
-      return;
-    }
-    // TODO : skip if set.bricks
-/*    if (!packet.set.bricks)
-    this.set = packet.set;*/
-    console.log('handlePacketSet', packet)
-    this.set = packet.set
+  private handlePacketSet(wsId: string, packet: SetruntimePacketSet) {
+    const session = this.sessions.get(wsId);
+    if (!session || !packet.set) return;
+
+    // TODO : fix because on final packet we lose all bricks but if a user joins late he needs the full set and this is a good way to make sure he isn't missing anything
+    console.log('handlePacketSet', packet);
+    session.set = packet.set;
+    session.setSubject.next(session.set);
   }
 
-  private handlePacketBatch(packet: SetruntimePacketInventoryBatch) {
+  private handlePacketBatch(wsId: string, packet: SetruntimePacketInventoryBatch) {
+    const session = this.sessions.get(wsId);
+    if (!session) return;
+
     // Initialize set bricks array if not present
-    if (!this.set) {
-      this.set = {};
+    if (!session.set) {
+      session.set = {};
     }
-    if (!this.set.bricks) {
-      this.set.bricks = [];
+    if (!session.set.bricks) {
+      session.set.bricks = [];
     }
 
     switch (packet.status) {
       case SetruntimeBatchStatus.BatchStatusBricklinkInventory:
-        this.setState(SetState.RETRIEVING_BRICKS)
-        this.runtimeProgress = packet.bricksProgress;
-        this.set.bricks.push(...(packet.bricks ?? []));
+        this.setState(wsId, SetState.RETRIEVING_BRICKS);
+        session.runtimeProgress = packet.bricksProgress;
+        session.progressSubject.next(session.runtimeProgress);
+        session.set.bricks.push(...(packet.bricks ?? []));
+        session.setSubject.next(session.set);
         break;
       case SetruntimeBatchStatus.BatchStatusPickabrickPrices:
-        this.setState(SetState.RETRIEVING_PRICES)
-        this.runtimeProgress = packet.bricksProgress;
-        this.updateBricksWithPrices(packet.bricks ?? []);
+        this.setState(wsId, SetState.RETRIEVING_PRICES);
+        session.runtimeProgress = packet.bricksProgress;
+        session.progressSubject.next(session.runtimeProgress);
+        this.updateBricksWithPrices(wsId, packet.bricks ?? []);
+        session.setSubject.next(session.set);
         break;
     }
   }
@@ -335,8 +452,9 @@ export class SetService {
    * Optimized method to update existing bricks with price information from a batch.
    * Uses a Map for O(1) lookup complexity instead of nested loops.
    */
-  private updateBricksWithPrices(batchBricks: Array<any>) {
-    if (!this.set?.bricks || batchBricks.length === 0) {
+  private updateBricksWithPrices(wsId: string, batchBricks: Array<any>) {
+    const session = this.sessions.get(wsId);
+    if (!session?.set?.bricks || batchBricks.length === 0) {
       return;
     }
 
@@ -349,7 +467,7 @@ export class SetService {
     });
 
     // Update existing bricks with price data
-    this.set.bricks.forEach(existingBrick => {
+    session.set.bricks.forEach(existingBrick => {
       if (existingBrick.main_id) {
         const updatedBrick = brickUpdateMap.get(existingBrick.main_id);
         if (updatedBrick) {

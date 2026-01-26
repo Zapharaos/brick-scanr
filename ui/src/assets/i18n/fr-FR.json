@@ -30,6 +30,7 @@
     }
   },
   "set": {
+    "lego-com": "Lego.com",
     "instructions": "Instructions",
     "status": {
       "available": "Disponible",
@@ -37,7 +38,11 @@
       "out-of-stock": "Rupture de stock",
       "retired": "Retiré",
       "unknown": "Inconnu"
-    }
+    },
+    "released": "Sortie :",
+    "total-parts": "Nombre de pièces :",
+    "references-not-found": "Références non trouvées :",
+    "price-pickabrick": "Prix Pick a Brick :"
   },
   "shared": {
     "settings-dialog": {
