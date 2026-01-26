@@ -32,3 +32,12 @@
   overflow: clip;
   border-radius: var(--p-progressbar-border-radius);
 }
+
+.search-loader {
+  --p-progressspinner-color-one: black;
+  --p-progressspinner-color-two: black;
+  --p-progressspinner-color-three: black;
+  --p-progressspinner-color-four: black;
+  display: flex;
+  align-items: center;
+}

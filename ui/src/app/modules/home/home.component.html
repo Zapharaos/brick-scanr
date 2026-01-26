@@ -14,10 +14,16 @@
              placeholder="{{'home.search.placeholder' | translate}}"
       />
       <button pButton
+              [disabled]="this.searchLoading"
               (click)="onSearch()"
               [attr.aria-label]="'actions.search' | translate"
               class="absolute top-0 right-0 h-16 w-16 p-0 p-button p-button-primary rounded-full">
-        <i class="pi pi-search text-3xl" pButtonIcon></i>
+        @if (this.searchLoading) {
+          <p-progress-spinner class="search-loader" strokeWidth="4" fill="transparent" animationDuration="1s" [style]="{ width: '30px', height: '30px' }" />
+        }
+        @else {
+          <i class="pi pi-search text-3xl" pButtonIcon></i>
+        }
       </button>
     </div>
 

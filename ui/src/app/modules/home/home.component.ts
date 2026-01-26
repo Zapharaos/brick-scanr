@@ -17,6 +17,7 @@ import {SetService} from '../../api/api/set.service';
 import {BrickUtils} from '@shared/utils/brick';
 import {ProgressBar} from 'primeng/progressbar';
 import {Tag} from 'primeng/tag';
+import {ProgressSpinner} from 'primeng/progressspinner';
 
 export enum ViewMode {
   DEFAULT = 'default',
@@ -40,6 +41,7 @@ export enum ViewMode {
     Button,
     ProgressBar,
     Tag,
+    ProgressSpinner,
   ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
@@ -48,7 +50,7 @@ export class HomeComponent {
   ViewMode = ViewMode; // Expose enum to template
   viewMode: ViewMode = ViewMode.DEFAULT;
   searchTerm: string = '';
-  loading: boolean = false; // TODO : loading animation
+  searchLoading: boolean = false;
 
   // TODO : keep query in URL + set in memory
   // TODO : show a button if set loaded upon currency change to reload prices
@@ -79,10 +81,10 @@ export class HomeComponent {
   onSearch(): void {
     if (this.searchTerm?.trim()) {
 
-      this.loading = true;
+      this.searchLoading = true;
       this.setService.searchSets(this.searchTerm).pipe(
         finalize(() => {
-          this.loading = false;
+          this.searchLoading = false;
         })
       ).subscribe({
         next: sets => {
@@ -111,13 +113,11 @@ export class HomeComponent {
 
   fetchDetails(item: SetSet): void {
     this.viewMode = ViewMode.INVENTORY
-    this.loading = true;
 
     this.setService.fetchSetDetails(item.id!).subscribe({
       next: res => {
         // Set details fetching completed
         if (res.completed) {
-          this.loading = false;
           this.toastService.showToastSuccessWithTranslate('home.search.success.set-completed');
           this.set = res.set
           return;
