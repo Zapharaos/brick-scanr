@@ -13,7 +13,7 @@ import { SetruntimeBatchStatus } from './setruntimeBatchStatus';
 import { SetBrick } from './setBrick';
 
 
-export interface SetruntimePacketInventoryBatch {
+export interface SetruntimePacketInventoryBatch { 
     bricks?: Array<SetBrick>;
     bricksProgress?: SetruntimeProgress;
     hash?: string;

@@ -9,7 +9,7 @@
  */
 
 
-export interface SetruntimeProgress {
+export interface SetruntimeProgress { 
     /**
      * Items completed (sent in previous batches)
      */

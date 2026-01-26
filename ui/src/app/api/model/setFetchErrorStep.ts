@@ -12,10 +12,12 @@
 export const SetFetchErrorStep = {
     FetchErrorUnknown: 1,
     FetchErrorInitCache: 2,
-    FetchErrorBatchCache: 3,
-    FetchErrorFinalCache: 4,
-    FetchErrorFetchInventory: 5,
-    FetchErrorFetchPrices: 6
+    FetchErrorDetailsCache: 3,
+    FetchErrorBatchCache: 4,
+    FetchErrorFinalCache: 5,
+    FetchErrorFetchDetails: 6,
+    FetchErrorFetchInventory: 7,
+    FetchErrorFetchPrices: 8
 } as const;
 export type SetFetchErrorStep = typeof SetFetchErrorStep[keyof typeof SetFetchErrorStep];
 

@@ -8,11 +8,13 @@
  * Do not edit the class manually.
  */
 import { SetFetchError } from './setFetchError';
+import { SetPrice } from './setPrice';
 import { SetFetchStatus } from './setFetchStatus';
+import { SetStatus } from './setStatus';
 import { SetBrick } from './setBrick';
 
 
-export interface SetSet {
+export interface SetSet { 
     bricklink_id?: number;
     bricklink_number?: string;
     bricks?: Array<SetBrick>;
@@ -20,8 +22,15 @@ export interface SetSet {
     fetch_status?: SetFetchStatus;
     id?: string;
     image_url?: string;
+    instructions_url?: string;
+    lego_url?: string;
     name?: string;
     number?: string;
+    parts?: number;
+    price?: SetPrice;
+    prices?: { [key: string]: SetPrice; };
+    slug?: string;
+    status?: SetStatus;
     year_released?: number;
 }
 export namespace SetSet {

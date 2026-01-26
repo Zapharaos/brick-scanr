@@ -6,6 +6,7 @@ export * from './setFetchErrorStep';
 export * from './setFetchStatus';
 export * from './setPrice';
 export * from './setSet';
+export * from './setStatus';
 export * from './setruntimeBatchStatus';
 export * from './setruntimeLogSeverity';
 export * from './setruntimePacket';

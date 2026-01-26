@@ -10,12 +10,13 @@
 import { SetPrice } from './setPrice';
 
 
-export interface SetBrick {
+export interface SetBrick { 
     color?: string;
     color_hex?: string;
     design_id?: string;
     ids?: Array<string>;
     image_url?: string;
+    index?: number;
     main_id?: string;
     name?: string;
     price?: SetPrice;

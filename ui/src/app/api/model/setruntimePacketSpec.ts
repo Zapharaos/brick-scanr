@@ -16,7 +16,7 @@ import { SetruntimePacketLog } from './setruntimePacketLog';
 import { SetruntimePacket } from './setruntimePacket';
 
 
-export interface SetruntimePacketSpec {
+export interface SetruntimePacketSpec { 
     packet?: SetruntimePacket;
     packetError?: SetruntimePacketError;
     packetFatal?: SetruntimePacketFatal;

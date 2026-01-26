@@ -10,7 +10,7 @@
 import { SetFetchErrorStep } from './setFetchErrorStep';
 
 
-export interface SetFetchError {
+export interface SetFetchError { 
     message?: string;
     step?: SetFetchErrorStep;
 }

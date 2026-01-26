@@ -9,7 +9,7 @@
  */
 
 
-export interface SetPrice {
+export interface SetPrice { 
     cent_amount?: number;
     currency?: string;
     item_id?: string;

@@ -11,7 +11,7 @@ import { SetSet } from './setSet';
 import { SetruntimePacketType } from './setruntimePacketType';
 
 
-export interface SetruntimePacketSet {
+export interface SetruntimePacketSet { 
     hash?: string;
     set?: SetSet;
     type?: SetruntimePacketType;

@@ -11,7 +11,7 @@ import { SetFetchErrorStep } from './setFetchErrorStep';
 import { SetruntimePacketType } from './setruntimePacketType';
 
 
-export interface SetruntimePacketFatal {
+export interface SetruntimePacketFatal { 
     hash?: string;
     message?: string;
     step?: SetFetchErrorStep;
