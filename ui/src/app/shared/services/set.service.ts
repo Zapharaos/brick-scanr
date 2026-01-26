@@ -305,6 +305,7 @@ export class SetService {
 /*    if (!packet.set.bricks)
     this.set = packet.set;*/
     console.log('handlePacketSet', packet)
+    this.set = packet.set
   }
 
   private handlePacketBatch(packet: SetruntimePacketInventoryBatch) {

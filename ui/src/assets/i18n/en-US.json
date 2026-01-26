@@ -35,6 +35,16 @@
       }
     }
   },
+  "set": {
+    "instructions": "Instructions",
+    "status": {
+      "available": "Available",
+      "backorder": "Backorder",
+      "out-of-stock": "Out of Stock",
+      "retired": "Retired",
+      "unknown": "Unknown"
+    }
+  },
   "shared": {
     "settings-dialog": {
       "select-language": "Select language",

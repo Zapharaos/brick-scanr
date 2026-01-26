@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import {BasicLayoutComponent} from '@shared/layouts/basic-layout/basic-layout.component';
 import {InputText} from 'primeng/inputtext';
 import {FormsModule} from '@angular/forms';
-import {Button, ButtonDirective, ButtonIcon} from 'primeng/button';
+import {Button, ButtonDirective, ButtonIcon, ButtonLabel} from 'primeng/button';
 import {TranslatePipe} from "@ngx-translate/core";
 import {finalize, take} from 'rxjs';
 import {ActivatedRoute, Router} from '@angular/router';
@@ -19,6 +19,7 @@ import {BrickUtils} from '@shared/utils/brick';
 import {ProgressBar} from 'primeng/progressbar';
 import {Tag} from 'primeng/tag';
 import {ProgressSpinner} from 'primeng/progressspinner';
+import {SetStatus} from '../../api';
 
 export enum ViewMode {
   DEFAULT = 'default',
@@ -66,6 +67,8 @@ export class HomeComponent implements OnInit {
     private route: ActivatedRoute,
     private router: Router,
   ) {}
+
+  // TODO : update url to be [set-name]-[set-id] when set is loaded
 
   ngOnInit(): void {
     // Read initial query param once and trigger search if present
@@ -161,6 +164,40 @@ export class HomeComponent implements OnInit {
 
   formatPrice(centAmount: number | undefined, currency: string | undefined): string {
     return PriceUtils.formatPrice(centAmount, currency, this.currencyService);
+  }
+
+  getSetStatusSeverity(): string {
+    switch (this.getSet()?.status) {
+      case SetStatus.StatusAvailable:
+        return 'success';
+      case SetStatus.StatusBackorder:
+      case SetStatus.StatusOutOfStock:
+        return 'warning';
+      case SetStatus.StatusRetired:
+        return 'danger';
+      default:
+        break;
+    }
+    return 'info';
+  }
+
+  getSetStatusLabelKey(): string {
+    switch (this.getSet()?.status) {
+      case SetStatus.StatusAvailable:
+        return 'set.status.available';
+      case SetStatus.StatusBackorder:
+        return 'set.status.backorder';
+      case SetStatus.StatusOutOfStock:
+        return 'set.status.out-of-stock';
+      case SetStatus.StatusRetired:
+        return 'set.status.retired';
+      default:
+        return 'set.status.unknown';
+    }
+  }
+
+  openUrl(url?: string): void {
+    if (url) window.open(url, '_blank', 'external,noopener,noreferrer');
   }
 
   protected readonly BrickUtils = BrickUtils;

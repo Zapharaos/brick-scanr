@@ -31,6 +31,58 @@
       <p class="text-light">{{ "home.search.no-results" | translate }}</p>
     }
 
+    @if (wsSetService.isLoading() || isViewMode((ViewMode.INVENTORY))) {
+      <div class="flex justify-between gap-16 mt-8 mb-2">
+        @if (getSet()?.image_url) {
+          <div>
+            <img [src]="getSet()?.image_url || ''" [alt]="getSet()?.name || ''" class="max-w-[480px] max-h-[360px] object-contain"/>
+          </div>
+        }
+        <div class="flex flex-col gap-8 max-w-xl">
+          <div class="flex justify-between gap-48">
+            <div class="flex flex-col gap-2">
+              <p class="text-light">#{{getSet()?.number}}</p>
+              <p class="text-3xl font-extrabold">{{getSet()?.name}}</p>
+              <div class="flex flex-row gap-4">
+                @if (getSet()?.lego_url) {
+                  <p-button class="link" label="Lego.com"
+                            icon="pi pi-link" (onClick)="openUrl(getSet()?.lego_url)" link />
+                }
+                @if (getSet()?.instructions_url) {
+                  <p-button class="link" label="Instructions"
+                            icon="pi pi-link" (onClick)="openUrl(getSet()?.instructions_url)" link />
+                }
+              </div>
+            </div>
+            <div class="flex flex-col place-items-end gap-2">
+              <p-tag [severity]="getSetStatusSeverity()" value="{{getSetStatusLabelKey() | translate}}" />
+              @if (getSet()?.price && getSet()?.price?.cent_amount !== 0) {
+                <p class="text-xl font-bold text-right">
+                  {{ formatPrice(getSet()?.price?.cent_amount, getSet()?.price?.currency) }}
+                </p>
+              }
+            </div>
+          </div>
+          <div>
+            <p>Released:
+              <span class="text-light">{{getSet()?.year_released}}</span>
+            </p>
+            <p>Total parts:
+              <span class="text-light">{{getSet()?.parts}}</span>
+            </p>
+            <p>References not found:
+              <span class="text-light">TODO</span>
+            </p>
+          </div>
+          <div>
+            <p>Price manual :
+              <span class="text-light">TODO</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    }
+
     @if (isViewMode(ViewMode.INVENTORY)) {
       <p-table #dt
                [value]="getSet()?.bricks ?? []"
