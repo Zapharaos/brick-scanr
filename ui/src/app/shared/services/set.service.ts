@@ -15,7 +15,7 @@ import {
   SetFetchErrorStep,
   SetruntimePacketFatal,
   SetruntimePacketInventoryBatch,
-  SetruntimePacketSet
+  SetruntimePacketSet, SetruntimeProgress
 } from '../../api';
 
 @Injectable({
@@ -29,6 +29,8 @@ export class SetService {
   private wsLastError?: Date;
   private intentionalDisconnect = false;
 
+  private runtimeProgress?: SetruntimeProgress = undefined;
+  private loading: boolean = false;
   private currentState: SetState = SetState.WAITING_INIT;
   set?: SetSet;
 
@@ -47,8 +49,37 @@ export class SetService {
     this.currentState = state;
   }
 
-  getState() {
-    return this.currentState;
+  getStateLabel() {
+    let label = '';
+    switch (this.currentState) {
+      case SetState.RETRIEVING_DETAILS:
+        label = this.translateService.instant('home.search.loading.set');
+        break;
+      case SetState.RETRIEVING_BRICKS:
+        label = this.translateService.instant('home.search.loading.bricks');
+        if (this.runtimeProgress && this.runtimeProgress.total !== 0) {
+          label += ` (${this.runtimeProgress.done}/${this.runtimeProgress.total})`
+        }
+        break;
+      case SetState.RETRIEVING_PRICES:
+        label = this.translateService.instant('home.search.loading.prices');
+        if (this.runtimeProgress && this.runtimeProgress.total !== 0) {
+          label += ` (${this.runtimeProgress.done}/${this.runtimeProgress.total})`
+        }
+        break;
+      default:
+        label = this.translateService.instant('home.search.loading.default');
+        break;
+    }
+    return label;
+  }
+
+  isLoading() {
+    return this.loading;
+  }
+
+  isCompleted() {
+    return this.currentState === SetState.COMPLETED;
   }
 
   init(ws: string) {
@@ -56,13 +87,6 @@ export class SetService {
   }
 
   // TODO: implement reconnect logic
-  isLoading() {
-    return this.currentState === SetState.WAITING_INIT;
-  }
-
-  isWaiting() {
-    return this.currentState === SetState.WAITING_INIT
-  }
 
   connect(ws: string): void {
     const url = `${environment.wsUrl}/api/v1/set/details/ws/${ws}`;
@@ -73,10 +97,10 @@ export class SetService {
       error: error => this.handleReceivedError(error),
       complete: () => {
         if (this.currentState !== SetState.COMPLETED) {
-          // TODO : finish loading animation with success
           this.setState(SetState.COMPLETED);
         }
         // Reset the flag
+        this.loading = false;
         this.intentionalDisconnect = false;
       }
     });
@@ -91,6 +115,7 @@ export class SetService {
   }
 
   private reset() {
+    this.loading = false;
     this.set = undefined;
     this.packetHistory = {};
   }
@@ -211,12 +236,8 @@ export class SetService {
   private handlePacketInit(initPacket: SetruntimePacketInit) {
     // set the session
     this.set = initPacket.set;
-
-    // TODO : start loading animation here?
-    /*this.notificationUtilsService.showToastSuccess(
-      this.translateService.instant('checkout.messages.success.init')
-        .replace('{{name}}', initPacket.checkout!.name), 2000
-    );*/
+    this.loading = true
+    this.currentState = SetState.INITIALIZED
   }
 
   private handlePacketSuccess(packet: SetruntimePacket) {
@@ -259,6 +280,7 @@ export class SetService {
     switch (packet.step) {
       case SetFetchErrorStep.FetchErrorFetchInventory:
       case SetFetchErrorStep.FetchErrorFetchPrices:
+        this.loading = false;
         this.notificationUtilsService.showToastErrorWithTranslate('websocket.error.fetch');
         this.disconnect();
         this.returnToLogin();
@@ -267,6 +289,7 @@ export class SetService {
       case SetFetchErrorStep.FetchErrorBatchCache:
       case SetFetchErrorStep.FetchErrorFinalCache:
       default:
+        this.loading = false;
         this.notificationUtilsService.showToastErrorWithTranslate('websocket.error.internal');
         this.disconnect();
         this.returnToLogin();
@@ -279,9 +302,9 @@ export class SetService {
       return;
     }
     // TODO : skip if set.bricks
-    if (!packet.set.bricks)
-    this.set = packet.set;
-    console.log(packet)
+/*    if (!packet.set.bricks)
+    this.set = packet.set;*/
+    console.log('handlePacketSet', packet)
   }
 
   private handlePacketBatch(packet: SetruntimePacketInventoryBatch) {
@@ -295,9 +318,13 @@ export class SetService {
 
     switch (packet.status) {
       case SetruntimeBatchStatus.BatchStatusBricklinkInventory:
-          this.set.bricks.push(...(packet.bricks ?? []));
+        this.setState(SetState.RETRIEVING_BRICKS)
+        this.runtimeProgress = packet.bricksProgress;
+        this.set.bricks.push(...(packet.bricks ?? []));
         break;
       case SetruntimeBatchStatus.BatchStatusPickabrickPrices:
+        this.setState(SetState.RETRIEVING_PRICES)
+        this.runtimeProgress = packet.bricksProgress;
         this.updateBricksWithPrices(packet.bricks ?? []);
         break;
     }

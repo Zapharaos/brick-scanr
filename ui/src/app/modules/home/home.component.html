@@ -26,7 +26,6 @@
     }
 
     @if (isViewMode(ViewMode.INVENTORY)) {
-      <!--    TODO : export -->
       <p-table #dt
                [value]="getSet()?.bricks ?? []"
                [globalFilterFields]="['color', 'color_code', 'description', 'item_no']"
@@ -34,6 +33,7 @@
                [tableStyle]="{ 'min-width': '50rem' }">
         <ng-template pTemplate="caption">
           <div class="flex justify-between">
+
             <p-iconfield iconPosition="left" styleClass="flex h-fit">
               <p-inputicon>
                 <i class="pi pi-search"></i>
@@ -45,10 +45,23 @@
                 placeholder="{{'shared.brick.search-placeholder' | translate}}"
               />
             </p-iconfield>
-            <div class="text-end pb-4">
-              <p-button icon="pi pi-external-link" label="{{'actions.export'|translate}}" (click)="dt.exportCSV()" disabled/>
+
+            <div class="flex justify-between pb-4 items-center gap-8">
+              @if (wsSetService.isLoading()) {
+                <p-tag [value]="wsSetService.getStateLabel()" />
+              }
+
+              <!--    TODO : export -->
+              <p-button icon="pi pi-external-link" label="{{'actions.export'|translate}}" (click)="dt.exportCSV()" [disabled]="wsSetService.isCompleted() || true"/>
             </div>
           </div>
+
+          @if (wsSetService.isLoading()) {
+            <div class="loader-container">
+              <p-progressBar mode="indeterminate" [style]="{ height: '6px' }" />
+            </div>
+          }
+
         </ng-template>
         <ng-template pTemplate="header">
           <tr>

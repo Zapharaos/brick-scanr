@@ -12,6 +12,12 @@
   "home": {
     "headline": "The brick scanner is ready.",
     "search": {
+      "loading": {
+        "default": "Loading...",
+        "set": "Loading set details...",
+        "bricks": "Loading bricks...",
+        "prices": "Loading prices..."
+      },
       "placeholder": "Search for a LEGO® set",
       "no-results": "No sets found for your search.",
       "success": {

@@ -14,8 +14,9 @@ import {InputIcon} from 'primeng/inputicon';
 import {CurrencyService} from '@core/services/currency.service';
 import {SetSet} from '../../api/model/setSet';
 import {SetService} from '../../api/api/set.service';
-import {SetBrick} from '../../api/model/setBrick';
 import {BrickUtils} from '@shared/utils/brick';
+import {ProgressBar} from 'primeng/progressbar';
+import {Tag} from 'primeng/tag';
 
 export enum ViewMode {
   DEFAULT = 'default',
@@ -37,6 +38,8 @@ export enum ViewMode {
     IconField,
     InputIcon,
     Button,
+    ProgressBar,
+    Tag,
   ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
@@ -48,6 +51,7 @@ export class HomeComponent {
   loading: boolean = false; // TODO : loading animation
 
   // TODO : keep query in URL + set in memory
+  // TODO : show a button if set loaded upon currency change to reload prices
 
   set: SetSet | undefined = undefined;
   ws: string = '';
@@ -56,7 +60,7 @@ export class HomeComponent {
     private toastService: NotificationUtilsService,
     private setService: SetService,
     private currencyService: CurrencyService,
-    private wsSetService: WsSetService,
+    protected wsSetService: WsSetService,
   ) {}
 
   isViewModeDefault(): boolean {
