@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import {BasicLayoutComponent} from '@shared/layouts/basic-layout/basic-layout.component';
 import {InputText} from 'primeng/inputtext';
 import {FormsModule} from '@angular/forms';
 import {Button, ButtonDirective, ButtonIcon} from 'primeng/button';
 import {TranslatePipe} from "@ngx-translate/core";
-import {finalize} from 'rxjs';
+import {finalize, take} from 'rxjs';
+import {ActivatedRoute, Router} from '@angular/router';
 import {NotificationUtilsService} from '@shared/services/notification-utils.service';
 import {SetService as WsSetService} from '@shared/services/set.service';
 import {PriceUtils} from '@shared/utils/price';
@@ -46,13 +47,12 @@ export enum ViewMode {
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })
-export class HomeComponent {
+export class HomeComponent implements OnInit {
   ViewMode = ViewMode; // Expose enum to template
   viewMode: ViewMode = ViewMode.DEFAULT;
   searchTerm: string = '';
   searchLoading: boolean = false;
 
-  // TODO : keep query in URL + set in memory
   // TODO : show a button if set loaded upon currency change to reload prices
 
   set: SetSet | undefined = undefined;
@@ -63,7 +63,21 @@ export class HomeComponent {
     private setService: SetService,
     private currencyService: CurrencyService,
     protected wsSetService: WsSetService,
+    private route: ActivatedRoute,
+    private router: Router,
   ) {}
+
+  ngOnInit(): void {
+    // Read initial query param once and trigger search if present
+    this.route.queryParams.pipe(take(1)).subscribe(params => {
+      const q = params['q'];
+      if (q) {
+        this.searchTerm = q;
+        // Trigger search automatically when page loads with a query
+        this.onSearch();
+      }
+    });
+  }
 
   isViewModeDefault(): boolean {
     return this.viewMode === ViewMode.DEFAULT ||
@@ -79,8 +93,16 @@ export class HomeComponent {
   }
 
   onSearch(): void {
-    if (this.searchTerm?.trim()) {
+    const trimmed = this.searchTerm?.trim();
 
+    // Update the URL to reflect the current query (or clear it)
+    if (trimmed) {
+      this.router.navigate([], { relativeTo: this.route, queryParams: { q: trimmed }, replaceUrl: true });
+    } else {
+      this.router.navigate([], { relativeTo: this.route, queryParams: { q: null }, replaceUrl: true });
+    }
+
+    if (trimmed) {
       this.searchLoading = true;
       this.setService.searchSets(this.searchTerm).pipe(
         finalize(() => {
