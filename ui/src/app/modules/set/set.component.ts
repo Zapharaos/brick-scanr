@@ -19,6 +19,7 @@ import {BasicLayoutComponent} from '@shared/layouts/basic-layout/basic-layout.co
 import {SearchComponent} from '@shared/components/search/search.component';
 import {Subscription} from 'rxjs';
 import {Skeleton} from 'primeng/skeleton';
+import {NgForOf} from '@angular/common';
 
 @Component({
   selector: 'app-set',
@@ -34,7 +35,8 @@ import {Skeleton} from 'primeng/skeleton';
     TranslatePipe,
     BasicLayoutComponent,
     SearchComponent,
-    Skeleton
+    Skeleton,
+    NgForOf
   ],
   templateUrl: './set.component.html',
   styleUrl: './set.component.scss'
@@ -96,7 +98,8 @@ export class SetComponent implements OnInit, OnDestroy {
   }
 
   isLoading(): boolean {
-    return this.ws ? this.wsSetService.isLoading(this.ws) : false;
+    return true
+    // return this.ws ? this.wsSetService.isLoading(this.ws) : false;
   }
 
   isCompleted(): boolean {
@@ -108,7 +111,7 @@ export class SetComponent implements OnInit, OnDestroy {
   }
 
   fetchDetails(set: string): void {
-    this.setService.fetchSetDetails(set).subscribe({
+    /*this.setService.fetchSetDetails(set).subscribe({
       next: res => {
         // Set details fetching completed
         if (res.completed) {
@@ -145,7 +148,7 @@ export class SetComponent implements OnInit, OnDestroy {
             break;
         }
       }
-    });
+    });*/
   }
 
   formatPrice(centAmount: number | undefined, currency: string | undefined): string {
