@@ -18,6 +18,7 @@ import {SetService as WsSetService} from '@shared/services/set.service';
 import {BasicLayoutComponent} from '@shared/layouts/basic-layout/basic-layout.component';
 import {SearchComponent} from '@shared/components/search/search.component';
 import {Subscription} from 'rxjs';
+import {Skeleton} from 'primeng/skeleton';
 
 @Component({
   selector: 'app-set',
@@ -32,7 +33,8 @@ import {Subscription} from 'rxjs';
     Tag,
     TranslatePipe,
     BasicLayoutComponent,
-    SearchComponent
+    SearchComponent,
+    Skeleton
   ],
   templateUrl: './set.component.html',
   styleUrl: './set.component.scss'
@@ -93,6 +95,7 @@ export class SetComponent implements OnInit, OnDestroy {
   }
 
   isLoading(): boolean {
+    console.log(this.wsSetService.isLoading(this.ws))
     return this.ws ? this.wsSetService.isLoading(this.ws) : false;
   }
 
@@ -101,6 +104,7 @@ export class SetComponent implements OnInit, OnDestroy {
   }
 
   getStateLabel(): string {
+    console.log(this.wsSetService.getStateLabel(this.ws))
     return this.ws ? this.wsSetService.getStateLabel(this.ws) : '';
   }
 
