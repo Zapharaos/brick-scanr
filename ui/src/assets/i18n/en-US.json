@@ -25,7 +25,8 @@
       },
       "errors": {
         "set-search-failed": "Set search failed. Please try again later.",
-        "set-details-failed": "Failed to load set details. Please try again later."
+        "set-details-failed": "Failed to load set details. Please try again later.",
+        "set-details-not-found": "Set details not found."
       }
     },
     "websocket": {
@@ -65,6 +66,9 @@
       "image": "Image",
       "price-pickabrick": "Unit price",
       "search-placeholder": "Name, color, design, element..."
+    },
+    "errors": {
+      "too-many-requests": "Too many requests. Please try again later."
     }
   }
 }

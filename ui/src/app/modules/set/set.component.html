@@ -34,9 +34,7 @@
           </div>
         </div>
     </div>
-    }
-
-    @if (set) {
+    } @else {
       <div class="flex justify-between gap-16 mt-8 mb-2">
         @if (getSet()?.image_url) {
           <div>
@@ -86,7 +84,10 @@
           </div>
         </div>
       </div>
+    }
 
+    @if (set) {
+<!--      TODO : skeleton table -->
       <p-table #dt
                [value]="getSet()?.bricks ?? []"
                [globalFilterFields]="['color', 'color_code', 'description', 'item_no']"

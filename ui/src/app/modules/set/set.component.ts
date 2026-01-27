@@ -1,5 +1,5 @@
 import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import {ActivatedRoute} from '@angular/router';
+import {ActivatedRoute, Router} from '@angular/router';
 import {Button} from "primeng/button";
 import {IconField} from "primeng/iconfield";
 import {InputIcon} from "primeng/inputicon";
@@ -53,6 +53,7 @@ export class SetComponent implements OnInit, OnDestroy {
     private setService: SetService,
     private currencyService: CurrencyService,
     protected wsSetService: WsSetService,
+    private router: Router,
     private route: ActivatedRoute,
   ) {}
 
@@ -95,7 +96,6 @@ export class SetComponent implements OnInit, OnDestroy {
   }
 
   isLoading(): boolean {
-    console.log(this.wsSetService.isLoading(this.ws))
     return this.ws ? this.wsSetService.isLoading(this.ws) : false;
   }
 
@@ -104,7 +104,6 @@ export class SetComponent implements OnInit, OnDestroy {
   }
 
   getStateLabel(): string {
-    console.log(this.wsSetService.getStateLabel(this.ws))
     return this.ws ? this.wsSetService.getStateLabel(this.ws) : '';
   }
 
@@ -133,7 +132,18 @@ export class SetComponent implements OnInit, OnDestroy {
         });
       },
       error: error => {
-        this.toastService.showToastErrorWithTranslate('home.search.errors.set-details-failed', error);
+        switch (error.status) {
+          case 404:
+            this.toastService.showToastErrorWithTranslate('home.search.errors.set-details-not-found');
+            this.router.navigate(['']);
+            break;
+          case 429:
+            this.toastService.showToastErrorWithTranslate('shared.errors.too-many-requests');
+            break;
+          default:
+            this.toastService.showToastErrorWithTranslate('home.search.errors.set-details-failed', error);
+            break;
+        }
       }
     });
   }
