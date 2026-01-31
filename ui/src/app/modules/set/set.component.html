@@ -95,6 +95,7 @@
              [value]="getSet()?.bricks ?? []"
              [globalFilterFields]="['color', 'color_code', 'description', 'item_no']"
              [rowHover]="true"
+             sortMode="multiple" [multiSortMeta]="[{field: 'index', order: 1}]"
              [tableStyle]="{ 'min-width': '50rem' }">
       <ng-template pTemplate="caption">
         <div class="flex justify-between">
@@ -126,21 +127,26 @@
             <p-progressBar mode="indeterminate" [style]="{ height: '6px' }" />
           </div>
         }
-
       </ng-template>
       <ng-template pTemplate="header">
         <tr>
-          <th>{{'shared.brick.index' | translate}}</th>
-          <th>{{'shared.brick.status.label' | translate}}</th>
+          @if (!hideIndexColumn) {
+            <th>{{'shared.brick.index' | translate}}</th>
+          }
+          <th pSortableColumn="status">{{'shared.brick.status.label' | translate}} <p-sortIcon field="status"></p-sortIcon></th>
           <th>{{'shared.brick.image' | translate}}</th>
-          <th>{{'shared.brick.brick' | translate}}</th>
-          <th>{{'shared.brick.quantity' | translate}}</th>
-          <th>{{'shared.brick.price-pickabrick' | translate}}</th>
-          <th>{{'shared.brick.price-total' | translate}}</th>
+          <th pSortableColumn="color.name">{{'shared.brick.color' | translate}} <p-sortIcon field="color.name"></p-sortIcon></th>
+          <th pSortableColumn="name">{{'shared.brick.brick' | translate}} <p-sortIcon field="name"></p-sortIcon></th>
+          <th pSortableColumn="quantity">{{'shared.brick.quantity' | translate}} <p-sortIcon field="quantity"></p-sortIcon></th>
+          <th pSortableColumn="price.cent_amount">{{'shared.brick.price-pickabrick' | translate}} <p-sortIcon field="price.cent_amount"></p-sortIcon></th>
+          <th pSortableColumn="total_price.cent_amount">{{'shared.brick.price-total' | translate}} <p-sortIcon field="total_price.cent_amount"></p-sortIcon></th>
         </tr>
       </ng-template>
       <ng-template pTemplate="loadingbody">
-        <tr *ngFor="let i of [1, 2, 3]">
+        <tr *ngFor="let _ of [1, 2, 3]">
+          @if (!hideIndexColumn) {
+            <td><p-skeleton width="100%" height="2rem"></p-skeleton></td>
+          }
           <td><p-skeleton width="100%" height="2rem"></p-skeleton></td>
           <td><p-skeleton width="100%" height="2rem"></p-skeleton></td>
           <td><p-skeleton width="100%" height="2rem"></p-skeleton></td>
@@ -153,9 +159,11 @@
       <ng-template pTemplate="body" #row let-item>
         <tr [class.cursor-pointer]="item.pickabrick_url"
             (click)="onRowClick(item)">
-          <td>
-            {{item.index}}
-          </td>
+          @if (!hideIndexColumn) {
+            <td>
+              {{item.index}}
+            </td>
+          }
           <td>
             <p-tag [value]="getBrickStatusLabel(item)" [severity]="getBrickStatusSeverity(item)"/>
           </td>
@@ -165,18 +173,19 @@
             </div>
           </td>
           <td>
-            <p class="table-brick-name">{{ item.name }}</p>
-            <p>{{'shared.brick.element' | translate}}:
-              {{ BrickUtils.formatIdsForDisplay(item) }}
-            </p>
-            <p>{{'shared.brick.design' | translate}}: {{ item.design_id }}</p>
-            <!--<p>{{'shared.brick.color' | translate}}: {{ item.color.name }}</p>-->
             <div class="flex items-center gap-2">
               @if (item.color?.hex) {
                 <span class="color-indicator" [style.background-color]="item.color.hex"></span>
               }
               <span>{{ item.color?.name }}</span>
             </div>
+          </td>
+          <td>
+            <p class="table-brick-name">{{ item.name }}</p>
+            <p>{{'shared.brick.element' | translate}}:
+              {{ BrickUtils.formatIdsForDisplay(item) }}
+            </p>
+            <p>{{'shared.brick.design' | translate}}: {{ item.design_id }}</p>
           </td>
           <td class="text-center">{{ item.quantity }}</td>
           <td class="text-center">

@@ -20,6 +20,8 @@ import {SearchComponent} from '@shared/components/search/search.component';
 import {Subscription} from 'rxjs';
 import {Skeleton} from 'primeng/skeleton';
 import {NgForOf} from '@angular/common';
+import {environment} from '../../../environments/environment';
+
 
 @Component({
   selector: 'app-set',
@@ -47,11 +49,8 @@ export class SetComponent implements OnInit, OnDestroy {
   ws: string = '';
   setId: string = '';
   private setSubscription?: Subscription;
+  protected readonly hideIndexColumn = environment.tableSetHideIndex;
 
-  // TODO : fix bricklink color + fix pickabrick URL
-
-  // TODO : table sorting
-  // TODO : table sort default : by index
   // TODO : table filter
 
   // TODO : can we use set lego id instead of ws id ?
