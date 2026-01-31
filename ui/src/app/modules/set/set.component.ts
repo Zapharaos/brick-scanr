@@ -51,8 +51,6 @@ export class SetComponent implements OnInit, OnDestroy {
   private setSubscription?: Subscription;
   protected readonly hideIndexColumn = environment.tableSetHideIndex;
 
-  // TODO : table filter
-
   // TODO : can we use set lego id instead of ws id ?
   // TODO : show a button if set loaded upon currency change to reload prices
 
@@ -101,7 +99,7 @@ export class SetComponent implements OnInit, OnDestroy {
   }
 
   getSet(): SetSet | undefined {
-    return this.ws ? this.wsSetService.getSet(this.ws) : this.set;
+    return this.set;
   }
 
   isLoading(): boolean {
@@ -163,9 +161,7 @@ export class SetComponent implements OnInit, OnDestroy {
 
         // Subscribe to the session-specific set observable for real-time updates
         this.setSubscription = this.wsSetService.getSet$(this.ws).subscribe(updatedSet => {
-          if (updatedSet) {
-            this.set = updatedSet;
-          }
+          this.set = updatedSet;
         });
       },
       error: error => {
@@ -185,7 +181,7 @@ export class SetComponent implements OnInit, OnDestroy {
     });
   }
 
-  formatPrice(centAmount: number | undefined, currency: string | undefined): string {
+  formatPrice(centAmount?: number, currency?: string): string {
     return PriceUtils.formatPrice(centAmount, currency, this.currencyService);
   }
 

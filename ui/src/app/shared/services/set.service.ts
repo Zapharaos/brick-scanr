@@ -419,12 +419,16 @@ export class SetService {
     if (!session || !packet.set) return;
 
     if (packet.set.fetch_status !== SetFetchStatus.FetchStatusCompleted) {
-      packet.set.bricks = session.set?.bricks
+      packet.set.bricks = session.set?.bricks ? [...session.set.bricks] : []
     }
 
     console.log('handlePacketSet', packet);
     // console.log('bricks', packet.set.bricks?.length);
     // console.log('session', session.set?.price);
+
+    // Preserve calculated values before overwriting with new packet data
+    const preservedMissingParts = session.set?.missing_parts;
+    const preservedTotalPriceCentAmount = session.set?.total_price?.cent_amount;
 
     // If price has been set, prepare total price
     if (packet.set.price?.currency !== session.set?.price?.currency) {
@@ -434,7 +438,19 @@ export class SetService {
       }
     }
 
-    session.set = packet.set;
+    // Create new object reference to trigger change detection
+    session.set = { ...packet.set };
+
+    // Restore preserved calculated values if they existed
+    if (preservedMissingParts !== undefined && preservedMissingParts !== null) {
+      session.set.missing_parts = preservedMissingParts;
+      console.log('preserved missing_parts:', session.set.missing_parts);
+    }
+    if (preservedTotalPriceCentAmount !== undefined && session.set.total_price) {
+      session.set.total_price.cent_amount = preservedTotalPriceCentAmount;
+      console.log('preserved total_price.cent_amount:', session.set.total_price.cent_amount);
+    }
+
     session.setSubject.next(session.set);
   }
 
@@ -450,36 +466,43 @@ export class SetService {
       session.set.bricks = [];
     }
 
-    if (packet.bricks && packet.bricks.length) {
+    /*if (packet.bricks && packet.bricks.length) {
       packet.bricks.forEach((brick: any, idx: number) => {
-        switch (brick?.status) {
-          case SetStatus.StatusAvailable:
-            console.log(this.translateService.instant('shared.brick.status.available'))
-            break;
-          case SetStatus.StatusOutOfStock:
-            console.log(this.translateService.instant('shared.brick.status.out-of-stock'))
-            break;
-          default:
-            console.log(this.translateService.instant('shared.brick.status.unknown'))
-            break;
-        }
-      });
-    }
 
-    session.runtimeProgress = packet.bricksProgress;
-    session.progressSubject.next(session.runtimeProgress);
+      });
+    }*/
 
     switch (packet.status) {
       case SetruntimeBatchStatus.BatchStatusBricklinkInventory:
-        // On the last batch of inventory, set missing parts count to max
-        if (packet.bricksProgress?.total === packet.bricksProgress?.done) {
-          session.set.missing_parts = session.set.bricks.length
+        if (packet.bricks && packet.bricks.length) {
+          packet.bricks.forEach((brick: any, idx: number) => {
+            if (!brick.quantity || brick.quantity <= 0) {
+              console.log('brick with zero quantity', brick);
+            }
+          })
         }
         this.setState(wsId, SetState.RETRIEVING_BRICKS);
+        session.runtimeProgress = packet.bricksProgress;
+        session.progressSubject.next(session.runtimeProgress);
         session.set.bricks.push(...(packet.bricks ?? []));
+
+        // On the last batch of inventory, set missing parts count to the total brick count
+        if (packet.bricksProgress?.total === packet.bricksProgress?.done) {
+          session.set.missing_parts = session.set.bricks.length;
+          console.log('initialized missing_parts:', session.set.missing_parts);
+        }
+
+        // Create a new reference to trigger change detection
+        session.set = { ...session.set, bricks: [...session.set.bricks] };
+        session.setSubject.next(session.set);
         break;
 
       case SetruntimeBatchStatus.BatchStatusPickabrickPrices:
+        // Initialize missing_parts on the first price batch if not already set
+        if (packet.bricksProgress?.done === 1 && (session.set.missing_parts === undefined || session.set.missing_parts === null)) {
+          session.set.missing_parts = session.set.bricks?.length || 0;
+          console.log('initialized missing_parts at price fetch start:', session.set.missing_parts);
+        }
 
         console.log('batch size', packet);
 
@@ -487,21 +510,28 @@ export class SetService {
         packet.bricks?.forEach((brick: SetBrick) => {
           if (brick.price && brick.price.cent_amount && brick.price.cent_amount > 0) {
             // Deduce it from missing parts count
-            const currentMissingParts = session.set?.missing_parts || 0;
+            const currentMissingParts = session.set?.missing_parts ?? (session.set?.bricks?.length || 0);
             session.set!.missing_parts = Math.max(0, currentMissingParts - 1);
+            console.log('missing parts', session.set!.missing_parts);
 
             // Add it's price to total price
             if (brick.quantity && session.set?.total_price && session.set.total_price.cent_amount !== undefined) {
               session.set.total_price.cent_amount += brick.quantity * brick.price.cent_amount
+              console.log('price', session.set.total_price.cent_amount);
             }
+          } else {
+            console.log('no price for brick', brick);
           }
         })
         this.setState(wsId, SetState.RETRIEVING_PRICES);
+        session.runtimeProgress = packet.bricksProgress;
+        session.progressSubject.next(session.runtimeProgress);
         this.updateBricksFromBatch(wsId, packet.bricks ?? []);
+        // Create a new reference to trigger change detection
+        session.set = { ...session.set, bricks: [...session.set.bricks] };
+        session.setSubject.next(session.set);
         break;
     }
-
-    session.setSubject.next(session.set);
   }
 
   /**

@@ -13,7 +13,7 @@ export class PriceUtils {
     currency: string | undefined,
     currencyService: CurrencyService,
   ): string {
-    if (centAmount === undefined || centAmount === null || centAmount === 0) {
+    if (centAmount === undefined || centAmount === null || centAmount === 0 || !currency || currency.trim() === '') {
       return '-';
     }
 
