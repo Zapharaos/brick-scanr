@@ -8,19 +8,27 @@
  * Do not edit the class manually.
  */
 import { SetPrice } from './setPrice';
+import { SetStatus } from './setStatus';
+import { SetColor } from './setColor';
 
 
 export interface SetBrick { 
-    color?: string;
-    color_hex?: string;
+    color?: SetColor;
     design_id?: string;
     ids?: Array<string>;
     image_url?: string;
     index?: number;
+    is_custom?: boolean;
     main_id?: string;
     name?: string;
+    pickabrick_url?: string;
     price?: SetPrice;
     prices?: { [key: string]: SetPrice; };
     quantity?: number;
+    status?: SetStatus;
+    total_price?: SetPrice;
 }
+export namespace SetBrick {
+}
+
 

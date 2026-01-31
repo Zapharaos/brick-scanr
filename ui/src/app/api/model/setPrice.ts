@@ -12,6 +12,7 @@
 export interface SetPrice { 
     cent_amount?: number;
     currency?: string;
+    fetched_at?: number;
     item_id?: string;
 }
 

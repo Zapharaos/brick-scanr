@@ -11,6 +11,7 @@ index.ts
 model/models.ts
 model/renderErrorResponse.ts
 model/setBrick.ts
+model/setColor.ts
 model/setDetailsResponse.ts
 model/setFetchError.ts
 model/setFetchErrorStep.ts

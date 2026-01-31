@@ -1,5 +1,6 @@
 export * from './renderErrorResponse';
 export * from './setBrick';
+export * from './setColor';
 export * from './setDetailsResponse';
 export * from './setFetchError';
 export * from './setFetchErrorStep';

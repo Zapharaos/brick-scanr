@@ -24,6 +24,7 @@ export interface SetSet {
     image_url?: string;
     instructions_url?: string;
     lego_url?: string;
+    missing_parts?: number;
     name?: string;
     number?: string;
     parts?: number;
@@ -31,6 +32,7 @@ export interface SetSet {
     prices?: { [key: string]: SetPrice; };
     slug?: string;
     status?: SetStatus;
+    total_price?: SetPrice;
     year_released?: number;
 }
 export namespace SetSet {
