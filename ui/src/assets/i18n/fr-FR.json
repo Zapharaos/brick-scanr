@@ -43,7 +43,7 @@
     "released": "Sortie :",
     "total-parts": "Nombre de pièces :",
     "references-not-found": "Références non trouvées :",
-    "price-pickabrick": "Prix Pick a Brick :"
+    "price-pickabrick": "Prix Pick-a-Brick :"
   },
   "shared": {
     "settings-dialog": {
@@ -53,12 +53,21 @@
       "title": "Paramètres"
     },
     "brick": {
+      "status": {
+        "label": "Statut",
+        "available": "Disponible",
+        "out-of-stock": "Rupture de stock",
+        "unknown": "Inconnu"
+      },
+      "index": "Index",
       "brick": "Brick",
       "element": "Elément",
       "design": "Design",
+      "color": "Couleur",
       "quantity": "Quantité",
       "image": "Image",
       "price-pickabrick": "Prix unitaire",
+      "price-total": "Prix total",
       "search-placeholder": "Nom, couleur, design, element..."
     },
     "errors": {

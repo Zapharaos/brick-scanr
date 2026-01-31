@@ -15,7 +15,7 @@ import {
   SetFetchErrorStep,
   SetruntimePacketFatal,
   SetruntimePacketInventoryBatch,
-  SetruntimePacketSet, SetruntimeProgress
+  SetruntimePacketSet, SetruntimeProgress, SetFetchStatus, SetBrick, SetStatus
 } from '../../api';
 import {BehaviorSubject} from 'rxjs';
 
@@ -131,6 +131,10 @@ export class SetService {
 
   isLoading(wsId: string) {
     return this.sessions.get(wsId)?.loading ?? false;
+  }
+
+  isFetchingPrices(wsId: string) {
+    return this.sessions.get(wsId)?.currentState === SetState.RETRIEVING_PRICES;
   }
 
   isCompleted(wsId: string) {
@@ -308,6 +312,8 @@ export class SetService {
   private handleReceivedMessage(wsId: string, message: any) {
     const packet = message as SetruntimePacket;
 
+    console.log(packet.type)
+
     switch (packet.type) {
       case SetruntimePacketType.PacketTypeInit:
         this.handlePacketInit(wsId, packet as SetruntimePacketInit);
@@ -412,8 +418,22 @@ export class SetService {
     const session = this.sessions.get(wsId);
     if (!session || !packet.set) return;
 
-    // TODO : fix because on final packet we lose all bricks but if a user joins late he needs the full set and this is a good way to make sure he isn't missing anything
+    if (packet.set.fetch_status !== SetFetchStatus.FetchStatusCompleted) {
+      packet.set.bricks = session.set?.bricks
+    }
+
     console.log('handlePacketSet', packet);
+    // console.log('bricks', packet.set.bricks?.length);
+    // console.log('session', session.set?.price);
+
+    // If price has been set, prepare total price
+    if (packet.set.price?.currency !== session.set?.price?.currency) {
+      packet.set.total_price = {
+        cent_amount: 0,
+        currency: packet.set.price?.currency
+      }
+    }
+
     session.set = packet.set;
     session.setSubject.next(session.set);
   }
@@ -430,29 +450,65 @@ export class SetService {
       session.set.bricks = [];
     }
 
+    if (packet.bricks && packet.bricks.length) {
+      packet.bricks.forEach((brick: any, idx: number) => {
+        switch (brick?.status) {
+          case SetStatus.StatusAvailable:
+            console.log(this.translateService.instant('shared.brick.status.available'))
+            break;
+          case SetStatus.StatusOutOfStock:
+            console.log(this.translateService.instant('shared.brick.status.out-of-stock'))
+            break;
+          default:
+            console.log(this.translateService.instant('shared.brick.status.unknown'))
+            break;
+        }
+      });
+    }
+
+    session.runtimeProgress = packet.bricksProgress;
+    session.progressSubject.next(session.runtimeProgress);
+
     switch (packet.status) {
       case SetruntimeBatchStatus.BatchStatusBricklinkInventory:
+        // On the last batch of inventory, set missing parts count to max
+        if (packet.bricksProgress?.total === packet.bricksProgress?.done) {
+          session.set.missing_parts = session.set.bricks.length
+        }
         this.setState(wsId, SetState.RETRIEVING_BRICKS);
-        session.runtimeProgress = packet.bricksProgress;
-        session.progressSubject.next(session.runtimeProgress);
         session.set.bricks.push(...(packet.bricks ?? []));
-        session.setSubject.next(session.set);
         break;
+
       case SetruntimeBatchStatus.BatchStatusPickabrickPrices:
+
+        console.log('batch size', packet);
+
+        // For each brick with a price
+        packet.bricks?.forEach((brick: SetBrick) => {
+          if (brick.price && brick.price.cent_amount && brick.price.cent_amount > 0) {
+            // Deduce it from missing parts count
+            const currentMissingParts = session.set?.missing_parts || 0;
+            session.set!.missing_parts = Math.max(0, currentMissingParts - 1);
+
+            // Add it's price to total price
+            if (brick.quantity && session.set?.total_price && session.set.total_price.cent_amount !== undefined) {
+              session.set.total_price.cent_amount += brick.quantity * brick.price.cent_amount
+            }
+          }
+        })
         this.setState(wsId, SetState.RETRIEVING_PRICES);
-        session.runtimeProgress = packet.bricksProgress;
-        session.progressSubject.next(session.runtimeProgress);
-        this.updateBricksWithPrices(wsId, packet.bricks ?? []);
-        session.setSubject.next(session.set);
+        this.updateBricksFromBatch(wsId, packet.bricks ?? []);
         break;
     }
+
+    session.setSubject.next(session.set);
   }
 
   /**
-   * Optimized method to update existing bricks with price information from a batch.
+   * Optimized method to update existing bricks with information from a batch.
    * Uses a Map for O(1) lookup complexity instead of nested loops.
    */
-  private updateBricksWithPrices(wsId: string, batchBricks: Array<any>) {
+  private updateBricksFromBatch(wsId: string, batchBricks: Array<any>) {
     const session = this.sessions.get(wsId);
     if (!session?.set?.bricks || batchBricks.length === 0) {
       return;
@@ -477,6 +533,18 @@ export class SetService {
           }
           if (updatedBrick.prices) {
             existingBrick.prices = updatedBrick.prices;
+          }
+          if (updatedBrick.total_price) {
+            existingBrick.total_price = updatedBrick.total_price;
+          }
+          if (updatedBrick.status) {
+            existingBrick.status = updatedBrick.status;
+          }
+          if (updatedBrick.color) {
+            existingBrick.color = updatedBrick.color;
+          }
+          if (updatedBrick.name) {
+            existingBrick.name = updatedBrick.name;
           }
         }
       }

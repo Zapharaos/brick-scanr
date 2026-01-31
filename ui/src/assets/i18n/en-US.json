@@ -49,7 +49,7 @@
     "released": "Released:",
     "total-parts": "Total parts:",
     "references-not-found": "References not found:",
-    "price-pickabrick": "Pick a Brick Price:"
+    "price-pickabrick": "Pick-a-Brick Price:"
   },
   "shared": {
     "settings-dialog": {
@@ -59,12 +59,21 @@
       "title": "Settings"
     },
     "brick": {
+      "status": {
+        "label": "Status",
+        "available": "Available",
+        "out-of-stock": "Out of Stock",
+        "unknown": "Unknown"
+      },
+      "index": "Index",
       "brick": "Brick",
       "element": "Element",
       "design": "Design",
+      "color": "Color",
       "quantity": "Quantity",
       "image": "Image",
       "price-pickabrick": "Unit price",
+      "price-total": "Total price",
       "search-placeholder": "Name, color, design, element..."
     },
     "errors": {

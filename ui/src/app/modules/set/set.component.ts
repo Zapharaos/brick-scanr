@@ -8,10 +8,10 @@ import {PrimeTemplate} from "primeng/api";
 import {ProgressBar} from "primeng/progressbar";
 import {TableModule} from "primeng/table";
 import {Tag} from "primeng/tag";
-import {TranslatePipe} from "@ngx-translate/core";
+import {TranslatePipe, TranslateService} from "@ngx-translate/core";
 import {BrickUtils} from "@shared/utils/brick";
 import {PriceUtils} from '@shared/utils/price';
-import {SetService, SetSet, SetStatus} from '../../api';
+import {SetBrick, SetService, SetSet, SetStatus} from '../../api';
 import {NotificationUtilsService} from '@shared/services/notification-utils.service';
 import {CurrencyService} from '@core/services/currency.service';
 import {SetService as WsSetService} from '@shared/services/set.service';
@@ -48,6 +48,13 @@ export class SetComponent implements OnInit, OnDestroy {
   setId: string = '';
   private setSubscription?: Subscription;
 
+  // TODO : fix bricklink color + fix pickabrick URL
+
+  // TODO : table sorting
+  // TODO : table sort default : by index
+  // TODO : table filter
+
+  // TODO : can we use set lego id instead of ws id ?
   // TODO : show a button if set loaded upon currency change to reload prices
 
   constructor(
@@ -57,6 +64,7 @@ export class SetComponent implements OnInit, OnDestroy {
     protected wsSetService: WsSetService,
     private router: Router,
     private route: ActivatedRoute,
+    private translateService: TranslateService
   ) {}
 
   ngOnInit(): void {
@@ -94,12 +102,15 @@ export class SetComponent implements OnInit, OnDestroy {
   }
 
   getSet(): SetSet | undefined {
-    return this.set;
+    return this.ws ? this.wsSetService.getSet(this.ws) : this.set;
   }
 
   isLoading(): boolean {
-    return true
-    // return this.ws ? this.wsSetService.isLoading(this.ws) : false;
+    return this.ws ? this.wsSetService.isLoading(this.ws) : false;
+  }
+
+  isFetchingPrices(): boolean {
+    return this.ws ? this.wsSetService.isFetchingPrices(this.ws) : false;
   }
 
   isCompleted(): boolean {
@@ -110,8 +121,32 @@ export class SetComponent implements OnInit, OnDestroy {
     return this.ws ? this.wsSetService.getStateLabel(this.ws) : '';
   }
 
+  getBrickStatusLabel(brick?: SetBrick) {
+    switch (brick?.status) {
+      case SetStatus.StatusAvailable:
+        return this.translateService.instant('shared.brick.status.available');
+      case SetStatus.StatusOutOfStock:
+        return this.translateService.instant('shared.brick.status.out-of-stock');
+      default:
+        break;
+    }
+    return this.translateService.instant('shared.brick.status.unknown');
+  }
+
+  getBrickStatusSeverity(brick?: SetBrick) {
+    switch (brick?.status) {
+      case SetStatus.StatusAvailable:
+        return 'success';
+      case SetStatus.StatusOutOfStock:
+        return 'warning';
+      default:
+        break;
+    }
+    return 'danger';
+  }
+
   fetchDetails(set: string): void {
-    /*this.setService.fetchSetDetails(set).subscribe({
+    this.setService.fetchSetDetails(set).subscribe({
       next: res => {
         // Set details fetching completed
         if (res.completed) {
@@ -148,7 +183,7 @@ export class SetComponent implements OnInit, OnDestroy {
             break;
         }
       }
-    });*/
+    });
   }
 
   formatPrice(centAmount: number | undefined, currency: string | undefined): string {
@@ -185,8 +220,14 @@ export class SetComponent implements OnInit, OnDestroy {
     }
   }
 
+  onRowClick(brick: SetBrick): void {
+    if (brick?.pickabrick_url && brick.pickabrick_url !== '') {
+      this.openUrl(brick.pickabrick_url);
+    }
+  }
+
   openUrl(url?: string): void {
-    if (url) window.open(url, '_blank', 'external,noopener,noreferrer');
+    if (url) window.open(url, '_blank');
   }
 
   protected readonly BrickUtils = BrickUtils;

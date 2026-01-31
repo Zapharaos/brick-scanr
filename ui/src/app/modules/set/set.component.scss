@@ -12,3 +12,11 @@
 .table-brick-name {
   color: var(--p-text-hover-muted-color);
 }
+
+.color-indicator {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  border: 1px solid var(--p-surface-border);
+}
