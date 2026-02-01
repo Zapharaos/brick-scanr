@@ -12,6 +12,33 @@ ng serve
 
 Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
+## Environment Configuration
+
+This project uses different environment files for development and production:
+
+- **Development**: `src/environments/environment.development.ts` (localhost URLs)
+- **Production**: `src/environments/environment.ts` (production URLs)
+
+The correct environment file is automatically selected based on the build configuration:
+
+### Development Mode
+```bash
+ng serve
+# or explicitly
+ng serve --configuration development
+```
+This uses `environment.development.ts` with local API URLs.
+
+### Production Build
+```bash
+ng build
+# or explicitly
+ng build --configuration production
+```
+This uses `environment.ts` with production API URLs.
+
+**Important**: Update the production URLs in `src/environments/environment.ts` before deploying to production.
+
 ## Code scaffolding
 
 Angular CLI includes powerful code scaffolding tools. To generate a new component, run:

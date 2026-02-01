@@ -1,7 +1,6 @@
 export const environment = {
   production: true,
   tableSetHideIndex: true,
-  apiUrl: 'http://localhost:3000',
-  wsUrl: 'ws://localhost:3000'
-//   TODO : change the apiUrl and wsUrl for production
+  apiUrl: 'https://api.yourdomain.com',  // Update with your production API URL
+  wsUrl: 'wss://api.yourdomain.com'      // Update with your production WebSocket URL
 };
