@@ -22,7 +22,7 @@ import {NgOptimizedImage, NgStyle} from '@angular/common';
 })
 export class BasicLayoutComponent {
 
-  protected readonly logoPath = "assets/img/logo.svg";
+  protected readonly logoPath = "assets/img/logo_v2.svg";
   @Input() actionsTemplate!: TemplateRef<unknown>;
   settingsDialogVisible: boolean = false;
 
