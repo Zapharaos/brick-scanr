@@ -8,7 +8,7 @@ export const routes: Routes = [
     component: HomeComponent,
   },
   {
-    path: 'set/:id',
+    path: 'set/:slug',
     component: SetComponent
   }
 ];

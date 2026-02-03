@@ -8,14 +8,13 @@ import {SetState} from '@shared/enums/set-state';
 import {SetSet} from '../../api/model/setSet';
 import {SetruntimePacket} from '../../api/model/setruntimePacket';
 import {SetruntimePacketInit} from '../../api/model/setruntimePacketInit';
-import {SetruntimePacketError} from '../../api/model/setruntimePacketError';
 import {SetruntimePacketType} from '../../api/model/setruntimePacketType';
 import {
   SetruntimeBatchStatus,
   SetFetchErrorStep,
   SetruntimePacketFatal,
   SetruntimePacketInventoryBatch,
-  SetruntimePacketSet, SetruntimeProgress, SetFetchStatus, SetBrick, SetStatus
+  SetruntimePacketSet, SetruntimeProgress, SetFetchStatus, SetBrick
 } from '../../api';
 import {BehaviorSubject} from 'rxjs';
 
@@ -28,7 +27,6 @@ interface SetSession {
   loading: boolean;
   currentState: SetState;
   set?: SetSet;
-  packetHistory: { [key: string]: SetruntimePacket };
   setSubject: BehaviorSubject<SetSet | undefined>;
   stateSubject: BehaviorSubject<SetState>;
   progressSubject: BehaviorSubject<SetruntimeProgress | undefined>;
@@ -101,6 +99,8 @@ export class SetService {
     }
   }
 
+  // Accessor methods for session
+
   getStateLabel(wsId?: string, state?: SetState, progress?: SetruntimeProgress) {
     const currentState = state ?? this.sessions.get(wsId || '')?.currentState ?? SetState.WAITING_INIT;
     const currentProgress = progress ?? this.sessions.get(wsId || '')?.runtimeProgress;
@@ -141,11 +141,11 @@ export class SetService {
     return this.sessions.get(wsId)?.currentState === SetState.COMPLETED;
   }
 
+  // Handle WebSocket session lifecycle
+
   init(wsId: string) {
     this.connect(wsId);
   }
-
-  // TODO: implement reconnect logic
 
   connect(wsId: string): void {
     // Clean up existing session if it exists
@@ -163,7 +163,6 @@ export class SetService {
       wsErrorsCount: 0,
       loading: false,
       currentState: SetState.WAITING_INIT,
-      packetHistory: {},
       setSubject: new BehaviorSubject<SetSet | undefined>(undefined),
       stateSubject: new BehaviorSubject<SetState>(SetState.WAITING_INIT),
       progressSubject: new BehaviorSubject<SetruntimeProgress | undefined>(undefined),
@@ -206,82 +205,12 @@ export class SetService {
     }
   }
 
-  private reset(wsId: string) {
-    const session = this.sessions.get(wsId);
-    if (session) {
-      session.loading = false;
-      session.set = undefined;
-      session.packetHistory = {};
-      session.setSubject.next(undefined);
-    }
-  }
-
   private returnToLogin() {
     this.router.navigate(['/']);
   }
 
-  private sendPacket(wsId: string, packet: any) {
-    const session = this.sessions.get(wsId);
-    if (!session?.ws) {
-      return;
-    }
 
-    this.generateHash().then(hash => {
-      const session = this.sessions.get(wsId);
-      if (!session?.ws) {
-        return;
-      }
-
-      // add hash to packet
-      packet.hash = hash;
-
-      // store packet in history
-      session.packetHistory[hash] = packet;
-
-      // send packet
-      session.ws.next(packet);
-    });
-
-  }
-
-  async generateHash(): Promise<string> {
-    // In production, use secure crypto API
-    if (environment.production) {
-      try {
-        const now = new TextEncoder().encode(new Date().toISOString());
-        const hashBuffer = await crypto.subtle.digest("SHA-256", now);
-        const hashArray = Array.from(new Uint8Array(hashBuffer));
-        const hashHex = hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
-        return hashHex.substring(0, 32); // Trim to 32 characters
-      } catch (err) {
-        console.warn('Crypto API failed, using fallback hash method', err);
-        return this.generateFallbackHash();
-      }
-    }
-
-    // In development or non-secure contexts, use a fallback method
-    return this.generateFallbackHash();
-  }
-
-  private generateFallbackHash(): string {
-    const timestamp = new Date().getTime().toString();
-    const random = Math.random().toString(36).substring(2, 15);
-    let hash = '';
-
-    // Simple string manipulation to create a pseudo-hash
-    for (let i = 0; i < timestamp.length; i++) {
-      hash += timestamp.charCodeAt(i).toString(16);
-    }
-
-    // Combine with random values
-    hash += random;
-
-    // Ensure we return exactly 32 characters
-    if (hash.length < 32) {
-      hash = hash.padEnd(32, '0');
-    }
-    return hash.substring(0, 32);
-  }
+  // Handle incoming WebSocket packets
 
   private handleReceivedError(wsId: string, error: any) {
     const session = this.sessions.get(wsId);
@@ -300,13 +229,13 @@ export class SetService {
       }
     } else {
       session.wsErrorsCount = 0;
+      // TODO
       this.notificationUtilsService.showToastErrorWithTranslate('checkout.messages.failed.server-websocket', error);
     }
 
     session.wsLastError = new Date();
     session.wsErrorsCount++;
-    // todo : connect again? how to get ws id again?
-    // this.connect(wsId);
+    this.connect(wsId);
   }
 
   private handleReceivedMessage(wsId: string, message: any) {
@@ -318,12 +247,6 @@ export class SetService {
       case SetruntimePacketType.PacketTypeInit:
         this.handlePacketInit(wsId, packet as SetruntimePacketInit);
         break
-      case SetruntimePacketType.PacketTypeSuccess:
-        this.handlePacketSuccess(wsId, packet as SetruntimePacket);
-        break;
-      case SetruntimePacketType.PacketTypeError:
-        this.handlePacketError(wsId, packet as SetruntimePacketError);
-        break;
       case SetruntimePacketType.PacketTypeFatal:
         this.handlePacketFatal(wsId, packet as SetruntimePacketFatal);
         break;
@@ -347,47 +270,6 @@ export class SetService {
     session.loading = true;
     this.setState(wsId, SetState.INITIALIZED);
     session.setSubject.next(session.set);
-  }
-
-  private handlePacketSuccess(wsId: string, packet: SetruntimePacket) {
-    const session = this.sessions.get(wsId);
-    if (!session) return;
-
-    const foundPacket = session.packetHistory[packet.hash!];
-    if (!foundPacket) {
-      console.error('Unknown packet error', packet);
-      return;
-    }
-
-    delete session.packetHistory[packet.hash!];
-
-    switch (foundPacket.type) {
-      default:
-        break;
-    }
-  }
-
-  private handlePacketError(wsId: string, packet: SetruntimePacketError) {
-    const session = this.sessions.get(wsId);
-    if (!session) return;
-
-    const foundPacket = session.packetHistory[packet.hash!];
-    if (!foundPacket) {
-      console.error('Unknown packet error', packet);
-      return;
-    }
-
-    delete session.packetHistory[packet.hash!];
-
-    switch (foundPacket.type) {
-      default:
-        break;
-    }
-
-    switch (packet.code) {
-      default:
-        break;
-    }
   }
 
   private handlePacketFatal(wsId: string, packet: SetruntimePacketFatal) {
@@ -545,17 +427,17 @@ export class SetService {
     }
 
     // Create a Map for O(1) lookup using main_id as key
-    const brickUpdateMap = new Map<string, any>();
+    const brickUpdateMap = new Map<any, any>();
     batchBricks.forEach(brick => {
-      if (brick.main_id) {
-        brickUpdateMap.set(brick.main_id, brick);
+      if (brick.index !== undefined) {
+        brickUpdateMap.set(brick.index, brick);
       }
     });
 
     // Update existing bricks with price data
     session.set.bricks.forEach(existingBrick => {
-      if (existingBrick.main_id) {
-        const updatedBrick = brickUpdateMap.get(existingBrick.main_id);
+      if (existingBrick.index !== undefined) {
+        const updatedBrick = brickUpdateMap.get(existingBrick.index);
         if (updatedBrick) {
           // Update price-related fields
           if (updatedBrick.price) {

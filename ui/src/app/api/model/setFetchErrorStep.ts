@@ -15,9 +15,8 @@ export const SetFetchErrorStep = {
     FetchErrorDetailsCache: 3,
     FetchErrorBatchCache: 4,
     FetchErrorFinalCache: 5,
-    FetchErrorFetchDetails: 6,
-    FetchErrorFetchInventory: 7,
-    FetchErrorFetchPrices: 8
+    FetchErrorFetchInventory: 6,
+    FetchErrorFetchPrices: 7
 } as const;
 export type SetFetchErrorStep = typeof SetFetchErrorStep[keyof typeof SetFetchErrorStep];
 

@@ -11,10 +11,7 @@
 
 export const SetruntimePacketType = {
     PacketTypeInit: 'init',
-    PacketTypeLog: 'log',
-    PacketTypeError: 'error',
     PacketTypeFatal: 'fatal',
-    PacketTypeSuccess: 'success',
     PacketTypeSet: 'set',
     PacketTypeInventoryBatch: 'inventoryBatch'
 } as const;

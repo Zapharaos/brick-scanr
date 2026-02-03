@@ -10,11 +10,11 @@
 
 
 export const SetStatus = {
-  StatusUnknown: 0,
-  StatusRetired: 1,
-  StatusOutOfStock: 2,
-  StatusBackorder: 3,
-  StatusAvailable: 4
+    StatusUnknown: 0,
+    StatusRetired: 1,
+    StatusOutOfStock: 2,
+    StatusBackorder: 3,
+    StatusAvailable: 4
 } as const;
 export type SetStatus = typeof SetStatus[keyof typeof SetStatus];
 

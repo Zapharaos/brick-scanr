@@ -20,14 +20,10 @@ model/setPrice.ts
 model/setSet.ts
 model/setStatus.ts
 model/setruntimeBatchStatus.ts
-model/setruntimeLogSeverity.ts
 model/setruntimePacket.ts
-model/setruntimePacketError.ts
-model/setruntimePacketErrorCode.ts
 model/setruntimePacketFatal.ts
 model/setruntimePacketInit.ts
 model/setruntimePacketInventoryBatch.ts
-model/setruntimePacketLog.ts
 model/setruntimePacketSet.ts
 model/setruntimePacketSpec.ts
 model/setruntimePacketType.ts
