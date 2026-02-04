@@ -1,0 +1,125 @@
+import { Injectable } from '@angular/core';
+import { SetService } from '@core/api';
+import { Observable, Subject, finalize, of } from 'rxjs';
+import { Router } from '@angular/router';
+
+export enum SEARCH_STATUS {
+  DEFAULT = 'default',
+  NO_RESULTS = 'no-results-found',
+  SINGLE = 'single',
+  MULTIPLE = 'multiple',
+}
+
+export interface SearchResult {
+  status: SEARCH_STATUS;
+  results: any[];
+  query: string;
+}
+
+@Injectable({
+  providedIn: 'root'
+})
+export class SearchService {
+  private searchSubject = new Subject<SearchResult>();
+  public searchResults$ = this.searchSubject.asObservable();
+
+  constructor(
+    private setService: SetService,
+    private router: Router,
+  ) { }
+
+  /**
+   * Performs a search for sets. Can handle multiple concurrent searches.
+   * Emits results through searchResults$ observable.
+   *
+   * @param query The search query string
+   * @returns Observable with loading state and results
+   */
+  search(query: string): Observable<{ loading: boolean; results?: any[]; status?: SEARCH_STATUS }> {
+    const trimmed = query?.trim();
+
+    if (!trimmed) {
+      return of({ loading: false, results: [], status: SEARCH_STATUS.DEFAULT });
+    }
+
+    return new Observable(observer => {
+      observer.next({ loading: true });
+
+      this.setService.searchSets(trimmed).pipe(
+        finalize(() => {
+          observer.next({ loading: false });
+          observer.complete();
+        })
+      ).subscribe({
+        next: results => {
+          let status: SEARCH_STATUS;
+
+          if (!results || results.length === 0) {
+            status = SEARCH_STATUS.NO_RESULTS;
+          } else if (results.length === 1) {
+            status = SEARCH_STATUS.SINGLE;
+          } else {
+            status = SEARCH_STATUS.MULTIPLE;
+          }
+
+          const searchResult: SearchResult = {
+            status,
+            results: results || [],
+            query: trimmed
+          };
+
+          // Emit the results
+          this.searchSubject.next(searchResult);
+
+          observer.next({
+            loading: false,
+            results: results || [],
+            status
+          });
+        },
+        error: error => {
+          observer.error(error);
+        }
+      });
+    });
+  }
+
+  /**
+   * Navigate to the appropriate page based on search results
+   * - Single result: Navigate to set page
+   * - Multiple results: Navigate to home page with results
+   * - No results: Stay on current page
+   */
+  handleSearchNavigation(status: SEARCH_STATUS, results: any[], query: string): void {
+    switch (status) {
+      case SEARCH_STATUS.SINGLE:
+        if (results.length > 0) {
+          const set = results[0];
+          this.router.navigate(['/set', set.slug], {
+            state: { id: set.id },
+            replaceUrl: true
+          });
+        }
+        break;
+
+      case SEARCH_STATUS.MULTIPLE:
+        this.router.navigate(['/'], {
+          state: {
+            searchResults: results,
+            searchQuery: query,
+            searchStatus: status
+          },
+          queryParams: { q: query },
+          replaceUrl: true
+        });
+        break;
+
+      case SEARCH_STATUS.NO_RESULTS:
+        // Don't navigate, just stay on current page
+        break;
+
+      default:
+        break;
+    }
+  }
+}

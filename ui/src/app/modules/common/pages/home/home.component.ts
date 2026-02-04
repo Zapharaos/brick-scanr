@@ -1,10 +1,22 @@
-import {AfterViewInit, Component, ViewChild} from '@angular/core';
+import {AfterViewInit, Component, ViewChild, signal, OnInit} from '@angular/core';
 import {BasicLayoutComponent} from '@shared/layouts/basic-layout/basic-layout.component';
 import {FormsModule} from '@angular/forms';
 import {take} from 'rxjs';
-import {ActivatedRoute} from '@angular/router';
+import {ActivatedRoute, Router} from '@angular/router';
 import {TableModule} from 'primeng/table';
-import {SearchComponent} from '@shared/components/search/search.component';
+import {SearchbarComponent} from '@shared/components/search/search.component';
+import {SearchService, SEARCH_STATUS} from '@shared/services/search.service';
+import {DataView} from 'primeng/dataview';
+import {Tag} from 'primeng/tag';
+import {NgForOf} from '@angular/common';
+import {SetUtils} from '@shared/utils/set';
+import {PriceUtils} from '@shared/utils/price';
+import {CurrencyService} from '@core/services/currency.service';
+import {Divider} from 'primeng/divider';
+import {SelectButton} from 'primeng/selectbutton';
+import {ProgressBar} from 'primeng/progressbar';
+import {Skeleton} from 'primeng/skeleton';
+import {TranslatePipe} from '@ngx-translate/core';
 
 @Component({
   selector: 'app-home',
@@ -12,34 +24,94 @@ import {SearchComponent} from '@shared/components/search/search.component';
     BasicLayoutComponent,
     FormsModule,
     TableModule,
-    SearchComponent,
+    SearchbarComponent,
+    DataView,
+    Tag,
+    NgForOf,
+    Divider,
+    SelectButton,
+    ProgressBar,
+    Skeleton,
+    TranslatePipe,
   ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })
-export class HomeComponent implements AfterViewInit {
-  @ViewChild(SearchComponent) searchComponent!: SearchComponent;
+export class HomeComponent implements OnInit, AfterViewInit {
+  @ViewChild(SearchbarComponent) searchbarComponent!: SearchbarComponent;
+
+  status = signal<SEARCH_STATUS>(SEARCH_STATUS.DEFAULT);
+  results = signal<any[]>([]);
+  loading = signal<boolean>(false);
+  searchQuery = signal<string>('');
+
+  protected readonly layoutOptions: string[] = ['list'];
 
   constructor(
     private route: ActivatedRoute,
+    private router: Router,
+    private searchService: SearchService,
+    private currencyService: CurrencyService,
   ) {}
 
+  ngOnInit(): void {
+    // Check if we have search results passed via navigation state
+    const navigation = this.router.getCurrentNavigation();
+    const state = navigation?.extras.state || history.state;
+
+    if (state && state.searchResults) {
+      this.results.set(state.searchResults);
+      this.status.set(state.searchStatus || SEARCH_STATUS.MULTIPLE);
+      this.searchQuery.set(state.searchQuery || '');
+    }
+
+    // Subscribe to search results from the search service
+    this.searchService.searchResults$.subscribe(result => {
+      this.results.set(result.results);
+      this.status.set(result.status);
+      this.searchQuery.set(result.query);
+    });
+  }
+
   isDisplayMaximal(): boolean {
-    return this.searchComponent?.isDisplayMaximal() ?? false;
+    return this.status() === SEARCH_STATUS.DEFAULT || this.status() === SEARCH_STATUS.NO_RESULTS;
   }
 
   isDisplayMinimal(): boolean {
-    return this.searchComponent?.isDisplayMinimal() ?? false;
+    return this.status() === SEARCH_STATUS.SINGLE || this.status() === SEARCH_STATUS.MULTIPLE;
+  }
+
+  isDisplayNoResults(): boolean {
+    return this.status() === SEARCH_STATUS.NO_RESULTS;
+  }
+
+  isDisplayAllResults(): boolean {
+    return this.status() === SEARCH_STATUS.MULTIPLE;
   }
 
   ngAfterViewInit(): void {
     // Read initial query param once and trigger search if present
     this.route.queryParams.pipe(take(1)).subscribe(params => {
       const q = params['q'];
-      if (q) {
+      if (q && !this.results().length) {
         // Trigger search automatically when page loads with a query
-        this.searchComponent.onSearch(q);
+        this.searchbarComponent.onSearch(q);
       }
     });
   }
+
+  onClickResult(set: any): void {
+    this.router.navigate(['/set', set.slug], {
+      state: { id: set.id },
+      replaceUrl: true
+    });
+  }
+
+  formatPrice(centAmount?: number, currency?: string): string {
+    return PriceUtils.formatPrice(centAmount, currency, this.currencyService);
+  }
+
+  protected readonly SetUtils = SetUtils;
+  protected readonly PriceUtils = PriceUtils;
+  protected readonly SEARCH_STATUS = SEARCH_STATUS;
 }

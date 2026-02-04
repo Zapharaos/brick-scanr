@@ -209,7 +209,6 @@ export class SetService {
     this.router.navigate(['/']);
   }
 
-
   // Handle incoming WebSocket packets
 
   private handleReceivedError(wsId: string, error: any) {

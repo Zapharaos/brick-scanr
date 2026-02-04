@@ -8,15 +8,15 @@ import {PrimeTemplate} from "primeng/api";
 import {ProgressBar} from "primeng/progressbar";
 import {TableModule} from "primeng/table";
 import {Tag} from "primeng/tag";
-import {TranslatePipe, TranslateService} from "@ngx-translate/core";
+import {TranslatePipe} from "@ngx-translate/core";
 import {BrickUtils} from "@shared/utils/brick";
 import {PriceUtils} from '@shared/utils/price';
-import {SetBrick, SetService, SetSet, SetStatus} from '@core/api';
+import {SetBrick, SetService, SetSet} from '@core/api';
 import {NotificationUtilsService} from '@shared/services/notification-utils.service';
 import {CurrencyService} from '@core/services/currency.service';
 import {SetService as WsSetService} from '@modules/set/services/set.service';
 import {BasicLayoutComponent} from '@shared/layouts/basic-layout/basic-layout.component';
-import {SearchComponent} from '@shared/components/search/search.component';
+import {SearchbarComponent} from '@shared/components/search/search.component';
 import {Subscription} from 'rxjs';
 import {Skeleton} from 'primeng/skeleton';
 import {NgForOf} from '@angular/common';
@@ -36,7 +36,7 @@ import {SetUtils} from '@shared/utils/set';
     Tag,
     TranslatePipe,
     BasicLayoutComponent,
-    SearchComponent,
+    SearchbarComponent,
     Skeleton,
     NgForOf
   ],
@@ -44,7 +44,7 @@ import {SetUtils} from '@shared/utils/set';
   styleUrl: './set.component.scss'
 })
 export class SetComponent implements OnInit, OnDestroy {
-  @ViewChild(SearchComponent) searchComponent!: SearchComponent;
+  @ViewChild(SearchbarComponent) searchbarComponent!: SearchbarComponent;
   set: SetSet | undefined = undefined;
   ws: string = '';
   setId: string = '';
