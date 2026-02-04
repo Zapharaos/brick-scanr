@@ -1,18 +1,14 @@
 import { Component } from '@angular/core';
 import {TableModule} from "primeng/table";
 import {BasicLayoutComponent} from '@shared/layouts/basic-layout/basic-layout.component';
-
-interface PersonalInfoUSA {
-  category: string;
-  example: string;
-  collected: boolean;
-}
+import {TranslatePipe} from '@ngx-translate/core';
 
 @Component({
     selector: 'app-privacy',
   imports: [
     TableModule,
     BasicLayoutComponent,
+    TranslatePipe
   ],
     templateUrl: './privacy.component.html',
     styleUrl: './privacy.component.scss'
