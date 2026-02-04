@@ -22,6 +22,10 @@
   --p-dataview-header-background: transparent;
   --p-dataview-content-background: transparent;
   --p-dataview-row-hover-background: var(--p-surface-100);
+
+  .p-dataview-emptymessage {
+    display: none;
+  }
 }
 
 :root.dark {

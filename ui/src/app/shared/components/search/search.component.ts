@@ -54,6 +54,7 @@ export class SearchComponent implements OnInit {
 
   input: string = "";
   loading: boolean = false;
+  private loadingTimer?: ReturnType<typeof setTimeout>;
   status: STATUS = STATUS.DEFAULT;
 
   // Dataview results
@@ -106,7 +107,13 @@ export class SearchComponent implements OnInit {
     }
 
     this.results.set([]);
-    this.loading = true;
+    this.clearLoadingTimer();
+    this.loadingTimer = setTimeout(() => {
+      if (this.results().length === 0) {
+        this.loading = true;
+      }
+    }, 1000);
+
     this.setService.searchSets(trimmed).pipe(
       finalize(() => {
         this.loading = false;
@@ -146,11 +153,19 @@ export class SearchComponent implements OnInit {
     });
   }
 
+  private clearLoadingTimer(): void {
+    if (this.loadingTimer) {
+      clearTimeout(this.loadingTimer);
+      this.loadingTimer = undefined;
+    }
+  }
+
   onClickResult(set: any): void {
     this.navigateToSetPage(set)
   }
 
   navigateToSetPage(set: any): void {
+    this.clearLoadingTimer();
     this.router.navigate(['/set', set.slug], {
       state: { id: set.id },
       replaceUrl: true
