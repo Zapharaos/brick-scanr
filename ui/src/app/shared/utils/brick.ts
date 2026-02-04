@@ -1,4 +1,4 @@
-import {SetBrick} from '@core/api';
+import {SetBrick, SetStatus} from '@core/api';
 
 export class BrickUtils {
   /**
@@ -88,4 +88,44 @@ export class BrickUtils {
     }
     return "";
   }
+
+  /**
+   * Get the severity level for a brick status
+   * @param brick The brick object
+   * @returns The severity level as a string
+   */
+  static getStatusSeverity(
+    brick?: SetBrick
+  ) {
+    switch (brick?.status) {
+      case SetStatus.StatusAvailable:
+        return 'success';
+      case SetStatus.StatusOutOfStock:
+        return 'warning';
+      default:
+        break;
+    }
+    return 'danger';
+  }
+
+  /**
+   * Get the translation key for a brick status label
+   * @param brick The brick object
+   * @returns The translation key as a string
+   */
+  static getStatusLabel(
+    brick?: SetBrick
+  ): string {
+    switch (brick?.status) {
+      case SetStatus.StatusAvailable:
+        return 'shared.brick.status.available';
+      case SetStatus.StatusOutOfStock:
+        return 'shared.brick.status.out-of-stock';
+      default:
+        break;
+    }
+    return 'shared.brick.status.unknown';
+  }
+
+
 }

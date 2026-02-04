@@ -1,6 +1,21 @@
 import {CurrencyService} from '@core/services/currency.service';
+import {SetPrice} from '@core/api';
 
 export class PriceUtils {
+
+  /**
+   * Checks if a price object has a valid cent_amount greater than zero
+   * @param price - The price object to check
+   * @returns True if the price has a valid cent_amount > 0, false otherwise
+   */
+  static hasPrice(
+    price?: SetPrice,
+  ): boolean {
+    return price !== undefined && price !== null &&
+      price.cent_amount !== undefined && price.cent_amount !== null &&
+      price.cent_amount > 0;
+  }
+
   /**
    * Format a price in cents to a localized currency string
    * @param centAmount - The price amount in cents

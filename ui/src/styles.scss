@@ -41,3 +41,14 @@ body {
 .text-light {
   color: var(--text-secondary-color);
 }
+
+.bricks {
+  mask: url(https://assets.lego.com/icons/v7.7.0/brick-one-by-one-iso.svg) no-repeat center;
+  mask-size: contain;
+  -webkit-mask: url(https://assets.lego.com/icons/v7.7.0/brick-one-by-one-iso.svg) no-repeat center;
+  -webkit-mask-size: contain;
+}
+
+.\!flex {
+  display: flex !important;
+}

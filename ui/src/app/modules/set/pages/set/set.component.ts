@@ -21,6 +21,7 @@ import {Subscription} from 'rxjs';
 import {Skeleton} from 'primeng/skeleton';
 import {NgForOf} from '@angular/common';
 import {environment} from '../../../../../environments/environment';
+import {SetUtils} from '@shared/utils/set';
 
 @Component({
   selector: 'app-set',
@@ -59,7 +60,6 @@ export class SetComponent implements OnInit, OnDestroy {
     protected wsSetService: WsSetService,
     private router: Router,
     private route: ActivatedRoute,
-    private translateService: TranslateService
   ) {}
 
   ngOnInit(): void {
@@ -121,34 +121,9 @@ export class SetComponent implements OnInit, OnDestroy {
     return this.ws ? this.wsSetService.getStateLabel(this.ws) : '';
   }
 
-  getBrickStatusLabel(brick?: SetBrick) {
-    switch (brick?.status) {
-      case SetStatus.StatusAvailable:
-        return this.translateService.instant('shared.brick.status.available');
-      case SetStatus.StatusOutOfStock:
-        return this.translateService.instant('shared.brick.status.out-of-stock');
-      default:
-        break;
-    }
-    return this.translateService.instant('shared.brick.status.unknown');
-  }
-
-  getBrickStatusSeverity(brick?: SetBrick) {
-    switch (brick?.status) {
-      case SetStatus.StatusAvailable:
-        return 'success';
-      case SetStatus.StatusOutOfStock:
-        return 'warning';
-      default:
-        break;
-    }
-    return 'danger';
-  }
-
   fetchDetails(set: string): void {
     this.setService.fetchSetDetails(set).subscribe({
       next: res => {
-        console.log(res)
         // Set details fetching completed
         if (res.completed) {
           this.toastService.showToastSuccessWithTranslate('home.search.success.set-completed');
@@ -189,36 +164,6 @@ export class SetComponent implements OnInit, OnDestroy {
     return PriceUtils.formatPrice(centAmount, currency, this.currencyService);
   }
 
-  getSetStatusSeverity(): string {
-    switch (this.getSet()?.status) {
-      case SetStatus.StatusAvailable:
-        return 'success';
-      case SetStatus.StatusBackorder:
-      case SetStatus.StatusOutOfStock:
-        return 'warning';
-      case SetStatus.StatusRetired:
-        return 'danger';
-      default:
-        break;
-    }
-    return 'info';
-  }
-
-  getSetStatusLabelKey(): string {
-    switch (this.getSet()?.status) {
-      case SetStatus.StatusAvailable:
-        return 'set.status.available';
-      case SetStatus.StatusBackorder:
-        return 'set.status.backorder';
-      case SetStatus.StatusOutOfStock:
-        return 'set.status.out-of-stock';
-      case SetStatus.StatusRetired:
-        return 'set.status.retired';
-      default:
-        return 'set.status.unknown';
-    }
-  }
-
   onRowClick(brick: SetBrick): void {
     if (brick?.pickabrick_url && brick.pickabrick_url !== '') {
       this.openUrl(brick.pickabrick_url);
@@ -230,4 +175,6 @@ export class SetComponent implements OnInit, OnDestroy {
   }
 
   protected readonly BrickUtils = BrickUtils;
+  protected readonly SetUtils = SetUtils;
+  protected readonly PriceUtils = PriceUtils;
 }

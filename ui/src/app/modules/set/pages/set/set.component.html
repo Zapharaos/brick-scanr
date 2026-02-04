@@ -5,13 +5,14 @@
     <app-search/>
 
     @if (!getSet()) {
-      <div class="flex justify-between gap-16 mt-8 mb-2">
-        <div>
-          <p-skeleton width="480px" height="360px"/>
+      <div class="flex flex-col w-full justify-start items-start mt-8 mb-2 pl-8 pr-8 sm:pl-0 sm:pr-0
+                  sm:flex-row sm:w-auto sm:justify-between sm:items-center gap-8 md:gap-12 lg:gap-16">
+        <div class="self-center">
+          <p-skeleton width="360px" height="270px"/>
         </div>
-        <div class="flex flex-col gap-8 max-w-xl">
-          <div class="flex justify-between gap-48">
-            <div class="flex flex-col gap-2">
+        <div class="flex flex-col gap-4 md:gap-6 lg:gap-8 max-w-xl">
+          <div class="flex flex-col md:flex-row justify-between gap-8 md:gap-24 lg:gap-48">
+            <div class="flex flex-col gap-1 md:gap-2">
               <p-skeleton width="5rem" borderRadius="16px" />
               <p-skeleton width="20rem" height="3rem" borderRadius="16px" />
               <div class="flex flex-row gap-4">
@@ -19,7 +20,7 @@
                 <p-skeleton width="5rem" borderRadius="16px" />
               </div>
             </div>
-            <div class="flex flex-col place-items-end gap-2">
+            <div class="flex flex-col md:place-items-end gap-2">
               <p-skeleton width="4rem" height="2rem" borderRadius="16px" />
               <p-skeleton width="6rem" height="3rem" borderRadius="16px" />
             </div>
@@ -33,20 +34,22 @@
             <p-skeleton width="15rem" borderRadius="16px" />
           </div>
         </div>
-    </div>
+      </div>
     } @else {
-      <div class="flex justify-between gap-16 mt-8 mb-2">
+      <div class="flex flex-col w-full justify-start items-start mt-8 mb-2 pl-8 pr-8 sm:pl-0 sm:pr-0
+                  sm:flex-row sm:w-auto sm:justify-between sm:items-center gap-8 md:gap-12 lg:gap-16">
 
         <!-- Image -->
         @if (getSet()?.image_url) {
-          <div>
-            <img [src]="getSet()?.image_url || ''" [alt]="getSet()?.name || ''" class="max-w-[480px] max-h-[360px] object-contain"/>
+          <div class="self-center">
+            <img [src]="getSet()?.image_url || ''" [alt]="getSet()?.name || ''"
+                 class="max-w-[240px] max-h-[180px] md:max-w-[360px] md:max-h-[270px] lg:max-w-[480px] lg:max-h-[360px] object-contain rounded-border"/>
           </div>
         }
 
-        <div class="flex flex-col gap-8 max-w-xl">
-          <div class="flex justify-between gap-48">
-            <div class="flex flex-col gap-2">
+        <div class="flex flex-col gap-4 md:gap-6 lg:gap-8 max-w-xl">
+          <div class="flex flex-col md:flex-row justify-between gap-8 md:gap-24 lg:gap-48">
+            <div class="flex flex-col gap-1 md:gap-2">
 
               <!-- ID & Name -->
               <p class="text-light">#{{getSet()?.number}}</p>
@@ -66,10 +69,10 @@
             </div>
 
             <!-- Status & Price -->
-            <div class="flex flex-col place-items-end gap-2">
-              <p-tag [severity]="getSetStatusSeverity()" value="{{getSetStatusLabelKey() | translate}}" />
-              @if (getSet()?.price && getSet()?.price?.cent_amount !== 0) {
-                <p class="text-xl font-bold text-right">
+            <div class="flex flex-col md:place-items-end gap-2">
+              <p-tag class="w-fit" [severity]="SetUtils.getStatusSeverity(getSet())" value="{{SetUtils.getStatusLabelKey(getSet()) | translate}}" />
+              @if (PriceUtils.hasPrice(getSet()?.price)) {
+                <p class="text-xl font-bold text-left md:text-right ">
                   {{ formatPrice(getSet()?.price?.cent_amount, getSet()?.price?.currency) }}
                 </p>
               }
@@ -79,162 +82,203 @@
 
           <!-- Additional Info -->
           <div>
-            <p>{{'set.released' | translate}}
-              <span class="text-light">{{getSet()?.year_released}}</span>
-            </p>
-            <p>{{'set.total-parts' | translate}}
-              <span class="text-light">{{getSet()?.parts}}</span>
-            </p>
+            <div class="flex flex-row items-center gap-1 whitespace-nowrap">
+              <i class="pi pi-calendar text-primary h-[1.25rem] w-[1.25rem] !flex justify-center"></i>
+              <p>{{'set.released' | translate}}
+                <span class="text-light">{{getSet()?.year_released}}</span>
+              </p>
+            </div>
+            <div class="flex flex-row items-center gap-1 whitespace-nowrap">
+              <div class="bricks block bg-primary aspect-square h-[1.25rem] w-[1.25rem]"></div>
+              <p>{{'set.total-parts' | translate}}
+                <span class="text-light">{{getSet()?.parts}}</span>
+              </p>
+            </div>
           </div>
 
           <!-- DIY Info -->
           <div>
             @if (isFetchingPrices() || isCompleted() || set) {
-              <p>{{'set.price-pickabrick' | translate}}
-                <span class="text-light">
+              <div class="flex flex-row items-center gap-1 whitespace-nowrap">
+                <i class="pi pi-wallet text-primary h-[1.25rem] w-[1.25rem] !flex justify-center"></i>
+                <p>{{'set.price-pickabrick' | translate}}
+                  <span class="text-light">
                   {{ formatPrice(getSet()?.total_price?.cent_amount, getSet()?.total_price?.currency) }}
                 </span>
-              </p>
-              <p>{{'set.references-not-found' | translate}}
-                <span class="text-light">{{getSet()?.missing_parts}} / {{getSet()?.bricks?.length}}</span>
-              </p>
+                </p>
+              </div>
+              <div class="flex flex-row items-center gap-1 whitespace-nowrap">
+                <i class="pi pi-ban text-primary h-[1.25rem] w-[1.25rem] !flex justify-center"></i>
+                <p>{{'set.references-not-found' | translate}}
+                  <span class="text-light">{{getSet()?.missing_parts}} / {{getSet()?.bricks?.length}}</span>
+                </p>
+              </div>
             }
           </div>
+
+          <!-- MOBILE : Loading status tag -->
+          @if (isLoading() && getStateLabel() !== '') {
+            <p-tag class="block sm:hidden w-fit" [value]="getStateLabel()" />
+          }
         </div>
       </div>
     }
 
-    <p-table #dt
-             [loading]="isLoading() || !getSet()" [showLoader]="false"
-             [value]="getSet()?.bricks ?? []"
-             [globalFilterFields]="['color', 'color_code', 'description', 'item_no']"
-             [rowHover]="true"
-             sortMode="multiple" [multiSortMeta]="[{field: 'index', order: 1}]"
-             [tableStyle]="{ 'min-width': '50rem' }">
-      <ng-template pTemplate="caption">
-        <div class="flex justify-between">
+    <div class="table-wrapper">
+      <p-table #dt
+               [loading]="isLoading() || !getSet()" [showLoader]="false"
+               [value]="getSet()?.bricks ?? []"
+               [globalFilterFields]="['color', 'color_code', 'description', 'item_no']"
+               [rowHover]="true"
+               sortMode="multiple" [multiSortMeta]="[{field: 'index', order: 1}]"
+               [tableStyle]="{ 'min-width': '50rem' }" [scrollable]="true">
+        <ng-template pTemplate="caption">
+          <div class="flex justify-between">
 
-          <!-- Search bar -->
-          <p-iconfield iconPosition="left" styleClass="flex h-fit">
-            <p-inputicon>
-              <i class="pi pi-search"></i>
-            </p-inputicon>
-            <input
-              pInputText
-              type="text"
-              (input)="dt.filterGlobal(($any($event.target)).value, 'contains')"
-              placeholder="{{'shared.brick.search-placeholder' | translate}}"
-            />
-          </p-iconfield>
+            <!-- Search bar -->
+            <p-iconfield iconPosition="left" styleClass="flex h-fit">
+              <p-inputicon>
+                <i class="pi pi-search"></i>
+              </p-inputicon>
+              <input
+                pInputText
+                type="text"
+                (input)="dt.filterGlobal(($any($event.target)).value, 'contains')"
+                placeholder="{{'shared.brick.search-placeholder' | translate}}"
+              />
+            </p-iconfield>
 
-          <div class="flex justify-between pb-4 items-center gap-8">
+            <div class="flex justify-between pb-4 items-center gap-8">
 
-            <!-- Loading status tag -->
-            @if (isLoading() && getStateLabel() !== '') {
-              <p-tag [value]="getStateLabel()" />
-            }
-
-            <!-- Export button -->
-            <p-button icon="pi pi-external-link" label="{{'actions.export'|translate}}" (click)="dt.exportCSV()" [disabled]="isCompleted() || true"/>
-          </div>
-        </div>
-
-        <!-- Loading bar -->
-        @if (isLoading()) {
-          <div class="loader-container">
-            <p-progressBar mode="indeterminate" [style]="{ height: '6px' }" />
-          </div>
-        }
-      </ng-template>
-      <ng-template pTemplate="header">
-        <tr>
-          @if (!hideIndexColumn) {
-            <th>{{'shared.brick.index' | translate}}</th>
-          }
-          <th pSortableColumn="status">{{'shared.brick.status.label' | translate}} <p-sortIcon field="status"></p-sortIcon></th>
-          <th>{{'shared.brick.image' | translate}}</th>
-          <th pSortableColumn="color.name">{{'shared.brick.color' | translate}} <p-sortIcon field="color.name"></p-sortIcon></th>
-          <th pSortableColumn="name">{{'shared.brick.brick' | translate}} <p-sortIcon field="name"></p-sortIcon></th>
-          <th pSortableColumn="quantity">{{'shared.brick.quantity' | translate}} <p-sortIcon field="quantity"></p-sortIcon></th>
-          <th pSortableColumn="price.cent_amount">{{'shared.brick.price-pickabrick' | translate}} <p-sortIcon field="price.cent_amount"></p-sortIcon></th>
-          <th pSortableColumn="total_price.cent_amount">{{'shared.brick.price-total' | translate}} <p-sortIcon field="total_price.cent_amount"></p-sortIcon></th>
-        </tr>
-      </ng-template>
-      <ng-template pTemplate="loadingbody">
-        <tr *ngFor="let _ of [1, 2, 3]">
-          @if (!hideIndexColumn) {
-            <td><p-skeleton width="100%" height="2rem"></p-skeleton></td>
-          }
-          <td><p-skeleton width="100%" height="2rem"></p-skeleton></td>
-          <td><p-skeleton width="100%" height="2rem"></p-skeleton></td>
-          <td><p-skeleton width="100%" height="2rem"></p-skeleton></td>
-          <td><p-skeleton width="100%" height="2rem"></p-skeleton></td>
-          <td><p-skeleton width="100%" height="2rem"></p-skeleton></td>
-          <td><p-skeleton width="100%" height="2rem"></p-skeleton></td>
-          <td><p-skeleton width="100%" height="2rem"></p-skeleton></td>
-        </tr>
-      </ng-template>
-      <ng-template pTemplate="body" #row let-item>
-        <tr [class.cursor-pointer]="item.pickabrick_url"
-            (click)="onRowClick(item)">
-
-          <!-- Column : Index (hidden when in production) -->
-          @if (!hideIndexColumn) {
-            <td>
-              {{item.index}}
-            </td>
-          }
-
-          <!-- Column : Status -->
-          <td>
-            <p-tag [value]="getBrickStatusLabel(item)" [severity]="getBrickStatusSeverity(item)"/>
-          </td>
-
-          <!-- Column : Image -->
-          <td>
-            <div class="flex relative w-20 h-20">
-              <img [src]="item.image_url || ''" [alt]="item.name || ''" class="object-contain" />
-            </div>
-          </td>
-
-          <!-- Column : Color -->
-          <td>
-            <div class="flex items-center gap-2">
-              @if (item.color?.hex) {
-                <span class="color-indicator" [style.background-color]="item.color.hex"></span>
+              <!-- NON MOBILE : Loading status tag -->
+              @if (isLoading() && getStateLabel() !== '') {
+                <p-tag class="hidden sm:block" [value]="getStateLabel()" />
               }
-              <span>{{ item.color?.name }}</span>
+
+              <!-- Export button -->
+              <p-button icon="pi pi-external-link" label="{{'actions.export'|translate}}" (click)="dt.exportCSV()" [disabled]="isCompleted() || true"/>
             </div>
-          </td>
+          </div>
 
-          <!-- Column : Brick -->
-          <td>
-            <p class="table-brick-name">{{ item.name }}</p>
-            <p>{{'shared.brick.element' | translate}}:
-              {{ BrickUtils.formatIdsForDisplay(item) }}
-            </p>
-            <p>{{'shared.brick.design' | translate}}: {{ item.design_id }}</p>
-          </td>
-
-          <!-- Column : Quantity -->
-          <td class="text-center">{{ item.quantity }}</td>
-
-          <!-- Column : Price (unit) -->
-          <td class="text-center">
-            @if (item.price && item.price?.cent_amount !== 0) {
-              {{ formatPrice(item.price.cent_amount, item.price.currency) }}
+          <!-- Loading bar -->
+          @if (isLoading()) {
+            <div class="loader-container">
+              <p-progressBar mode="indeterminate" [style]="{ height: '6px' }" />
+            </div>
+          }
+        </ng-template>
+        <ng-template pTemplate="header">
+          <tr>
+            @if (!hideIndexColumn) {
+              <th  class="min-w-10">
+                {{'shared.brick.index' | translate}}
+              </th>
             }
-          </td>
-
-          <!-- Column : Price (total) -->
-          <td class="text-center">
-            @if (item.total_price && item.total_price?.cent_amount !== 0) {
-              {{ formatPrice(item.total_price.cent_amount, item.total_price.currency) }}
+            <th pSortableColumn="status" class="min-w-10">
+              {{'shared.brick.status.label' | translate}}
+              <p-sortIcon field="status"></p-sortIcon>
+            </th>
+            <th class="min-w-10">
+              {{'shared.brick.image' | translate}}
+            </th>
+            <th pSortableColumn="color.name" class="min-w-10">
+              {{'shared.brick.color' | translate}}
+              <p-sortIcon field="color.name"></p-sortIcon>
+            </th>
+            <th pSortableColumn="name" class="min-w-10">
+              {{'shared.brick.brick' | translate}}
+              <p-sortIcon field="name"></p-sortIcon>
+            </th>
+            <th pSortableColumn="quantity" class="min-w-10">
+              {{'shared.brick.quantity' | translate}}
+              <p-sortIcon field="quantity"></p-sortIcon>
+            </th>
+            <th pSortableColumn="price.cent_amount" class="min-w-10">
+              {{'shared.brick.price-pickabrick' | translate}}
+              <p-sortIcon field="price.cent_amount"></p-sortIcon>
+            </th>
+            <th pSortableColumn="total_price.cent_amount" class="min-w-10">
+              {{'shared.brick.price-total' | translate}}
+              <p-sortIcon field="total_price.cent_amount"></p-sortIcon>
+            </th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="loadingbody">
+          <tr *ngFor="let _ of [1, 2, 3]">
+            @if (!hideIndexColumn) {
+              <td><p-skeleton width="100%" height="2rem"></p-skeleton></td>
             }
-          </td>
-        </tr>
-      </ng-template>
-    </p-table>
+            <td><p-skeleton width="100%" height="2rem"></p-skeleton></td>
+            <td><p-skeleton width="100%" height="2rem"></p-skeleton></td>
+            <td><p-skeleton width="100%" height="2rem"></p-skeleton></td>
+            <td><p-skeleton width="100%" height="2rem"></p-skeleton></td>
+            <td><p-skeleton width="100%" height="2rem"></p-skeleton></td>
+            <td><p-skeleton width="100%" height="2rem"></p-skeleton></td>
+            <td><p-skeleton width="100%" height="2rem"></p-skeleton></td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" #row let-item>
+          <tr [class.cursor-pointer]="item.pickabrick_url"
+              (click)="onRowClick(item)">
+
+            <!-- Column : Index (hidden when in production) -->
+            @if (!hideIndexColumn) {
+              <td>
+                {{item.index}}
+              </td>
+            }
+
+            <!-- Column : Status -->
+            <td>
+              <p-tag [severity]="BrickUtils.getStatusSeverity(item)" value="{{ BrickUtils.getStatusLabel(item) | translate}}"/>
+            </td>
+
+            <!-- Column : Image -->
+            <td>
+              <div class="flex relative w-20 h-20">
+                <img [src]="item.image_url || ''" [alt]="item.name || ''" class="object-contain" />
+              </div>
+            </td>
+
+            <!-- Column : Color -->
+            <td>
+              <div class="flex items-center gap-2">
+                @if (item.color?.hex) {
+                  <span class="color-indicator" [style.background-color]="item.color.hex"></span>
+                }
+                <span>{{ item.color?.name }}</span>
+              </div>
+            </td>
+
+            <!-- Column : Brick -->
+            <td>
+              <p class="table-brick-name">{{ item.name }}</p>
+              <p>{{'shared.brick.element' | translate}}:
+                {{ BrickUtils.formatIdsForDisplay(item) }}
+              </p>
+              <p>{{'shared.brick.design' | translate}}: {{ item.design_id }}</p>
+            </td>
+
+            <!-- Column : Quantity -->
+            <td class="text-center">{{ item.quantity }}</td>
+
+            <!-- Column : Price (unit) -->
+            <td class="text-center">
+              @if (item.price && item.price?.cent_amount !== 0) {
+                {{ formatPrice(item.price.cent_amount, item.price.currency) }}
+              }
+            </td>
+
+            <!-- Column : Price (total) -->
+            <td class="text-center">
+              @if (item.total_price && item.total_price?.cent_amount !== 0) {
+                {{ formatPrice(item.total_price.cent_amount, item.total_price.currency) }}
+              }
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
 
   </div>
 </app-basic-layout>
