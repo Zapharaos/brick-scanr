@@ -30,6 +30,7 @@
       },
       "no-results": "No sets found for your search.",
       "placeholder": "Search for a LEGO® set",
+      "results-found": "{{count}} result(s)",
       "success": {
         "set-completed": "Set inventory loaded successfully!"
       }

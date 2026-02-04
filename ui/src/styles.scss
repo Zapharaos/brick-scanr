@@ -52,3 +52,9 @@ body {
 .\!flex {
   display: flex !important;
 }
+
+.loader-container {
+  position: relative;
+  overflow: clip;
+  border-radius: var(--p-progressbar-border-radius);
+}

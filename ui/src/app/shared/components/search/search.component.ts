@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import {Component, Input, OnInit, signal} from '@angular/core';
 import {ButtonDirective, ButtonIcon} from "primeng/button";
 import {FormsModule} from "@angular/forms";
 import {InputText} from "primeng/inputtext";
@@ -8,6 +8,17 @@ import {NotificationUtilsService} from '@shared/services/notification-utils.serv
 import {SetService} from '@core/api';
 import {ActivatedRoute, Router} from '@angular/router';
 import {finalize} from 'rxjs';
+import {DataView} from 'primeng/dataview';
+import {Tag} from 'primeng/tag';
+import {NgClass, NgForOf} from '@angular/common';
+import {SetUtils} from '@shared/utils/set';
+import {PriceUtils} from '@shared/utils/price';
+import {CurrencyService} from '@core/services/currency.service';
+import {Divider} from 'primeng/divider';
+import {SelectButton} from 'primeng/selectbutton';
+import {ProgressBar} from 'primeng/progressbar';
+import {Select} from 'primeng/select';
+import {Skeleton} from 'primeng/skeleton';
 
 export enum STATUS {
   DEFAULT = 'default',
@@ -18,30 +29,55 @@ export enum STATUS {
 
 @Component({
   selector: 'app-search',
-    imports: [
-        ButtonDirective,
-        ButtonIcon,
-        FormsModule,
-        InputText,
-        ProgressSpinner,
-        TranslatePipe
-    ],
+  imports: [
+    ButtonDirective,
+    ButtonIcon,
+    FormsModule,
+    InputText,
+    ProgressSpinner,
+    TranslatePipe,
+    DataView,
+    Tag,
+    NgClass,
+    NgForOf,
+    Divider,
+    SelectButton,
+    ProgressBar,
+    Select,
+    Skeleton
+  ],
   templateUrl: './search.component.html',
   styleUrl: './search.component.scss'
 })
-export class SearchComponent {
+export class SearchComponent implements OnInit {
   @Input() enableFullUI: boolean = false;
 
   input: string = "";
   loading: boolean = false;
   status: STATUS = STATUS.DEFAULT;
 
+  // Dataview results
+  results = signal<any>([]);
+  protected readonly layoutOptions: string[] = ['list'];
+  /*protected readonly layoutOptions: string[] = ['list', 'grid'];
+  sortOptions!: SelectItem[];
+  sortOrder!: number;
+  sortField!: string;*/
+
   constructor(
     private toastService: NotificationUtilsService,
     private setService: SetService,
+    private currencyService: CurrencyService,
     private route: ActivatedRoute,
     private router: Router,
   ) { }
+
+  ngOnInit() {
+    /*this.sortOptions = [
+      { label: 'Price High to Low', value: '!price' },
+      { label: 'Price Low to High', value: 'price' }
+    ];*/
+  }
 
   isDisplayMinimal(): boolean {
     return !this.enableFullUI || this.status === STATUS.SINGLE || this.status === STATUS.MULTIPLE
@@ -55,6 +91,10 @@ export class SearchComponent {
     return this.enableFullUI && this.status === STATUS.NO_RESULTS;
   }
 
+  isDisplayAllResults(): boolean {
+    return this.enableFullUI && this.status === STATUS.MULTIPLE;
+  }
+
   onSearch(optInput?: string): void {
     const searchValue = optInput ?? this.input;
     const trimmed = searchValue?.trim();
@@ -65,6 +105,7 @@ export class SearchComponent {
       return;
     }
 
+    this.results.set([]);
     this.loading = true;
     this.setService.searchSets(trimmed).pipe(
       finalize(() => {
@@ -74,15 +115,18 @@ export class SearchComponent {
       next: results => {
         if (results && results.length === 1) {
           // Only one result found, load its details directly
-          this.router.navigate(['/set', results[0].slug], {
-            state: { id: results[0].id },
-            replaceUrl: true
-          });
+          this.navigateToSetPage(results[0]);
           return
         }
 
         // Add ?q= to the URL only when no immediate navigation occurs
-        this.router.navigate([], { relativeTo: this.route, queryParams: { q: trimmed }, replaceUrl: true });
+        this.router.navigate([], {
+          relativeTo: this.route,
+          queryParams: {
+            q: trimmed
+          },
+          replaceUrl: true
+        });
 
         // No results found
         if (!results || results.length === 0) {
@@ -90,9 +134,11 @@ export class SearchComponent {
           return
         }
 
+        console.log(results)
+
         // Multiple results found, display selection
         this.status = STATUS.MULTIPLE;
-        // TODO : manipulate items data for display and selection
+        this.results.set([...results]);
       },
       error: error => {
         this.toastService.showToastErrorWithTranslate('home.search.errors.set-search-failed', error);
@@ -100,5 +146,22 @@ export class SearchComponent {
     });
   }
 
+  onClickResult(set: any): void {
+    this.navigateToSetPage(set)
+  }
+
+  navigateToSetPage(set: any): void {
+    this.router.navigate(['/set', set.slug], {
+      state: { id: set.id },
+      replaceUrl: true
+    });
+  }
+
+  formatPrice(centAmount?: number, currency?: string): string {
+    return PriceUtils.formatPrice(centAmount, currency, this.currencyService);
+  }
+
   protected readonly STATUS = STATUS;
+  protected readonly SetUtils = SetUtils;
+  protected readonly PriceUtils = PriceUtils;
 }

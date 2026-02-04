@@ -24,6 +24,7 @@
       },
       "no-results": "Aucun set trouvé pour votre recherche.",
       "placeholder": "Rechercher un set LEGO®",
+      "results-found": "{{count}} résultat(s)",
       "success": {
         "set-completed": "Inventaire du set chargé avec succès !"
       }

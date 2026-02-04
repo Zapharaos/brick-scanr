@@ -17,3 +17,13 @@
   --p-datatable-header-cell-hover-background: var(--p-surface-900);
   --p-datatable-row-hover-background: var(--p-surface-900);
 }
+
+:root {
+  --p-dataview-header-background: transparent;
+  --p-dataview-content-background: transparent;
+  --p-dataview-row-hover-background: var(--p-surface-100);
+}
+
+:root.dark {
+  --p-dataview-row-hover-background: var(--p-surface-900);
+}
