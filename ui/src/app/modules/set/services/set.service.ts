@@ -3,19 +3,19 @@ import {WebSocketSubject} from "rxjs/internal/observable/dom/WebSocketSubject";
 import {NotificationUtilsService} from "@shared/services/notification-utils.service";
 import {TranslateService} from "@ngx-translate/core";
 import {Router} from "@angular/router";
-import {environment} from '../../../environments/environment';
-import {SetState} from '@shared/enums/set-state';
-import {SetSet} from '../../api/model/setSet';
-import {SetruntimePacket} from '../../api/model/setruntimePacket';
-import {SetruntimePacketInit} from '../../api/model/setruntimePacketInit';
-import {SetruntimePacketType} from '../../api/model/setruntimePacketType';
+import {environment} from '../../../../environments/environment';
+import {SetState} from '@modules/set/enums/set-state';
+import {SetSet} from '@core/api';
+import {SetruntimePacket} from '@core/api';
+import {SetruntimePacketInit} from '@core/api';
+import {SetruntimePacketType} from '@core/api';
 import {
   SetruntimeBatchStatus,
   SetFetchErrorStep,
   SetruntimePacketFatal,
   SetruntimePacketInventoryBatch,
   SetruntimePacketSet, SetruntimeProgress, SetFetchStatus, SetBrick
-} from '../../api';
+} from '@core/api';
 import {BehaviorSubject} from 'rxjs';
 
 interface SetSession {
@@ -222,15 +222,14 @@ export class SetService {
 
     if (session.wsLastError && new Date().getTime() - session.wsLastError.getTime() < 10000) {
       if (session.wsErrorsCount > 3) {
-        this.notificationUtilsService.showToastErrorWithTranslate('checkout.messages.failed.too-many-errors');
+        this.notificationUtilsService.showToastErrorWithTranslate('shared.errors.too-many-errors');
         this.disconnect(wsId);
         this.returnToLogin();
         return;
       }
     } else {
       session.wsErrorsCount = 0;
-      // TODO
-      this.notificationUtilsService.showToastErrorWithTranslate('checkout.messages.failed.server-websocket', error);
+      this.notificationUtilsService.showToastErrorWithTranslate('shared.errors.websocket-failed', error);
     }
 
     session.wsLastError = new Date();

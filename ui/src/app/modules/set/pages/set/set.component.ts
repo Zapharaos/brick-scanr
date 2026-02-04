@@ -11,17 +11,16 @@ import {Tag} from "primeng/tag";
 import {TranslatePipe, TranslateService} from "@ngx-translate/core";
 import {BrickUtils} from "@shared/utils/brick";
 import {PriceUtils} from '@shared/utils/price';
-import {SetBrick, SetService, SetSet, SetStatus} from '../../api';
+import {SetBrick, SetService, SetSet, SetStatus} from '@core/api';
 import {NotificationUtilsService} from '@shared/services/notification-utils.service';
 import {CurrencyService} from '@core/services/currency.service';
-import {SetService as WsSetService} from '@shared/services/set.service';
+import {SetService as WsSetService} from '@modules/set/services/set.service';
 import {BasicLayoutComponent} from '@shared/layouts/basic-layout/basic-layout.component';
 import {SearchComponent} from '@shared/components/search/search.component';
 import {Subscription} from 'rxjs';
 import {Skeleton} from 'primeng/skeleton';
 import {NgForOf} from '@angular/common';
-import {environment} from '../../../environments/environment';
-
+import {environment} from '../../../../../environments/environment';
 
 @Component({
   selector: 'app-set',
@@ -51,7 +50,6 @@ export class SetComponent implements OnInit, OnDestroy {
   private setSubscription?: Subscription;
   protected readonly hideIndexColumn = environment.tableSetHideIndex;
 
-  // TODO : can we use set lego id instead of ws id ?
   // TODO : show a button if set loaded upon currency change to reload prices
 
   constructor(
@@ -67,9 +65,14 @@ export class SetComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     // Subscribe to route params to handle navigation to different sets
     this.route.paramMap.subscribe(params => {
-      const newSetId = params.get('id') || '';
+      const slug = params.get('slug') || '';
+      // Try to get ID from navigation state (persists across navigation)
+      const idFromState = window.history.state?.['id'];
+
+      const newSetId = idFromState || slug;
+
       // Clear the set data when navigating to a different set
-      if (newSetId !== this.setId) {
+      if (newSetId !== this.setId && idFromState !== this.setId) {
         this.set = undefined;
         // Disconnect previous WebSocket session
         if (this.ws) {
@@ -145,6 +148,7 @@ export class SetComponent implements OnInit, OnDestroy {
   fetchDetails(set: string): void {
     this.setService.fetchSetDetails(set).subscribe({
       next: res => {
+        console.log(res)
         // Set details fetching completed
         if (res.completed) {
           this.toastService.showToastSuccessWithTranslate('home.search.success.set-completed');

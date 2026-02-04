@@ -1,0 +1,22 @@
+<footer class="bg mt-16 mb-7">
+  <div class="flex flex-row justify-center items-center gap-12">
+    <div class="flex flex-row gap-3">
+      <img [src]="logoPath" alt="BrickScanr Logo" [width]="20" [height]="20"/>
+      <span class="text-light">
+        {{ 'footer.copyright' | translate : { year: year} }}
+      </span>
+    </div>
+    <ul class="flex justify-center">
+      <li>
+        <p-button [link]="true"
+                  routerLink="/terms"
+                  label="{{'footer.terms-of-service' | translate}}"/>
+      </li>
+      <li>
+        <p-button [link]="true"
+                  routerLink="/privacy"
+                  label="{{'footer.privacy-policy' | translate}}"/>
+      </li>
+    </ul>
+  </div>
+</footer>

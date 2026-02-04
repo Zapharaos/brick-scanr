@@ -5,7 +5,7 @@ import {InputText} from "primeng/inputtext";
 import {ProgressSpinner} from "primeng/progressspinner";
 import {TranslatePipe} from "@ngx-translate/core";
 import {NotificationUtilsService} from '@shared/services/notification-utils.service';
-import {SetService} from '../../../api';
+import {SetService} from '@core/api';
 import {ActivatedRoute, Router} from '@angular/router';
 import {finalize} from 'rxjs';
 
@@ -74,7 +74,10 @@ export class SearchComponent {
       next: results => {
         if (results && results.length === 1) {
           // Only one result found, load its details directly
-          this.router.navigate(['/set', results[0].id]);
+          this.router.navigate(['/set', results[0].slug], {
+            state: { id: results[0].id },
+            replaceUrl: true
+          });
           return
         }
 

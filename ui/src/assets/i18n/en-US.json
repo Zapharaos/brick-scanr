@@ -1,32 +1,37 @@
 {
-  "app": {
-    "title": "BrickScanr"
-  },
   "actions": {
     "export": "Export",
     "search": "Search"
   },
+  "app": {
+    "title": "BrickScanr"
+  },
   "errors": {
     "unknown": "An unknown error occurred. Please try again later."
+  },
+  "footer": {
+    "copyright": "© {{year}} BrickScanr. All rights reserved.",
+    "terms-of-service": "Terms of Service",
+    "privacy-policy": "Privacy Policy"
   },
   "home": {
     "headline": "The brick scanner is ready.",
     "search": {
-      "loading": {
-        "default": "Loading...",
-        "set": "Loading set details...",
-        "bricks": "Loading bricks...",
-        "prices": "Loading prices..."
+      "errors": {
+        "set-details-failed": "Failed to load set details. Please try again later.",
+        "set-details-not-found": "Set details not found.",
+        "set-search-failed": "Set search failed. Please try again later."
       },
-      "placeholder": "Search for a LEGO® set",
+      "loading": {
+        "bricks": "Loading bricks...",
+        "default": "Loading...",
+        "prices": "Loading prices...",
+        "set": "Loading set details..."
+      },
       "no-results": "No sets found for your search.",
+      "placeholder": "Search for a LEGO® set",
       "success": {
         "set-completed": "Set inventory loaded successfully!"
-      },
-      "errors": {
-        "set-search-failed": "Set search failed. Please try again later.",
-        "set-details-failed": "Failed to load set details. Please try again later.",
-        "set-details-not-found": "Set details not found."
       }
     },
     "websocket": {
@@ -37,8 +42,11 @@
     }
   },
   "set": {
-    "lego-com": "Lego.com",
     "instructions": "Instructions",
+    "lego-com": "Lego.com",
+    "price-pickabrick": "Pick-a-Brick Price:",
+    "references-not-found": "References not found:",
+    "released": "Released:",
     "status": {
       "available": "Available",
       "backorder": "Backorder",
@@ -46,38 +54,37 @@
       "retired": "Retired",
       "unknown": "Unknown"
     },
-    "released": "Released:",
-    "total-parts": "Total parts:",
-    "references-not-found": "References not found:",
-    "price-pickabrick": "Pick-a-Brick Price:"
+    "total-parts": "Total parts:"
   },
   "shared": {
-    "settings-dialog": {
-      "select-language": "Select language",
-      "select-currency": "Select currency",
-      "switch-dark-light-mode": "Enable dark mode",
-      "title": "Settings"
-    },
     "brick": {
-      "status": {
-        "label": "Status",
-        "available": "Available",
-        "out-of-stock": "Out of Stock",
-        "unknown": "Unknown"
-      },
-      "index": "Index",
       "brick": "Brick",
-      "element": "Element",
-      "design": "Design",
       "color": "Color",
-      "quantity": "Quantity",
+      "design": "Design",
+      "element": "Element",
       "image": "Image",
+      "index": "Index",
       "price-pickabrick": "Unit price",
       "price-total": "Total price",
-      "search-placeholder": "Name, color, design, element..."
+      "quantity": "Quantity",
+      "search-placeholder": "Name, color, design, element...",
+      "status": {
+        "available": "Available",
+        "label": "Status",
+        "out-of-stock": "Out of Stock",
+        "unknown": "Unknown"
+      }
     },
     "errors": {
-      "too-many-requests": "Too many requests. Please try again later."
+      "too-many-errors": "Too many errors occurred. Please try again later.",
+      "too-many-requests": "Too many requests. Please try again later.",
+      "websocket-failed": "Server connection failed. Please try again later."
+    },
+    "settings-dialog": {
+      "select-currency": "Select currency",
+      "select-language": "Select language",
+      "switch-dark-light-mode": "Enable dark mode",
+      "title": "Settings"
     }
   }
 }

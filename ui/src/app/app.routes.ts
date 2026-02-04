@@ -1,14 +1,16 @@
 import { Routes } from '@angular/router';
-import {HomeComponent} from '@modules/home/home.component';
-import {SetComponent} from '@modules/set/set.component';
 
 export const routes: Routes = [
   {
     path: '',
-    component: HomeComponent,
+    loadChildren: () => import('./modules/common/common.routes').then(m => m.routes),
   },
   {
-    path: 'set/:slug',
-    component: SetComponent
-  }
+    path: 'set',
+    loadChildren: () => import('./modules/set/set.routes').then(m => m.routes),
+  },
+  {
+    path: '',
+    loadChildren: () => import('./modules/docs/docs.routes').then(m => m.routes),
+  },
 ];

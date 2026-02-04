@@ -1,4 +1,4 @@
-import {SetBrick} from '../../api';
+import {SetBrick} from '@core/api';
 
 export class BrickUtils {
   /**
