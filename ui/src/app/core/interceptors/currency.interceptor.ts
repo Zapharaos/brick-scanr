@@ -1,6 +1,5 @@
 import { HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
-import {LocaleService} from "@core/services/locale.service";
 import {CurrencyService} from '@core/services/currency.service';
 
 export const currencyInterceptor: HttpInterceptorFn = (req, next) => {

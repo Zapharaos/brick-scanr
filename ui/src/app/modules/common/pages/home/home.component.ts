@@ -5,7 +5,7 @@ import {take} from 'rxjs';
 import {ActivatedRoute, Router} from '@angular/router';
 import {TableModule} from 'primeng/table';
 import {SearchbarComponent} from '@shared/components/search/search.component';
-import {SearchService, SEARCH_STATUS} from '@shared/services/search.service';
+import {SearchService, SEARCH_STATUS, DataviewLayoutOptions} from '@shared/services/search.service';
 import {DataView} from 'primeng/dataview';
 import {Tag} from 'primeng/tag';
 import {NgForOf} from '@angular/common';
@@ -45,14 +45,24 @@ export class HomeComponent implements OnInit, AfterViewInit {
   loading = signal<boolean>(false);
   searchQuery = signal<string>('');
 
-  protected readonly layoutOptions: string[] = ['list'];
+  protected readonly layoutOptions: string[] = [DataviewLayoutOptions.GRID, DataviewLayoutOptions.LIST];
+  layout: DataviewLayoutOptions = DataviewLayoutOptions.GRID;
 
   constructor(
     private route: ActivatedRoute,
     private router: Router,
     private searchService: SearchService,
     private currencyService: CurrencyService,
-  ) {}
+  ) {
+    // Initialize layout from saved preference
+    this.layout = this.searchService.getSavedLayout();
+  }
+
+  // Save layout changes
+  onLayoutChange(newLayout: DataviewLayoutOptions) {
+    this.layout = newLayout;
+    this.searchService.saveLayout(newLayout);
+  }
 
   ngOnInit(): void {
     // Check if we have search results passed via navigation state
@@ -65,12 +75,29 @@ export class HomeComponent implements OnInit, AfterViewInit {
       this.searchQuery.set(state.searchQuery || '');
     }
 
+    // Subscribe to query params to reset state when navigating home without query
+    this.route.queryParams.subscribe(params => {
+      const q = params['q'];
+
+      // If no query parameter, reset to default state
+      if (!q) {
+        this.resetSearchState();
+      }
+    });
+
     // Subscribe to search results from the search service
     this.searchService.searchResults$.subscribe(result => {
       this.results.set(result.results);
       this.status.set(result.status);
       this.searchQuery.set(result.query);
     });
+  }
+
+  private resetSearchState(): void {
+    this.status.set(SEARCH_STATUS.DEFAULT);
+    this.results.set([]);
+    this.loading.set(false);
+    this.searchQuery.set('');
   }
 
   isDisplayMaximal(): boolean {
@@ -113,5 +140,4 @@ export class HomeComponent implements OnInit, AfterViewInit {
 
   protected readonly SetUtils = SetUtils;
   protected readonly PriceUtils = PriceUtils;
-  protected readonly SEARCH_STATUS = SEARCH_STATUS;
 }

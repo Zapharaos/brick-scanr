@@ -1,4 +1,4 @@
-import {SetBrick, SetSet, SetStatus} from '@core/api';
+import {SetSet, SetStatus} from '@core/api';
 
 export class SetUtils {
 

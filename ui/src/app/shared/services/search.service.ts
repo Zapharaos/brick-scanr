@@ -16,6 +16,14 @@ export interface SearchResult {
   query: string;
 }
 
+// Add dataview layout enum and storage helpers
+export enum DataviewLayoutOptions {
+  GRID = 'grid',
+  LIST = 'list',
+}
+
+const DATAVIEW_LAYOUT_STORAGE_KEY = 'dataview.layout';
+
 @Injectable({
   providedIn: 'root'
 })
@@ -120,6 +128,32 @@ export class SearchService {
 
       default:
         break;
+    }
+  }
+
+  /**
+   * Get saved layout from localStorage. Defaults to GRID when not present/invalid.
+   */
+  getSavedLayout(): DataviewLayoutOptions {
+    try {
+      const v = localStorage.getItem(DATAVIEW_LAYOUT_STORAGE_KEY);
+      if (v === DataviewLayoutOptions.LIST) {
+        return DataviewLayoutOptions.LIST;
+      }
+    } catch (e) {
+      // ignore storage errors and fall back to default
+    }
+    return DataviewLayoutOptions.GRID;
+  }
+
+  /**
+   * Persist layout selection to localStorage
+   */
+  saveLayout(layout: DataviewLayoutOptions): void {
+    try {
+      localStorage.setItem(DATAVIEW_LAYOUT_STORAGE_KEY, layout);
+    } catch (e) {
+      // ignore storage errors
     }
   }
 }

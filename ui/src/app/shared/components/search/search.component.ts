@@ -39,12 +39,10 @@ export class SearchbarComponent implements OnInit, OnDestroy {
   ) { }
 
   ngOnInit() {
-    // Initialize input from query params if present
+    // Initialize input from query params if present and clear when removed
     this.route.queryParams.subscribe(params => {
       const q = params['q'];
-      if (q) {
-        this.input = q;
-      }
+      this.input = q || '';
     });
   }
 
