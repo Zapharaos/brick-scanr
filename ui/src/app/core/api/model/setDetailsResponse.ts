@@ -7,7 +7,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import { SetSet } from './setSet';
+import { SetSetExternal } from './setSetExternal';
 
 
 export interface SetDetailsResponse { 
@@ -18,7 +18,7 @@ export interface SetDetailsResponse {
     /**
      * Set contains the data if already completed, otherwise nil
      */
-    set?: SetSet;
+    set?: SetSetExternal;
     /**
      * WebsocketID is the WebSocket UUID to connect to for updates
      */

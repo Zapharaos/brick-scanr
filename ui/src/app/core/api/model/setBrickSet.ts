@@ -12,23 +12,32 @@ import { SetStatus } from './setStatus';
 import { SetColor } from './setColor';
 
 
-export interface SetBrick { 
+export interface SetBrickSet { 
     color?: SetColor;
     design_id?: string;
+    /**
+     * General data
+     */
     ids?: Array<string>;
     image_url?: string;
     index?: number;
     is_custom?: boolean;
+    /**
+     * Local data
+     */
     main_id?: string;
     name?: string;
     pickabrick_url?: string;
     price?: SetPrice;
     prices?: { [key: string]: SetPrice; };
     quantity?: number;
+    /**
+     * Could be made locale specific, but not for now
+     */
     status?: SetStatus;
     total_price?: SetPrice;
 }
-export namespace SetBrick {
+export namespace SetBrickSet {
 }
 
 

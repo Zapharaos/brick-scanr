@@ -7,13 +7,13 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import { SetSet } from './setSet';
+import { SetSetExternal } from './setSetExternal';
 import { SetruntimePacketType } from './setruntimePacketType';
 
 
 export interface SetruntimePacketInit { 
     hash?: string;
-    set?: SetSet;
+    set?: SetSetExternal;
     type?: SetruntimePacketType;
 }
 export namespace SetruntimePacketInit {

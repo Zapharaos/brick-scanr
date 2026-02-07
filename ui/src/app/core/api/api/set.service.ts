@@ -21,7 +21,7 @@ import { RenderErrorResponse } from '../model/renderErrorResponse';
 // @ts-ignore
 import { SetDetailsResponse } from '../model/setDetailsResponse';
 // @ts-ignore
-import { SetSet } from '../model/setSet';
+import { SetSetExternal } from '../model/setSetExternal';
 // @ts-ignore
 import { SetruntimePacketSpec } from '../model/setruntimePacketSpec';
 
@@ -110,9 +110,9 @@ export class SetService extends BaseService {
      * @param reportProgress flag to report request and response progress.
      * @param options additional options
      */
-    public searchSets(query: string, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<Array<SetSet>>;
-    public searchSets(query: string, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<Array<SetSet>>>;
-    public searchSets(query: string, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<Array<SetSet>>>;
+    public searchSets(query: string, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<Array<SetSetExternal>>;
+    public searchSets(query: string, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<Array<SetSetExternal>>>;
+    public searchSets(query: string, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<Array<SetSetExternal>>>;
     public searchSets(query: string, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
         if (query === null || query === undefined) {
             throw new Error('Required parameter query was null or undefined when calling searchSets.');
@@ -148,7 +148,7 @@ export class SetService extends BaseService {
 
         let localVarPath = `/api/v1/set/search/${this.configuration.encodeParam({name: "query", value: query, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: undefined})}`;
         const { basePath, withCredentials } = this.configuration;
-        return this.httpClient.request<Array<SetSet>>('get', `${basePath}${localVarPath}`,
+        return this.httpClient.request<Array<SetSetExternal>>('get', `${basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
                 responseType: <any>responseType_,

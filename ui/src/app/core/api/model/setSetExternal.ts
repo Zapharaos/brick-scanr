@@ -9,33 +9,48 @@
  */
 import { SetFetchError } from './setFetchError';
 import { SetPrice } from './setPrice';
+import { SetBrickSet } from './setBrickSet';
 import { SetFetchStatus } from './setFetchStatus';
 import { SetStatus } from './setStatus';
-import { SetBrick } from './setBrick';
 
 
-export interface SetSet { 
+export interface SetSetExternal { 
     bricklink_id?: number;
     bricklink_number?: string;
-    bricks?: Array<SetBrick>;
+    /**
+     * Details from Bricklink
+     */
+    bricks?: Array<SetBrickSet>;
+    currency?: string;
     fetch_error?: SetFetchError;
+    /**
+     * Fetching status and error
+     */
     fetch_status?: SetFetchStatus;
+    /**
+     * Local data
+     */
     id?: string;
     image_url?: string;
     instructions_url?: string;
     lego_url?: string;
     missing_parts?: number;
     name?: string;
+    /**
+     * General data
+     */
     number?: string;
     parts?: number;
-    price?: SetPrice;
     prices?: { [key: string]: SetPrice; };
     slug?: string;
+    /**
+     * Could be made locale specific, but not for now
+     */
     status?: SetStatus;
     total_price?: SetPrice;
     year_released?: number;
 }
-export namespace SetSet {
+export namespace SetSetExternal {
 }
 
 
