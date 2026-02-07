@@ -17,6 +17,7 @@ import {SelectButton} from 'primeng/selectbutton';
 import {ProgressBar} from 'primeng/progressbar';
 import {Skeleton} from 'primeng/skeleton';
 import {TranslatePipe} from '@ngx-translate/core';
+import {SetSetExternal} from '@core/api';
 
 @Component({
   selector: 'app-home',
@@ -134,10 +135,9 @@ export class HomeComponent implements OnInit, AfterViewInit {
     });
   }
 
-  formatPrice(centAmount?: number, currency?: string): string {
-    return PriceUtils.formatPrice(centAmount, currency, this.currencyService);
+  formatPrice(set?: SetSetExternal): string {
+    return PriceUtils.formatPriceFromPrices(set?.prices, set?.currency);
   }
 
   protected readonly SetUtils = SetUtils;
-  protected readonly PriceUtils = PriceUtils;
 }

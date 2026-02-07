@@ -5,7 +5,7 @@ import {TranslateService} from "@ngx-translate/core";
 import {Router} from "@angular/router";
 import {environment} from '../../../../environments/environment';
 import {SetState} from '@modules/set/enums/set-state';
-import {SetSet} from '@core/api';
+import {SetSetExternal} from '@core/api';
 import {SetruntimePacket} from '@core/api';
 import {SetruntimePacketInit} from '@core/api';
 import {SetruntimePacketType} from '@core/api';
@@ -14,9 +14,11 @@ import {
   SetFetchErrorStep,
   SetruntimePacketFatal,
   SetruntimePacketInventoryBatch,
-  SetruntimePacketSet, SetruntimeProgress, SetFetchStatus, SetBrick
+  SetruntimePacketSet, SetruntimeProgress, SetBrickSet
 } from '@core/api';
 import {BehaviorSubject} from 'rxjs';
+import {PriceUtils} from '@shared/utils/price';
+import {SetUtils} from '@shared/utils/set';
 
 interface SetSession {
   wsId: string;
@@ -26,8 +28,8 @@ interface SetSession {
   runtimeProgress?: SetruntimeProgress;
   loading: boolean;
   currentState: SetState;
-  set?: SetSet;
-  setSubject: BehaviorSubject<SetSet | undefined>;
+  set?: SetSetExternal;
+  setSubject: BehaviorSubject<SetSetExternal | undefined>;
   stateSubject: BehaviorSubject<SetState>;
   progressSubject: BehaviorSubject<SetruntimeProgress | undefined>;
 }
@@ -48,11 +50,11 @@ export class SetService {
   /**
    * Get the set data observable for a specific WebSocket session
    */
-  getSet$(wsId: string): BehaviorSubject<SetSet | undefined> {
+  getSet$(wsId: string): BehaviorSubject<SetSetExternal | undefined> {
     const session = this.sessions.get(wsId);
     if (!session) {
       // Return empty subject if session doesn't exist
-      return new BehaviorSubject<SetSet | undefined>(undefined);
+      return new BehaviorSubject<SetSetExternal | undefined>(undefined);
     }
     return session.setSubject;
   }
@@ -60,7 +62,7 @@ export class SetService {
   /**
    * Get the current set data synchronously (for backward compatibility)
    */
-  getSet(wsId?: string): SetSet | undefined {
+  getSet(wsId?: string): SetSetExternal | undefined {
     if (!wsId) {
       // Return the most recent session's set if no wsId specified
       const sessions = Array.from(this.sessions.values());
@@ -163,7 +165,7 @@ export class SetService {
       wsErrorsCount: 0,
       loading: false,
       currentState: SetState.WAITING_INIT,
-      setSubject: new BehaviorSubject<SetSet | undefined>(undefined),
+      setSubject: new BehaviorSubject<SetSetExternal | undefined>(undefined),
       stateSubject: new BehaviorSubject<SetState>(SetState.WAITING_INIT),
       progressSubject: new BehaviorSubject<SetruntimeProgress | undefined>(undefined),
     };
@@ -298,9 +300,21 @@ export class SetService {
     const session = this.sessions.get(wsId);
     if (!session || !packet.set) return;
 
-    if (packet.set.fetch_status !== SetFetchStatus.FetchStatusCompleted) {
-      packet.set.bricks = session.set?.bricks ? [...session.set.bricks] : []
+    // If incoming packet has no bricks but session already has bricks, preserve existing bricks
+    if (!SetUtils.hasBricks(packet.set) && SetUtils.hasBricks(session.set)) {
+      packet.set.bricks = session.set?.bricks ? [...session.set.bricks] : [];
+      console.log('preserved bricks on set packet without bricks:', packet.set.bricks);
     }
+
+   /* if (packet.set.fetch_status !== SetFetchStatus.FetchStatusCompleted) {
+      packet.set.bricks = session.set?.bricks ? [...session.set.bricks] : []
+      console.log(packet.set.bricks);
+      console.log(session.set?.bricks);
+    } else if (!packet.set.bricks || packet.set.bricks.length === 0) {
+      // If fetch is completed but no bricks in packet, preserve existing bricks
+      packet.set.bricks = session.set?.bricks ? [...session.set.bricks] : []
+      console.log('preserved bricks on completed fetch with empty bricks:', packet.set.bricks);
+    }*/
 
     console.log('handlePacketSet', packet);
     // console.log('bricks', packet.set.bricks?.length);
@@ -310,11 +324,19 @@ export class SetService {
     const preservedMissingParts = session.set?.missing_parts;
     const preservedTotalPriceCentAmount = session.set?.total_price?.cent_amount;
 
-    // If price has been set, prepare total price
-    if (packet.set.price?.currency !== session.set?.price?.currency) {
+    // If current prices in session are not equal to incoming prices
+    // AND incoming prices have a valid price for the set's currency
+    // AND incoming total_price is missing or has a different currency than the set's prices
+    // then update total_price currency
+    // TODO : or we could simply overwrite everytime the currency since it is not supposed to change for a session
+    if (!PriceUtils.isEqualPrices(session.set?.currency, packet.set.prices, session.set?.prices) &&
+      PriceUtils.hasValidCurrencyPrice(packet.set.prices, session.set?.currency) &&
+      (PriceUtils.hasPrice(packet.set.total_price) || packet.set.total_price?.currency != packet.set.prices![session.set?.currency!].currency)
+    ) {
+      console.log('updating total_price currency to match prices for set currency', session.set?.currency, session.set?.prices, packet.set.prices);
       packet.set.total_price = {
         cent_amount: 0,
-        currency: packet.set.price?.currency
+        currency: packet.set.prices![session.set?.currency!].currency
       }
     }
 
@@ -387,7 +409,7 @@ export class SetService {
         console.log('batch size', packet);
 
         // For each brick with a price
-        packet.bricks?.forEach((brick: SetBrick) => {
+        packet.bricks?.forEach((brick: SetBrickSet) => {
           if (brick.price && brick.price.cent_amount && brick.price.cent_amount > 0) {
             // Deduce it from missing parts count
             const currentMissingParts = session.set?.missing_parts ?? (session.set?.bricks?.length || 0);
@@ -421,6 +443,7 @@ export class SetService {
   private updateBricksFromBatch(wsId: string, batchBricks: Array<any>) {
     const session = this.sessions.get(wsId);
     if (!session?.set?.bricks || batchBricks.length === 0) {
+      console.log('empty')
       return;
     }
 
@@ -431,6 +454,18 @@ export class SetService {
         brickUpdateMap.set(brick.index, brick);
       }
     });
+
+    // Ensure total price currency is set
+    if (session.set.total_price?.currency === undefined || session.set.total_price?.currency === null || session.set.total_price?.currency.trim() === '') {
+      // If total price currency is not set, default to the first brick's price currency
+      const firstBrickWithPrice = batchBricks.find(brick => brick.price && brick.price.currency);
+      if (firstBrickWithPrice && firstBrickWithPrice.price) {
+        session.set.total_price = {
+          cent_amount: session.set.total_price?.cent_amount || 0,
+          currency: firstBrickWithPrice.price.currency
+        };
+      }
+    }
 
     // Update existing bricks with price data
     session.set.bricks.forEach(existingBrick => {
@@ -457,6 +492,8 @@ export class SetService {
             existingBrick.name = updatedBrick.name;
           }
         }
+      } else {
+        console.warn('Brick without index cannot be updated from batch', existingBrick);
       }
     });
   }

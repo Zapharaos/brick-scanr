@@ -1,4 +1,4 @@
-import {SetSet, SetStatus} from '@core/api';
+import {SetSetExternal, SetStatus} from '@core/api';
 
 export class SetUtils {
 
@@ -8,7 +8,7 @@ export class SetUtils {
    * @returns The severity level as a string
    */
   static getStatusSeverity(
-    set: SetSet | undefined
+    set?: SetSetExternal
   ): string {
     switch (set?.status) {
       case SetStatus.StatusAvailable:
@@ -30,7 +30,7 @@ export class SetUtils {
    * @returns The translation key as a string
    */
   static getStatusLabelKey(
-    set: SetSet | undefined
+    set?: SetSetExternal
   ): string {
     switch (set?.status) {
       case SetStatus.StatusAvailable:
@@ -44,5 +44,16 @@ export class SetUtils {
       default:
         return 'set.status.unknown';
     }
+  }
+
+  /**
+   * Check if a set has any bricks
+   * @param set The set object
+   * @returns True if the set has bricks, false otherwise
+   */
+  static hasBricks(
+    set?: SetSetExternal
+  ): boolean {
+    return !!set?.bricks && set.bricks.length > 0;
   }
 }

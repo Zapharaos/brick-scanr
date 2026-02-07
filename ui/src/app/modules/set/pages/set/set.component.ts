@@ -11,7 +11,7 @@ import {Tag} from "primeng/tag";
 import {TranslatePipe} from "@ngx-translate/core";
 import {BrickUtils} from "@shared/utils/brick";
 import {PriceUtils} from '@shared/utils/price';
-import {SetBrick, SetService, SetSet} from '@core/api';
+import {SetBrickSet, SetPrice, SetService, SetSetExternal} from '@core/api';
 import {NotificationUtilsService} from '@shared/services/notification-utils.service';
 import {CurrencyService} from '@core/services/currency.service';
 import {SetService as WsSetService} from '@modules/set/services/set.service';
@@ -45,7 +45,7 @@ import {SetUtils} from '@shared/utils/set';
 })
 export class SetComponent implements OnInit, OnDestroy {
   @ViewChild(SearchbarComponent) searchbarComponent!: SearchbarComponent;
-  set: SetSet | undefined = undefined;
+  set?: SetSetExternal;
   ws: string = '';
   setId: string = '';
   private setSubscription?: Subscription;
@@ -101,7 +101,7 @@ export class SetComponent implements OnInit, OnDestroy {
     }
   }
 
-  getSet(): SetSet | undefined {
+  getSet(): SetSetExternal | undefined {
     return this.set;
   }
 
@@ -132,7 +132,7 @@ export class SetComponent implements OnInit, OnDestroy {
         }
 
         // Reset any previous usage of the set
-        this.set = undefined
+        this.set = res.set
 
         // Set details still processing
         this.ws = res.websocket_id || '';
@@ -160,11 +160,7 @@ export class SetComponent implements OnInit, OnDestroy {
     });
   }
 
-  formatPrice(centAmount?: number, currency?: string): string {
-    return PriceUtils.formatPrice(centAmount, currency, this.currencyService);
-  }
-
-  onRowClick(brick: SetBrick): void {
+  onRowClick(brick: SetBrickSet): void {
     if (brick?.pickabrick_url && brick.pickabrick_url !== '') {
       this.openUrl(brick.pickabrick_url);
     }
@@ -172,6 +168,14 @@ export class SetComponent implements OnInit, OnDestroy {
 
   openUrl(url?: string): void {
     if (url) window.open(url, '_blank');
+  }
+
+  formatPriceFromPrices(prices?: { [key: string]: SetPrice; }): string {
+    return PriceUtils.formatPriceFromPrices(prices, this.getSet()?.currency);
+  }
+
+  formatPrice(price?: SetPrice): string {
+    return PriceUtils.formatPrice(price?.cent_amount, price?.currency, this.getSet()?.currency);
   }
 
   protected readonly BrickUtils = BrickUtils;

@@ -71,9 +71,9 @@
             <!-- Status & Price -->
             <div class="flex flex-col md:place-items-end gap-2">
               <p-tag class="w-fit" [severity]="SetUtils.getStatusSeverity(getSet())" value="{{SetUtils.getStatusLabelKey(getSet()) | translate}}" />
-              @if (PriceUtils.hasPrice(getSet()?.price)) {
+              @if (PriceUtils.hasValidCurrencyPrice(getSet()?.prices, getSet()?.currency)) {
                 <p class="text-xl font-bold text-left md:text-right ">
-                  {{ formatPrice(getSet()?.price?.cent_amount, getSet()?.price?.currency) }}
+                  {{ formatPriceFromPrices(getSet()?.prices) }}
                 </p>
               }
             </div>
@@ -103,7 +103,7 @@
                 <i class="pi pi-wallet text-primary h-[1.25rem] w-[1.25rem] !flex justify-center"></i>
                 <p>{{'set.price-pickabrick' | translate}}
                   <span class="text-light">
-                  {{ formatPrice(getSet()?.total_price?.cent_amount, getSet()?.total_price?.currency) }}
+                  {{ formatPrice(getSet()?.total_price) }}
                 </span>
                 </p>
               </div>
@@ -264,15 +264,15 @@
 
             <!-- Column : Price (unit) -->
             <td class="text-center">
-              @if (item.price && item.price?.cent_amount !== 0) {
-                {{ formatPrice(item.price.cent_amount, item.price.currency) }}
+              @if (PriceUtils.hasPrice(item.price)) {
+                {{ formatPrice(item.price) }}
               }
             </td>
 
             <!-- Column : Price (total) -->
             <td class="text-center">
-              @if (item.total_price && item.total_price?.cent_amount !== 0) {
-                {{ formatPrice(item.total_price.cent_amount, item.total_price.currency) }}
+              @if (PriceUtils.hasPrice(item.total_price)) {
+                {{ formatPrice(item.total_price) }}
               }
             </td>
           </tr>

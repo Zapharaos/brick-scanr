@@ -134,11 +134,9 @@
 
                         <div class="flex flex-col md:items-end gap-2 md:gap-4 min-w-fit">
                           <p-tag [severity]="SetUtils.getStatusSeverity(item)" value="{{SetUtils.getStatusLabelKey(item) | translate}}" />
-                          @if (PriceUtils.hasPrice(item.price)) {
-                            <span class="text-md sm:text-lg md:text-xl font-semibold text-surface-900 dark:text-surface-0">
-                              {{ formatPrice(item.price.cent_amount, item.price.currency) }}
+                          <span class="text-md sm:text-lg md:text-xl font-semibold text-surface-900 dark:text-surface-0">
+                              {{ formatPrice(item) }}
                             </span>
-                          }
                         </div>
                       </div>
                     </div>
@@ -171,11 +169,9 @@
 
                       <div class="flex flex-row justify-between">
                         <p-tag [severity]="SetUtils.getStatusSeverity(item)" value="{{SetUtils.getStatusLabelKey(item) | translate}}" />
-                        @if (PriceUtils.hasPrice(item.price)) {
-                          <span class="text-md sm:text-lg md:text-xl font-semibold text-surface-900 dark:text-surface-0">
-                              {{ formatPrice(item.price.cent_amount, item.price.currency) }}
-                            </span>
-                        }
+                        <span class="text-md sm:text-lg md:text-xl font-semibold text-surface-900 dark:text-surface-0">
+                          {{ formatPrice(item) }}
+                        </span>
                       </div>
                     </article>
                   </div>

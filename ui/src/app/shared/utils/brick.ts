@@ -1,4 +1,4 @@
-import {SetBrick, SetStatus} from '@core/api';
+import {SetBrickSet, SetStatus} from '@core/api';
 
 export class BrickUtils {
   /**
@@ -7,7 +7,7 @@ export class BrickUtils {
    * @returns True if the brick has a valid main_id, false otherwise
    */
   static hasMainID(
-    brick: SetBrick | undefined
+    brick?: SetBrickSet
   ): boolean {
     if (!brick) {
       return false;
@@ -22,7 +22,7 @@ export class BrickUtils {
    * @returns True if the brick has IDs, false otherwise
    */
   static hasIds(
-    brick: SetBrick | undefined
+    brick?: SetBrickSet
   ): boolean {
     if (!brick || !Array.isArray(brick.ids)) {
       return false;
@@ -36,7 +36,7 @@ export class BrickUtils {
    * @returns The first valid ID as a string, or undefined if no valid IDs are found
    */
   static getFirstID(
-    brick: SetBrick | undefined
+    brick?: SetBrickSet
   ): string | undefined {
     if (!brick || !Array.isArray(brick.ids)) {
       return undefined
@@ -52,7 +52,7 @@ export class BrickUtils {
    * @returns The primary ID as a string, or undefined if no IDs are available
    */
   static getID(
-    brick: SetBrick | undefined
+    brick?: SetBrickSet
   ): string | undefined {
     if (!brick) {
       return undefined;
@@ -74,7 +74,7 @@ export class BrickUtils {
    * @returns The primary ID as a string, or an empty string if no IDs are available
    */
   static formatIdsForDisplay(
-    brick: SetBrick | undefined
+    brick?: SetBrickSet
   ): string {
     if (!brick) {
       return ""
@@ -95,7 +95,7 @@ export class BrickUtils {
    * @returns The severity level as a string
    */
   static getStatusSeverity(
-    brick?: SetBrick
+    brick?: SetBrickSet
   ) {
     switch (brick?.status) {
       case SetStatus.StatusAvailable:
@@ -114,7 +114,7 @@ export class BrickUtils {
    * @returns The translation key as a string
    */
   static getStatusLabel(
-    brick?: SetBrick
+    brick?: SetBrickSet
   ): string {
     switch (brick?.status) {
       case SetStatus.StatusAvailable:

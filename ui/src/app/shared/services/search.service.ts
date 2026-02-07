@@ -103,6 +103,20 @@ export class SearchService {
       case SEARCH_STATUS.SINGLE:
         if (results.length > 0) {
           const set = results[0];
+          const targetPath = `/set/${set.slug}`;
+
+          // Compare current path without query params to target path. If identical, reload the page.
+          try {
+            const currentPath = this.router.url ? this.router.url.split('?')[0] : '';
+            if (currentPath === targetPath) {
+              // Full reload to refresh the page/state
+              window.location.reload();
+              return;
+            }
+          } catch (e) {
+            // If something goes wrong reading router.url, fall back to normal navigation
+          }
+
           this.router.navigate(['/set', set.slug], {
             state: { id: set.id },
             replaceUrl: true
