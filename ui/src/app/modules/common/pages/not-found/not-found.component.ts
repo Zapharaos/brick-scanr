@@ -4,6 +4,7 @@ import {NgOptimizedImage} from '@angular/common';
 import {Button} from 'primeng/button';
 import {TranslatePipe, TranslateService} from '@ngx-translate/core';
 import {Router} from '@angular/router';
+import {LocaleService} from '@core/services/locale.service';
 
 @Component({
   selector: 'app-not-found',
@@ -20,10 +21,11 @@ export class NotFoundComponent {
   protected readonly logoPath = "assets/img/logo_404.svg";
 
   constructor(
-    private router: Router
+    private router: Router,
+    private localeService: LocaleService,
   ) { }
 
-  goHome() {
-    this.router.navigate(['']);
+  home() {
+    this.router.navigate([this.localeService.getUrlPath()]);
   }
 }

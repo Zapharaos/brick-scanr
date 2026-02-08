@@ -17,6 +17,7 @@ import {ProgressBar} from 'primeng/progressbar';
 import {Skeleton} from 'primeng/skeleton';
 import {TranslatePipe} from '@ngx-translate/core';
 import {SetSetExternal} from '@core/api';
+import {LocaleService} from '@core/services/locale.service';
 
 @Component({
   selector: 'app-home',
@@ -52,6 +53,7 @@ export class HomeComponent implements OnInit, AfterViewInit {
     private route: ActivatedRoute,
     private router: Router,
     private searchService: SearchService,
+    private localeService: LocaleService,
   ) {
     // Initialize layout from saved preference
     this.layout = this.searchService.getSavedLayout();
@@ -127,7 +129,7 @@ export class HomeComponent implements OnInit, AfterViewInit {
   }
 
   onClickResult(set: any): void {
-    this.router.navigate(['/set', set.slug], {
+    this.router.navigate([this.localeService.getUrlPath(), 'set', set.slug], {
       state: { id: set.id },
       replaceUrl: true
     });

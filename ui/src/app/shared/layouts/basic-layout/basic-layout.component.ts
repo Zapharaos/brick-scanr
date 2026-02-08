@@ -6,6 +6,7 @@ import {FormsModule} from "@angular/forms";
 import {SettingsDialogComponent} from '@shared/components/settings-dialog/settings-dialog.component';
 import {NgOptimizedImage} from '@angular/common';
 import {FooterComponent} from '@shared/components/footer/footer.component';
+import {LocaleService} from '@core/services/locale.service';
 
 @Component({
     selector: 'app-basic-layout',
@@ -29,11 +30,12 @@ export class BasicLayoutComponent {
 
   constructor(
     private router: Router,
+    private localeService: LocaleService,
   ) {
   }
 
   home() {
-    this.router.navigate(['/'], {
+    this.router.navigate([this.localeService.getUrlPath()], {
       queryParams: {},
       replaceUrl: true
     });

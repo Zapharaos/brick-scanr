@@ -19,6 +19,7 @@ import {
 import {BehaviorSubject} from 'rxjs';
 import {PriceUtils} from '@shared/utils/price';
 import {SetUtils} from '@shared/utils/set';
+import {LocaleService} from '@core/services/locale.service';
 
 interface SetSession {
   wsId: string;
@@ -44,7 +45,8 @@ export class SetService {
 
   constructor(private notificationUtilsService: NotificationUtilsService,
               private translateService: TranslateService,
-              private router: Router) {
+              private router: Router,
+              private localeService: LocaleService) {
   }
 
   /**
@@ -207,8 +209,8 @@ export class SetService {
     }
   }
 
-  private returnToLogin() {
-    this.router.navigate(['/']);
+  private home() {
+    this.router.navigate([this.localeService.getUrlPath()]);
   }
 
   // Handle incoming WebSocket packets
@@ -225,7 +227,7 @@ export class SetService {
       if (session.wsErrorsCount > 3) {
         this.notificationUtilsService.showToastErrorWithTranslate('shared.errors.too-many-errors');
         this.disconnect(wsId);
-        this.returnToLogin();
+        this.home();
         return;
       }
     } else {
@@ -283,7 +285,7 @@ export class SetService {
         session.loading = false;
         this.notificationUtilsService.showToastErrorWithTranslate('websocket.error.fetch');
         this.disconnect(wsId);
-        this.returnToLogin();
+        this.home();
         break;
       case SetFetchErrorStep.FetchErrorInitCache:
       case SetFetchErrorStep.FetchErrorBatchCache:
@@ -292,7 +294,7 @@ export class SetService {
         session.loading = false;
         this.notificationUtilsService.showToastErrorWithTranslate('websocket.error.internal');
         this.disconnect(wsId);
-        this.returnToLogin();
+        this.home();
         break;
     }
   }

@@ -8,6 +8,7 @@ import {NotificationUtilsService} from '@shared/services/notification-utils.serv
 import {ActivatedRoute, Router} from '@angular/router';
 import {Subscription} from 'rxjs';
 import {SearchService} from '@shared/services/search.service';
+import {LocaleService} from '@core/services/locale.service';
 
 @Component({
   selector: 'app-searchbar',
@@ -36,6 +37,7 @@ export class SearchbarComponent implements OnInit, OnDestroy {
     private searchService: SearchService,
     private route: ActivatedRoute,
     private router: Router,
+    private localeService: LocaleService,
   ) { }
 
   ngOnInit() {
@@ -59,7 +61,7 @@ export class SearchbarComponent implements OnInit, OnDestroy {
 
     if (!trimmed) {
       // Clear the URL query param if search is empty
-      this.router.navigate([], {
+      this.router.navigate([this.localeService.getUrlPath()], {
         relativeTo: this.route,
         queryParams: { q: null },
         replaceUrl: true

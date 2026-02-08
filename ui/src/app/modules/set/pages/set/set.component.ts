@@ -21,6 +21,7 @@ import {Skeleton} from 'primeng/skeleton';
 import {NgForOf} from '@angular/common';
 import {environment} from '../../../../../environments/environment';
 import {SetUtils} from '@shared/utils/set';
+import {LocaleService} from '@core/services/locale.service';
 
 @Component({
   selector: 'app-set',
@@ -56,6 +57,7 @@ export class SetComponent implements OnInit, OnDestroy {
     protected wsSetService: WsSetService,
     private router: Router,
     private route: ActivatedRoute,
+    private localeService: LocaleService,
   ) {}
 
   ngOnInit(): void {
@@ -142,7 +144,7 @@ export class SetComponent implements OnInit, OnDestroy {
         switch (error.status) {
           case 404:
             this.toastService.showToastErrorWithTranslate('home.search.errors.set-details-not-found');
-            this.router.navigate(['']);
+            this.router.navigate([this.localeService.getUrlPath()]);
             break;
           case 429:
             this.toastService.showToastErrorWithTranslate('shared.errors.too-many-requests');
