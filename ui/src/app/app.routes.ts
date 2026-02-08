@@ -1,16 +1,36 @@
 import { Routes } from '@angular/router';
+import { localeGuard } from '@core/guards/locale.guard';
 
 export const routes: Routes = [
   {
-    path: '',
-    loadChildren: () => import('./modules/common/common.routes').then(m => m.routes),
+    path: ':locale',
+    canActivate: [localeGuard],
+    children: [
+      {
+        path: '',
+        loadChildren: () => import('./modules/common/common.routes').then(m => m.routes),
+      },
+      {
+        path: 'set',
+        loadChildren: () => import('./modules/set/set.routes').then(m => m.routes),
+      },
+      {
+        path: '',
+        loadChildren: () => import('./modules/docs/docs.routes').then(m => m.routes),
+      },
+      {
+        path: '**',
+        loadComponent: () => import('./modules/common/pages/not-found/not-found.component').then(m => m.NotFoundComponent)
+      }
+    ]
   },
   {
-    path: 'set',
-    loadChildren: () => import('./modules/set/set.routes').then(m => m.routes),
+    path: '',
+    redirectTo: '/en-us',
+    pathMatch: 'full'
   },
   {
-    path: '',
-    loadChildren: () => import('./modules/docs/docs.routes').then(m => m.routes),
-  },
+    path: '**',
+    loadComponent: () => import('./modules/common/pages/not-found/not-found.component').then(m => m.NotFoundComponent)
+  }
 ];

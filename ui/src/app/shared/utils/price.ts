@@ -1,4 +1,3 @@
-import {CurrencyService} from '@core/services/currency.service';
 import {SetPrice} from '@core/api';
 
 export class PriceUtils {

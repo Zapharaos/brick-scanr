@@ -26,15 +26,8 @@ export class AppComponent implements OnInit {
       document.documentElement.classList.add('dark');
     }
 
-    // set language
-    const localeCode = this.localeService.getLocale(this.translateService);
-    this.handleLocaleChange(localeCode);
-  }
-
-  handleLocaleChange(localeCode: string | null) {
-    if (localeCode) {
-      // Set translation language
-      this.translateService.use(localeCode);
-    }
+    // Set initial translation language based on current locale config
+    const translationFile = this.localeService.getTranslationFile();
+    this.translateService.use(translationFile);
   }
 }

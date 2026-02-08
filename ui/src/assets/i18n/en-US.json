@@ -82,8 +82,7 @@
       "websocket-failed": "Server connection failed. Please try again later."
     },
     "settings-dialog": {
-      "select-currency": "Select currency",
-      "select-language": "Select language",
+      "select-locale": "Select locale",
       "switch-dark-light-mode": "Enable dark mode",
       "title": "Settings"
     }

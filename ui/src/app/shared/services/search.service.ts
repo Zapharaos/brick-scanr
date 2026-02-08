@@ -60,6 +60,7 @@ export class SearchService {
         })
       ).subscribe({
         next: results => {
+          console.log('results', results);
           let status: SEARCH_STATUS;
 
           if (!results || results.length === 0) {

@@ -11,7 +11,6 @@ import {Tag} from 'primeng/tag';
 import {NgForOf} from '@angular/common';
 import {SetUtils} from '@shared/utils/set';
 import {PriceUtils} from '@shared/utils/price';
-import {CurrencyService} from '@core/services/currency.service';
 import {Divider} from 'primeng/divider';
 import {SelectButton} from 'primeng/selectbutton';
 import {ProgressBar} from 'primeng/progressbar';
@@ -53,7 +52,6 @@ export class HomeComponent implements OnInit, AfterViewInit {
     private route: ActivatedRoute,
     private router: Router,
     private searchService: SearchService,
-    private currencyService: CurrencyService,
   ) {
     // Initialize layout from saved preference
     this.layout = this.searchService.getSavedLayout();

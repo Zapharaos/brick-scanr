@@ -241,7 +241,8 @@ export class SetService {
   private handleReceivedMessage(wsId: string, message: any) {
     const packet = message as SetruntimePacket;
 
-    console.log(packet.type)
+    console.log(packet.type, packet);
+    console.log(this.sessions.get(wsId)?.set)
 
     switch (packet.type) {
       case SetruntimePacketType.PacketTypeInit:

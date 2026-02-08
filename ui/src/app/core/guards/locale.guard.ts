@@ -1,0 +1,37 @@
+import { inject } from '@angular/core';
+import { Router, ActivatedRouteSnapshot } from '@angular/router';
+import { LocaleService } from '@core/services/locale.service';
+import { isValidLocale } from '@core/config/locale.config';
+import { TranslateService } from '@ngx-translate/core';
+
+/**
+ * Guard to validate and set locale from URL parameters
+ *
+ * This guard:
+ * - Validates that the locale in the URL is supported
+ * - Redirects to default locale if invalid
+ * - Sets the locale in the LocaleService for use throughout the app
+ * - Triggers translation loading for the new locale
+ */
+export const localeGuard = (route: ActivatedRouteSnapshot) => {
+  const localeService = inject(LocaleService);
+  const router = inject(Router);
+  const translateService = inject(TranslateService);
+
+  const locale = route.paramMap.get('locale');
+
+  if (!locale || !isValidLocale(locale)) {
+    // Redirect to default locale
+    const currentPath = route.url.map(segment => segment.path).join('/');
+    return router.createUrlTree(['/en-us', currentPath]);
+  }
+
+  // Set locale from URL
+  localeService.setLocaleFromUrl(locale);
+
+  // Trigger translation loading
+  const translationFile = localeService.getTranslationFile();
+  translateService.use(translationFile);
+
+  return true;
+};

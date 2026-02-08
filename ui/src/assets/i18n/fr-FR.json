@@ -76,8 +76,7 @@
       "websocket-failed": "Échec de la connexion au serveur. Veuillez réessayer plus tard."
     },
     "settings-dialog": {
-      "select-currency": "Sélectionner la devise",
-      "select-language": "Sélectionner la langue",
+      "select-locale": "Sélectionner la langue et région",
       "switch-dark-light-mode": "Activer le mode sombre",
       "title": "Paramètres"
     }

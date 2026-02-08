@@ -4,12 +4,12 @@ import {LocaleService} from "@core/services/locale.service";
 
 export const languageInterceptor: HttpInterceptorFn = (req, next) => {
   const localeService = inject(LocaleService);
-  const language = localeService.getLocale();
 
-  // Clone the request and set the Accept-Language header
+  // Clone the request and set both Accept-Language and X-Locale headers
   const modifiedReq = req.clone({
     setHeaders: {
-      'Accept-Language': language
+      'Accept-Language': localeService.getAcceptLanguage(),
+      'X-Locale': localeService.getXLocale()
     }
   });
   return next(modifiedReq);

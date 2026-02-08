@@ -1,11 +1,11 @@
-import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
+import {Component, EventEmitter, Input, OnInit, Output, OnChanges, SimpleChanges} from '@angular/core';
 import {TranslateModule, TranslateService} from "@ngx-translate/core";
 import {FormsModule} from "@angular/forms";
 import {Select} from "primeng/select";
 import {ToggleSwitch} from "primeng/toggleswitch";
-import {LocaleService, DEFAULT_LOCALE} from "@core/services/locale.service";
-import {CurrencyService, DEFAULT_CURRENCY} from "@core/services/currency.service";
+import {LocaleService} from "@core/services/locale.service";
 import {Dialog} from "primeng/dialog";
+import {Router} from '@angular/router';
 
 @Component({
   selector: 'app-settings-dialog',
@@ -19,18 +19,18 @@ import {Dialog} from "primeng/dialog";
   templateUrl: './settings-dialog.component.html',
   styleUrl: './settings-dialog.component.scss'
 })
-export class SettingsDialogComponent implements OnInit {
+export class SettingsDialogComponent implements OnInit, OnChanges {
 
   @Input() visible: boolean = false;
   @Output() visibleChange = new EventEmitter<boolean>();
 
   darkMode: boolean = false;
-  selectedLocale: string = DEFAULT_LOCALE;
-  selectedCurrency: string = DEFAULT_CURRENCY;
+  selectedLocale: string = '';
+  private pendingLocaleChange: string | null = null;
 
   constructor(private translateService: TranslateService,
               private localeService: LocaleService,
-              private currencyService: CurrencyService) {
+              private router: Router) {
   }
 
   ngOnInit(): void {
@@ -38,21 +38,20 @@ export class SettingsDialogComponent implements OnInit {
     const theme = localStorage.getItem('theme');
     this.darkMode = theme === 'dark';
 
-    // Set language using determined locale
-    this.selectedLocale = this.localeService.getLocale(this.translateService)
-
-    // Set currency
-    this.selectedCurrency = this.currencyService.getCurrency();
+    // Set current locale from service
+    this.selectedLocale = this.localeService.getUrlPath();
   }
 
+  ngOnChanges(changes: SimpleChanges): void {
+    // When dialog becomes visible, update selected locale to current one
+    if (changes['visible'] && changes['visible'].currentValue === true) {
+      this.selectedLocale = this.localeService.getUrlPath();
+      this.pendingLocaleChange = null; // Clear any pending changes
+    }
+  }
   // Get available locales for the template
   get availableLocales() {
     return this.localeService.getAvailableLocales();
-  }
-
-  // Get available currencies for the template
-  get availableCurrencies() {
-    return this.currencyService.getAvailableCurrencies();
   }
 
   toggleTheme(): void {
@@ -69,20 +68,43 @@ export class SettingsDialogComponent implements OnInit {
     }
   }
 
-  changeLanguage(languageCode: string): void {
-    // Use the new method that automatically loads Angular locale data
-    this.localeService.setLocaleWithAngularSupport(languageCode).then(() => {
-      // Apply the locale to the translation service
-      this.translateService.use(languageCode);
-    });
-  }
-
-  changeCurrency(currencyCode: string): void {
-    this.currencyService.setCurrency(currencyCode);
+  changeLocale(urlPath: string): void {
+    // Store the pending locale change instead of navigating immediately
+    this.pendingLocaleChange = urlPath;
   }
 
   onDialogHide() {
     this.visible = false;
     this.visibleChange.emit(false);
+
+    // Apply pending locale change if any
+    if (this.pendingLocaleChange && this.pendingLocaleChange !== this.localeService.getUrlPath()) {
+      this.applyLocaleChange(this.pendingLocaleChange);
+    }
+
+    // Reset pending change
+    this.pendingLocaleChange = null;
+  }
+
+  private applyLocaleChange(urlPath: string): void {
+    // Get current URL and extract the path after the locale
+    const currentUrl = this.router.url;
+    const urlSegments = currentUrl.split('/').filter(segment => segment.length > 0);
+
+    // Remove the first segment (current locale)
+    const pathAfterLocale = urlSegments.slice(1);
+
+    // Build new path
+    let newPath = `/${urlPath}`;
+    if (pathAfterLocale.length > 0) {
+      newPath += `/${pathAfterLocale.join('/')}`;
+    }
+
+    // Navigate to new locale URL
+    this.router.navigateByUrl(newPath).then(() => {
+      // Update translation service to use the new translation file
+      const translationFile = this.localeService.getTranslationFile();
+      this.translateService.use(translationFile);
+    });
   }
 }

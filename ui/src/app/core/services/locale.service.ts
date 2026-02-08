@@ -1,49 +1,17 @@
 import { Injectable, Inject, LOCALE_ID } from '@angular/core';
 import {registerLocaleData} from "@angular/common";
 import {TranslateService} from "@ngx-translate/core";
-
-// Standardized locale codes enum
-export enum SupportedLocales {
-  EN_US = 'en-US',
-  FR_FR = 'fr-FR'
-}
+import { VALID_LOCALES, DEFAULT_LOCALE_CONFIG, getLocaleConfig, LocaleConfig } from '@core/config/locale.config';
 
 // Default locale constant that can be used in app.config.ts
-export const DEFAULT_LOCALE = SupportedLocales.EN_US;
-
-interface LocaleConfig {
-  code: SupportedLocales;
-  label: string;
-  angularLocaleModule: () => Promise<any>; // Angular locale path for dynamic loading
-}
+export const DEFAULT_LOCALE = DEFAULT_LOCALE_CONFIG.angularLocale;
 
 @Injectable({
   providedIn: 'root'
 })
 export class LocaleService {
-  private readonly LocalStorageKey = 'language';
   private loadedAngularLocales = new Set<string>();
-
-  // Standardized locale configurations
-  private readonly LocaleConfigs: LocaleConfig[] = [
-    {
-      code: SupportedLocales.EN_US,
-      label: 'English',
-      angularLocaleModule: () => import('@angular/common/locales/en')
-    },
-    {
-      code: SupportedLocales.FR_FR,
-      label: 'Français',
-      angularLocaleModule: () => import('@angular/common/locales/fr')
-    }
-  ];
-
-  // Map of locale codes to configurations for quick lookup
-  private readonly LocaleMap: { [key: string]: LocaleConfig } =
-    this.LocaleConfigs.reduce((map, config) => {
-      map[config.code] = config;
-      return map;
-    }, {} as { [key: string]: LocaleConfig });
+  private currentLocaleConfig: LocaleConfig = DEFAULT_LOCALE_CONFIG;
 
   constructor(@Inject(LOCALE_ID) private localeId: string) {
     // Validate that the injected LOCALE_ID matches our default
@@ -61,56 +29,111 @@ export class LocaleService {
    */
   private async initializeDefaultLocale(): Promise<void> {
     try {
-      await this.loadAngularLocale(DEFAULT_LOCALE);
+      await this.loadAngularLocale(DEFAULT_LOCALE_CONFIG.angularLocale);
     } catch (error) {
       console.error('Failed to load default locale:', error);
     }
   }
 
-  get localStorageKey(): string {
-    return this.LocalStorageKey;
+  /**
+   * Set locale from URL path (e.g., 'en-us', 'fr-fr')
+   */
+  setLocaleFromUrl(urlPath: string): void {
+    const config = getLocaleConfig(urlPath);
+    if (!config) {
+      console.warn(`Invalid locale path: ${urlPath}, using default`);
+      this.currentLocaleConfig = DEFAULT_LOCALE_CONFIG;
+      return;
+    }
+
+    this.currentLocaleConfig = config;
+
+    // Load Angular locale data
+    this.loadAngularLocale(config.angularLocale).catch(error => {
+      console.error('Failed to load Angular locale:', error);
+    });
   }
 
-  setLocale(localeCode: string): void {
-    localStorage.setItem(this.LocalStorageKey, localeCode);
+  /**
+   * Get the current locale configuration
+   */
+  getCurrentLocaleConfig(): LocaleConfig {
+    return this.currentLocaleConfig;
   }
 
-  getLocale(ts?: TranslateService): string {
-    return localStorage.getItem(this.LocalStorageKey) ||
-      ts?.currentLang ||
-      DEFAULT_LOCALE;
+  /**
+   * Get Accept-Language header value for current locale
+   */
+  getAcceptLanguage(): string {
+    return this.currentLocaleConfig.acceptLanguage;
+  }
+
+  /**
+   * Get X-Locale header value for current locale
+   */
+  getXLocale(): string {
+    return this.currentLocaleConfig.xLocale;
+  }
+
+  /**
+   * Get currency for current locale
+   */
+  getCurrency(): string {
+    return this.currentLocaleConfig.currency;
+  }
+
+  /**
+   * Get URL path for current locale
+   */
+  getUrlPath(): string {
+    return this.currentLocaleConfig.urlPath;
+  }
+
+  /**
+   * Get UI language code for current locale
+   */
+  getLanguage(): string {
+    return this.currentLocaleConfig.language;
+  }
+
+  /**
+   * Get translation file name for current locale (e.g., 'en-US', 'fr-FR')
+   */
+  getTranslationFile(): string {
+    return this.currentLocaleConfig.translationFile;
   }
 
   // Get all available locales for UI display
-  getAvailableLocales(): Array<{code: string, label: string}> {
-    return this.LocaleConfigs.map(config => ({
-      code: config.code,
-      label: config.label
+  getAvailableLocales(): Array<{code: string, label: string, currency: string}> {
+    return VALID_LOCALES.map(config => ({
+      code: config.urlPath,
+      label: config.displayLabel,
+      currency: config.currency
     }));
   }
 
   // Helper method to check if a locale code is supported
-  isSupportedLocale(localeCode: string): localeCode is SupportedLocales {
-    return Object.values(SupportedLocales).includes(localeCode as SupportedLocales);
+  isSupportedLocale(localeCode: string): boolean {
+    return getLocaleConfig(localeCode) !== undefined;
   }
 
   // Get all supported locale codes
-  getSupportedLocaleCodes(): SupportedLocales[] {
-    return Object.values(SupportedLocales);
+  getSupportedLocaleCodes(): string[] {
+    return VALID_LOCALES.map(config => config.urlPath);
   }
 
   /**
    * Dynamically load and register Angular locale data when needed
    */
-  async loadAngularLocale(localeCode: string): Promise<void> {
+  async loadAngularLocale(angularLocale: string): Promise<void> {
     // Skip if already loaded
-    if (this.loadedAngularLocales.has(localeCode)) {
+    if (this.loadedAngularLocales.has(angularLocale)) {
       return;
     }
 
-    const config = this.LocaleMap[localeCode];
+    const config = VALID_LOCALES.find(c => c.angularLocale === angularLocale);
     if (!config) {
-      console.warn(`Locale ${localeCode} not supported`);
+      console.warn(`Angular locale ${angularLocale} not supported`);
       return;
     }
 
@@ -120,22 +143,11 @@ export class LocaleService {
       const localeData = localeModule.default;
 
       // Register the locale data
-      registerLocaleData(localeData, localeCode);
-      this.loadedAngularLocales.add(localeCode);
+      registerLocaleData(localeData, angularLocale);
+      this.loadedAngularLocales.add(angularLocale);
     } catch (error) {
-      console.error(`Failed to load Angular locale data for ${localeCode}:`, error);
+      console.error(`Failed to load Angular locale data for ${angularLocale}:`, error);
     }
-  }
-
-  /**
-   * Set locale with automatic Angular locale loading
-   */
-  async setLocaleWithAngularSupport(localeCode: string): Promise<void> {
-    // Load Angular locale data first
-    await this.loadAngularLocale(localeCode);
-
-    // Then set the locale normally
-    this.setLocale(localeCode);
   }
 
   /**
@@ -144,7 +156,7 @@ export class LocaleService {
    */
   getPrimeNGDateFormat(): string {
     const sampleDate = new Date(2023, 11, 25);
-    const formatter = new Intl.DateTimeFormat(this.getLocale(), {
+    const formatter = new Intl.DateTimeFormat(this.currentLocaleConfig.angularLocale, {
       year: 'numeric',
       month: '2-digit',
       day: '2-digit'
@@ -179,7 +191,7 @@ export class LocaleService {
    */
   getHourFormat(): string {
     const sampleDate = new Date(2023, 11, 25, 14, 30);
-    const formatter = new Intl.DateTimeFormat(this.getLocale(), {
+    const formatter = new Intl.DateTimeFormat(this.currentLocaleConfig.angularLocale, {
       hour: 'numeric',
       minute: '2-digit'
     });
@@ -204,7 +216,7 @@ export class LocaleService {
         minute: '2-digit',
       };
     }
-    return date.toLocaleTimeString(this.getLocale(), options);
+    return date.toLocaleTimeString(this.currentLocaleConfig.angularLocale, options);
   }
 
   /**
@@ -221,6 +233,6 @@ export class LocaleService {
         day: 'numeric',
       };
     }
-    return date.toLocaleDateString(this.getLocale(), options);
+    return date.toLocaleDateString(this.currentLocaleConfig.angularLocale, options);
   }
 }

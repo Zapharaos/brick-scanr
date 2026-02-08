@@ -13,7 +13,6 @@ import {BrickUtils} from "@shared/utils/brick";
 import {PriceUtils} from '@shared/utils/price';
 import {SetBrickSet, SetPrice, SetService, SetSetExternal} from '@core/api';
 import {NotificationUtilsService} from '@shared/services/notification-utils.service';
-import {CurrencyService} from '@core/services/currency.service';
 import {SetService as WsSetService} from '@modules/set/services/set.service';
 import {BasicLayoutComponent} from '@shared/layouts/basic-layout/basic-layout.component';
 import {SearchbarComponent} from '@shared/components/search/search.component';
@@ -56,7 +55,6 @@ export class SetComponent implements OnInit, OnDestroy {
   constructor(
     private toastService: NotificationUtilsService,
     private setService: SetService,
-    private currencyService: CurrencyService,
     protected wsSetService: WsSetService,
     private router: Router,
     private route: ActivatedRoute,
