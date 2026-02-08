@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { SetService } from '@core/api';
 import { Observable, Subject, finalize, of } from 'rxjs';
 import { Router } from '@angular/router';
+import { LocaleService } from '@core/services/locale.service';
 
 export enum SEARCH_STATUS {
   DEFAULT = 'default',
@@ -34,6 +35,7 @@ export class SearchService {
   constructor(
     private setService: SetService,
     private router: Router,
+    private localeService: LocaleService,
   ) { }
 
   /**
@@ -100,11 +102,13 @@ export class SearchService {
    * - No results: Stay on current page
    */
   handleSearchNavigation(status: SEARCH_STATUS, results: any[], query: string): void {
+    const locale = this.localeService.getUrlPath();
+
     switch (status) {
       case SEARCH_STATUS.SINGLE:
         if (results.length > 0) {
           const set = results[0];
-          const targetPath = `/set/${set.slug}`;
+          const targetPath = `/${locale}/set/${set.slug}`;
 
           // Compare current path without query params to target path. If identical, reload the page.
           try {
@@ -118,7 +122,7 @@ export class SearchService {
             // If something goes wrong reading router.url, fall back to normal navigation
           }
 
-          this.router.navigate(['/set', set.slug], {
+          this.router.navigate([locale, 'set', set.slug], {
             state: { id: set.id },
             replaceUrl: true
           });
@@ -126,7 +130,7 @@ export class SearchService {
         break;
 
       case SEARCH_STATUS.MULTIPLE:
-        this.router.navigate(['/'], {
+        this.router.navigate([locale], {
           state: {
             searchResults: results,
             searchQuery: query,

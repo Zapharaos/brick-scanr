@@ -81,6 +81,11 @@
       "too-many-requests": "Too many requests. Please try again later.",
       "websocket-failed": "Server connection failed. Please try again later."
     },
+    "not-found": {
+      "alt-image": "Brickhead sad",
+      "message": "Page not found",
+      "button": "Back to home"
+    },
     "settings-dialog": {
       "select-locale": "Select locale",
       "switch-dark-light-mode": "Enable dark mode",

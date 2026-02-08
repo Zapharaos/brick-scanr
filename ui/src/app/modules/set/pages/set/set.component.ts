@@ -50,8 +50,6 @@ export class SetComponent implements OnInit, OnDestroy {
   private setSubscription?: Subscription;
   protected readonly hideIndexColumn = environment.tableSetHideIndex;
 
-  // TODO : show a button if set loaded upon currency change to reload prices
-
   constructor(
     private toastService: NotificationUtilsService,
     private setService: SetService,
@@ -66,7 +64,6 @@ export class SetComponent implements OnInit, OnDestroy {
       const slug = params.get('slug') || '';
       // Try to get ID from navigation state (persists across navigation)
       const idFromState = window.history.state?.['id'];
-
       const newSetId = idFromState || slug;
 
       // Clear the set data when navigating to a different set

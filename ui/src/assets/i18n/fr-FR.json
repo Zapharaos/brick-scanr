@@ -75,6 +75,11 @@
       "too-many-requests": "Trop de requêtes. Veuillez réessayer plus tard.",
       "websocket-failed": "Échec de la connexion au serveur. Veuillez réessayer plus tard."
     },
+    "not-found": {
+      "alt-image": "Brickhead triste",
+      "message": "Page non trouvée",
+      "button": "Retour à l'accueil"
+    },
     "settings-dialog": {
       "select-locale": "Sélectionner la langue et région",
       "switch-dark-light-mode": "Activer le mode sombre",
