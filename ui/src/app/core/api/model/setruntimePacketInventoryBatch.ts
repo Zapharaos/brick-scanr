@@ -7,14 +7,14 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import { SetBrickSet } from './setBrickSet';
 import { SetruntimePacketType } from './setruntimePacketType';
 import { SetruntimeProgress } from './setruntimeProgress';
 import { SetruntimeBatchStatus } from './setruntimeBatchStatus';
+import { SetBrick } from './setBrick';
 
 
 export interface SetruntimePacketInventoryBatch { 
-    bricks?: Array<SetBrickSet>;
+    bricks?: Array<SetBrick>;
     bricksProgress?: SetruntimeProgress;
     hash?: string;
     status?: SetruntimeBatchStatus;

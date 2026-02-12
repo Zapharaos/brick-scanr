@@ -9,12 +9,11 @@
  */
 
 
-export interface SetColor { 
-    contrast_hex?: string;
-    family_key?: string;
-    family_name?: string;
-    hex?: string;
-    key?: string;
-    name?: string;
+export interface UtilsPrice { 
+    cent_amount?: number;
+    currency_code?: string;
+    fetchedAt?: number;
+    itemID?: string;
+    notFound?: boolean;
 }
 

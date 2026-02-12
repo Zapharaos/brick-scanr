@@ -9,12 +9,12 @@
  */
 
 
-export const SetStatus = {
-    StatusUnknown: 0,
-    StatusRetired: 1,
-    StatusOutOfStock: 2,
-    StatusBackorder: 3,
-    StatusAvailable: 4
-} as const;
-export type SetStatus = typeof SetStatus[keyof typeof SetStatus];
+export interface BrickColor { 
+    contrast_hex?: string;
+    family_key?: string;
+    family_name?: string;
+    hex?: string;
+    key?: string;
+    name?: string;
+}
 

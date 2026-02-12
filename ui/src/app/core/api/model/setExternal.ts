@@ -8,49 +8,44 @@
  * Do not edit the class manually.
  */
 import { SetFetchError } from './setFetchError';
-import { SetPrice } from './setPrice';
-import { SetBrickSet } from './setBrickSet';
+import { UtilsPrice } from './utilsPrice';
+import { UtilsStatus } from './utilsStatus';
 import { SetFetchStatus } from './setFetchStatus';
-import { SetStatus } from './setStatus';
+import { SetBrick } from './setBrick';
 
 
-export interface SetSetExternal { 
+export interface SetExternal { 
     bricklink_id?: number;
     bricklink_number?: string;
-    /**
-     * Details from Bricklink
-     */
-    bricks?: Array<SetBrickSet>;
-    currency?: string;
+    bricks?: Array<SetBrick>;
     fetch_error?: SetFetchError;
     /**
      * Fetching status and error
      */
     fetch_status?: SetFetchStatus;
-    /**
-     * Local data
-     */
     id?: string;
     image_url?: string;
     instructions_url?: string;
     lego_url?: string;
     missing_parts?: number;
     name?: string;
-    /**
-     * General data
-     */
+    name_default?: string;
     number?: string;
-    parts?: number;
-    prices?: { [key: string]: SetPrice; };
-    slug?: string;
     /**
-     * Could be made locale specific, but not for now
+     * Details from Bricklink
      */
-    status?: SetStatus;
-    total_price?: SetPrice;
+    parts?: number;
+    price?: UtilsPrice;
+    slug?: string;
+    slug_default?: string;
+    /**
+     * Details from Lego
+     */
+    status?: UtilsStatus;
+    total_price?: UtilsPrice;
     year_released?: number;
 }
-export namespace SetSetExternal {
+export namespace SetExternal {
 }
 
 

@@ -9,10 +9,12 @@
  */
 
 
-export interface SetPrice { 
-    cent_amount?: number;
-    currency?: string;
-    fetched_at?: number;
-    item_id?: string;
-}
+export const UtilsStatus = {
+    StatusUnknown: 0,
+    StatusRetired: 1,
+    StatusOutOfStock: 2,
+    StatusBackorder: 3,
+    StatusAvailable: 4
+} as const;
+export type UtilsStatus = typeof UtilsStatus[keyof typeof UtilsStatus];
 
