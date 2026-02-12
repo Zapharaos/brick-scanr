@@ -135,7 +135,7 @@
                         <div class="flex flex-col md:items-end gap-2 md:gap-4 min-w-fit">
                           <p-tag [severity]="SetUtils.getStatusSeverity(item)" value="{{SetUtils.getStatusLabelKey(item) | translate}}" />
                           <span class="text-md sm:text-lg md:text-xl font-semibold text-surface-900 dark:text-surface-0">
-                              {{ formatPrice(item) }}
+                              {{ formatPrice(item.price) }}
                             </span>
                         </div>
                       </div>
@@ -170,7 +170,7 @@
                       <div class="flex flex-row justify-between">
                         <p-tag [severity]="SetUtils.getStatusSeverity(item)" value="{{SetUtils.getStatusLabelKey(item) | translate}}" />
                         <span class="text-md sm:text-lg md:text-xl font-semibold text-surface-900 dark:text-surface-0">
-                          {{ formatPrice(item) }}
+                          {{ formatPrice(item.price) }}
                         </span>
                       </div>
                     </article>

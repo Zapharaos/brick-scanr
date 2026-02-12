@@ -71,11 +71,9 @@
             <!-- Status & Price -->
             <div class="flex flex-col md:place-items-end gap-2">
               <p-tag class="w-fit" [severity]="SetUtils.getStatusSeverity(getSet())" value="{{SetUtils.getStatusLabelKey(getSet()) | translate}}" />
-              @if (PriceUtils.hasValidCurrencyPrice(getSet()?.prices, getSet()?.currency)) {
-                <p class="text-xl font-bold text-left md:text-right ">
-                  {{ formatPriceFromPrices(getSet()?.prices) }}
-                </p>
-              }
+              <p class="text-xl font-bold text-left md:text-right ">
+                {{ formatPrice(getSet()?.price) }}
+              </p>
             </div>
 
           </div>
@@ -254,7 +252,7 @@
             <td>
               <p class="table-brick-name">{{ item.name }}</p>
               <p>{{'shared.brick.element' | translate}}:
-                {{ BrickUtils.formatIdsForDisplay(item) }}
+                {{ BrickUtils.formatElementIdsForDisplay(item) }}
               </p>
               <p>{{'shared.brick.design' | translate}}: {{ item.design_id }}</p>
             </td>

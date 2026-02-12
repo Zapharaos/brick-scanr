@@ -1,28 +1,28 @@
-import {SetBrickSet, SetStatus} from '@core/api';
+import {SetBrick, UtilsStatus} from '@core/api';
 
 export class BrickUtils {
   /**
-   * Checks if a brick has a valid main_id
-   * @param brick The brick object containing the main_id
-   * @returns True if the brick has a valid main_id, false otherwise
+   * Checks if a brick has a valid element_id
+   * @param brick The brick object
+   * @returns True if the brick has a valid element_id, false otherwise
    */
-  static hasMainID(
-    brick?: SetBrickSet
+  static hasElementID(
+    brick?: SetBrick
   ): boolean {
     if (!brick) {
       return false;
     }
-    const id = brick.main_id;
+    const id = brick.element_id;
     return typeof id === 'string' && id.trim().length > 0;
   }
 
   /**
-   * Checks if a brick has IDs
-   * @param brick The brick object containing IDs
-   * @returns True if the brick has IDs, false otherwise
+   * Checks if a brick has elementIDs
+   * @param brick The brick object
+   * @returns True if the brick has elementIDs, false otherwise
    */
-  static hasIds(
-    brick?: SetBrickSet
+  static hasElementIds(
+    brick?: SetBrick
   ): boolean {
     if (!brick || !Array.isArray(brick.ids)) {
       return false;
@@ -31,12 +31,12 @@ export class BrickUtils {
   }
 
   /**
-   * Retrieves the first valid ID from the brick's ids array.
-   * @param brick The brick object containing IDs
-   * @returns The first valid ID as a string, or undefined if no valid IDs are found
+   * Retrieves the first valid element ID from the brick's ids array.
+   * @param brick The brick object
+   * @returns The first valid element ID as a string, or undefined if no valid IDs are found
    */
-  static getFirstID(
-    brick?: SetBrickSet
+  static getFirstElementID(
+    brick?: SetBrick
   ): string | undefined {
     if (!brick || !Array.isArray(brick.ids)) {
       return undefined
@@ -46,43 +46,22 @@ export class BrickUtils {
   }
 
   /**
-   * Retrieves the primary ID of a brick.
-   * It first checks for a valid main_id; if not present, it falls back to the first ID in the ids array.
-   * @param brick The brick object containing IDs
-   * @returns The primary ID as a string, or undefined if no IDs are available
+   * Retrieves the primary element ID of a brick for display purposes.
+   * It first checks for a valid element_id; if not present, it falls back to the first element ID in the ids array.
+   * If no element IDs are available, it returns an empty string.
+   * @param brick The brick object
+   * @returns The primary element ID as a string, or an empty string if no element IDs are available
    */
-  static getID(
-    brick?: SetBrickSet
-  ): string | undefined {
-    if (!brick) {
-      return undefined;
-    }
-    if (this.hasMainID(brick)) {
-      return brick.main_id!.trim();
-    }
-    if (this.hasIds(brick)) {
-      return this.getFirstID(brick);
-    }
-    return undefined;
-  }
-
-  /**
-   * Retrieves the primary ID of a brick for display purposes.
-   * It first checks for a valid main_id; if not present, it falls back to the first ID in the ids array.
-   * If no IDs are available, it returns an empty string.
-   * @param brick The brick object containing IDs
-   * @returns The primary ID as a string, or an empty string if no IDs are available
-   */
-  static formatIdsForDisplay(
-    brick?: SetBrickSet
+  static formatElementIdsForDisplay(
+    brick?: SetBrick
   ): string {
     if (!brick) {
       return ""
     }
-    if (this.hasMainID(brick)) {
-      return brick.main_id!.trim();
+    if (this.hasElementID(brick)) {
+      return brick.element_id!.trim();
     }
-    if (this.hasIds(brick)) {
+    if (this.hasElementIds(brick)) {
       const filtered = brick.ids!.filter(id => id != null && id.trim().length > 0);
       return filtered.map(id => id.trim()).join(', ');
     }
@@ -95,12 +74,12 @@ export class BrickUtils {
    * @returns The severity level as a string
    */
   static getStatusSeverity(
-    brick?: SetBrickSet
+    brick?: SetBrick
   ) {
     switch (brick?.status) {
-      case SetStatus.StatusAvailable:
+      case UtilsStatus.StatusAvailable:
         return 'success';
-      case SetStatus.StatusOutOfStock:
+      case UtilsStatus.StatusOutOfStock:
         return 'warning';
       default:
         break;
@@ -114,12 +93,12 @@ export class BrickUtils {
    * @returns The translation key as a string
    */
   static getStatusLabel(
-    brick?: SetBrickSet
+    brick?: SetBrick
   ): string {
     switch (brick?.status) {
-      case SetStatus.StatusAvailable:
+      case UtilsStatus.StatusAvailable:
         return 'shared.brick.status.available';
-      case SetStatus.StatusOutOfStock:
+      case UtilsStatus.StatusOutOfStock:
         return 'shared.brick.status.out-of-stock';
       default:
         break;

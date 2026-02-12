@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
-import { SetService } from '@core/api';
 import { Observable, Subject, finalize, of } from 'rxjs';
 import { Router } from '@angular/router';
 import { LocaleService } from '@core/services/locale.service';
+import {SetService} from '@core/api';
 
 export enum SEARCH_STATUS {
   DEFAULT = 'default',
@@ -38,6 +38,8 @@ export class SearchService {
     private localeService: LocaleService,
   ) { }
 
+  // TODO: use slug_default if slug is not present, but in this case use ID for ws instead of slug
+
   /**
    * Performs a search for sets. Can handle multiple concurrent searches.
    * Emits results through searchResults$ observable.
@@ -61,7 +63,7 @@ export class SearchService {
           observer.complete();
         })
       ).subscribe({
-        next: results => {
+        next: (results: any[]) => {
           console.log('results', results);
           let status: SEARCH_STATUS;
 
@@ -88,7 +90,7 @@ export class SearchService {
             status
           });
         },
-        error: error => {
+        error: (error: any) => {
           observer.error(error);
         }
       });
