@@ -118,6 +118,11 @@
           @if (isLoading() && getStateLabel() !== '') {
             <p-tag class="block sm:hidden w-fit" [value]="getStateLabel()" />
           }
+
+          <!-- MOBILE : Export : Loading status tag -->
+          @if (exportLoading) {
+            <p-tag class="block sm:hidden w-fit" [value]="'Exporting...'" />
+          }
         </div>
       </div>
     }
@@ -153,8 +158,13 @@
                 <p-tag class="hidden sm:block" [value]="getStateLabel()" />
               }
 
+              <!-- NON MOBILE : Export : Loading status tag -->
+              @if (exportLoading) {
+                <p-tag class="hidden sm:block" [value]="'Exporting...'" />
+              }
+
               <!-- Export button -->
-              <p-button icon="pi pi-external-link" label="{{'actions.export'|translate}}" (click)="dt.exportCSV()" [disabled]="isCompleted() || true"/>
+              <p-button icon="pi pi-external-link" label="{{'actions.export'|translate}}" (click)="onExportClick()" [disabled]="!getSet() || exportLoading || (isLoading() && getStateLabel() !== '')"/>
             </div>
           </div>
 

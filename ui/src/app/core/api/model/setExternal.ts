@@ -16,7 +16,15 @@ import { SetBrick } from './setBrick';
 
 export interface SetExternal { 
     bricklink_id?: number;
+    /**
+     * Details from Bricklink
+     */
+    bricklink_name?: string;
     bricklink_number?: string;
+    bricklink_slug?: string;
+    /**
+     * Inventory information
+     */
     bricks?: Array<SetBrick>;
     fetch_error?: SetFetchError;
     /**
@@ -26,18 +34,14 @@ export interface SetExternal {
     id?: string;
     image_url?: string;
     instructions_url?: string;
+    inventory_status?: SetFetchStatus;
     lego_url?: string;
     missing_parts?: number;
     name?: string;
-    name_default?: string;
     number?: string;
-    /**
-     * Details from Bricklink
-     */
     parts?: number;
     price?: UtilsPrice;
     slug?: string;
-    slug_default?: string;
     /**
      * Details from Lego
      */

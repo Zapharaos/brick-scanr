@@ -16,12 +16,14 @@ import {NotificationUtilsService} from '@shared/services/notification-utils.serv
 import {SetService as WsSetService} from '@modules/set/services/set.service';
 import {BasicLayoutComponent} from '@shared/layouts/basic-layout/basic-layout.component';
 import {SearchbarComponent} from '@shared/components/search/search.component';
-import {Subscription} from 'rxjs';
+import {finalize, map, Subscription} from 'rxjs';
 import {Skeleton} from 'primeng/skeleton';
 import {NgForOf} from '@angular/common';
 import {environment} from '../../../../../environments/environment';
 import {SetUtils} from '@shared/utils/set';
 import {LocaleService} from '@core/services/locale.service';
+import {HttpResponse} from '@angular/common/http';
+import {downloadBlob, getFilenameFromContentDisposition} from '@shared/utils/file';
 
 @Component({
   selector: 'app-set',
@@ -48,10 +50,12 @@ export class SetComponent implements OnInit, OnDestroy {
   set?: SetExternal;
   ws: string = '';
   setId: string = '';
+  exportLoading: boolean = false;
   private setSubscription?: Subscription;
   protected readonly hideIndexColumn = environment.tableSetHideIndex;
 
   constructor(
+    private notificationUtilsService: NotificationUtilsService,
     private toastService: NotificationUtilsService,
     private setService: SetService,
     protected wsSetService: WsSetService,
@@ -155,6 +159,36 @@ export class SetComponent implements OnInit, OnDestroy {
         }
       }
     });
+  }
+
+  onExportClick(): void {
+    this.exportLoading = true;
+
+    this.setService.exportSet(this.setId, 'response')
+      .pipe(map((response: HttpResponse<Blob>) => {
+        let format = 'xlsx'; // Default format
+        let slug = this.getSet()?.slug ?? this.getSet()?.bricklink_slug
+        let filename = `${slug}.${format}`;
+        const contentDisposition = response.headers?.get?.('Content-Disposition');
+        const extractedFilename = contentDisposition ? getFilenameFromContentDisposition(contentDisposition) : '';
+        if (extractedFilename) {
+          filename = extractedFilename;
+        }
+        if (response.body) {
+          downloadBlob(response.body, filename);
+        }
+      }), finalize(() => this.exportLoading = false))
+      .subscribe({
+        next: () => {
+          this.notificationUtilsService.showToastSuccessWithTranslate('dashboard.event.pages.planning-periods.messages.success.export');
+        },
+        error: (error) => {
+          this.notificationUtilsService.showToastErrorWithTranslate(
+            'dashboard.event.pages.planning-periods.messages.failed.export',
+            error
+          );
+        }
+      });
   }
 
   onRowClick(brick: SetBrick): void {
