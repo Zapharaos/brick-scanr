@@ -18,7 +18,7 @@
   background-color: var(--p-dataview-row-hover-background);
 }
 
-.item:hover .name {
+::ng-deep .item:hover .name {
   text-decoration: underline;
 }
 

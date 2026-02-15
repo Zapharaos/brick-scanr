@@ -8,7 +8,7 @@ import {SearchbarComponent} from '@shared/components/search/search.component';
 import {SearchService, SEARCH_STATUS, DataviewLayoutOptions} from '@shared/services/search.service';
 import {DataView} from 'primeng/dataview';
 import {Tag} from 'primeng/tag';
-import {NgForOf} from '@angular/common';
+import {NgClass, NgForOf} from '@angular/common';
 import {SetUtils} from '@shared/utils/set';
 import {PriceUtils} from '@shared/utils/price';
 import {Divider} from 'primeng/divider';
@@ -17,7 +17,11 @@ import {ProgressBar} from 'primeng/progressbar';
 import {Skeleton} from 'primeng/skeleton';
 import {TranslatePipe} from '@ngx-translate/core';
 import {LocaleService} from '@core/services/locale.service';
-import {UtilsPrice} from '@core/api';
+import {HandlersSearchResponseType, SetExternal, UtilsPrice} from '@core/api';
+import {SearchListSetComponent} from '@modules/common/components/search-list-set/search-list-set.component';
+import {SearchListBrickComponent} from '@modules/common/components/search-list-brick/search-list-brick.component';
+import {SearchGridSetComponent} from '@modules/common/components/search-grid-set/search-grid-set.component';
+import {SearchGridBrickComponent} from '@modules/common/components/search-grid-brick/search-grid-brick.component';
 
 @Component({
   selector: 'app-home',
@@ -34,6 +38,11 @@ import {UtilsPrice} from '@core/api';
     ProgressBar,
     Skeleton,
     TranslatePipe,
+    SearchListSetComponent,
+    SearchListBrickComponent,
+    SearchGridSetComponent,
+    SearchGridBrickComponent,
+    NgClass,
   ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
@@ -128,7 +137,18 @@ export class HomeComponent implements OnInit, AfterViewInit {
     });
   }
 
-  onClickResult(set: any): void {
+  onClickResult(item: any): void {
+    switch (item.type) {
+      case HandlersSearchResponseType.SearchResponseTypeSet:
+        this.navigateToSet(item);
+        break;
+      case HandlersSearchResponseType.SearchResponseTypeBrick:
+        this.navigateToBrick(item);
+        break;
+    }
+  }
+
+  private navigateToSet(set: SetExternal): void {
     let slug = set.bricklink_slug;
     if (set.slug !== undefined && set.slug !== null && set.slug !== '') {
       slug = set.slug;
@@ -140,9 +160,15 @@ export class HomeComponent implements OnInit, AfterViewInit {
     });
   }
 
+  private navigateToBrick(brick: any): void {
+    // TODO : navigate to brick page
+    console.log('navigate', brick);
+  }
+
   formatPrice(price?: UtilsPrice): string {
     return PriceUtils.formatPrice(price, this.localeService.getXLocale());
   }
 
   protected readonly SetUtils = SetUtils;
+  protected readonly HandlersSearchResponseType = HandlersSearchResponseType;
 }

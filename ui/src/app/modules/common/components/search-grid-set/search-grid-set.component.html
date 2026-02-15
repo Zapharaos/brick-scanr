@@ -1,0 +1,32 @@
+<div class="flex flex-col gap-3">
+  <div class="w-[190px] h-[190px] lg:w-[240px] lg:h-[240px] bg-white rounded-border justify-self-center flex items-center justify-center flex-shrink-0">
+    <img [src]="item.image_url" [alt]="item.name" class="max-w-full max-h-full w-auto h-auto object-contain rounded-border" />
+  </div>
+
+  <div class="flex flex-row justify-between">
+    <p class="text-light">#{{ item.number }}</p>
+    <div class="flex items-center gap-3 text-light">
+      @if (item.parts !== undefined && item.parts !== null && item.parts > 0) {
+        <span class="flex flex-row items-center gap-1 whitespace-nowrap">
+        <div class="bricks block bg-primary aspect-square h-[1.25rem] w-[1.25rem]"></div>
+          {{item.parts}}
+      </span>
+      }
+    </div>
+  </div>
+
+  <p class="name text-lg sm:text-xl font-extrabold">
+    @if (item.name !== undefined && item.name !== null && item.name !== '') {
+      {{item.name}}
+    } @else {
+      {{item.bricklink_name}}
+    }
+  </p>
+
+  <div class="flex flex-row justify-between">
+    <p-tag [severity]="SetUtils.getStatusSeverity(item)" value="{{SetUtils.getStatusLabelKey(item) | translate}}" />
+    <span class="text-md sm:text-lg md:text-xl font-semibold text-surface-900 dark:text-surface-0">
+    {{ formatPrice(item.price) }}
+  </span>
+  </div>
+</div>

@@ -55,7 +55,7 @@ export class SearchService {
     return new Observable(observer => {
       observer.next({ loading: true });
 
-      this.setService.searchSets(trimmed).pipe(
+      this.setService.search(trimmed).pipe(
         finalize(() => {
           observer.next({ loading: false });
           observer.complete();
@@ -107,6 +107,7 @@ export class SearchService {
     switch (status) {
       case SEARCH_STATUS.SINGLE:
         if (results.length > 0) {
+          // TODO: handle brick type
           const set = results[0];
           let slug = set.bricklink_slug;
           if (set.slug !== undefined && set.slug !== null && set.slug !== '') {

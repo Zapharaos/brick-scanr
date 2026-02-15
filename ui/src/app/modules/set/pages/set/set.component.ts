@@ -24,7 +24,6 @@ import {SetUtils} from '@shared/utils/set';
 import {LocaleService} from '@core/services/locale.service';
 import {HttpResponse} from '@angular/common/http';
 import {downloadBlob, getFilenameFromContentDisposition} from '@shared/utils/file';
-import {Tooltip} from 'primeng/tooltip';
 
 @Component({
   selector: 'app-set',
@@ -42,7 +41,6 @@ import {Tooltip} from 'primeng/tooltip';
     SearchbarComponent,
     Skeleton,
     NgForOf,
-    Tooltip
   ],
   templateUrl: './set.component.html',
   styleUrl: './set.component.scss'

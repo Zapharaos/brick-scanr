@@ -16,12 +16,10 @@ export class SetUtils {
       case UtilsStatus.StatusBackorder:
       case UtilsStatus.StatusOutOfStock:
         return 'warning';
-      case UtilsStatus.StatusRetired:
-        return 'danger';
       default:
         break;
     }
-    return 'info';
+    return 'danger';
   }
 
   /**

@@ -58,6 +58,7 @@
   },
   "shared": {
     "brick": {
+      "alternatives": "Alternatives: {{ids_length}}",
       "brick": "Brick",
       "color": "Couleur",
       "design": "Design",
