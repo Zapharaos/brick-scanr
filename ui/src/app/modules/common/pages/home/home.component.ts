@@ -129,7 +129,12 @@ export class HomeComponent implements OnInit, AfterViewInit {
   }
 
   onClickResult(set: any): void {
-    this.router.navigate([this.localeService.getUrlPath(), 'set', set.slug], {
+    let slug = set.bricklink_slug;
+    if (set.slug !== undefined && set.slug !== null && set.slug !== '') {
+      slug = set.slug;
+    }
+
+    this.router.navigate([this.localeService.getUrlPath(), 'set', slug], {
       state: { id: set.id },
       replaceUrl: true
     });

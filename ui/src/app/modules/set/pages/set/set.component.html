@@ -53,7 +53,13 @@
 
               <!-- ID & Name -->
               <p class="text-light">#{{getSet()?.number}}</p>
-              <p class="text-3xl font-extrabold">{{getSet()?.name}}</p>
+              <p class="text-3xl font-extrabold">
+                @if (getSet()?.name !== undefined && getSet()?.name !== null && getSet()?.name !== '') {
+                  {{getSet()?.name}}
+                } @else {
+                  {{getSet()?.bricklink_name}}
+                }
+              </p>
 
               <!-- URLs -->
               <div class="flex flex-row gap-4">
@@ -178,8 +184,9 @@
         <ng-template pTemplate="header">
           <tr>
             @if (!hideIndexColumn) {
-              <th  class="min-w-10">
+              <th pSortableColumn="index" class="min-w-10">
                 {{'shared.brick.index' | translate}}
+                <p-sortIcon field="index"></p-sortIcon>
               </th>
             }
             <th pSortableColumn="status">
@@ -283,6 +290,11 @@
                 {{ formatPrice(item.total_price) }}
               }
             </td>
+          </tr>
+        </ng-template>
+        <ng-template #emptymessage>
+          <tr>
+            <td colspan="8" class="text-center">{{'set.empty-inventory'|translate}}</td>
           </tr>
         </ng-template>
       </p-table>

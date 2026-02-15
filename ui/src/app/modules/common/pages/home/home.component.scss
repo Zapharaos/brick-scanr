@@ -13,3 +13,16 @@
 .grid .name {
   margin: 0 0 auto;
 }
+
+.item:hover {
+  background-color: var(--p-dataview-row-hover-background);
+}
+
+.item:hover .name {
+  text-decoration: underline;
+}
+
+::ng-deep .p-divider-horizontal {
+  margin: 0;
+  padding: 0;
+}

@@ -24,6 +24,7 @@ import {SetUtils} from '@shared/utils/set';
 import {LocaleService} from '@core/services/locale.service';
 import {HttpResponse} from '@angular/common/http';
 import {downloadBlob, getFilenameFromContentDisposition} from '@shared/utils/file';
+import {Tooltip} from 'primeng/tooltip';
 
 @Component({
   selector: 'app-set',
@@ -40,7 +41,8 @@ import {downloadBlob, getFilenameFromContentDisposition} from '@shared/utils/fil
     BasicLayoutComponent,
     SearchbarComponent,
     Skeleton,
-    NgForOf
+    NgForOf,
+    Tooltip
   ],
   templateUrl: './set.component.html',
   styleUrl: './set.component.scss'
@@ -180,11 +182,11 @@ export class SetComponent implements OnInit, OnDestroy {
       }), finalize(() => this.exportLoading = false))
       .subscribe({
         next: () => {
-          this.notificationUtilsService.showToastSuccessWithTranslate('dashboard.event.pages.planning-periods.messages.success.export');
+          this.notificationUtilsService.showToastSuccessWithTranslate('set.export.success');
         },
         error: (error) => {
           this.notificationUtilsService.showToastErrorWithTranslate(
-            'dashboard.event.pages.planning-periods.messages.failed.export',
+            'set.export.fail',
             error
           );
         }

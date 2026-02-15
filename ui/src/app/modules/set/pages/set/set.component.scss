@@ -5,6 +5,11 @@
 
 .table-brick-name {
   color: var(--p-text-hover-muted-color);
+  font-weight: 800;
+}
+
+::ng-deep .p-datatable-hoverable .p-datatable-tbody > tr:not(.p-datatable-row-selected):hover .table-brick-name {
+  text-decoration: underline;
 }
 
 .color-indicator {

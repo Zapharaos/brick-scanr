@@ -43,6 +43,11 @@
     }
   },
   "set": {
+    "empty-inventory": "This set has no inventory.",
+    "export": {
+      "fail": "Failed to export inventory. Please try again later.",
+      "success": "Inventory exported successfully."
+    },
     "instructions": "Instructions",
     "lego-com": "Lego.com",
     "price-pickabrick": "Pick-a-Brick Price:",

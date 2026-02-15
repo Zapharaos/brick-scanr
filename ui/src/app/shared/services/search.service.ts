@@ -38,8 +38,6 @@ export class SearchService {
     private localeService: LocaleService,
   ) { }
 
-  // TODO: use slug_default if slug is not present, but in this case use ID for ws instead of slug
-
   /**
    * Performs a search for sets. Can handle multiple concurrent searches.
    * Emits results through searchResults$ observable.
@@ -110,7 +108,12 @@ export class SearchService {
       case SEARCH_STATUS.SINGLE:
         if (results.length > 0) {
           const set = results[0];
-          const targetPath = `/${locale}/set/${set.slug}`;
+          let slug = set.bricklink_slug;
+          if (set.slug !== undefined && set.slug !== null && set.slug !== '') {
+            slug = set.slug;
+          }
+
+          const targetPath = `/${locale}/set/${slug}`;
 
           // Compare current path without query params to target path. If identical, reload the page.
           try {
@@ -124,7 +127,7 @@ export class SearchService {
             // If something goes wrong reading router.url, fall back to normal navigation
           }
 
-          this.router.navigate([locale, 'set', set.slug], {
+          this.router.navigate([locale, 'set', slug], {
             state: { id: set.id },
             replaceUrl: true
           });
