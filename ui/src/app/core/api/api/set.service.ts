@@ -17,11 +17,11 @@ import { Observable }                                        from 'rxjs';
 import { OpenApiHttpParams, QueryParamStyle } from '../query.params';
 
 // @ts-ignore
+import { HandlersSearchResponseItem } from '../model/handlersSearchResponseItem';
+// @ts-ignore
 import { RenderErrorResponse } from '../model/renderErrorResponse';
 // @ts-ignore
 import { SetDetailsResponse } from '../model/setDetailsResponse';
-// @ts-ignore
-import { SetExternal } from '../model/setExternal';
 // @ts-ignore
 import { SetruntimePacketSpec } from '../model/setruntimePacketSpec';
 
@@ -151,20 +151,20 @@ export class SetService extends BaseService {
     }
 
     /**
-     * Search for LEGO sets
-     * Search for LEGO sets on BrickLink by set number or name.
-     * @endpoint get /api/v1/set/search/{query}
-     * @param query Search query (set number or name)
+     * Search for LEGO elements
+     * Search for LEGO elements on BrickLink.
+     * @endpoint get /api/v1/search/{query}
+     * @param query Search query
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      * @param options additional options
      */
-    public searchSets(query: string, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<Array<SetExternal>>;
-    public searchSets(query: string, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<Array<SetExternal>>>;
-    public searchSets(query: string, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<Array<SetExternal>>>;
-    public searchSets(query: string, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
+    public search(query: string, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<Array<HandlersSearchResponseItem>>;
+    public search(query: string, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<Array<HandlersSearchResponseItem>>>;
+    public search(query: string, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<Array<HandlersSearchResponseItem>>>;
+    public search(query: string, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
         if (query === null || query === undefined) {
-            throw new Error('Required parameter query was null or undefined when calling searchSets.');
+            throw new Error('Required parameter query was null or undefined when calling search.');
         }
 
         let localVarHeaders = this.defaultHeaders;
@@ -195,9 +195,9 @@ export class SetService extends BaseService {
             }
         }
 
-        let localVarPath = `/api/v1/set/search/${this.configuration.encodeParam({name: "query", value: query, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: undefined})}`;
+        let localVarPath = `/api/v1/search/${this.configuration.encodeParam({name: "query", value: query, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: undefined})}`;
         const { basePath, withCredentials } = this.configuration;
-        return this.httpClient.request<Array<SetExternal>>('get', `${basePath}${localVarPath}`,
+        return this.httpClient.request<Array<HandlersSearchResponseItem>>('get', `${basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
                 responseType: <any>responseType_,

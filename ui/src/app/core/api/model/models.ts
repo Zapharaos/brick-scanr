@@ -1,4 +1,6 @@
 export * from './brickColor';
+export * from './handlersSearchResponseItem';
+export * from './handlersSearchResponseType';
 export * from './renderErrorResponse';
 export * from './setBrick';
 export * from './setDetailsResponse';
