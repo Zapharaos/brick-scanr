@@ -128,7 +128,6 @@ export class SetComponent implements OnInit, OnDestroy {
       next: (res: SetDetailsResponse)  => {
         // Set details fetching completed
         if (res.completed) {
-          this.toastService.showToastSuccessWithTranslate('home.search.success.set-completed');
           this.set = res.set
           return;
         }
@@ -148,14 +147,14 @@ export class SetComponent implements OnInit, OnDestroy {
       error: error => {
         switch (error.status) {
           case 404:
-            this.toastService.showToastErrorWithTranslate('home.search.errors.set-details-not-found');
+            this.toastService.showToastErrorWithTranslate('home.search.errors.set-not-found');
             this.router.navigate([this.localeService.getUrlPath()]);
             break;
           case 429:
             this.toastService.showToastErrorWithTranslate('shared.errors.too-many-requests');
             break;
           default:
-            this.toastService.showToastErrorWithTranslate('home.search.errors.set-details-failed', error);
+            this.toastService.showToastErrorWithTranslate('home.search.errors.set-failed', error);
             break;
         }
       }

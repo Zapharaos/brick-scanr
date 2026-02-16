@@ -5,15 +5,17 @@
 
   <div class="min-w-md w-full flex flex-col">
     <p class="text-light">#{{ item.element_id }}</p>
-    <p class="name text-lg sm:text-xl md:text-2xl font-extrabold">
+    <p #nameElement class="name line-clamp-2 text-lg sm:text-xl md:text-2xl font-extrabold" [pTooltip]="isTruncated ? item.name : ''" tooltipPosition="top">
       {{item.name}}
     </p>
 
-    <div class="mt-3 flex items-center gap-3 sm:gap-5 text-light">
+    @if (item.ids.length > 1) {
+      <div class="mt-3 flex items-center gap-3 sm:gap-5 text-light">
       <span class="flex flex-row items-center gap-1 whitespace-nowrap">
-          {{'shared.brick.alternatives.param'|translate : { ids_length: item.ids.length} }}
+          {{'brick.alternatives.param'|translate : { ids_length: item.ids.length} }}
         </span>
-    </div>
+      </div>
+    }
   </div>
 
   <div class="flex flex-col md:items-end gap-2 md:gap-4 min-w-fit">

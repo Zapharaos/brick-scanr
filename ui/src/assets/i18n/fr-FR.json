@@ -6,9 +6,6 @@
   "app": {
     "title": "BrickScanr"
   },
-  "errors": {
-    "unknown": "Une erreur inconnue est survenue. Veuillez réessayer plus tard."
-  },
   "footer": {
     "copyright": "© {{year}} BrickScanr. Tous droits réservés.",
     "terms-of-service": "Conditions d'utilisation",
@@ -18,9 +15,11 @@
     "headline": "Le scanner des briques est prêt.",
     "search": {
       "errors": {
-        "set-details-failed": "Échec du chargement des détails du set. Veuillez réessayer plus tard.",
-        "set-details-not-found": "Détails du set introuvables.",
-        "set-search-failed": "Échec de la recherche du set. Veuillez réessayer plus tard."
+        "failed": "Échec de la recherche. Veuillez réessayer plus tard.",
+        "set-failed": "Échec du chargement du set. Veuillez réessayer plus tard.",
+        "set-not-found": "Set introuvable.",
+        "brick-failed": "Échec du chargement de la brique. Veuillez réessayer plus tard.",
+        "brick-not-found": "Brique introuvable."
       },
       "filter": {
         "all": "Tous",
@@ -28,8 +27,8 @@
         "label": "Filtrer par :",
         "sets-only": "Sets uniquement"
       },
-      "no-results": "Aucun set trouvé pour votre recherche.",
-      "placeholder": "Rechercher un set LEGO®",
+      "no-results": "Aucun résultat pour votre recherche.",
+      "placeholder": "Rechercher un set ou une brique LEGO®",
       "results-found": "{{count}} résultat(s)",
       "sort": {
         "a-z": "A-Z",
@@ -38,15 +37,6 @@
         "price-high-low": "Prix : Du plus élevé au plus bas",
         "price-low-high": "Prix : Du plus bas au plus élevé",
         "status": "Statut"
-      },
-      "success": {
-        "set-completed": "Inventaire du set chargé avec succès !"
-      }
-    },
-    "websocket": {
-      "error": {
-        "fetch": "Échec lors du chargement des composants. Veuillez réessayer plus tard.",
-        "internal": "Une erreur interne est survenue. Veuillez réessayer plus tard."
       }
     }
   },
@@ -70,34 +60,34 @@
     },
     "total-parts": "Nombre de pièces :"
   },
-  "shared": {
-    "brick": {
-      "alternatives": {
-        "basic": "Alternatives:",
-        "param": "Alternatives: {{ids_length}}"
-      },
-      "brick": "Brick",
-      "color": "Couleur",
-      "design": "Design",
-      "element": "Elément",
-      "empty-alternatives": "Aucune alternative trouvée.",
-      "image": "Image",
-      "index": "Index",
-      "price-pickabrick": "Prix unitaire",
-      "price-total": "Prix total",
-      "quantity": "Quantité",
-      "search-placeholder": "Nom, couleur, design, element...",
-      "status": {
-        "available": "Disponible",
-        "label": "Statut",
-        "out-of-stock": "Rupture de stock",
-        "unknown": "Inconnu"
-      }
+  "brick": {
+    "alternatives": {
+      "basic": "Alternatives:",
+      "param": "Alternatives: {{ids_length}}"
     },
+    "brick": "Brick",
+    "color": "Couleur",
+    "design": "Design",
+    "element": "Elément",
+    "empty-alternatives": "Aucune alternative trouvée.",
+    "image": "Image",
+    "index": "Index",
+    "price-pickabrick": "Prix unitaire",
+    "price-total": "Prix total",
+    "quantity": "Quantité",
+    "search-placeholder": "Nom, couleur, design, element...",
+    "status": {
+      "available": "Disponible",
+      "label": "Statut",
+      "out-of-stock": "Rupture de stock",
+      "unknown": "Inconnu"
+    }
+  },
+  "shared": {
     "errors": {
+      "unknown": "Une erreur inconnue est survenue. Veuillez réessayer plus tard.",
       "too-many-errors": "Trop d'erreurs. Veuillez réessayer plus tard.",
-      "too-many-requests": "Trop de requêtes. Veuillez réessayer plus tard.",
-      "websocket-failed": "Échec de la connexion au serveur. Veuillez réessayer plus tard."
+      "too-many-requests": "Trop de requêtes. Veuillez réessayer plus tard."
     },
     "not-found": {
       "alt-image": "Brickhead triste",
@@ -108,6 +98,13 @@
       "select-locale": "Sélectionner la langue et région",
       "switch-dark-light-mode": "Activer le mode sombre",
       "title": "Paramètres"
+    },
+    "websocket": {
+      "error": {
+        "fetch": "Échec lors du chargement des composants. Veuillez réessayer plus tard.",
+        "internal": "Une erreur interne est survenue. Veuillez réessayer plus tard.",
+        "failed": "Échec de la connexion au serveur. Veuillez réessayer plus tard."
+      }
     }
   },
   "terms": {

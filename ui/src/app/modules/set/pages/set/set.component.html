@@ -41,9 +41,9 @@
 
         <!-- Image -->
         @if (getSet()?.image_url) {
-          <div class="self-center relative w-[240px] h-[180px] md:w-[360px] md:h-[270px] lg:w-[480px] lg:h-[360px]">
-            <img [ngSrc]="getSet()?.image_url || ''" [alt]="getSet()?.name || ''" fill
-                 class="object-contain rounded-border" priority />
+          <div class="self-center w-fit h-fit rounded-border overflow-hidden">
+            <img [src]="getSet()?.image_url || ''" [alt]="getSet()?.name || ''"
+                 class="w-[240px] h-auto md:w-[360px] lg:w-[480px]"/>
           </div>
         }
 
@@ -153,7 +153,7 @@
                 pInputText
                 type="text"
                 (input)="dt.filterGlobal(($any($event.target)).value, 'contains')"
-                placeholder="{{'shared.brick.search-placeholder' | translate}}"
+                placeholder="{{'brick.search-placeholder' | translate}}"
               />
             </p-iconfield>
 
@@ -185,35 +185,35 @@
           <tr>
             @if (!hideIndexColumn) {
               <th pSortableColumn="index" class="min-w-10">
-                {{'shared.brick.index' | translate}}
+                {{'brick.index' | translate}}
                 <p-sortIcon field="index"></p-sortIcon>
               </th>
             }
             <th pSortableColumn="status">
-              {{'shared.brick.status.label' | translate}}
+              {{'brick.status.label' | translate}}
               <p-sortIcon field="status"></p-sortIcon>
             </th>
             <th class="min-w-10">
-              {{'shared.brick.image' | translate}}
+              {{'brick.image' | translate}}
             </th>
             <th pSortableColumn="color.name">
-              {{'shared.brick.color' | translate}}
+              {{'brick.color' | translate}}
               <p-sortIcon field="color.name"></p-sortIcon>
             </th>
             <th pSortableColumn="name">
-              {{'shared.brick.brick' | translate}}
+              {{'brick.brick' | translate}}
               <p-sortIcon field="name"></p-sortIcon>
             </th>
             <th pSortableColumn="quantity">
-              {{'shared.brick.quantity' | translate}}
+              {{'brick.quantity' | translate}}
               <p-sortIcon field="quantity"></p-sortIcon>
             </th>
             <th pSortableColumn="price.cent_amount">
-              {{'shared.brick.price-pickabrick' | translate}}
+              {{'brick.price-pickabrick' | translate}}
               <p-sortIcon field="price.cent_amount"></p-sortIcon>
             </th>
             <th pSortableColumn="total_price.cent_amount">
-              {{'shared.brick.price-total' | translate}}
+              {{'brick.price-total' | translate}}
               <p-sortIcon field="total_price.cent_amount"></p-sortIcon>
             </th>
           </tr>
@@ -268,10 +268,10 @@
             <!-- Column : Brick -->
             <td>
               <p class="table-brick-name">{{ item.name }}</p>
-              <p>{{'shared.brick.element' | translate}}:
+              <p>{{'brick.element' | translate}}:
                 {{ BrickUtils.formatElementIdsForDisplay(item) }}
               </p>
-              <p>{{'shared.brick.design' | translate}}: {{ item.design_id }}</p>
+              <p>{{'brick.design' | translate}}: {{ item.design_id }}</p>
             </td>
 
             <!-- Column : Quantity -->

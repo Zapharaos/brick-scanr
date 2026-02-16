@@ -104,7 +104,7 @@ export class SearchbarComponent implements OnInit, OnDestroy {
         this.clearLoadingTimer();
         this.loading = false;
         this.loadingChange.emit(false); // Notify parent loading is done
-        this.toastService.showToastErrorWithTranslate('home.search.errors.set-search-failed', error);
+        this.toastService.showToastErrorWithTranslate('home.search.errors.failed', error);
       }
     });
   }

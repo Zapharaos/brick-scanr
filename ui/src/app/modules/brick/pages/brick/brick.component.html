@@ -39,9 +39,9 @@
 
         <!-- Image -->
         @if (brick?.image_url) {
-          <div class="self-center relative w-[180px] h-[120px] md:w-[240px] md:h-[180px] lg:w-[360px] lg:h-[270px]">
-            <img [ngSrc]="brick?.image_url || ''" [alt]="brick?.name || ''" fill
-                 class="object-contain rounded-border" priority />
+          <div class="self-center w-fit h-fit rounded-border overflow-hidden">
+            <img [src]="brick?.image_url || ''" [alt]="brick?.name || ''"
+                 class="w-[180px] h-auto md:w-[240px] lg:w-[360px]"/>
           </div>
         }
 
@@ -72,19 +72,19 @@
           <div>
             <div class="flex flex-row items-center gap-1 whitespace-nowrap">
               <i class="pi pi-hashtag text-primary h-[1.25rem] w-[1.25rem] !flex justify-center"></i>
-              <p>{{'shared.brick.element' | translate}}:
+              <p>{{'brick.element' | translate}}:
                 <span class="text-light">{{brick?.element_id}}</span>
               </p>
             </div>
             <div class="flex flex-row items-center gap-1 whitespace-nowrap">
               <i class="pi pi-sparkles text-primary h-[1.25rem] w-[1.25rem] !flex justify-center"></i>
-              <p>{{'shared.brick.design' | translate}}:
+              <p>{{'brick.design' | translate}}:
                 <span class="text-light">{{brick?.design_id}}</span>
               </p>
             </div>
             <div class="flex flex-row items-center gap-1 whitespace-nowrap">
               <i class="pi pi-palette text-primary h-[1.25rem] w-[1.25rem] !flex justify-center"></i>
-              <p>{{'shared.brick.color' | translate}}:
+              <p>{{'brick.color' | translate}}:
               <div class="flex items-center gap-2">
                 <span class="text-light">{{ brick?.color?.name }}</span>
                 @if (brick?.color?.hex) {
@@ -94,7 +94,7 @@
             </div>
             <div class="flex flex-row items-center gap-1 whitespace-nowrap">
               <i class="pi pi-clone text-primary h-[1.25rem] w-[1.25rem] !flex justify-center"></i>
-              <p>{{'shared.brick.alternatives.basic' | translate}}
+              <p>{{'brick.alternatives.basic' | translate}}
                 <span class="text-light">{{brick?.ids?.length}}</span>
               </p>
             </div>
@@ -114,30 +114,30 @@
         <ng-template pTemplate="header">
           <tr>
             <th pSortableColumn="status">
-              {{'shared.brick.status.label' | translate}}
+              {{'brick.status.label' | translate}}
               <p-sortIcon field="status"></p-sortIcon>
             </th>
             <th class="min-w-10">
-              {{'shared.brick.image' | translate}}
+              {{'brick.image' | translate}}
             </th>
             <th pSortableColumn="color.name">
-              {{'shared.brick.color' | translate}}
+              {{'brick.color' | translate}}
               <p-sortIcon field="color.name"></p-sortIcon>
             </th>
             <th pSortableColumn="name">
-              {{'shared.brick.brick' | translate}}
+              {{'brick.brick' | translate}}
               <p-sortIcon field="name"></p-sortIcon>
             </th>
             <th pSortableColumn="element_id">
-              {{'shared.brick.element' | translate}}
+              {{'brick.element' | translate}}
               <p-sortIcon field="name"></p-sortIcon>
             </th>
             <th pSortableColumn="design_id">
-              {{'shared.brick.design' | translate}}
+              {{'brick.design' | translate}}
               <p-sortIcon field="name"></p-sortIcon>
             </th>
             <th pSortableColumn="price.cent_amount">
-              {{'shared.brick.price-pickabrick' | translate}}
+              {{'brick.price-pickabrick' | translate}}
               <p-sortIcon field="price.cent_amount"></p-sortIcon>
             </th>
           </tr>
@@ -200,7 +200,7 @@
         </ng-template>
         <ng-template #emptymessage>
           <tr>
-            <td colspan="8" class="text-center">{{'shared.brick.empty-alternatives'|translate}}</td>
+            <td colspan="8" class="text-center">{{'brick.empty-alternatives'|translate}}</td>
           </tr>
         </ng-template>
       </p-table>

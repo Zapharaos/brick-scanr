@@ -38,7 +38,7 @@
   font-weight: 800;
 }
 
-.p-datatable-hoverable .p-datatable-tbody > tr:not(.p-datatable-row-selected):hover .table-brick-name {
+.p-datatable-hoverable .p-datatable-tbody > tr.cursor-pointer:not(.p-datatable-row-selected):hover  .table-brick-name {
   text-decoration: underline;
 }
 

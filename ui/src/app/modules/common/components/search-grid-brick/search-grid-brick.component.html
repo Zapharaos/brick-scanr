@@ -1,20 +1,24 @@
 <div class="h-full flex flex-col gap-3">
-  <div class="w-[190px] h-[190px] lg:w-[240px] lg:h-[240px] bg-white rounded-border justify-self-center flex items-center justify-center flex-shrink-0 relative overflow-hidden">
+  <div class="w-[190px] h-[190px] lg:w-[240px] lg:h-[240px] bg-white rounded-border self-center justify-self-center flex items-center justify-center flex-shrink-0 relative overflow-hidden">
     <img [ngSrc]="item.image_url || ''" [alt]="item.name || ''" fill class="object-contain rounded-border" />
   </div>
 
   <div class="flex flex-row justify-between">
     <p class="text-light">#{{ item.element_id }}</p>
-    <div class="flex items-center gap-3 text-light">
+    @if (item.ids.length > 1) {
+      <div class="flex items-center gap-3 text-light">
       <span class="flex flex-row items-center gap-1 whitespace-nowrap">
-        {{'shared.brick.alternatives.param'|translate : { ids_length: item.ids.length} }}
+        {{'brick.alternatives.param'|translate : { ids_length: item.ids.length} }}
       </span>
-    </div>
+      </div>
+    }
   </div>
 
-  <p class="name flex h-full text-lg sm:text-xl font-extrabold">
-    {{item.name}}
-  </p>
+  <div class="flex h-full">
+    <p #nameElement class="name line-clamp-3 text-lg sm:text-xl font-extrabold" [pTooltip]="isTruncated ? item.name : ''" tooltipPosition="top">
+      {{item.name}}
+    </p>
+  </div>
 
   <div class="flex flex-row justify-between">
     <p-tag [severity]="BrickUtils.getStatusSeverity(item)" value="{{BrickUtils.getStatusLabel(item) | translate}}" />

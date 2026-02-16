@@ -229,7 +229,7 @@ export class SetService {
       }
     } else {
       session.wsErrorsCount = 0;
-      this.notificationUtilsService.showToastErrorWithTranslate('shared.errors.websocket-failed', error);
+      this.notificationUtilsService.showToastErrorWithTranslate('shared.websocket.error.failed', error);
     }
 
     session.wsLastError = new Date();
@@ -291,7 +291,7 @@ export class SetService {
       case SetFetchErrorStep.FetchErrorFetchInventory:
       case SetFetchErrorStep.FetchErrorFetchPrices:
         session.loading = false;
-        this.notificationUtilsService.showToastErrorWithTranslate('websocket.error.fetch');
+        this.notificationUtilsService.showToastErrorWithTranslate('shared.websocket.error.fetch');
         this.disconnect(wsId);
         this.home();
         break;
@@ -300,7 +300,7 @@ export class SetService {
       case SetFetchErrorStep.FetchErrorFinalCache:
       default:
         session.loading = false;
-        this.notificationUtilsService.showToastErrorWithTranslate('websocket.error.internal');
+        this.notificationUtilsService.showToastErrorWithTranslate('shared.websocket.error.internal');
         this.disconnect(wsId);
         this.home();
         break;

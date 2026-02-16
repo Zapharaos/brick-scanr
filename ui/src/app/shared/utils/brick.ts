@@ -97,13 +97,13 @@ export class BrickUtils {
   ): string {
     switch (brick?.status) {
       case UtilsStatus.StatusAvailable:
-        return 'shared.brick.status.available';
+        return 'brick.status.available';
       case UtilsStatus.StatusOutOfStock:
-        return 'shared.brick.status.out-of-stock';
+        return 'brick.status.out-of-stock';
       default:
         break;
     }
-    return 'shared.brick.status.unknown';
+    return 'brick.status.unknown';
   }
 
 

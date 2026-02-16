@@ -40,7 +40,7 @@ export class BrickComponent implements OnInit {
   brickNumber: string = '';
   loading: boolean = false;
 
-  // TODO :
+  // TODO : handle alternates
   alternates: BrickLocale[] = [];
 
   constructor(
@@ -95,14 +95,14 @@ export class BrickComponent implements OnInit {
       error: (error: { status: any; }) => {
         switch (error.status) {
           case 404:
-            this.toastService.showToastErrorWithTranslate('home.search.errors.set-details-not-found');
+            this.toastService.showToastErrorWithTranslate('home.search.errors.brick-not-found');
             this.router.navigate([this.localeService.getUrlPath()]);
             break;
           case 429:
             this.toastService.showToastErrorWithTranslate('shared.errors.too-many-requests');
             break;
           default:
-            this.toastService.showToastErrorWithTranslate('home.search.errors.set-details-failed', error);
+            this.toastService.showToastErrorWithTranslate('home.search.errors.brick-failed', error);
             break;
         }
       }

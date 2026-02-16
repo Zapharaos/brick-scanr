@@ -224,7 +224,7 @@ export class SearchService {
     } catch (e) {
       // ignore storage errors and fall back to default
     }
-    return '';
+    return 'a-z';
   }
 
   /**

@@ -6,9 +6,6 @@
   "app": {
     "title": "BrickScanr"
   },
-  "errors": {
-    "unknown": "An unknown error occurred. Please try again later."
-  },
   "footer": {
     "copyright": "© {{year}} BrickScanr. All rights reserved.",
     "terms-of-service": "Terms of Service",
@@ -18,9 +15,11 @@
     "headline": "The brick scanner is ready.",
     "search": {
       "errors": {
-        "set-details-failed": "Failed to load set details. Please try again later.",
-        "set-details-not-found": "Set details not found.",
-        "set-search-failed": "Set search failed. Please try again later."
+        "failed": "Search failed. Please try again later.",
+        "set-failed": "Failed to load set. Please try again later.",
+        "set-not-found": "Set not found.",
+        "brick-failed": "Failed to load brick. Please try again later.",
+        "brick-not-found": "Brick not found."
       },
       "filter": {
         "all": "All",
@@ -35,8 +34,8 @@
         "prices": "Loading prices...",
         "set": "Loading set details..."
       },
-      "no-results": "No sets found for your search.",
-      "placeholder": "Search for a LEGO® set",
+      "no-results": "No result found for your search.",
+      "placeholder": "Search for a LEGO® set or brick",
       "results-found": "{{count}} result(s)",
       "sort": {
         "a-z": "A-Z",
@@ -46,15 +45,6 @@
         "price-high-low": "Price: High to Low",
         "price-low-high": "Price: Low to High",
         "status": "Status"
-      },
-      "success": {
-        "set-completed": "Set inventory loaded successfully!"
-      }
-    },
-    "websocket": {
-      "error": {
-        "fetch": "Failed to load components. Please try again later.",
-        "internal": "An internal error occurred. Please try again later."
       }
     }
   },
@@ -78,34 +68,34 @@
     },
     "total-parts": "Total parts:"
   },
-  "shared": {
-    "brick": {
-      "alternatives": {
-        "basic": "Alternatives:",
-        "param": "Alternatives: {{ids_length}}"
-      },
-      "brick": "Brick",
-      "color": "Color",
-      "design": "Design",
-      "element": "Element",
-      "empty-alternatives": "No alternatives found.",
-      "image": "Image",
-      "index": "Index",
-      "price-pickabrick": "Unit price",
-      "price-total": "Total price",
-      "quantity": "Quantity",
-      "search-placeholder": "Name, color, design, element...",
-      "status": {
-        "available": "Available",
-        "label": "Status",
-        "out-of-stock": "Out of Stock",
-        "unknown": "Unknown"
-      }
+  "brick": {
+    "alternatives": {
+      "basic": "Alternatives:",
+      "param": "Alternatives: {{ids_length}}"
     },
+    "brick": "Brick",
+    "color": "Color",
+    "design": "Design",
+    "element": "Element",
+    "empty-alternatives": "No alternatives found.",
+    "image": "Image",
+    "index": "Index",
+    "price-pickabrick": "Unit price",
+    "price-total": "Total price",
+    "quantity": "Quantity",
+    "search-placeholder": "Name, color, design, element...",
+    "status": {
+      "available": "Available",
+      "label": "Status",
+      "out-of-stock": "Out of Stock",
+      "unknown": "Unknown"
+    }
+  },
+  "shared": {
     "errors": {
+      "unknown": "An unknown error occurred. Please try again later.",
       "too-many-errors": "Too many errors occurred. Please try again later.",
-      "too-many-requests": "Too many requests. Please try again later.",
-      "websocket-failed": "Server connection failed. Please try again later."
+      "too-many-requests": "Too many requests. Please try again later."
     },
     "not-found": {
       "alt-image": "Brickhead sad",
@@ -116,6 +106,13 @@
       "select-locale": "Select locale",
       "switch-dark-light-mode": "Enable dark mode",
       "title": "Settings"
+    },
+    "websocket": {
+      "error": {
+        "fetch": "Failed to load components. Please try again later.",
+        "internal": "An internal error occurred. Please try again later.",
+        "failed": "Server connection failed. Please try again later."
+      }
     }
   },
   "terms": {
