@@ -32,3 +32,22 @@
 :root.dark {
   --p-dataview-row-hover-background: var(--p-surface-900);
 }
+
+.table-brick-name {
+  color: var(--p-text-hover-muted-color);
+  font-weight: 800;
+}
+
+.p-datatable-hoverable .p-datatable-tbody > tr:not(.p-datatable-row-selected):hover .table-brick-name {
+  text-decoration: underline;
+}
+
+p-sorticon {
+  color: var(--text-secondary-color);
+}
+
+.table-wrapper {
+  width: 100%;
+  overflow: visible;
+}
+

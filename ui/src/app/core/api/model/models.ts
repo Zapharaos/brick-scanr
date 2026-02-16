@@ -1,4 +1,5 @@
 export * from './brickColor';
+export * from './brickLocale';
 export * from './handlersSearchResponseItem';
 export * from './handlersSearchResponseType';
 export * from './renderErrorResponse';

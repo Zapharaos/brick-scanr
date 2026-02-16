@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Observable, Subject, finalize, of } from 'rxjs';
 import { Router } from '@angular/router';
 import { LocaleService } from '@core/services/locale.service';
-import {SetService} from '@core/api';
+import {BrickLocale, HandlersSearchResponseItem, HandlersSearchResponseType, SetExternal, SetService} from '@core/api';
 
 export enum SEARCH_STATUS {
   DEFAULT = 'default',
@@ -103,7 +103,7 @@ export class SearchService {
    * - Multiple results: Navigate to home page with results
    * - No results: Stay on current page
    */
-  handleSearchNavigation(status: SEARCH_STATUS, results: any[], query: string): void {
+  handleSearchNavigation(status: SEARCH_STATUS, results: HandlersSearchResponseItem[], query: string): void {
     const locale = this.localeService.getUrlPath();
 
     switch (status) {
@@ -111,31 +111,29 @@ export class SearchService {
         if (results.length > 0) {
           // Handle the new HandlersSearchResponseItem structure
           const searchItem = results[0];
-          const actualItem = searchItem.item || searchItem; // Get the actual item from the wrapper
 
-          // TODO: handle brick type - for now we assume it's a set
-          let slug = actualItem.bricklink_slug;
-          if (actualItem.slug !== undefined && actualItem.slug !== null && actualItem.slug !== '') {
-            slug = actualItem.slug;
+          switch (searchItem.type) {
+            case HandlersSearchResponseType.SearchResponseTypeBrick:
+              const brick = (searchItem.item ?? undefined) as BrickLocale | undefined;
+              this.checkTargetBeingCurrent(`/${locale}/brick/${brick?.element_id}`)
+              this.router.navigate([locale, 'brick', brick?.element_id]);
+              break
+            case HandlersSearchResponseType.SearchResponseTypeSet:
+              const set = (searchItem.item ?? undefined) as SetExternal | undefined;
+              let slug = set?.bricklink_slug;
+              if (set?.slug !== undefined && set?.slug !== null && set?.slug !== '') {
+                slug = set?.slug;
+              }
+
+              this.checkTargetBeingCurrent(`/${locale}/set/${slug}`)
+              this.router.navigate([locale, 'set', slug], {
+                state: { id: set?.id }
+              });
+              break
+            default:
+              // Ignore as no results
+              return
           }
-
-          const targetPath = `/${locale}/set/${slug}`;
-
-          // Compare current path without query params to target path. If identical, reload the page.
-          try {
-            const currentPath = this.router.url ? this.router.url.split('?')[0] : '';
-            if (currentPath === targetPath) {
-              // Full reload to refresh the page/state
-              window.location.reload();
-              return;
-            }
-          } catch (e) {
-            // If something goes wrong reading router.url, fall back to normal navigation
-          }
-
-          this.router.navigate([locale, 'set', slug], {
-            state: { id: actualItem.id }
-          });
         }
         break;
 
@@ -237,6 +235,20 @@ export class SearchService {
       localStorage.setItem(DATAVIEW_SORT_STORAGE_KEY, sort);
     } catch (e) {
       // ignore storage errors
+    }
+  }
+
+  checkTargetBeingCurrent(targetPath: string) {
+    // Compare current path without query params to target path. If identical, reload the page.
+    try {
+      const currentPath = this.router.url ? this.router.url.split('?')[0] : '';
+      if (currentPath === targetPath) {
+        // Full reload to refresh the page/state
+        window.location.reload();
+        return;
+      }
+    } catch (e) {
+      // If something goes wrong reading router.url, fall back to normal navigation
     }
   }
 }

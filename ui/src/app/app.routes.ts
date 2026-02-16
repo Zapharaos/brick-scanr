@@ -15,6 +15,10 @@ export const routes: Routes = [
         loadChildren: () => import('./modules/set/set.routes').then(m => m.routes),
       },
       {
+        path: 'brick',
+        loadChildren: () => import('./modules/brick/brick.routes').then(m => m.routes),
+      },
+      {
         path: '',
         loadChildren: () => import('./modules/docs/docs.routes').then(m => m.routes),
       },

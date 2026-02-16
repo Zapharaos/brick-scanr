@@ -58,3 +58,20 @@ body {
   overflow: clip;
   border-radius: var(--p-progressbar-border-radius);
 }
+
+.color-indicator {
+  display: inline-block;
+  width: 0.75rem;
+  min-width: 0.75rem;
+  max-width: 0.75rem;
+  height: 0.75rem;
+  min-height: 0.75rem;
+  max-height: 0.75rem;
+  border-radius: 50%;
+  border: 1px solid var(--p-surface-border);
+}
+
+.p-button-no-padding .p-button {
+  padding-block: 0 !important;
+  padding-inline: 0 !important;
+}

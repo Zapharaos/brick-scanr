@@ -80,11 +80,15 @@
   },
   "shared": {
     "brick": {
-      "alternatives": "Alternatives: {{ids_length}}",
+      "alternatives": {
+        "basic": "Alternatives:",
+        "param": "Alternatives: {{ids_length}}"
+      },
       "brick": "Brick",
       "color": "Color",
       "design": "Design",
       "element": "Element",
+      "empty-alternatives": "No alternatives found.",
       "image": "Image",
       "index": "Index",
       "price-pickabrick": "Unit price",

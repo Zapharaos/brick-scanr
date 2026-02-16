@@ -14,7 +14,7 @@ import {ProgressBar} from 'primeng/progressbar';
 import {Skeleton} from 'primeng/skeleton';
 import {TranslatePipe, TranslateService} from '@ngx-translate/core';
 import {LocaleService} from '@core/services/locale.service';
-import {HandlersSearchResponseType, SetExternal} from '@core/api';
+import {BrickLocale, HandlersSearchResponseType, SetExternal} from '@core/api';
 import {SearchListSetComponent} from '@modules/common/components/search-list-set/search-list-set.component';
 import {SearchListBrickComponent} from '@modules/common/components/search-list-brick/search-list-brick.component';
 import {SearchGridSetComponent} from '@modules/common/components/search-grid-set/search-grid-set.component';
@@ -287,15 +287,11 @@ export class HomeComponent implements OnInit, AfterViewInit {
       slug = set.slug;
     }
 
-    this.router.navigate([this.localeService.getUrlPath(), 'set', slug], {
-      state: { id: set.id },
-      replaceUrl: true
-    });
+    this.router.navigate([this.localeService.getUrlPath(), 'set', slug]);
   }
 
-  private navigateToBrick(brick: any): void {
-    // TODO : navigate to brick page
-    console.log('navigate', brick);
+  private navigateToBrick(brick: BrickLocale): void {
+    this.router.navigate([this.localeService.getUrlPath(), 'brick', brick.element_id]);
   }
 
   protected readonly HandlersSearchResponseType = HandlersSearchResponseType;
