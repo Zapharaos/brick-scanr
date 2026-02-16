@@ -1,5 +1,4 @@
 import {Component, Input, TemplateRef} from '@angular/core';
-import {Router} from "@angular/router";
 import {ButtonModule} from "primeng/button";
 import {TranslateModule} from "@ngx-translate/core";
 import {FormsModule} from "@angular/forms";
@@ -29,16 +28,13 @@ export class BasicLayoutComponent {
   settingsDialogVisible: boolean = false;
 
   constructor(
-    private router: Router,
     private localeService: LocaleService,
   ) {
   }
 
   home() {
-    this.router.navigate([this.localeService.getUrlPath()], {
-      queryParams: {},
-      replaceUrl: true
-    });
+    // Hard reset to home URL - forces a full page reload
+    window.location.href = `/${this.localeService.getUrlPath()}`;
   }
 
   openSettingsDialog() {

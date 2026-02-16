@@ -7,21 +7,20 @@ import {TableModule} from 'primeng/table';
 import {SearchbarComponent} from '@shared/components/search/search.component';
 import {SearchService, SEARCH_STATUS, DataviewLayoutOptions} from '@shared/services/search.service';
 import {DataView} from 'primeng/dataview';
-import {Tag} from 'primeng/tag';
 import {NgClass, NgForOf} from '@angular/common';
-import {SetUtils} from '@shared/utils/set';
-import {PriceUtils} from '@shared/utils/price';
 import {Divider} from 'primeng/divider';
 import {SelectButton} from 'primeng/selectbutton';
 import {ProgressBar} from 'primeng/progressbar';
 import {Skeleton} from 'primeng/skeleton';
-import {TranslatePipe} from '@ngx-translate/core';
+import {TranslatePipe, TranslateService} from '@ngx-translate/core';
 import {LocaleService} from '@core/services/locale.service';
-import {HandlersSearchResponseType, SetExternal, UtilsPrice} from '@core/api';
+import {HandlersSearchResponseType, SetExternal} from '@core/api';
 import {SearchListSetComponent} from '@modules/common/components/search-list-set/search-list-set.component';
 import {SearchListBrickComponent} from '@modules/common/components/search-list-brick/search-list-brick.component';
 import {SearchGridSetComponent} from '@modules/common/components/search-grid-set/search-grid-set.component';
 import {SearchGridBrickComponent} from '@modules/common/components/search-grid-brick/search-grid-brick.component';
+import {SelectItem} from 'primeng/api';
+import {Select} from 'primeng/select';
 
 @Component({
   selector: 'app-home',
@@ -31,7 +30,6 @@ import {SearchGridBrickComponent} from '@modules/common/components/search-grid-b
     TableModule,
     SearchbarComponent,
     DataView,
-    Tag,
     NgForOf,
     Divider,
     SelectButton,
@@ -40,9 +38,10 @@ import {SearchGridBrickComponent} from '@modules/common/components/search-grid-b
     TranslatePipe,
     SearchListSetComponent,
     SearchListBrickComponent,
+    NgClass,
+    Select,
     SearchGridSetComponent,
     SearchGridBrickComponent,
-    NgClass,
   ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
@@ -55,17 +54,31 @@ export class HomeComponent implements OnInit, AfterViewInit {
   loading = signal<boolean>(false);
   searchQuery = signal<string>('');
 
+  sortOptions!: SelectItem[];
+  sortKey: string = 'a-z';
+
+  filterOptions!: SelectItem[];
+  filterValue: string = 'all';
+
   protected readonly layoutOptions: string[] = [DataviewLayoutOptions.GRID, DataviewLayoutOptions.LIST];
   layout: DataviewLayoutOptions = DataviewLayoutOptions.GRID;
+
+  // Computed signal for filtered and sorted results
+  filteredResults = signal<any[]>([]);
 
   constructor(
     private route: ActivatedRoute,
     private router: Router,
     private searchService: SearchService,
     private localeService: LocaleService,
+    private translateService: TranslateService,
   ) {
     // Initialize layout from saved preference
     this.layout = this.searchService.getSavedLayout();
+    // Initialize filter from saved preference
+    this.filterValue = this.searchService.getSavedFilter() as any;
+    // Initialize sort from saved preference
+    this.sortKey = this.searchService.getSavedSort();
   }
 
   // Save layout changes
@@ -74,7 +87,78 @@ export class HomeComponent implements OnInit, AfterViewInit {
     this.searchService.saveLayout(newLayout);
   }
 
+  onSortChange(event: any): void {
+    this.sortKey = event.value;
+    this.searchService.saveSort(this.sortKey);
+    this.applyFilterAndSort();
+  }
+
+  onFilterChange(event: any): void {
+    this.filterValue = event.value;
+    this.searchService.saveFilter(this.filterValue);
+    this.applyFilterAndSort();
+  }
+
+  private applyFilterAndSort(): void {
+    let processed = [...this.results()];
+
+    // Apply filter - compare with numeric values
+    if (this.filterValue !== 'all') {
+      processed = processed.filter(item => item.type === this.filterValue);
+    }
+
+    // Apply sort
+    if (this.sortKey) {
+      processed.sort((a, b) => {
+        switch (this.sortKey) {
+          case 'a-z':
+            // Sort by name alphabetically
+            const nameA = (a.item?.name || a.item?.bricklink_name || '').toLowerCase();
+            const nameB = (b.item?.name || b.item?.bricklink_name || '').toLowerCase();
+            return nameA.localeCompare(nameB);
+
+          case 'status':
+            // Sort by status
+            const statusA = a.item?.status || '';
+            const statusB = b.item?.status || '';
+            return statusB - statusA;
+
+          case 'price_low_high':
+            // Sort by price low to high
+            const priceA = a.item?.price?.cent_amount || 0;
+            const priceB = b.item?.price?.cent_amount || 0;
+            return priceA - priceB;
+
+          case 'price_high_low':
+            // Sort by price high to low
+            const priceHighA = a.item?.price?.cent_amount || 0;
+            const priceHighB = b.item?.price?.cent_amount || 0;
+            return priceHighB - priceHighA;
+
+          case 'id':
+            // Sort by ID (number for sets, element_id for bricks)
+            const idA = a.item?.number || a.item?.element_id || '';
+            const idB = b.item?.number || b.item?.element_id || '';
+            return idA.toString().localeCompare(idB.toString());
+
+          default:
+            return 0;
+        }
+      });
+    }
+
+    this.filteredResults.set(processed);
+  }
+
   ngOnInit(): void {
+    // Initialize options after translations are loaded
+    this.initializeOptions();
+
+    // Subscribe to language changes to reinitialize options when locale changes
+    this.translateService.onLangChange.subscribe(() => {
+      this.initializeOptions();
+    });
+
     // Check if we have search results passed via navigation state
     const navigation = this.router.getCurrentNavigation();
     const state = navigation?.extras.state || history.state;
@@ -83,6 +167,7 @@ export class HomeComponent implements OnInit, AfterViewInit {
       this.results.set(state.searchResults);
       this.status.set(state.searchStatus || SEARCH_STATUS.MULTIPLE);
       this.searchQuery.set(state.searchQuery || '');
+      this.applyFilterAndSort();
     }
 
     // Subscribe to query params to reset state when navigating home without query
@@ -100,6 +185,45 @@ export class HomeComponent implements OnInit, AfterViewInit {
       this.results.set(result.results);
       this.status.set(result.status);
       this.searchQuery.set(result.query);
+      this.loading.set(false); // Search completed
+      this.applyFilterAndSort();
+    });
+  }
+
+  private initializeOptions(): void {
+    // Use stream() instead of instant() to wait for translations to load
+    // This ensures translations are available even if called before loading completes
+    const sortKeys = [
+      'home.search.sort.a-z',
+      'home.search.sort.status',
+      'home.search.sort.price-low-high',
+      'home.search.sort.price-high-low',
+      'home.search.sort.id'
+    ];
+
+    const filterKeys = [
+      'home.search.filter.all',
+      'home.search.filter.sets-only',
+      'home.search.filter.bricks-only'
+    ];
+
+    // Wait for translations to be ready
+    this.translateService.stream([...sortKeys, ...filterKeys]).subscribe(() => {
+      // Initialize sort options with i18n translation keys
+      this.sortOptions = [
+        { label: this.translateService.instant('home.search.sort.a-z'), value: 'a-z' },
+        { label: this.translateService.instant('home.search.sort.status'), value: 'status' },
+        { label: this.translateService.instant('home.search.sort.price-low-high'), value: 'price_low_high' },
+        { label: this.translateService.instant('home.search.sort.price-high-low'), value: 'price_high_low' },
+        { label: this.translateService.instant('home.search.sort.id'), value: 'id' }
+      ];
+
+      // Initialize filter options with numeric values (0 for Set, 1 for Brick)
+      this.filterOptions = [
+        { label: this.translateService.instant('home.search.filter.all'), value: 'all' },
+        { label: this.translateService.instant('home.search.filter.sets-only'), value: HandlersSearchResponseType.SearchResponseTypeSet },
+        { label: this.translateService.instant('home.search.filter.bricks-only'), value: HandlersSearchResponseType.SearchResponseTypeBrick }
+      ];
     });
   }
 
@@ -108,6 +232,7 @@ export class HomeComponent implements OnInit, AfterViewInit {
     this.results.set([]);
     this.loading.set(false);
     this.searchQuery.set('');
+    this.filteredResults.set([]);
   }
 
   isDisplayMaximal(): boolean {
@@ -132,18 +257,26 @@ export class HomeComponent implements OnInit, AfterViewInit {
       const q = params['q'];
       if (q && !this.results().length) {
         // Trigger search automatically when page loads with a query
+        // Loading state will be managed by searchbar component
         this.searchbarComponent.onSearch(q);
       }
     });
   }
 
+  /**
+   * Called when searchbar loading state changes
+   */
+  onLoadingChange(isLoading: boolean): void {
+    this.loading.set(isLoading);
+  }
+
   onClickResult(item: any): void {
     switch (item.type) {
       case HandlersSearchResponseType.SearchResponseTypeSet:
-        this.navigateToSet(item);
+        this.navigateToSet(item.item);
         break;
       case HandlersSearchResponseType.SearchResponseTypeBrick:
-        this.navigateToBrick(item);
+        this.navigateToBrick(item.item);
         break;
     }
   }
@@ -165,10 +298,5 @@ export class HomeComponent implements OnInit, AfterViewInit {
     console.log('navigate', brick);
   }
 
-  formatPrice(price?: UtilsPrice): string {
-    return PriceUtils.formatPrice(price, this.localeService.getXLocale());
-  }
-
-  protected readonly SetUtils = SetUtils;
   protected readonly HandlersSearchResponseType = HandlersSearchResponseType;
 }

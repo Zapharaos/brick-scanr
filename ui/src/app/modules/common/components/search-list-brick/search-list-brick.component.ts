@@ -5,12 +5,14 @@ import {PriceUtils} from '@shared/utils/price';
 import {Tag} from 'primeng/tag';
 import {TranslatePipe} from '@ngx-translate/core';
 import {BrickUtils} from '@shared/utils/brick';
+import {NgOptimizedImage} from '@angular/common';
 
 @Component({
   selector: 'app-search-list-brick',
   imports: [
     Tag,
-    TranslatePipe
+    TranslatePipe,
+    NgOptimizedImage
   ],
   templateUrl: './search-list-brick.component.html',
   styleUrl: './search-list-brick.component.scss'

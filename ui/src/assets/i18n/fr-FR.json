@@ -22,9 +22,23 @@
         "set-details-not-found": "Détails du set introuvables.",
         "set-search-failed": "Échec de la recherche du set. Veuillez réessayer plus tard."
       },
+      "filter": {
+        "all": "Tous",
+        "bricks-only": "Briques uniquement",
+        "label": "Filtrer par :",
+        "sets-only": "Sets uniquement"
+      },
       "no-results": "Aucun set trouvé pour votre recherche.",
       "placeholder": "Rechercher un set LEGO®",
       "results-found": "{{count}} résultat(s)",
+      "sort": {
+        "a-z": "A-Z",
+        "id": "Identifiant",
+        "label": "Trier par :",
+        "price-high-low": "Prix : Du plus élevé au plus bas",
+        "price-low-high": "Prix : Du plus bas au plus élevé",
+        "status": "Statut"
+      },
       "success": {
         "set-completed": "Inventaire du set chargé avec succès !"
       }

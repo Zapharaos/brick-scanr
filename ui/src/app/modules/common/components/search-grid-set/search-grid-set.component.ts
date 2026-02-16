@@ -2,15 +2,17 @@ import {Component, Input} from '@angular/core';
 import {Tag} from "primeng/tag";
 import {TranslatePipe} from "@ngx-translate/core";
 import {SetUtils} from '@shared/utils/set';
-import {SetExternal, UtilsPrice} from '@core/api';
+import {UtilsPrice} from '@core/api';
 import {LocaleService} from '@core/services/locale.service';
 import {PriceUtils} from '@shared/utils/price';
+import {NgOptimizedImage} from '@angular/common';
 
 @Component({
   selector: 'app-search-grid-set',
     imports: [
         Tag,
-        TranslatePipe
+        TranslatePipe,
+        NgOptimizedImage
     ],
   templateUrl: './search-grid-set.component.html',
   styleUrl: './search-grid-set.component.scss'

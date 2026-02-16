@@ -5,6 +5,7 @@ import { providePrimeNG } from 'primeng/config';
 import {provideTranslateService} from "@ngx-translate/core";
 import {provideTranslateHttpLoader} from "@ngx-translate/http-loader";
 import {provideHttpClient, withInterceptors} from "@angular/common/http";
+import {IMAGE_LOADER, ImageLoaderConfig, IMAGE_CONFIG} from '@angular/common';
 
 import { routes } from './app.routes';
 import { DEFAULT_LOCALE } from "@core/services/locale.service";
@@ -42,6 +43,21 @@ export const appConfig: ApplicationConfig = {
     }),
     {
       provide: LOCALE_ID, useValue: DEFAULT_LOCALE
+    },
+    {
+      provide: IMAGE_LOADER,
+      useValue: (config: ImageLoaderConfig) => {
+        // For external URLs (LEGO, Bricklink), return as-is
+        // NgOptimizedImage will handle the optimization
+        return config.src;
+      }
+    },
+    {
+      provide: IMAGE_CONFIG,
+      useValue: {
+        disableImageSizeWarning: false,
+        disableImageLazyLoadWarning: false
+      }
     },
     MessageService,
     ConfirmationService,

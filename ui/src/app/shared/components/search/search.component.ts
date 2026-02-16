@@ -1,4 +1,4 @@
-import {Component, Input, OnInit, OnDestroy} from '@angular/core';
+import {Component, Input, Output, EventEmitter, OnInit, OnDestroy} from '@angular/core';
 import {ButtonDirective, ButtonIcon} from "primeng/button";
 import {FormsModule} from "@angular/forms";
 import {InputText} from "primeng/inputtext";
@@ -26,6 +26,8 @@ import {LocaleService} from '@core/services/locale.service';
 export class SearchbarComponent implements OnInit, OnDestroy {
   @Input() placeholder: string = 'home.search.placeholder';
   @Input() autoNavigate: boolean = true; // Whether to automatically navigate on search results
+  @Output() searchStart = new EventEmitter<string>();
+  @Output() loadingChange = new EventEmitter<boolean>();
 
   input: string = "";
   loading: boolean = false;
@@ -69,9 +71,13 @@ export class SearchbarComponent implements OnInit, OnDestroy {
       return;
     }
 
+    // Emit search start event to parent component
+    this.searchStart.emit(trimmed);
+
     this.clearLoadingTimer();
     this.loadingTimer = setTimeout(() => {
       this.loading = true;
+      this.loadingChange.emit(true); // Notify parent of loading state
     }, 1000);
 
     // Unsubscribe from previous search if any
@@ -85,6 +91,7 @@ export class SearchbarComponent implements OnInit, OnDestroy {
           if (!loading) {
             this.clearLoadingTimer();
             this.loading = false;
+            this.loadingChange.emit(false); // Notify parent loading is done
           }
         }
 
@@ -96,6 +103,7 @@ export class SearchbarComponent implements OnInit, OnDestroy {
       error: error => {
         this.clearLoadingTimer();
         this.loading = false;
+        this.loadingChange.emit(false); // Notify parent loading is done
         this.toastService.showToastErrorWithTranslate('home.search.errors.set-search-failed', error);
       }
     });

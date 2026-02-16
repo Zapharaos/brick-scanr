@@ -1,6 +1,6 @@
-<div class="flex flex-col gap-3">
-  <div class="w-[190px] h-[190px] lg:w-[240px] lg:h-[240px] bg-white rounded-border justify-self-center flex items-center justify-center flex-shrink-0">
-    <img [src]="item.image_url" [alt]="item.name" class="max-w-full max-h-full w-auto h-auto object-contain rounded-border" />
+<div class="h-full flex flex-col gap-3">
+  <div class="w-[190px] h-[190px] lg:w-[240px] lg:h-[240px] bg-white rounded-border justify-self-center flex items-center justify-center flex-shrink-0 relative overflow-hidden">
+    <img [ngSrc]="item.image_url || ''" [alt]="item.name || ''" fill class="object-contain rounded-border" />
   </div>
 
   <div class="flex flex-row justify-between">
@@ -15,7 +15,7 @@
     </div>
   </div>
 
-  <p class="name text-lg sm:text-xl font-extrabold">
+  <p class="name flex h-full text-lg sm:text-xl font-extrabold">
     @if (item.name !== undefined && item.name !== null && item.name !== '') {
       {{item.name}}
     } @else {

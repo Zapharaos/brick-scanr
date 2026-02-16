@@ -41,9 +41,9 @@
 
         <!-- Image -->
         @if (getSet()?.image_url) {
-          <div class="self-center">
-            <img [src]="getSet()?.image_url || ''" [alt]="getSet()?.name || ''"
-                 class="max-w-[240px] max-h-[180px] md:max-w-[360px] md:max-h-[270px] lg:max-w-[480px] lg:max-h-[360px] object-contain rounded-border"/>
+          <div class="self-center relative w-[240px] h-[180px] md:w-[360px] md:h-[270px] lg:w-[480px] lg:h-[360px]">
+            <img [ngSrc]="getSet()?.image_url || ''" [alt]="getSet()?.name || ''" fill
+                 class="object-contain rounded-border" priority />
           </div>
         }
 
@@ -250,8 +250,8 @@
 
             <!-- Column : Image -->
             <td>
-              <div class="flex relative w-20 h-20">
-                <img [src]="item.image_url || ''" [alt]="item.name || ''" class="object-contain" />
+              <div class="relative w-20 h-20 flex items-center justify-center overflow-hidden">
+                <img [ngSrc]="item.image_url || ''" [alt]="item.name || ''" fill class="object-contain" />
               </div>
             </td>
 

@@ -24,6 +24,8 @@ export enum DataviewLayoutOptions {
 }
 
 const DATAVIEW_LAYOUT_STORAGE_KEY = 'dataview.layout';
+const DATAVIEW_FILTER_STORAGE_KEY = 'dataview.filter';
+const DATAVIEW_SORT_STORAGE_KEY = 'dataview.sort';
 
 @Injectable({
   providedIn: 'root'
@@ -107,11 +109,14 @@ export class SearchService {
     switch (status) {
       case SEARCH_STATUS.SINGLE:
         if (results.length > 0) {
-          // TODO: handle brick type
-          const set = results[0];
-          let slug = set.bricklink_slug;
-          if (set.slug !== undefined && set.slug !== null && set.slug !== '') {
-            slug = set.slug;
+          // Handle the new HandlersSearchResponseItem structure
+          const searchItem = results[0];
+          const actualItem = searchItem.item || searchItem; // Get the actual item from the wrapper
+
+          // TODO: handle brick type - for now we assume it's a set
+          let slug = actualItem.bricklink_slug;
+          if (actualItem.slug !== undefined && actualItem.slug !== null && actualItem.slug !== '') {
+            slug = actualItem.slug;
           }
 
           const targetPath = `/${locale}/set/${slug}`;
@@ -129,8 +134,7 @@ export class SearchService {
           }
 
           this.router.navigate([locale, 'set', slug], {
-            state: { id: set.id },
-            replaceUrl: true
+            state: { id: actualItem.id }
           });
         }
         break;
@@ -142,8 +146,7 @@ export class SearchService {
             searchQuery: query,
             searchStatus: status
           },
-          queryParams: { q: query },
-          replaceUrl: true
+          queryParams: { q: query }
         });
         break;
 
@@ -177,6 +180,61 @@ export class SearchService {
   saveLayout(layout: DataviewLayoutOptions): void {
     try {
       localStorage.setItem(DATAVIEW_LAYOUT_STORAGE_KEY, layout);
+    } catch (e) {
+      // ignore storage errors
+    }
+  }
+
+  /**
+   * Get saved filter value from localStorage. Defaults to 'all' when not present/invalid.
+   */
+  getSavedFilter(): string | number {
+    try {
+      const v = localStorage.getItem(DATAVIEW_FILTER_STORAGE_KEY);
+      if (v !== null) {
+        // Try to parse as number (for type filter: 0 or 1)
+        const numValue = Number(v);
+        if (!isNaN(numValue)) {
+          return numValue;
+        }
+        return v;
+      }
+    } catch (e) {
+      // ignore storage errors and fall back to default
+    }
+    return 'all';
+  }
+
+  /**
+   * Persist filter selection to localStorage
+   */
+  saveFilter(filter: string | number): void {
+    try {
+      localStorage.setItem(DATAVIEW_FILTER_STORAGE_KEY, String(filter));
+    } catch (e) {
+      // ignore storage errors
+    }
+  }
+
+  /**
+   * Get saved sort value from localStorage. Defaults to empty string when not present.
+   */
+  getSavedSort(): string {
+    try {
+      const v = localStorage.getItem(DATAVIEW_SORT_STORAGE_KEY);
+      return v || '';
+    } catch (e) {
+      // ignore storage errors and fall back to default
+    }
+    return '';
+  }
+
+  /**
+   * Persist sort selection to localStorage
+   */
+  saveSort(sort: string): void {
+    try {
+      localStorage.setItem(DATAVIEW_SORT_STORAGE_KEY, sort);
     } catch (e) {
       // ignore storage errors
     }

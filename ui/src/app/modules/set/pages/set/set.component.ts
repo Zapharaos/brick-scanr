@@ -18,7 +18,7 @@ import {BasicLayoutComponent} from '@shared/layouts/basic-layout/basic-layout.co
 import {SearchbarComponent} from '@shared/components/search/search.component';
 import {finalize, map, Subscription} from 'rxjs';
 import {Skeleton} from 'primeng/skeleton';
-import {NgForOf} from '@angular/common';
+import {NgForOf, NgOptimizedImage} from '@angular/common';
 import {environment} from '../../../../../environments/environment';
 import {SetUtils} from '@shared/utils/set';
 import {LocaleService} from '@core/services/locale.service';
@@ -41,6 +41,7 @@ import {downloadBlob, getFilenameFromContentDisposition} from '@shared/utils/fil
     SearchbarComponent,
     Skeleton,
     NgForOf,
+    NgOptimizedImage,
   ],
   templateUrl: './set.component.html',
   styleUrl: './set.component.scss'
