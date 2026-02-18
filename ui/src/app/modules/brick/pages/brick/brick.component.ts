@@ -6,7 +6,7 @@ import {ActivatedRoute, Router} from '@angular/router';
 import {LocaleService} from '@core/services/locale.service';
 import {PriceUtils} from '@shared/utils/price';
 import {BasicLayoutComponent} from '@shared/layouts/basic-layout/basic-layout.component';
-import {Button, ButtonDirective} from 'primeng/button';
+import {Button} from 'primeng/button';
 import {NgForOf, NgOptimizedImage} from '@angular/common';
 import {Tag} from 'primeng/tag';
 import {TranslatePipe} from '@ngx-translate/core';
@@ -14,21 +14,8 @@ import {BrickUtils} from '@shared/utils/brick';
 import {Skeleton} from 'primeng/skeleton';
 import {PrimeTemplate} from 'primeng/api';
 import {TableModule} from 'primeng/table';
-import {Ripple} from 'primeng/ripple';
 import {finalize} from 'rxjs';
-import {IconField} from 'primeng/iconfield';
-import {InputIcon} from 'primeng/inputicon';
-import {InputText} from 'primeng/inputtext';
-import {ProgressBar} from 'primeng/progressbar';
-import {SelectButton} from 'primeng/selectbutton';
-import {DataviewLayoutOptions} from '@shared/services/search.service';
 import {FormsModule} from '@angular/forms';
-
-// Add dataview layout enum and storage helpers
-export enum DataviewBrickLayoutOptions {
-  LIST = 'list',
-  DESIGN = 'design',
-}
 
 @Component({
   selector: 'app-brick',
@@ -36,7 +23,6 @@ export enum DataviewBrickLayoutOptions {
     BasicLayoutComponent,
     SearchbarComponent,
     Button,
-    ButtonDirective,
     NgOptimizedImage,
     Tag,
     TranslatePipe,
@@ -44,12 +30,6 @@ export enum DataviewBrickLayoutOptions {
     NgForOf,
     PrimeTemplate,
     TableModule,
-    Ripple,
-    IconField,
-    InputIcon,
-    InputText,
-    ProgressBar,
-    SelectButton,
     FormsModule
   ],
   templateUrl: './brick.component.html',
@@ -58,9 +38,7 @@ export enum DataviewBrickLayoutOptions {
 export class BrickComponent implements OnInit {
   @ViewChild(SearchbarComponent) searchbarComponent!: SearchbarComponent;
 
-  protected readonly layoutOptions: string[] = [DataviewLayoutOptions.GRID, DataviewLayoutOptions.LIST];
-  layout: DataviewBrickLayoutOptions = DataviewBrickLayoutOptions.DESIGN;
-
+  type: 'design' | 'element' = 'element';
   brick?: BrickLocale;
   brickNumber: string = '';
   loading: boolean = false;
@@ -76,14 +54,13 @@ export class BrickComponent implements OnInit {
     private route: ActivatedRoute,
     private localeService: LocaleService,
   ) {
-    // TODO : load layout
   }
 
   ngOnInit(): void {
     // Subscribe to route params and data to handle navigation to different bricks
     this.route.paramMap.subscribe(params => {
       const newBrickNumber = params.get('number') || '';
-      const routeType = this.route.snapshot.data['type'];
+      this.type = this.route.snapshot.data['type'];
 
       // Clear the brick data when navigating to a different brick
       if (newBrickNumber !== this.brickNumber) {
@@ -93,7 +70,7 @@ export class BrickComponent implements OnInit {
 
       if (this.brickNumber) {
         // Check route data type to determine which endpoint to call
-        if (routeType === 'design') {
+        if (this.type === 'design') {
           this.fetchDetailsDesign(this.brickNumber);
         } else {
           // Default to element
@@ -144,14 +121,116 @@ export class BrickComponent implements OnInit {
         // Build alternates array with flat designId property for PrimeNG grouping
         this.alternates = this.listDesigns
           .flatMap(design => design.bricks || [])
-          .map(brick => ({
-            ...brick,
-            designId: brick?.id?.design_id || ''
-          }))
-          .sort((a, b) => (a.designId || '').localeCompare(b.designId || ''));
+          .sort((a, b) => (a.id?.design_id || '').localeCompare(b.id?.design_id || ''));
+
+        // Set the best image and name for the brick
+        this.setBestBrickImageAndName();
       },
       error: (error) => this.handleError(error)
     });
+  }
+
+  private setBestBrickImageAndName(): void {
+
+    if (!this.brick) {
+      return;
+    }
+
+    // Get the name from the first valid brick in the list
+    const firstBrickWithName = this.alternates.find(brick => brick.name);
+    if (firstBrickWithName) {
+      this.brick.name = firstBrickWithName.name;
+    }
+
+    // Find the best image based on theme
+
+    const isDarkTheme = this.isDarkTheme();
+
+    // Find PNG images, excluding those with colored backgrounds
+    const pngBricks = this.alternates.filter(brick => {
+      if (!brick.image_url || !brick.image_url.endsWith('.png')) return false;
+
+      // Skip bricks with colored backgrounds (likely not transparent)
+      const hasColoredBackground = this.hasColoredBackground(brick.color?.hex);
+      return !hasColoredBackground;
+    });
+
+    if (pngBricks.length > 0) {
+      // For light theme: prefer black/dark bricks (brightness < 40)
+      // For dark theme: prefer white/light bricks (brightness > 215)
+      const idealBrick = pngBricks.find(brick => {
+        const hex = brick.color?.hex;
+        if (!hex) return false;
+
+        const brightness = this.getColorBrightness(hex);
+        const isIdeal = isDarkTheme ? brightness > 215 : brightness < 40;
+
+        return isIdeal;
+      });
+
+      // If no ideal brick, try to find any brick with good contrast
+      const fallbackBrick = !idealBrick ? pngBricks.find(brick => {
+        const hex = brick.color?.hex;
+        if (!hex) return false;
+
+        const brightness = this.getColorBrightness(hex);
+        // For dark theme, prefer lighter colors (brightness > 128)
+        // For light theme, prefer darker colors (brightness < 128)
+        const hasGoodContrast = isDarkTheme ? brightness > 128 : brightness < 128;
+        return hasGoodContrast;
+      }) : undefined;
+
+      // Use ideal brick, or fallback, or first PNG
+      const bestBrick = idealBrick || fallbackBrick || pngBricks[0];
+      this.brick.image_url = bestBrick.image_url;
+    }
+  }
+
+  private isDarkTheme(): boolean {
+    // Check if dark theme is applied
+    const theme = localStorage.getItem('theme');
+    if (theme) {
+      return theme === 'dark';
+    }
+    // Fallback to checking document root class
+    const hasDarkClass = document.documentElement.classList.contains('dark');
+    return hasDarkClass;
+  }
+
+  private hasColoredBackground(hex: string | undefined): boolean {
+    if (!hex) return false;
+
+    // Skip colors that are too saturated (likely have colored backgrounds)
+    // We want neutral colors: black, white, grays
+    const cleanHex = hex.replace('#', '');
+    const r = parseInt(cleanHex.substring(0, 2), 16);
+    const g = parseInt(cleanHex.substring(2, 4), 16);
+    const b = parseInt(cleanHex.substring(4, 6), 16);
+
+    // Calculate color saturation
+    const max = Math.max(r, g, b);
+    const min = Math.min(r, g, b);
+    const delta = max - min;
+
+    // High delta means high saturation (colored)
+    // We want low saturation (neutral/gray colors)
+    const isColoredBackground = delta > 30; // Threshold for colored vs neutral
+
+    return isColoredBackground;
+  }
+
+  private getColorBrightness(hex: string): number {
+    // Remove # if present
+    const cleanHex = hex.replace('#', '');
+
+    // Parse RGB values
+    const r = parseInt(cleanHex.substring(0, 2), 16);
+    const g = parseInt(cleanHex.substring(2, 4), 16);
+    const b = parseInt(cleanHex.substring(4, 6), 16);
+
+    // Calculate perceived brightness using standard formula
+    const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+    return brightness;
   }
 
   private handleError(error: { status: any }): void {
@@ -169,41 +248,12 @@ export class BrickComponent implements OnInit {
     }
   }
 
-  getDesignName(designID: string): string {
-    const design = this.mapDesigns[designID];
-    if (!design || !design.bricks) return design?.name || designID;
-
-    let name = '';
-    design.bricks.forEach(brick => {
-      if (brick.name != null && brick.name !== '') {
-        name = brick.name;
-      }
-    });
-    return name;
-  }
-
-  getDesignElementsCount(designID: string): number {
-    const design = this.mapDesigns[designID];
-    if (!design || !design.bricks) return 0;
-
-    const uniqueColors = new Set<string>();
-    design.bricks.forEach(brick => {
-      if (brick.id?.element_id != null && brick.id?.element_id !== '') {
-        uniqueColors.add(brick.id?.element_id);
-      }
-    });
-    return uniqueColors.size;
-  }
-
-  getDesignPriceRange(designID: string): string {
-    const design = this.mapDesigns[designID];
-    if (!design || !design.bricks || design.bricks.length === 0) {
-      return '-';
-    }
-
-    const prices = design.bricks
+  getDesignPriceRange(): string {
+    const prices = this.alternates
       .filter(brick => PriceUtils.hasPrice(brick.price))
       .map(brick => brick.price?.cent_amount || 0);
+
+    const currencyCode = this.alternates.find(brick => PriceUtils.hasPrice(brick.price))?.price?.currency_code;
 
     if (prices.length === 0) {
       return '-';
@@ -213,21 +263,42 @@ export class BrickComponent implements OnInit {
     const maxPrice = Math.max(...prices);
 
     const minFormatted = PriceUtils.formatPrice(
-      { cent_amount: minPrice, currency_code: design.bricks[0]?.price?.currency_code },
+      { cent_amount: minPrice, currency_code: currencyCode },
       this.localeService.getXLocale()
     );
     const maxFormatted = PriceUtils.formatPrice(
-      { cent_amount: maxPrice, currency_code: design.bricks[0]?.price?.currency_code },
+      { cent_amount: maxPrice, currency_code: currencyCode },
       this.localeService.getXLocale()
     );
 
     return minPrice === maxPrice ? minFormatted : `${minFormatted} - ${maxFormatted}`;
   }
 
-  // Save layout changes
-  onLayoutChange(newLayout: DataviewBrickLayoutOptions) {
-    this.layout = newLayout;
-    // TODO : save layout
+  getDesignAlternativesString(): string {
+    if (this.mapDesigns[this.brickNumber]?.alternates && this.mapDesigns[this.brickNumber].alternates!.length > 0) {
+      return this.mapDesigns[this.brickNumber].alternates!.join(', ');
+    }
+    return '-';
+  }
+
+  getDesignElementsCount(): number {
+    const uniqueElements = new Set<string>();
+    this.alternates.forEach(brick => {
+      if (brick.id?.element_id != null && brick.id?.element_id !== '') {
+        uniqueElements.add(brick.id?.element_id);
+      }
+    });
+    return uniqueElements.size;
+  }
+
+  getDesignColorsCount(): number {
+    const uniqueColors = new Set<string>();
+    this.alternates.forEach(brick => {
+      if (brick.color?.hex != null && brick.color?.hex !== '') {
+        uniqueColors.add(brick.color?.hex);
+      }
+    });
+    return uniqueColors.size;
   }
 
   onRowClick(brick: SetBrick): void {
