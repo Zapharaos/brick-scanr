@@ -218,11 +218,12 @@ export class HomeComponent implements OnInit, AfterViewInit {
         { label: this.translateService.instant('home.search.sort.id'), value: 'id' }
       ];
 
+      console.log('TODO filterOptions')
       // Initialize filter options with numeric values (0 for Set, 1 for Brick)
       this.filterOptions = [
         { label: this.translateService.instant('home.search.filter.all'), value: 'all' },
         { label: this.translateService.instant('home.search.filter.sets-only'), value: HandlersSearchResponseType.SearchResponseTypeSet },
-        { label: this.translateService.instant('home.search.filter.bricks-only'), value: HandlersSearchResponseType.SearchResponseTypeBrick }
+        { label: this.translateService.instant('home.search.filter.bricks-only'), value: HandlersSearchResponseType.SearchResponseTypeBrickElement }
       ];
     });
   }
@@ -275,8 +276,11 @@ export class HomeComponent implements OnInit, AfterViewInit {
       case HandlersSearchResponseType.SearchResponseTypeSet:
         this.navigateToSet(item.item);
         break;
-      case HandlersSearchResponseType.SearchResponseTypeBrick:
-        this.navigateToBrick(item.item);
+      case HandlersSearchResponseType.SearchResponseTypeBrickElement:
+        this.navigateToBrickElement(item.item);
+        break;
+      case HandlersSearchResponseType.SearchResponseTypeBrickDesign:
+        this.navigateToBrickDesign(item.item);
         break;
     }
   }
@@ -290,8 +294,12 @@ export class HomeComponent implements OnInit, AfterViewInit {
     this.router.navigate([this.localeService.getUrlPath(), 'set', slug]);
   }
 
-  private navigateToBrick(brick: BrickLocale): void {
-    this.router.navigate([this.localeService.getUrlPath(), 'brick', brick.element_id]);
+  private navigateToBrickElement(brick: BrickLocale): void {
+    this.router.navigate([this.localeService.getUrlPath(), 'brick', 'element', brick.id?.element_id]);
+  }
+
+  private navigateToBrickDesign(brick: BrickLocale): void {
+    this.router.navigate([this.localeService.getUrlPath(), 'brick', 'design', brick.id?.design_id]);
   }
 
   protected readonly HandlersSearchResponseType = HandlersSearchResponseType;

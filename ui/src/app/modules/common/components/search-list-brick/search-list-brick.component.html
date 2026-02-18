@@ -4,7 +4,7 @@
   </div>
 
   <div class="min-w-md w-full flex flex-col">
-    <p class="text-light">#{{ item.element_id }}</p>
+    <p class="text-light">#{{ item.id?.element_id }}</p>
     <p #nameElement class="name line-clamp-2 text-lg sm:text-xl md:text-2xl font-extrabold" [pTooltip]="isTruncated ? item.name : ''" tooltipPosition="top">
       {{item.name}}
     </p>

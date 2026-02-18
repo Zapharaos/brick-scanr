@@ -275,7 +275,7 @@ export class SetService {
       session.bricksMap.clear();
       session.set.bricks.forEach(brick => {
         if (brick.id) {
-          session.bricksMap.set(brick.id, brick);
+          session.bricksMap.set(brick.uuid!, brick);
         }
       });
     }
@@ -321,7 +321,7 @@ export class SetService {
       session.bricksMap.clear();
       packet.set?.bricks?.forEach(brick => {
         if (brick.id) {
-          session.bricksMap.set(brick.id, brick);
+          session.bricksMap.set(brick.uuid!, brick);
         }
       });
     }
@@ -401,7 +401,7 @@ export class SetService {
         return;
       }
 
-      const existingBrick = session.bricksMap.get(batchBrick.id);
+      const existingBrick = session.bricksMap.get(batchBrick.uuid!);
 
       if (existingBrick) {
         // Update the existing brick object in-place with all properties from batchBrick
@@ -412,7 +412,7 @@ export class SetService {
         if (session.set?.bricks) {
           session.set.bricks.push(batchBrick);
           // Store reference to the same brick object in the map
-          session.bricksMap.set(batchBrick.id, batchBrick);
+          session.bricksMap.set(batchBrick.uuid!, batchBrick);
         }
       }
     });

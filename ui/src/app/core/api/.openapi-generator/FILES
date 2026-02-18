@@ -10,6 +10,10 @@ encoder.ts
 git_push.sh
 index.ts
 model/brickColor.ts
+model/brickDesignStatus.ts
+model/brickDesignWithBricks.ts
+model/brickID.ts
+model/brickLocale.ts
 model/handlersSearchResponseItem.ts
 model/handlersSearchResponseType.ts
 model/models.ts

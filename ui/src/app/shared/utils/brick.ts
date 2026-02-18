@@ -9,10 +9,10 @@ export class BrickUtils {
   static hasElementID(
     brick?: SetBrick
   ): boolean {
-    if (!brick) {
+    if (!brick || !brick.id) {
       return false;
     }
-    const id = brick.element_id;
+    const id = brick.id.element_id;
     return typeof id === 'string' && id.trim().length > 0;
   }
 
@@ -27,22 +27,7 @@ export class BrickUtils {
     if (!brick || !Array.isArray(brick.ids)) {
       return false;
     }
-    return brick.ids.some(id => id != null && id.trim().length > 0);
-  }
-
-  /**
-   * Retrieves the first valid element ID from the brick's ids array.
-   * @param brick The brick object
-   * @returns The first valid element ID as a string, or undefined if no valid IDs are found
-   */
-  static getFirstElementID(
-    brick?: SetBrick
-  ): string | undefined {
-    if (!brick || !Array.isArray(brick.ids)) {
-      return undefined
-    }
-    const first = brick.ids!.find(id => id != null && id.trim().length > 0);
-    return first ? first.trim() : undefined;
+    return brick.ids.some(id => id != null && id.element_id != null && id.element_id.trim().length > 0);
   }
 
   /**
@@ -59,11 +44,11 @@ export class BrickUtils {
       return ""
     }
     if (this.hasElementID(brick)) {
-      return brick.element_id!.trim();
+      return brick.id!.element_id!.trim();
     }
     if (this.hasElementIds(brick)) {
-      const filtered = brick.ids!.filter(id => id != null && id.trim().length > 0);
-      return filtered.map(id => id.trim()).join(', ');
+      const filtered = brick.ids!.filter(id => id != null && id.element_id != null && id.element_id.trim().length > 0);
+      return filtered.map(id => id.element_id?.trim()).join(', ');
     }
     return "";
   }

@@ -11,7 +11,8 @@
 
 export const HandlersSearchResponseType = {
     SearchResponseTypeSet: 0,
-    SearchResponseTypeBrick: 1
+    SearchResponseTypeBrickElement: 1,
+    SearchResponseTypeBrickDesign: 2
 } as const;
 export type HandlersSearchResponseType = typeof HandlersSearchResponseType[keyof typeof HandlersSearchResponseType];
 

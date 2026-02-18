@@ -1,4 +1,7 @@
 export * from './brickColor';
+export * from './brickDesignStatus';
+export * from './brickDesignWithBricks';
+export * from './brickID';
 export * from './brickLocale';
 export * from './handlersSearchResponseItem';
 export * from './handlersSearchResponseType';

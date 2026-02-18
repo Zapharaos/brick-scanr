@@ -4,8 +4,19 @@ import {NotFoundComponent} from '@modules/common/pages/not-found/not-found.compo
 
 export const routes: Routes = [
   {
+    path: 'design/:number',
+    component: BrickComponent,
+    data: { type: 'design' }
+  },
+  {
+    path: 'element/:number',
+    component: BrickComponent,
+    data: { type: 'element' }
+  },
+  {
     path: ':number',
-    component: BrickComponent
+    component: BrickComponent,
+    data: { type: 'element' } // Default to element for backward compatibility
   },
   {
     path: '**',

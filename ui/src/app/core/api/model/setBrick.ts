@@ -9,18 +9,14 @@
  */
 import { UtilsPrice } from './utilsPrice';
 import { BrickColor } from './brickColor';
+import { BrickID } from './brickID';
 import { UtilsStatus } from './utilsStatus';
 
 
 export interface SetBrick { 
     color?: BrickColor;
-    design_id?: string;
-    element_id?: string;
-    /**
-     * ID is used for tracking and referencing purposes during the fetching process and while communicating with clients
-     */
-    id?: string;
-    ids?: Array<string>;
+    id?: BrickID;
+    ids?: Array<BrickID>;
     image_url?: string;
     index?: number;
     is_custom?: boolean;
@@ -30,6 +26,10 @@ export interface SetBrick {
     quantity?: number;
     status?: UtilsStatus;
     total_price?: UtilsPrice;
+    /**
+     * ID is used for tracking and referencing purposes during the fetching process and while communicating with clients
+     */
+    uuid?: string;
 }
 export namespace SetBrick {
 }

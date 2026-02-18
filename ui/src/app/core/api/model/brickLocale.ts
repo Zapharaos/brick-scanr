@@ -9,14 +9,14 @@
  */
 import { UtilsPrice } from './utilsPrice';
 import { BrickColor } from './brickColor';
+import { BrickID } from './brickID';
 import { UtilsStatus } from './utilsStatus';
 
 
 export interface BrickLocale { 
     color?: BrickColor;
-    design_id?: string;
-    element_id?: string;
-    ids?: Array<string>;
+    id?: BrickID;
+    ids?: Array<BrickID>;
     image_url?: string;
     is_custom?: boolean;
     name?: string;

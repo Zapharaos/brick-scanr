@@ -113,10 +113,15 @@ export class SearchService {
           const searchItem = results[0];
 
           switch (searchItem.type) {
-            case HandlersSearchResponseType.SearchResponseTypeBrick:
-              const brick = (searchItem.item ?? undefined) as BrickLocale | undefined;
-              this.checkTargetBeingCurrent(`/${locale}/brick/${brick?.element_id}`)
-              this.router.navigate([locale, 'brick', brick?.element_id]);
+            case HandlersSearchResponseType.SearchResponseTypeBrickElement:
+              const brickElement = (searchItem.item ?? undefined) as BrickLocale | undefined;
+              this.checkTargetBeingCurrent(`/${locale}/brick/element/${brickElement?.id?.element_id}`)
+              this.router.navigate([locale, 'brick', 'element', brickElement?.id?.element_id]);
+              break
+            case HandlersSearchResponseType.SearchResponseTypeBrickDesign:
+              const brickDesign = (searchItem.item ?? undefined) as BrickLocale | undefined;
+              this.checkTargetBeingCurrent(`/${locale}/brick/design/${brickDesign?.id?.design_id}`)
+              this.router.navigate([locale, 'brick', 'design', brickDesign?.id?.design_id]);
               break
             case HandlersSearchResponseType.SearchResponseTypeSet:
               const set = (searchItem.item ?? undefined) as SetExternal | undefined;

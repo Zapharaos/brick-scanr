@@ -11,12 +11,15 @@
   --p-datatable-header-cell-hover-background: var(--p-surface-100);
   --p-datatable-row-hover-background: var(--p-surface-100);
   --p-paginator-background: transparent;
+  --p-datatable-groupheader-background: var(--p-surface-200);
 }
 
 :root.dark {
   --p-datatable-header-cell-selected-background: var(--p-primary-900);
   --p-datatable-header-cell-hover-background: var(--p-surface-900);
   --p-datatable-row-hover-background: var(--p-surface-900);
+  --p-datatable-groupheader-background: var(--p-surface-800);
+
 }
 
 :root {
@@ -50,4 +53,35 @@ p-sorticon {
   width: 100%;
   overflow: visible;
 }
+
+.groupheader {
+  //background: var(--p-datatable-groupheader-background);
+  font-size: 1rem;
+
+  td {
+    //border-top: 2px solid var(--p-datatable-header-cell-color);
+    //border-bottom: 2px solid var(--p-datatable-header-cell-color);
+    padding: 1rem 0.75rem !important;
+    font-weight: 600;
+  }
+
+  button {
+    margin-right: 0.5rem;
+  }
+}
+
+// Add indentation to data rows in grouped tables for visual hierarchy
+.p-datatable[rowgroupmode="subheader"] {
+  .p-datatable-tbody > tr:not(.groupheader) {
+    td:first-child {
+      padding-left: 2.5rem !important;
+    }
+  }
+}
+
+/*.groupheader + .groupheader {
+  td {
+    border-top-width: 0;
+  }
+}*/
 

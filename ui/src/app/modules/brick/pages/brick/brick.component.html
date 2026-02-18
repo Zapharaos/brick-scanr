@@ -73,13 +73,13 @@
             <div class="flex flex-row items-center gap-1 whitespace-nowrap">
               <i class="pi pi-hashtag text-primary h-[1.25rem] w-[1.25rem] !flex justify-center"></i>
               <p>{{'brick.element' | translate}}:
-                <span class="text-light">{{brick?.element_id}}</span>
+                <span class="text-light">{{brick?.id?.element_id}}</span>
               </p>
             </div>
             <div class="flex flex-row items-center gap-1 whitespace-nowrap">
               <i class="pi pi-sparkles text-primary h-[1.25rem] w-[1.25rem] !flex justify-center"></i>
               <p>{{'brick.design' | translate}}:
-                <span class="text-light">{{brick?.design_id}}</span>
+                <span class="text-light">{{brick?.id?.design_id}}</span>
               </p>
             </div>
             <div class="flex flex-row items-center gap-1 whitespace-nowrap">
@@ -107,10 +107,44 @@
       <p-table #dt
                [loading]="loading" [showLoader]="false"
                [value]="alternates"
-               [globalFilterFields]="['color', 'color_code', 'description', 'item_no']"
+               rowGroupMode="subheader"
+               groupRowsBy="designId"
                [rowHover]="true"
-               sortMode="multiple" [multiSortMeta]="[{field: 'index', order: 1}]"
-               [tableStyle]="{ 'min-width': '50rem' }" [scrollable]="true">
+               sortMode="multiple" [multiSortMeta]="[{field: 'designId', order: 1}]"
+               [tableStyle]="{ 'min-width': '50rem' }" stripedRows
+               [scrollable]="true">
+        <ng-template pTemplate="caption">
+          <div class="flex justify-between">
+
+            <!-- Search bar -->
+            <p-iconfield iconPosition="left" styleClass="flex h-fit">
+              <p-inputicon>
+                <i class="pi pi-search"></i>
+              </p-inputicon>
+              <input
+                pInputText
+                type="text"
+                (input)="dt.filterGlobal(($any($event.target)).value, 'contains')"
+                placeholder="{{'brick.search-placeholder' | translate}}"
+              />
+            </p-iconfield>
+
+            <div class="flex justify-between pb-4 items-center gap-8">
+              <p-selectbutton size="large" [(ngModel)]="layout" (ngModelChange)="onLayoutChange($event)" [options]="layoutOptions" [allowEmpty]="false" [disabled]="loading">
+                <ng-template #item let-option>
+                  <i [class]="option === 'list' ? 'pi pi-bars' : 'pi pi-table'"></i>
+                </ng-template>
+              </p-selectbutton>
+            </div>
+          </div>
+
+          <!-- Loading bar -->
+          @if (loading) {
+            <div class="loader-container">
+              <p-progressBar mode="indeterminate" [style]="{ height: '6px' }" />
+            </div>
+          }
+        </ng-template>
         <ng-template pTemplate="header">
           <tr>
             <th pSortableColumn="status">
@@ -124,16 +158,8 @@
               {{'brick.color' | translate}}
               <p-sortIcon field="color.name"></p-sortIcon>
             </th>
-            <th pSortableColumn="name">
-              {{'brick.brick' | translate}}
-              <p-sortIcon field="name"></p-sortIcon>
-            </th>
-            <th pSortableColumn="element_id">
+            <th pSortableColumn="id.element_id">
               {{'brick.element' | translate}}
-              <p-sortIcon field="name"></p-sortIcon>
-            </th>
-            <th pSortableColumn="design_id">
-              {{'brick.design' | translate}}
               <p-sortIcon field="name"></p-sortIcon>
             </th>
             <th pSortableColumn="price.cent_amount">
@@ -149,11 +175,23 @@
             <td><p-skeleton width="100%" height="2rem"></p-skeleton></td>
             <td><p-skeleton width="100%" height="2rem"></p-skeleton></td>
             <td><p-skeleton width="100%" height="2rem"></p-skeleton></td>
-            <td><p-skeleton width="100%" height="2rem"></p-skeleton></td>
-            <td><p-skeleton width="100%" height="2rem"></p-skeleton></td>
           </tr>
         </ng-template>
-        <ng-template pTemplate="body" #row let-item>
+        <ng-template pTemplate="groupheader" let-item let-expanded="expanded">
+          <tr class="groupheader text-black dark:text-white">
+            <td colspan="3">
+              <button type="button" pButton pRipple [pRowToggler]="item"
+                      [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'"
+                      text rounded plain class="mr-2">
+              </button>
+              <span class="font-bold ml-2">{{ item.designId || item.id?.design_id }}: </span>
+              <span class="font-bold ml-2">{{ getDesignName(item.designId || item.id?.design_id) }}</span>
+            </td>
+            <td>{{ getDesignElementsCount(item.designId || item.id?.design_id) }}</td>
+            <td>{{ getDesignPriceRange(item.designId || item.id?.design_id) }}</td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="expandedrow" let-item>
           <tr [class.cursor-pointer]="item.pickabrick_url"
               (click)="onRowClick(item)">
 
@@ -179,16 +217,8 @@
               </div>
             </td>
 
-            <!-- Column : Name -->
-            <td>
-              <p class="table-brick-name">{{ item.name }}</p>
-            </td>
-
             <!-- Column : Element ID -->
-            <td>{{ item.element_id }}</td>
-
-            <!-- Column : Design ID -->
-            <td>{{ item.design_id }}</td>
+            <td>{{ item.id.element_id }}</td>
 
             <!-- Column : Price (unit) -->
             <td>
@@ -198,7 +228,7 @@
             </td>
           </tr>
         </ng-template>
-        <ng-template #emptymessage>
+        <ng-template pTemplate="emptymessage">
           <tr>
             <td colspan="8" class="text-center">{{'brick.empty-alternatives'|translate}}</td>
           </tr>
