@@ -71,14 +71,18 @@
   "brick": {
     "alternatives": {
       "basic": "Alternatives:",
-      "param": "Alternatives: {{ids_length}}"
+      "param": "Alternatives: {{ids_length}}",
+      "matching-designs": "We have found the following designs that match the requested design:",
+      "results-summary": "Which results in:"
     },
     "brick": "Brick",
     "color": "Color",
     "colors": "Colors",
+    "colors-param": "{{count}} colors",
     "design": "Design",
     "element": "Element",
     "elements": "Elements",
+    "elements-param": "{{count}} elements",
     "empty-alternatives": "No alternatives found.",
     "image": "Image",
     "index": "Index",

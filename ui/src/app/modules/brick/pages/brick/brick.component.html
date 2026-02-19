@@ -54,60 +54,30 @@
                 <p-button class="link p-button-no-padding" label="{{'set.lego-com' | translate}}"
                           icon="pi pi-link" (onClick)="openUrl(brick?.pickabrick_url)" link />
               }
-              <p class="text-lg sm:text-xl md:text-xl font-extrabold line-clamp-3">
+              <h1 class="text-lg sm:text-xl md:text-xl font-extrabold line-clamp-3">
                 {{brick?.name}}
-              </p>
+              </h1>
             </div>
 
             <!-- Status & Price -->
             <div class="flex flex-col md:place-items-end gap-2">
               <!-- Brick search info -->
-              @if (type !== 'design') {
+              @if (brickLocaleSpecific) {
                 <p-tag class="w-fit" [severity]="BrickUtils.getStatusSeverity(brick)" value="{{BrickUtils.getStatusLabel(brick) | translate}}" />
+                <p class="text-xl font-bold text-left md:text-right ">
+                  {{ formatPrice(brick?.price) }}
+                </p>
+              } @else {
+                <p class="text-xl font-bold text-left md:text-right text-nowrap">
+                  {{ getDesignPriceRange() }}
+                </p>
               }
-              <p class="text-xl font-bold text-left md:text-right text-nowrap">
-                {{ getDesignPriceRange() }}
-              </p>
             </div>
           </div>
 
           <!-- Brick search info -->
-          @if (type === 'design') {
-            <div class="flex flex-col gap-6">
-              <div class="flex flex-col gap-1">
-                <div class="flex flex-row items-center gap-1 whitespace-nowrap">
-                  <i class="pi pi-sparkles text-primary h-[1.25rem] w-[1.25rem] !flex justify-center"></i>
-                  <p>{{'brick.design' | translate}}:
-                    <span class="text-light">{{brick?.id?.design_id}}</span>
-                  </p>
-                </div>
 
-                <div class="flex flex-row items-center gap-1 whitespace-nowrap">
-                  <i class="pi pi-clone text-primary h-[1.25rem] w-[1.25rem] !flex justify-center"></i>
-                  <p>{{'brick.alternatives.basic' | translate}}
-                    <span class="text-light">{{ getDesignAlternativesString() }}</span>
-                  </p>
-                </div>
-              </div>
-
-              <div class="flex flex-col gap-1">
-                <div class="flex flex-row items-center gap-1 whitespace-nowrap">
-                  <i class="pi pi-hashtag text-primary h-[1.25rem] w-[1.25rem] !flex justify-center"></i>
-                  <p>{{'brick.elements' | translate}}:
-                    <span class="text-light">{{ getDesignElementsCount() }}</span>
-                  </p>
-                </div>
-
-                <div class="flex flex-row items-center gap-1 whitespace-nowrap">
-                  <i class="pi pi-palette text-primary h-[1.25rem] w-[1.25rem] !flex justify-center"></i>
-                  <p>{{'brick.colors' | translate}}:
-                  <div class="flex items-center gap-2">
-                    <span class="text-light">{{ getDesignColorsCount() }}</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          } @else {
+          @if (brickLocaleSpecific) {
 
             <div>
               <div class="flex flex-row items-center gap-1 whitespace-nowrap">
@@ -134,19 +104,70 @@
                   }
                 </div>
               </div>
+            </div>
 
-              <div class="flex flex-row items-center gap-1 whitespace-nowrap">
-                <i class="pi pi-clone text-primary h-[1.25rem] w-[1.25rem] !flex justify-center"></i>
-                <p>{{'brick.alternatives.basic' | translate}}
-                  <span class="text-light">{{brick?.ids?.length}}</span>
-                </p>
+            @if (brickLocaleSpecific && alternates.length > 0) {
+              <div class="flex flex-col gap-6">
+                <div class="flex flex-col gap-1">
+                  <p>{{'brick.alternatives.matching-designs' | translate}}</p>
+                  <p class="text-light">{{ getDesignAlternativesString(brick?.id?.design_id) }}</p>
+                </div>
+
+                <div class="flex flex-col gap-1">
+                  <p>{{'brick.alternatives.results-summary' | translate}}</p>
+                  <ul class="list-disc list-inside">
+                    <li class="text-light">
+                      {{'brick.elements-param' | translate: { count: getDesignElementsCount() } }}
+                    </li>
+                    <li class="text-light">
+                      {{'brick.colors-param' | translate: { count: getDesignColorsCount() } }}
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            }
+
+          } @else {
+
+            <div class="flex flex-col gap-6">
+              <div class="flex flex-col gap-1">
+                <div class="flex flex-row items-center gap-1 whitespace-nowrap">
+                  <i class="pi pi-sparkles text-primary h-[1.25rem] w-[1.25rem] !flex justify-center"></i>
+                  <p>{{'brick.design' | translate}}:
+                    <span class="text-light">{{brick?.id?.design_id}}</span>
+                  </p>
+                </div>
+
+                <div class="flex flex-row items-center gap-1 whitespace-nowrap">
+                  <i class="pi pi-clone text-primary h-[1.25rem] w-[1.25rem] !flex justify-center"></i>
+                  <p>{{'brick.alternatives.basic' | translate}}
+                    <span class="text-light">{{ getDesignAlternativesString(brick?.id?.design_id) }}</span>
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <div class="flex flex-row items-center gap-1 whitespace-nowrap">
+                  <i class="pi pi-hashtag text-primary h-[1.25rem] w-[1.25rem] !flex justify-center"></i>
+                  <p>{{'brick.elements' | translate}}:
+                    <span class="text-light">{{ getDesignElementsCount() }}</span>
+                  </p>
+                </div>
+
+                <div class="flex flex-row items-center gap-1 whitespace-nowrap">
+                  <i class="pi pi-palette text-primary h-[1.25rem] w-[1.25rem] !flex justify-center"></i>
+                  <p>{{'brick.colors' | translate}}:
+                  <div class="flex items-center gap-2">
+                    <span class="text-light">{{ getDesignColorsCount() }}</span>
+                  </div>
+                </div>
               </div>
             </div>
 
           }
         </div>
       </div>
-    }
+      }
 
     <div class="table-wrapper mt-8 md:mt-16">
       <p-table #dt

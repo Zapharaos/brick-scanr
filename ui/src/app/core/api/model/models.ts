@@ -3,6 +3,7 @@ export * from './brickDesignStatus';
 export * from './brickDesignWithBricks';
 export * from './brickID';
 export * from './brickLocale';
+export * from './handlersBrickByElementIDResponse';
 export * from './handlersSearchResponseItem';
 export * from './handlersSearchResponseType';
 export * from './renderErrorResponse';

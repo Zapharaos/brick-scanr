@@ -1,7 +1,14 @@
 import {Component, OnInit, ViewChild} from '@angular/core';
 import {SearchbarComponent} from '@shared/components/search/search.component';
 import {NotificationUtilsService} from '@shared/services/notification-utils.service';
-import {BrickDesignWithBricks, BrickLocale, BrickService, SetBrick, UtilsPrice} from '@core/api';
+import {
+  BrickDesignWithBricks,
+  BrickLocale,
+  BrickService,
+  HandlersBrickByElementIDResponse,
+  SetBrick,
+  UtilsPrice
+} from '@core/api';
 import {ActivatedRoute, Router} from '@angular/router';
 import {LocaleService} from '@core/services/locale.service';
 import {PriceUtils} from '@shared/utils/price';
@@ -38,7 +45,7 @@ import {FormsModule} from '@angular/forms';
 export class BrickComponent implements OnInit {
   @ViewChild(SearchbarComponent) searchbarComponent!: SearchbarComponent;
 
-  type: 'design' | 'element' = 'element';
+  brickLocaleSpecific: boolean = false;
   brick?: BrickLocale;
   brickNumber: string = '';
   loading: boolean = false;
@@ -60,7 +67,7 @@ export class BrickComponent implements OnInit {
     // Subscribe to route params and data to handle navigation to different bricks
     this.route.paramMap.subscribe(params => {
       const newBrickNumber = params.get('number') || '';
-      this.type = this.route.snapshot.data['type'];
+      const type = this.route.snapshot.data['type'];
 
       // Clear the brick data when navigating to a different brick
       if (newBrickNumber !== this.brickNumber) {
@@ -70,7 +77,7 @@ export class BrickComponent implements OnInit {
 
       if (this.brickNumber) {
         // Check route data type to determine which endpoint to call
-        if (this.type === 'design') {
+        if (type === 'design') {
           this.fetchDetailsDesign(this.brickNumber);
         } else {
           // Default to element
@@ -94,10 +101,25 @@ export class BrickComponent implements OnInit {
     this.brickService.fetchBrickDetailsByElement(brick).pipe(
       finalize(() => this.loading = false)
     ).subscribe({
-      next: (res: BrickLocale) => {
-        this.brick = res;
-        // TODO: Replace with actual alternates data
-        this.alternates = Array(12).fill(res);
+      next: (response: HandlersBrickByElementIDResponse) => {
+        const map = response.design_index ?? {};
+        this.mapDesigns = map;
+        this.listDesigns = Object.values(map);
+
+        // Build alternates array with flat designId property for PrimeNG grouping
+        this.alternates = this.listDesigns
+          .flatMap(design => design.bricks || [])
+          .sort((a, b) => (a.id?.design_id || '').localeCompare(b.id?.design_id || ''));
+
+        this.brick = response.brick;
+        this.brickLocaleSpecific = true
+        if (!brick && map[this.brickNumber]) {
+          this.brick = map[this.brickNumber];
+          this.brickLocaleSpecific = false
+
+          // Set the best image and name for the brick
+          this.setBestBrickImageAndName();
+        }
       },
       error: (error) => this.handleError(error)
     });
@@ -274,9 +296,12 @@ export class BrickComponent implements OnInit {
     return minPrice === maxPrice ? minFormatted : `${minFormatted} - ${maxFormatted}`;
   }
 
-  getDesignAlternativesString(): string {
-    if (this.mapDesigns[this.brickNumber]?.alternates && this.mapDesigns[this.brickNumber].alternates!.length > 0) {
-      return this.mapDesigns[this.brickNumber].alternates!.join(', ');
+  getDesignAlternativesString(designID?: string): string {
+    if (!designID) {
+      return '-';
+    }
+    if (this.mapDesigns[designID]?.alternates && this.mapDesigns[designID].alternates!.length > 0) {
+      return this.mapDesigns[designID].alternates!.join(', ');
     }
     return '-';
   }

@@ -19,7 +19,7 @@ import { OpenApiHttpParams, QueryParamStyle } from '../query.params';
 // @ts-ignore
 import { BrickDesignWithBricks } from '../model/brickDesignWithBricks';
 // @ts-ignore
-import { BrickLocale } from '../model/brickLocale';
+import { HandlersBrickByElementIDResponse } from '../model/handlersBrickByElementIDResponse';
 // @ts-ignore
 import { HandlersSearchResponseItem } from '../model/handlersSearchResponseItem';
 // @ts-ignore
@@ -110,9 +110,9 @@ export class BrickService extends BaseService {
      * @param reportProgress flag to report request and response progress.
      * @param options additional options
      */
-    public fetchBrickDetailsByElement(id: string, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<BrickLocale>;
-    public fetchBrickDetailsByElement(id: string, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<BrickLocale>>;
-    public fetchBrickDetailsByElement(id: string, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<BrickLocale>>;
+    public fetchBrickDetailsByElement(id: string, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HandlersBrickByElementIDResponse>;
+    public fetchBrickDetailsByElement(id: string, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<HandlersBrickByElementIDResponse>>;
+    public fetchBrickDetailsByElement(id: string, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<HandlersBrickByElementIDResponse>>;
     public fetchBrickDetailsByElement(id: string, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
         if (id === null || id === undefined) {
             throw new Error('Required parameter id was null or undefined when calling fetchBrickDetailsByElement.');
@@ -148,7 +148,7 @@ export class BrickService extends BaseService {
 
         let localVarPath = `/api/v1/brick/details/element/${this.configuration.encodeParam({name: "id", value: id, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: undefined})}`;
         const { basePath, withCredentials } = this.configuration;
-        return this.httpClient.request<BrickLocale>('get', `${basePath}${localVarPath}`,
+        return this.httpClient.request<HandlersBrickByElementIDResponse>('get', `${basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
                 responseType: <any>responseType_,
