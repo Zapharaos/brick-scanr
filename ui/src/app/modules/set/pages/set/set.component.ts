@@ -8,7 +8,7 @@ import {PrimeTemplate} from "primeng/api";
 import {ProgressBar} from "primeng/progressbar";
 import {TableModule} from "primeng/table";
 import {Tag} from "primeng/tag";
-import {TranslatePipe} from "@ngx-translate/core";
+import {TranslatePipe, TranslateService} from "@ngx-translate/core";
 import {BrickUtils} from "@shared/utils/brick";
 import {PriceUtils} from '@shared/utils/price';
 import {SetDetailsResponse, SetExternal, SetBrick, SetService, UtilsPrice} from '@core/api';
@@ -24,6 +24,7 @@ import {SetUtils} from '@shared/utils/set';
 import {LocaleService} from '@core/services/locale.service';
 import {HttpResponse} from '@angular/common/http';
 import {downloadBlob, getFilenameFromContentDisposition} from '@shared/utils/file';
+import {ScrollToTopComponent} from '@shared/components/scroll-to-top/scroll-to-top.component';
 
 @Component({
   selector: 'app-set',
@@ -42,6 +43,7 @@ import {downloadBlob, getFilenameFromContentDisposition} from '@shared/utils/fil
     Skeleton,
     NgForOf,
     NgOptimizedImage,
+    ScrollToTopComponent,
   ],
   templateUrl: './set.component.html',
   styleUrl: './set.component.scss'
@@ -55,6 +57,9 @@ export class SetComponent implements OnInit, OnDestroy {
   private setSubscription?: Subscription;
   protected readonly hideIndexColumn = environment.tableSetHideIndex;
 
+  filteredBricks?: SetBrick[];
+  globalFilterValue: string = '';
+
   constructor(
     private notificationUtilsService: NotificationUtilsService,
     private toastService: NotificationUtilsService,
@@ -63,6 +68,7 @@ export class SetComponent implements OnInit, OnDestroy {
     private router: Router,
     private route: ActivatedRoute,
     private localeService: LocaleService,
+    private translateService: TranslateService,
   ) {}
 
   ngOnInit(): void {
@@ -142,6 +148,14 @@ export class SetComponent implements OnInit, OnDestroy {
         // Subscribe to the session-specific set observable for real-time updates
         this.setSubscription = this.wsSetService.getSet$(this.ws).subscribe(updatedSet => {
           this.set = updatedSet;
+          // Re-apply filter when data updates
+          if (this.globalFilterValue && this.globalFilterValue.trim() !== '') {
+            this.filteredBricks = updatedSet?.bricks?.filter(brick =>
+              BrickUtils.customFilter(brick, this.globalFilterValue, (key: string) => this.translateService.instant(key))
+            );
+          } else {
+            this.filteredBricks = updatedSet?.bricks;
+          }
         });
       },
       error: error => {
@@ -203,6 +217,40 @@ export class SetComponent implements OnInit, OnDestroy {
 
   formatPrice(price?: UtilsPrice): string {
     return PriceUtils.formatPrice(price, this.localeService.getXLocale());
+  }
+
+  navigateToElement(elementId: string | null | undefined): void {
+    BrickUtils.navigateToElement(this.router, elementId, this.localeService.getUrlPath());
+  }
+
+  navigateToDesign(designId: string | null | undefined): void {
+    BrickUtils.navigateToDesign(this.router, designId, this.localeService.getUrlPath());
+  }
+
+  onGlobalFilter(event: Event): void {
+    const value = (event.target as HTMLInputElement).value;
+    this.globalFilterValue = value;
+
+    if (!this.set?.bricks) {
+      this.filteredBricks = undefined;
+      return;
+    }
+
+    if (!value || value.trim() === '') {
+      this.filteredBricks = this.set.bricks;
+      return;
+    }
+
+    this.filteredBricks = this.set.bricks.filter(brick =>
+      BrickUtils.customFilter(brick, value, (key: string) => this.translateService.instant(key))
+    );
+  }
+
+  getBricks(): SetBrick[] {
+    if (this.globalFilterValue && this.filteredBricks) {
+      return this.filteredBricks;
+    }
+    return this.set?.bricks ?? [];
   }
 
   protected readonly BrickUtils = BrickUtils;

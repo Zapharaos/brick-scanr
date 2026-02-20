@@ -74,14 +74,18 @@
     "design": "Design",
     "element": "Elément",
     "elements": "Eléments",
-    "elements-param": "{{count}} eléments",
+    "elements-param": "{{count}} éléments",
     "empty-alternatives": "Aucune alternative trouvée.",
     "image": "Image",
     "index": "Index",
+    "lego-com": "Lego.com",
     "price-pickabrick": "Prix unitaire",
     "price-total": "Prix total",
     "quantity": "Quantité",
-    "search-placeholder": "Nom, couleur, design, element...",
+    "search-placeholder": {
+      "set": "Nom, couleur, design, élément, ...",
+      "brick": "Couleur, design, élément, ..."
+    },
     "status": {
       "available": "Disponible",
       "label": "Statut",
@@ -94,6 +98,9 @@
       "unknown": "Une erreur inconnue est survenue. Veuillez réessayer plus tard.",
       "too-many-errors": "Trop d'erreurs. Veuillez réessayer plus tard.",
       "too-many-requests": "Trop de requêtes. Veuillez réessayer plus tard."
+    },
+    "navigation": {
+      "scroll-top-label": "Retour en haut de la page"
     },
     "not-found": {
       "alt-image": "Brickhead triste",

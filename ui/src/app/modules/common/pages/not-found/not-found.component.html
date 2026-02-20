@@ -6,7 +6,7 @@
         <img [ngSrc]="logoPath" [alt]="'shared.not-found.alt-image' | translate" [width]="100" [height]="100"/>
         <span>4</span>
       </div>
-      <p class="text-9xl font-black">{{ 'shared.not-found.message' | translate}}</p>
+      <p class="text-9xl font-black text-center sm:text-inherit">{{ 'shared.not-found.message' | translate}}</p>
     </div>
     <p-button (onClick)="home()" [label]="'shared.not-found.button' | translate" size="large" class="back-home"/>
   </div>

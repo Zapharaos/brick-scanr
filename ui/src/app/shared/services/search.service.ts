@@ -225,7 +225,7 @@ export class SearchService {
   getSavedSort(): string {
     try {
       const v = localStorage.getItem(DATAVIEW_SORT_STORAGE_KEY);
-      return v || '';
+      return v || 'a-z';
     } catch (e) {
       // ignore storage errors and fall back to default
     }

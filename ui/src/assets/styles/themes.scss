@@ -1,10 +1,24 @@
 // Themes
 
 :root {
+  --ground-background: #FFFCF3;
+
   --text-secondary-color: var(--p-surface-500);
+  --text-secondary-hover-color: var(--p-surface-700);
+
+  --light-icon-color: var(--p-primary-700);
+
+  --p-tooltip-background: #FFFAE7;
+  --p-tooltip-color: var(--p-text-color);
 }
 
-
 :root.dark {
+  --ground-background: #121212;
+
   --text-secondary-color: var(--p-surface-400);
+  --text-secondary-hover-color: var(--p-surface-200);
+
+  --light-icon-color: var(--p-primary-color);
+
+  --p-tooltip-background: #181300;
 }

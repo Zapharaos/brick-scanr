@@ -62,9 +62,8 @@ export class SearchbarComponent implements OnInit, OnDestroy {
     const trimmed = searchValue?.trim();
 
     if (!trimmed) {
-      // Clear the URL query param if search is empty
+      // Clear the URL query param if search is empty and navigate to home
       this.router.navigate([this.localeService.getUrlPath()], {
-        relativeTo: this.route,
         queryParams: { q: null },
         replaceUrl: true
       });

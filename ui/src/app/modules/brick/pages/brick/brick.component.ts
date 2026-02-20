@@ -16,13 +16,18 @@ import {BasicLayoutComponent} from '@shared/layouts/basic-layout/basic-layout.co
 import {Button} from 'primeng/button';
 import {NgForOf, NgOptimizedImage} from '@angular/common';
 import {Tag} from 'primeng/tag';
-import {TranslatePipe} from '@ngx-translate/core';
+import {TranslatePipe, TranslateService} from '@ngx-translate/core';
 import {BrickUtils} from '@shared/utils/brick';
 import {Skeleton} from 'primeng/skeleton';
 import {PrimeTemplate} from 'primeng/api';
 import {TableModule} from 'primeng/table';
 import {finalize} from 'rxjs';
 import {FormsModule} from '@angular/forms';
+import {IconField} from 'primeng/iconfield';
+import {InputIcon} from 'primeng/inputicon';
+import {InputText} from 'primeng/inputtext';
+import {ProgressBar} from 'primeng/progressbar';
+import {ScrollToTopComponent} from '@shared/components/scroll-to-top/scroll-to-top.component';
 
 @Component({
   selector: 'app-brick',
@@ -37,7 +42,12 @@ import {FormsModule} from '@angular/forms';
     NgForOf,
     PrimeTemplate,
     TableModule,
-    FormsModule
+    FormsModule,
+    IconField,
+    InputIcon,
+    InputText,
+    ProgressBar,
+    ScrollToTopComponent,
   ],
   templateUrl: './brick.component.html',
   styleUrl: './brick.component.scss'
@@ -51,6 +61,8 @@ export class BrickComponent implements OnInit {
   loading: boolean = false;
 
   alternates: any[] = [];
+  filteredAlternates: any[] = [];
+  globalFilterValue: string = '';
   mapDesigns: {[p: string]: BrickDesignWithBricks} = {};
   listDesigns: BrickDesignWithBricks[] = [];
 
@@ -60,6 +72,7 @@ export class BrickComponent implements OnInit {
     private router: Router,
     private route: ActivatedRoute,
     private localeService: LocaleService,
+    private translateService: TranslateService,
   ) {
   }
 
@@ -144,6 +157,7 @@ export class BrickComponent implements OnInit {
         this.alternates = this.listDesigns
           .flatMap(design => design.bricks || [])
           .sort((a, b) => (a.id?.design_id || '').localeCompare(b.id?.design_id || ''));
+        this.filteredAlternates = this.alternates;
 
         // Set the best image and name for the brick
         this.setBestBrickImageAndName();
@@ -338,6 +352,35 @@ export class BrickComponent implements OnInit {
 
   formatPrice(price?: UtilsPrice): string {
     return PriceUtils.formatPrice(price, this.localeService.getXLocale());
+  }
+
+  navigateToElement(elementId: string | null | undefined): void {
+    BrickUtils.navigateToElement(this.router, elementId, this.localeService.getUrlPath());
+  }
+
+  navigateToDesign(designId: string | null | undefined): void {
+    BrickUtils.navigateToDesign(this.router, designId, this.localeService.getUrlPath());
+  }
+
+  onGlobalFilter(event: Event): void {
+    const value = (event.target as HTMLInputElement).value;
+    this.globalFilterValue = value;
+
+    if (!value || value.trim() === '') {
+      this.filteredAlternates = this.alternates;
+      return;
+    }
+
+    this.filteredAlternates = this.alternates.filter(brick =>
+      BrickUtils.customFilter(brick, value, (key: string) => this.translateService.instant(key))
+    );
+  }
+
+  getAlternates(): any[] {
+    if (this.globalFilterValue && this.globalFilterValue.trim() !== '') {
+      return this.filteredAlternates;
+    }
+    return this.alternates;
   }
 
   protected readonly BrickUtils = BrickUtils;

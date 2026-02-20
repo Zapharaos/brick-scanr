@@ -317,9 +317,9 @@ export const PresetDefault = definePreset(Aura, {
             200: "#ffed92",
             300: "#ffe562",
             400: "#ffdd32",
-            500: "#ffd502",
-            600: "#d9b502",
-            700: "#b39501",
+            500: "#FFDB58",
+            600: "#FFCB0D",
+            700: "#C39900",
             800: "#8c7501",
             900: "#665501",
             950: "#403501"
@@ -408,22 +408,22 @@ export const PresetDefault = definePreset(Aura, {
         colorScheme: {
             light: {
                 surface: {
-                    0: "#ffffff",
-                    50: "{slate.50}",
-                    100: "{slate.100}",
-                    200: "{slate.200}",
-                    300: "{slate.300}",
-                    400: "{slate.400}",
-                    500: "{slate.500}",
-                    600: "{slate.600}",
-                    700: "{slate.700}",
-                    800: "{slate.800}",
-                    900: "{slate.900}",
-                    950: "{slate.950}"
+                  0: "#ffffff",
+                  50: "{slate.50}",
+                  100: "{slate.100}",
+                  200: "{slate.200}",
+                  300: "{slate.300}",
+                  400: "{slate.400}",
+                  500: "{slate.500}",
+                  600: "{slate.600}",
+                  700: "{slate.700}",
+                  800: "{slate.800}",
+                  900: "{slate.900}",
+                  950: "{slate.950}"
                 },
                 primary: {
                     color: "{primary.500}",
-                    contrastColor: "#ffffff",
+                    contrastColor: "#000000",
                     hoverColor: "{primary.600}",
                     activeColor: "{primary.700}"
                 },
@@ -547,10 +547,10 @@ export const PresetDefault = definePreset(Aura, {
                   950: "{zinc.950}"
                 },
                 primary: {
-                    color: "{primary.400}",
+                    color: "{primary.500}",
                     contrastColor: "{surface.900}",
-                    hoverColor: "{primary.300}",
-                    activeColor: "{primary.200}"
+                    hoverColor: "{primary.600}",
+                    activeColor: "{primary.700}"
                 },
                 highlight: {
                     background: "color-mix(in srgb, {primary.400}, transparent 84%)",

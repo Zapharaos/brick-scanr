@@ -21,6 +21,7 @@ import {SearchGridSetComponent} from '@modules/common/components/search-grid-set
 import {SearchGridBrickComponent} from '@modules/common/components/search-grid-brick/search-grid-brick.component';
 import {SelectItem} from 'primeng/api';
 import {Select} from 'primeng/select';
+import {ScrollToTopComponent} from '@shared/components/scroll-to-top/scroll-to-top.component';
 
 @Component({
   selector: 'app-home',
@@ -42,6 +43,7 @@ import {Select} from 'primeng/select';
     Select,
     SearchGridSetComponent,
     SearchGridBrickComponent,
+    ScrollToTopComponent,
   ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
@@ -58,7 +60,7 @@ export class HomeComponent implements OnInit, AfterViewInit {
   sortKey: string = 'a-z';
 
   filterOptions!: SelectItem[];
-  filterValue: string = 'all';
+  filterValue: string | number = 'all';
 
   protected readonly layoutOptions: string[] = [DataviewLayoutOptions.GRID, DataviewLayoutOptions.LIST];
   layout: DataviewLayoutOptions = DataviewLayoutOptions.GRID;
@@ -102,9 +104,18 @@ export class HomeComponent implements OnInit, AfterViewInit {
   private applyFilterAndSort(): void {
     let processed = [...this.results()];
 
-    // Apply filter - compare with numeric values
+    // Apply filter
     if (this.filterValue !== 'all') {
-      processed = processed.filter(item => item.type === this.filterValue);
+      if (this.filterValue === HandlersSearchResponseType.SearchResponseTypeSet) {
+        // Show only sets
+        processed = processed.filter(item => item.type === HandlersSearchResponseType.SearchResponseTypeSet);
+      } else if (this.filterValue === 'bricks') {
+        // Show all brick types (element and design)
+        processed = processed.filter(item =>
+          item.type === HandlersSearchResponseType.SearchResponseTypeBrickElement ||
+          item.type === HandlersSearchResponseType.SearchResponseTypeBrickDesign
+        );
+      }
     }
 
     // Apply sort
@@ -223,7 +234,7 @@ export class HomeComponent implements OnInit, AfterViewInit {
       this.filterOptions = [
         { label: this.translateService.instant('home.search.filter.all'), value: 'all' },
         { label: this.translateService.instant('home.search.filter.sets-only'), value: HandlersSearchResponseType.SearchResponseTypeSet },
-        { label: this.translateService.instant('home.search.filter.bricks-only'), value: HandlersSearchResponseType.SearchResponseTypeBrickElement }
+        { label: this.translateService.instant('home.search.filter.bricks-only'), value: 'bricks' }
       ];
     });
   }

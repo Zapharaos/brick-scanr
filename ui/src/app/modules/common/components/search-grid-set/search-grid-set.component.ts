@@ -1,4 +1,4 @@
-import {AfterViewInit, Component, ElementRef, Input, ViewChild, ChangeDetectorRef} from '@angular/core';
+import {AfterViewInit, Component, ElementRef, Input, ViewChild, OnInit} from '@angular/core';
 import {Tag} from "primeng/tag";
 import {TranslatePipe} from "@ngx-translate/core";
 import {SetUtils} from '@shared/utils/set';
@@ -19,7 +19,7 @@ import {Tooltip} from 'primeng/tooltip';
   templateUrl: './search-grid-set.component.html',
   styleUrl: './search-grid-set.component.scss'
 })
-export class SearchGridSetComponent implements AfterViewInit {
+export class SearchGridSetComponent implements OnInit, AfterViewInit {
 
   @Input() item!: any;
   @ViewChild('nameElement') nameElement?: ElementRef<HTMLParagraphElement>;
@@ -28,22 +28,19 @@ export class SearchGridSetComponent implements AfterViewInit {
   isTruncated = false;
 
   constructor(
-    private localeService: LocaleService,
-    private cdr: ChangeDetectorRef
+    private localeService: LocaleService
   ) {}
 
-  ngAfterViewInit() {
+  ngOnInit() {
     if (this.item.name !== undefined && this.item.name !== null && this.item.name !== '') {
-      this.name = this.item.name
+      this.name = this.item.name;
     } else {
-      this.name = this.item.bricklink_name
+      this.name = this.item.bricklink_name;
     }
+  }
 
-    // Wait for the DOM to update with the new name value before checking truncation
-    setTimeout(() => {
-      this.checkTruncation();
-      this.cdr.detectChanges();
-    });
+  ngAfterViewInit() {
+    this.checkTruncation();
   }
 
   checkTruncation() {

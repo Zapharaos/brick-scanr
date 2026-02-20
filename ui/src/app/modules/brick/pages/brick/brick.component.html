@@ -47,16 +47,17 @@
 
         <div class="flex flex-col gap-4 md:gap-6 lg:gap-8 max-w-xl">
           <div class="flex flex-col md:flex-row justify-between gap-8 md:gap-24 lg:gap-48">
-            <div class="flex flex-col gap-1 md:gap-2">
+            <div class="flex flex-col gap-2">
 
               <!-- ID & Name -->
-              @if (brick?.pickabrick_url) {
-                <p-button class="link p-button-no-padding" label="{{'set.lego-com' | translate}}"
-                          icon="pi pi-link" (onClick)="openUrl(brick?.pickabrick_url)" link />
-              }
               <h1 class="text-lg sm:text-xl md:text-xl font-extrabold line-clamp-3">
                 {{brick?.name}}
               </h1>
+              @if (brick?.pickabrick_url) {
+                <p-button class="link button-outlined" rounded outlined
+                          icon="pi pi-link" label="{{'set.lego-com' | translate}}"
+                          (onClick)="openUrl(brick?.pickabrick_url)"/>
+              }
             </div>
 
             <!-- Status & Price -->
@@ -81,21 +82,21 @@
 
             <div>
               <div class="flex flex-row items-center gap-1 whitespace-nowrap">
-                <i class="pi pi-hashtag text-primary h-[1.25rem] w-[1.25rem] !flex justify-center"></i>
+                <i class="light-icon pi pi-hashtag h-[1.25rem] w-[1.25rem] !flex justify-center"></i>
                 <p>{{'brick.element' | translate}}:
                   <span class="text-light">{{brick?.id?.element_id}}</span>
                 </p>
               </div>
 
               <div class="flex flex-row items-center gap-1 whitespace-nowrap">
-                <i class="pi pi-sparkles text-primary h-[1.25rem] w-[1.25rem] !flex justify-center"></i>
+                <i class="light-icon pi pi-sparkles h-[1.25rem] w-[1.25rem] !flex justify-center"></i>
                 <p>{{'brick.design' | translate}}:
                   <span class="text-light">{{brick?.id?.design_id}}</span>
                 </p>
               </div>
 
               <div class="flex flex-row items-center gap-1 whitespace-nowrap">
-                <i class="pi pi-palette text-primary h-[1.25rem] w-[1.25rem] !flex justify-center"></i>
+                <i class="light-icon pi pi-palette h-[1.25rem] w-[1.25rem] !flex justify-center"></i>
                 <p>{{'brick.color' | translate}}:
                 <div class="flex items-center gap-2">
                   <span class="text-light">{{ brick?.color?.name }}</span>
@@ -132,14 +133,14 @@
             <div class="flex flex-col gap-6">
               <div class="flex flex-col gap-1">
                 <div class="flex flex-row items-center gap-1 whitespace-nowrap">
-                  <i class="pi pi-sparkles text-primary h-[1.25rem] w-[1.25rem] !flex justify-center"></i>
+                  <i class="light-icon pi pi-sparkles h-[1.25rem] w-[1.25rem] !flex justify-center"></i>
                   <p>{{'brick.design' | translate}}:
                     <span class="text-light">{{brick?.id?.design_id}}</span>
                   </p>
                 </div>
 
                 <div class="flex flex-row items-center gap-1 whitespace-nowrap">
-                  <i class="pi pi-clone text-primary h-[1.25rem] w-[1.25rem] !flex justify-center"></i>
+                  <i class="light-icon pi pi-clone h-[1.25rem] w-[1.25rem] !flex justify-center"></i>
                   <p>{{'brick.alternatives.basic' | translate}}
                     <span class="text-light">{{ getDesignAlternativesString(brick?.id?.design_id) }}</span>
                   </p>
@@ -148,14 +149,14 @@
 
               <div class="flex flex-col gap-1">
                 <div class="flex flex-row items-center gap-1 whitespace-nowrap">
-                  <i class="pi pi-hashtag text-primary h-[1.25rem] w-[1.25rem] !flex justify-center"></i>
+                  <i class="light-icon pi pi-hashtag h-[1.25rem] w-[1.25rem] !flex justify-center"></i>
                   <p>{{'brick.elements' | translate}}:
                     <span class="text-light">{{ getDesignElementsCount() }}</span>
                   </p>
                 </div>
 
                 <div class="flex flex-row items-center gap-1 whitespace-nowrap">
-                  <i class="pi pi-palette text-primary h-[1.25rem] w-[1.25rem] !flex justify-center"></i>
+                  <i class="light-icon pi pi-palette h-[1.25rem] w-[1.25rem] !flex justify-center"></i>
                   <p>{{'brick.colors' | translate}}:
                   <div class="flex items-center gap-2">
                     <span class="text-light">{{ getDesignColorsCount() }}</span>
@@ -169,38 +170,73 @@
       </div>
       }
 
-    <div class="table-wrapper mt-8 md:mt-16">
+    <div class="table-wrapper">
       <p-table #dt
                [loading]="loading" [showLoader]="false"
-               [value]="alternates"
-               [globalFilterFields]="['color', 'color_code', 'id.element_id', 'id.design_id']"
+               [value]="getAlternates()"
                [rowHover]="true"
                sortMode="multiple"
                [tableStyle]="{ 'min-width': '50rem' }" [scrollable]="true">
+        <ng-template pTemplate="caption">
+          <div class="flex justify-between gap-2 pb-4">
+            <!-- Search bar -->
+            <p-iconfield iconPosition="left" styleClass="flex h-fit">
+              <p-inputicon>
+                <i class="pi pi-search"></i>
+              </p-inputicon>
+              <input
+                pInputText
+                type="text"
+                (input)="onGlobalFilter($event)"
+                placeholder="{{'brick.search-placeholder.brick' | translate}}"
+              />
+            </p-iconfield>
+          </div>
+
+          <!-- Loading bar -->
+          @if (loading) {
+            <div class="loader-container">
+              <p-progressBar mode="indeterminate" [style]="{ height: '6px' }" />
+            </div>
+          }
+        </ng-template>
         <ng-template pTemplate="header">
           <tr>
-            <th pSortableColumn="status">
-              {{'brick.status.label' | translate}}
-              <p-sortIcon field="status"></p-sortIcon>
-            </th>
             <th class="min-w-10">
               {{'brick.image' | translate}}
             </th>
             <th pSortableColumn="color.name">
-              {{'brick.color' | translate}}
-              <p-sortIcon field="color.name"></p-sortIcon>
+              <div class="flex items-center gap-2 flex-nowrap text-nowrap">
+                {{'brick.color' | translate}}
+                <p-sortIcon field="color.name"></p-sortIcon>
+              </div>
             </th>
             <th pSortableColumn="id.element_id">
-              {{'brick.element' | translate}}
-              <p-sortIcon field="element"></p-sortIcon>
+              <div class="flex items-center gap-2 flex-nowrap text-nowrap">
+                {{'brick.element' | translate}}
+                <p-sortIcon field="element"></p-sortIcon>
+              </div>
             </th>
             <th pSortableColumn="id.design_id">
-              {{'brick.design' | translate}}
-              <p-sortIcon field="design"></p-sortIcon>
+              <div class="flex items-center gap-2 flex-nowrap text-nowrap">
+                {{'brick.design' | translate}}
+                <p-sortIcon field="design"></p-sortIcon>
+              </div>
+            </th>
+            <th pSortableColumn="status">
+              <div class="flex items-center gap-2 flex-nowrap text-nowrap">
+                {{'brick.status.label' | translate}}
+                <p-sortIcon field="status"></p-sortIcon>
+              </div>
             </th>
             <th pSortableColumn="price.cent_amount">
-              {{'brick.price-pickabrick' | translate}}
-              <p-sortIcon field="price.cent_amount"></p-sortIcon>
+              <div class="flex items-center gap-2 flex-nowrap text-nowrap">
+                {{'brick.price-pickabrick' | translate}}
+                <p-sortIcon field="price.cent_amount"></p-sortIcon>
+              </div>
+            </th>
+            <th>
+              {{'brick.lego-com' | translate}}
             </th>
           </tr>
         </ng-template>
@@ -212,16 +248,11 @@
             <td><p-skeleton width="100%" height="2rem"></p-skeleton></td>
             <td><p-skeleton width="100%" height="2rem"></p-skeleton></td>
             <td><p-skeleton width="100%" height="2rem"></p-skeleton></td>
+            <td><p-skeleton width="100%" height="2rem"></p-skeleton></td>
           </tr>
         </ng-template>
         <ng-template pTemplate="body" let-item>
-          <tr [class.cursor-pointer]="item.pickabrick_url"
-              (click)="onRowClick(item)">
-
-            <!-- Column : Status -->
-            <td>
-              <p-tag [severity]="BrickUtils.getStatusSeverity(item)" value="{{ BrickUtils.getStatusLabel(item) | translate}}"/>
-            </td>
+          <tr>
 
             <!-- Column : Image -->
             <td>
@@ -241,15 +272,44 @@
             </td>
 
             <!-- Column : Element ID -->
-            <td>{{ item.id.element_id }}</td>
+            <td>
+              @if (BrickUtils.isElementIdClickable(item.id.element_id)) {
+                <span class="clickable-id" (click)="navigateToElement(item.id.element_id)">
+                  {{ item.id.element_id }}
+                </span>
+              } @else {
+                {{ item.id.element_id }}
+              }
+            </td>
 
             <!-- Column : Design ID -->
-            <td>{{ item.id.design_id }}</td>
+            <td>
+              @if (BrickUtils.isDesignIdClickable(item.id.design_id)) {
+                <span class="clickable-id" (click)="navigateToDesign(item.id.design_id)">
+                  {{ item.id.design_id }}
+                </span>
+              } @else {
+                {{ item.id.design_id }}
+              }
+            </td>
+
+            <!-- Column : Status -->
+            <td>
+              <p-tag [severity]="BrickUtils.getStatusSeverity(item)" value="{{ BrickUtils.getStatusLabel(item) | translate}}"/>
+            </td>
 
             <!-- Column : Price (unit) -->
             <td>
               @if (PriceUtils.hasPrice(item.price)) {
                 {{ formatPrice(item.price) }}
+              }
+            </td>
+
+            <!-- Column : Lego (URL) -->
+            <td>
+              @if (item.pickabrick_url) {
+                <p-button class="link button-outlined" size="large" rounded outlined
+                          icon="pi pi-external-link" (onClick)="openUrl(item.pickabrick_url)"/>
               }
             </td>
           </tr>
@@ -263,4 +323,6 @@
     </div>
 
   </div>
+
+  <app-scroll-to-top />
 </app-basic-layout>

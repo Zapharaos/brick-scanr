@@ -4,12 +4,21 @@
   </div>
 
   <div class="flex flex-row justify-between">
-    <p class="text-light">#{{ item.id?.element_id }}</p>
+    @if (item.id.element_id) {
+      <div class="flex flex-row items-center gap-1 whitespace-nowrap">
+        <i class="light-icon pi pi-hashtag h-[1.25rem] w-[1.25rem] !flex justify-center"></i>
+        <span class="text-light">{{item?.id?.element_id}}</span>
+      </div>
+    } @else if (item.id.design_id) {
+      <div class="flex flex-row items-center gap-1 whitespace-nowrap">
+        <i class="light-icon pi pi-sparkles h-[1.25rem] w-[1.25rem] !flex justify-center"></i>
+        <span class="text-light">{{item?.id?.design_id}}</span>
+      </div>
+    }
     @if (item.ids.length > 1) {
-      <div class="flex items-center gap-3 text-light">
-      <span class="flex flex-row items-center gap-1 whitespace-nowrap">
-        {{'brick.alternatives.param'|translate : { ids_length: item.ids.length} }}
-      </span>
+      <div class="flex flex-row items-center gap-1 whitespace-nowrap">
+        <i class="light-icon pi pi-clone h-[1.25rem] w-[1.25rem] !flex justify-center"></i>
+        <span class="text-light">{{ item.ids.length }}</span>
       </div>
     }
   </div>

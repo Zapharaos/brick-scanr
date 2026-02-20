@@ -1,4 +1,4 @@
-import {Component, Input, ViewChild, ElementRef, AfterViewInit, ChangeDetectorRef} from '@angular/core';
+import {Component, Input, ViewChild, ElementRef, AfterViewInit} from '@angular/core';
 import {LocaleService} from '@core/services/locale.service';
 import {UtilsPrice} from '@core/api';
 import {PriceUtils} from '@shared/utils/price';
@@ -26,16 +26,11 @@ export class SearchGridBrickComponent implements AfterViewInit {
   isTruncated = false;
 
   constructor(
-    private localeService: LocaleService,
-    private cdr: ChangeDetectorRef
+    private localeService: LocaleService
   ) {}
 
   ngAfterViewInit() {
-    // Wait for the DOM to update before checking truncation
-    setTimeout(() => {
-      this.checkTruncation();
-      this.cdr.detectChanges();
-    });
+    this.checkTruncation();
   }
 
   checkTruncation() {

@@ -1,4 +1,4 @@
-<div class="flex sm:flex-row items-center py-4 sm:p-4 md:p-6 gap-4 sm:gap-6 md:gap-8">
+<div class="flex sm:flex-row items-center px-2 py-4 sm:p-4 md:p-6 gap-4 sm:gap-6 md:gap-8">
   <div class="w-[80px] h-[80px] sm:w-[120px] sm:h-[120px] flex items-center justify-center flex-shrink-0 relative overflow-hidden">
     <img [ngSrc]="item.image_url || ''" [alt]="item.name || ''" fill class="object-contain rounded-border" />
   </div>
@@ -11,12 +11,12 @@
 
     <div class="mt-3 flex items-center gap-3 sm:gap-5 text-light">
       <span class="flex flex-row items-center gap-1 whitespace-nowrap">
-        <i class="pi pi-calendar text-primary" style="font-size: 1rem;"></i>
+        <i class="light-icon pi pi-calendar" style="font-size: 1rem;"></i>
         {{item.year_released}}
       </span>
       @if (item.parts !== undefined && item.parts !== null && item.parts > 0) {
         <span class="flex flex-row items-center gap-1 whitespace-nowrap">
-          <div class="bricks block bg-primary aspect-square h-[1.25rem] w-[1.25rem]"></div>
+          <div class="bricks block bg-light-icon aspect-square h-[1.25rem] w-[1.25rem]"></div>
           {{item.parts}}
         </span>
       }
@@ -25,7 +25,7 @@
 
   <div class="flex flex-col md:items-end gap-2 md:gap-4 min-w-fit">
     <p-tag [severity]="SetUtils.getStatusSeverity(item)" value="{{SetUtils.getStatusLabelKey(item) | translate}}" />
-    <span class="text-md sm:text-lg md:text-xl font-semibold text-surface-900 dark:text-surface-0">
+    <span class="text-right text-md sm:text-lg md:text-xl font-semibold text-surface-900 dark:text-surface-0">
       {{ formatPrice(item.price) }}
     </span>
   </div>

@@ -86,10 +86,14 @@
     "empty-alternatives": "No alternatives found.",
     "image": "Image",
     "index": "Index",
+    "lego-com": "Lego.com",
     "price-pickabrick": "Unit price",
     "price-total": "Total price",
     "quantity": "Quantity",
-    "search-placeholder": "Name, color, design, element...",
+    "search-placeholder": {
+      "set": "Name, color, design, element, ...",
+      "brick": "Color, design, element, ..."
+    },
     "status": {
       "available": "Available",
       "label": "Status",
@@ -102,6 +106,9 @@
       "unknown": "An unknown error occurred. Please try again later.",
       "too-many-errors": "Too many errors occurred. Please try again later.",
       "too-many-requests": "Too many requests. Please try again later."
+    },
+    "navigation": {
+      "scroll-top-label": "Scroll to top"
     },
     "not-found": {
       "alt-image": "Brickhead sad",

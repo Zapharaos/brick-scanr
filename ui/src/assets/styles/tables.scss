@@ -1,36 +1,28 @@
 :root {
   --p-datatable-header-background: transparent;
   --p-datatable-header-cell-background: transparent;
+  --p-datatable-header-cell-selected-color: var(--p-text-color);
   --p-datatable-row-background: transparent;
-  --p-datatable-row-color: var(--p-text-muted-color);
-  --p-datatable-row-hover-color: var(--p-text-muted-color);
+  --p-datatable-row-color: var(--text-secondary-color);
+  --p-datatable-row-hover-color: var(--text-secondary-hover-color);
   --p-datatable-column-title-font-weight: 700;
 
-  // Light theme
-  --p-datatable-header-cell-selected-background: var(--p-primary-100);
-  --p-datatable-header-cell-hover-background: var(--p-surface-100);
-  --p-datatable-row-hover-background: var(--p-surface-100);
   --p-paginator-background: transparent;
+
+  // Light theme
+  --p-datatable-header-cell-selected-background: #FFF5CF;
+  --p-datatable-header-cell-hover-background: #FFFAE7;
+  --p-datatable-row-hover-background: #FFF7DB;
+  --p-datatable-sorticon-hover-color: var(--p-primary-800);
+  --p-datatable-sorticon-active-color: var(--p-primary-700);
 }
 
 :root.dark {
-  --p-datatable-header-cell-selected-background: var(--p-primary-900);
-  --p-datatable-header-cell-hover-background: var(--p-surface-900);
-  --p-datatable-row-hover-background: var(--p-surface-900);
-}
-
-:root {
-  --p-dataview-header-background: transparent;
-  --p-dataview-content-background: transparent;
-  --p-dataview-row-hover-background: var(--p-surface-100);
-
-  .p-dataview-emptymessage {
-    display: none;
-  }
-}
-
-:root.dark {
-  --p-dataview-row-hover-background: var(--p-surface-900);
+  --p-datatable-header-cell-selected-background: color-mix(in srgb,var(--p-primary-color),transparent 95%);
+  --p-datatable-header-cell-hover-background: color-mix(in srgb,var(--p-primary-color),transparent 97.5%);
+  --p-datatable-row-hover-background: color-mix(in srgb,var(--p-primary-color),transparent 97.5%);
+  --p-datatable-sorticon-hover-color: var(--p-primary-900);
+  --p-datatable-sorticon-active-color: var(--p-primary-color);
 }
 
 .table-brick-name {
@@ -38,15 +30,37 @@
   font-weight: 800;
 }
 
-.p-datatable-hoverable .p-datatable-tbody > tr.cursor-pointer:not(.p-datatable-row-selected):hover  .table-brick-name {
-  text-decoration: underline;
+.p-datatable-tbody > tr:not(.p-datatable-row-selected):hover  .table-brick-name {
+  color: var(--p-text-color);
 }
 
 p-sorticon {
   color: var(--text-secondary-color);
 }
 
+.p-datatable-sortable-column:not(.p-datatable-column-sorted):hover p-sorticon {
+  color: var(--p-datatable-sorticon-hover-color);
+}
+
+.p-datatable-column-sorted p-sorticon {
+  color: var(--p-datatable-sorticon-active-color);
+}
+
 .table-wrapper {
   width: 100%;
   overflow: visible;
+}
+
+:root {
+  --p-dataview-header-background: transparent;
+  --p-dataview-content-background: transparent;
+  --p-dataview-row-hover-background: #FFF7DB;
+
+  .p-dataview-emptymessage {
+    display: none;
+  }
+}
+
+:root.dark {
+  --p-dataview-row-hover-background: color-mix(in srgb,var(--p-primary-color),transparent 97.5%);
 }
