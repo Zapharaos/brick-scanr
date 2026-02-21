@@ -1,86 +1,198 @@
-# BrickScanrUi
+# BrickScanr
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.0.4.
+**BrickScanr** is a modern web application for searching, browsing, and analyzing LEGO® sets and bricks. It provides a comprehensive database with detailed information about LEGO elements, including pricing data, availability, colors, and inventory lists. The application features real-time search, multi-language support, and an intuitive interface for LEGO enthusiasts and collectors.
 
-## Development server
+## 🎯 What is BrickScanr?
 
-To start a local development server, run:
+BrickScanr helps users:
+- **Search** for LEGO sets and individual bricks
+- **Browse** detailed information about sets including part inventories and instructions
+- **Analyze** pricing data
+- **Track** brick availability
+- **Export** data for personal use or analysis
+
+## 🛠️ Technologies
+
+Built with modern web technologies:
+
+- **Angular 19** - Modern TypeScript-based web framework
+- **PrimeNG** - Rich UI component library
+- **Tailwind CSS** - Utility-first CSS framework
+- **ngx-translate** - Internationalization support
+- **RxJS** - Reactive programming
+
+## 🚀 Getting Started
+
+### Prerequisites
+- **Node.js**: 18.x or higher
+- **pnpm**: 8.x or higher (recommended) or npm
+
+### Installation
+
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd brick-scanr-ui
+```
+
+2. Install dependencies:
+```bash
+pnpm install
+```
+
+## 💻 Development
+
+### Start Development Server
 
 ```bash
+pnpm start
+# or
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+The application will be available at `http://localhost:4200/`. The dev server uses hot reload - any changes to source files will automatically refresh the browser.
 
-## Environment Configuration
+### Development Environment
 
-This project uses different environment files for development and production:
+The development environment (`src/environments/environment.development.ts`) is configured with:
+- **API URL**: `http://localhost:3000`
+- **WebSocket URL**: `ws://localhost:3000`
+- **Debug Features**: Enabled (e.g., table index visibility)
 
-- **Development**: `src/environments/environment.development.ts` (localhost URLs)
-- **Production**: `src/environments/environment.ts` (production URLs)
+**Note**: Ensure your backend API is running on port 3000 before starting the development server.
 
-The correct environment file is automatically selected based on the build configuration:
+### Code Generation
 
-### Development Mode
-```bash
-ng serve
-# or explicitly
-ng serve --configuration development
-```
-This uses `environment.development.ts` with local API URLs.
-
-### Production Build
-```bash
-ng build
-# or explicitly
-ng build --configuration production
-```
-This uses `environment.ts` with production API URLs.
-
-**Important**: Update the production URLs in `src/environments/environment.ts` before deploying to production.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Generate new components, services, or other Angular artifacts:
 
 ```bash
-ng generate component component-name
-```
+# Generate a new component
+ng generate component modules/feature-name/components/component-name
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+# Generate a new service
+ng generate service modules/feature-name/services/service-name
 
-```bash
+# View all available schematics
 ng generate --help
 ```
 
-## Building
+### Testing
 
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+Run unit tests with Karma:
 
 ```bash
+pnpm test
+# or
 ng test
 ```
 
-## Running end-to-end tests
+Tests are written using Jasmine and run in a Chrome browser instance.
 
-For end-to-end (e2e) testing, run:
+## 🏭 Production
+
+### Building for Production
 
 ```bash
-ng e2e
+pnpm build
+# or
+ng build
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Production build artifacts will be generated in the `dist/brick-scanr-ui/` directory. The production build:
+- Uses `src/environments/environment.ts` configuration
+- Optimizes code for performance (minification, tree-shaking)
+- Enables Ahead-of-Time (AOT) compilation
+- Applies production-specific settings
 
-## Additional Resources
+**⚠️ Important**: Before building for production, update the API URLs in `src/environments/environment.ts` to point to your production backend.
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+### Production Environment Configuration
+
+Edit `src/environments/environment.ts`:
+
+```typescript
+export const environment = {
+  production: true,
+  tableSetHideIndex: true,
+  apiUrl: 'https://your-production-api.com',
+  wsUrl: 'wss://your-production-api.com'
+};
+```
+
+### Deployment
+
+After building, deploy the contents of the `dist/brick-scanr-ui/` directory to your web server or hosting platform (e.g., Nginx, Apache, AWS S3, Netlify, Vercel).
+
+For single-page application routing, ensure your server redirects all requests to `index.html`.
+
+## 🌍 Internationalization
+
+BrickScanr supports multiple languages. Translation files are located in `src/assets/i18n/`:
+- `en-US.json` - English (US)
+- `fr-FR.json` - French (France)
+
+To add a new language:
+1. Create a new JSON file in `src/assets/i18n/` (e.g., `de-DE.json`)
+2. Copy the structure from an existing translation file
+3. Translate all strings
+4. Update the locale configuration in `src/app/core/config/locale.config.ts`
+
+## 🎨 Theming
+
+The application uses PrimeNG with custom Tailwind CSS theming. Theme configurations are located in:
+- `src/assets/presets/` - PrimeNG theme presets
+- `src/assets/styles/themes.scss` - Custom theme definitions
+- `tailwind.config.js` - Tailwind configuration
+
+## 🔧 Configuration Files
+
+| File | Purpose |
+|------|---------|
+| `angular.json` | Angular CLI and build configuration |
+| `tsconfig.json` | TypeScript compiler options |
+| `tailwind.config.js` | Tailwind CSS configuration |
+| `package.json` | Dependencies and scripts |
+| `karma.conf.js` | Testing configuration |
+
+## 📜 Scripts
+
+```bash
+pnpm start          # Start development server
+pnpm build          # Build for production
+pnpm test           # Run unit tests
+pnpm watch          # Build in watch mode
+```
+
+## 🤝 Contributing
+
+Contributions are welcome! Please follow these guidelines:
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+### Code Style
+- Follow Angular style guide
+- Use TypeScript strict mode
+- Write unit tests for new features
+- Ensure all tests pass before submitting PR
+
+## 📄 License
+
+This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
+
+Copyright (c) 2025 Matthieu FREITAG
+
+## 📚 Additional Resources
+
+- [Angular Documentation](https://angular.dev)
+- [Angular CLI Reference](https://angular.dev/tools/cli)
+- [PrimeNG Components](https://primeng.org)
+- [Tailwind CSS Documentation](https://tailwindcss.com/docs)
+
+## ⚠️ Disclaimer
+
+LEGO® is a trademark of the LEGO Group, which does not sponsor, authorize, or endorse this application.
+
+BrickLink® is a trademark of the LEGO Group. This application may use data from BrickLink but is not affiliated with, endorsed by, or sponsored by BrickLink or the LEGO Group.

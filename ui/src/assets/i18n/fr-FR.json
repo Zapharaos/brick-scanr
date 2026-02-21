@@ -122,12 +122,12 @@
   },
   "terms": {
     "title": "CONDITIONS GÉNÉRALES D'UTILISATION",
-    "last-updated": "Dernière mise à jour : 4 février 2026",
+    "last-updated": "Dernière mise à jour : 21 février 2026",
     "agreement": {
       "title": "ACCORD SUR NOS CONDITIONS LÉGALES",
       "company": "Nous sommes BrickScanr (« Société », « nous », « notre »).",
-      "website": "Nous exploitons le site web <a href=\"https://www.brickscanr.matthieu-freitag.com\" target=\"_blank\">https://www.brickscanr.matthieu-freitag.com</a> (le « Site »), ainsi que tous les autres produits et services connexes qui font référence ou renvoient à ces conditions légales (les « Conditions Légales ») (collectivement, les « Services »).",
-      "contact": "Vous pouvez nous contacter par e-mail à <a href=\"mailto:contact@matthieu-freitag.com\">contact&#64;matthieu-freitag.com</a>.",
+      "website": "Nous exploitons le site web <a href=\"https://www.brickscanr.freits.fr\" target=\"_blank\">https://www.brickscanr.freits.fr</a> (le « Site »), ainsi que tous les autres produits et services connexes qui font référence ou renvoient à ces conditions légales (les « Conditions Légales ») (collectivement, les « Services »).",
+      "contact": "Vous pouvez nous contacter par e-mail à <a href=\"mailto:contact@freits.fr\">contact&#64;freits.fr</a>.",
       "binding": "Ces Conditions Légales constituent un accord juridiquement contraignant conclu entre vous, personnellement ou au nom d'une entité (« vous »), et BrickScanr, concernant votre accès et votre utilisation des Services. Vous acceptez qu'en accédant aux Services, vous avez lu, compris et accepté d'être lié par toutes ces Conditions Légales. SI VOUS N'ACCEPTEZ PAS TOUTES CES CONDITIONS LÉGALES, IL VOUS EST EXPRESSÉMENT INTERDIT D'UTILISER LES SERVICES ET VOUS DEVEZ CESSER IMMÉDIATEMENT LEUR UTILISATION.",
       "print": "Nous vous recommandons d'imprimer une copie de ces Conditions Légales pour vos dossiers."
     },
@@ -240,18 +240,18 @@
       "title": "12. NOUS CONTACTER",
       "intro": "Afin de résoudre une plainte concernant les Services ou de recevoir de plus amples informations sur l'utilisation des Services, veuillez nous contacter à :",
       "company": "BrickScanr",
-      "email": "contact&#64;matthieu-freitag.com",
+      "email": "contact&#64;freits.fr",
       "country": "France"
     }
   },
   "privacy": {
     "title": "POLITIQUE DE CONFIDENTIALITÉ",
-    "last-updated": "Dernière mise à jour : 4 février 2026",
+    "last-updated": "Dernière mise à jour : 21 février 2026",
     "agreement": {
       "title": "ACCEPTATION DE NOTRE POLITIQUE DE CONFIDENTIALITÉ",
       "notice": "Cet Avis de confidentialité de BrickScanr (« nous », « notre ») décrit comment et pourquoi nous pourrions accéder, collecter, stocker, utiliser et/ou partager (« traiter ») vos informations personnelles lorsque vous utilisez nos services (« Services »), notamment lorsque vous :",
-      "website": "Visitez notre site web à <a href=\"https://www.brickscanr.matthieu-freitag.com\" target=\"_blank\">https://www.brickscanr.matthieu-freitag.com</a>, ou tout site web qui renvoie à cet Avis de confidentialité",
-      "questions": "<span class=\"font-medium\">Questions ou préoccupations ?</span> La lecture de cet Avis de confidentialité vous aidera à comprendre vos droits et choix en matière de confidentialité. Nous sommes responsables des décisions concernant le traitement de vos informations personnelles. Si vous n'acceptez pas nos politiques et pratiques, veuillez ne pas utiliser nos Services. Si vous avez encore des questions ou des préoccupations, veuillez nous contacter à <a href=\"mailto:contact@matthieu-freitag.com\">contact&#64;matthieu-freitag.com</a>."
+      "website": "Visitez notre site web à <a href=\"https://www.brickscanr.freits.fr\" target=\"_blank\">https://www.brickscanr.freits.fr</a>, ou tout site web qui renvoie à cet Avis de confidentialité",
+      "questions": "<span class=\"font-medium\">Questions ou préoccupations ?</span> La lecture de cet Avis de confidentialité vous aidera à comprendre vos droits et choix en matière de confidentialité. Nous sommes responsables des décisions concernant le traitement de vos informations personnelles. Si vous n'acceptez pas nos politiques et pratiques, veuillez ne pas utiliser nos Services. Si vous avez encore des questions ou des préoccupations, veuillez nous contacter à <a href=\"mailto:contact@freits.fr\">contact&#64;freits.fr</a>."
     },
     "toc": {
       "title": "TABLE DES MATIÈRES",
@@ -308,7 +308,7 @@
       "title": "7. COMMENT NOUS CONTACTER AU SUJET DE CET AVIS ?",
       "intro": "Si vous avez des questions ou des commentaires sur cet avis, vous pouvez nous envoyer un e-mail à :",
       "company": "BrickScanr",
-      "email": "contact&#64;matthieu-freitag.com",
+      "email": "contact&#64;freits.fr",
       "country": "France"
     }
   }
