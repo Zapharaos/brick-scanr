@@ -310,6 +310,13 @@ export class BrickComponent implements OnInit {
     return minPrice === maxPrice ? minFormatted : `${minFormatted} - ${maxFormatted}`;
   }
 
+  countDesigns(designID?: string): number {
+    if (!designID) {
+      return 0;
+    }
+    return this.mapDesigns[designID]?.alternates ? this.mapDesigns[designID].alternates!.length : 0;
+  }
+
   getDesignAlternativesString(designID?: string): string {
     if (!designID) {
       return '-';

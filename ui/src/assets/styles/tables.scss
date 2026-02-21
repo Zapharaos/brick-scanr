@@ -46,6 +46,11 @@ p-sorticon {
   color: var(--p-datatable-sorticon-active-color);
 }
 
+.p-datatable-hoverable .p-datatable-tbody > tr.emptymessage:not(.p-datatable-row-selected):hover {
+  background-color: var(--p-datatable-row-background);
+  color: var(--p-datatable-row-color);
+}
+
 .table-wrapper {
   width: 100%;
   overflow: visible;

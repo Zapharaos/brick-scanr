@@ -309,7 +309,6 @@ export class SetService {
 
   private handlePacketSet(wsId: string, packet: SetruntimePacketSet) {
     const session = this.sessions.get(wsId);
-    console.log('handlePacketSet', packet.set);
     if (!session || !packet.set) return;
 
     // If incoming packet has no bricks but session already has bricks, preserve existing bricks

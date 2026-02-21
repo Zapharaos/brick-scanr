@@ -23,10 +23,11 @@
       {{item.name}}
     </p>
 
-    @if (item.ids.length > 1) {
+    @if (item.ids && item.ids.length > 1) {
       <div class="flex flex-row items-center gap-1 whitespace-nowrap">
         <i class="light-icon pi pi-clone h-[1.25rem] w-[1.25rem] !flex justify-center"></i>
-        <span class="text-light">{{ item.ids.length }}</span>
+        <span class="text-light">{{ item.ids.length - 1 }}</span>
+        <!--        -1 because of the active design ID -->
       </div>
     }
   </div>
