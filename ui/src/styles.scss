@@ -32,6 +32,45 @@ body {
   min-height: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  width: 100%;
+}
+
+/* Ensure consistent container width across all sections */
+.container {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Apply Tailwind container breakpoints for consistent max-width */
+@media (min-width: 640px) {
+  .container {
+    max-width: 640px;
+  }
+}
+
+@media (min-width: 768px) {
+  .container {
+    max-width: 768px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    max-width: 1024px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container {
+    max-width: 1280px;
+  }
+}
+
+@media (min-width: 1536px) {
+  .container {
+    max-width: 1536px;
+  }
 }
 
 .m-0-auto {
@@ -72,9 +111,9 @@ body {
 }
 
 .light-icon {
-  color: var(--light-icon-color);
+  color: var(--text-primary-color);
 }
 
 .bg-light-icon {
-  background-color: var(--light-icon-color);
+  background-color: var(--text-primary-color);
 }

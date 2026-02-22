@@ -229,7 +229,6 @@ export class HomeComponent implements OnInit, AfterViewInit {
         { label: this.translateService.instant('home.search.sort.id'), value: 'id' }
       ];
 
-      console.log('TODO filterOptions')
       // Initialize filter options with numeric values (0 for Set, 1 for Brick)
       this.filterOptions = [
         { label: this.translateService.instant('home.search.filter.all'), value: 'all' },

@@ -4,6 +4,7 @@ import {PrimeNG} from "primeng/config";
 import {TranslateService} from "@ngx-translate/core";
 import {LocaleService} from "@core/services/locale.service";
 import {Toast} from 'primeng/toast';
+import {ThemeUtils} from '@shared/utils/theme';
 
 @Component({
   selector: 'app-root',
@@ -20,11 +21,8 @@ export class AppComponent implements OnInit {
   ngOnInit() {
     this.translateService.get('primeng').subscribe(res => this.config.setTranslation(res));
 
-    // set theme
-    const theme = localStorage.getItem('theme');
-    if (theme && theme === 'dark') {
-      document.documentElement.classList.add('dark');
-    }
+    // Load and apply theme on app initialization
+    ThemeUtils.loadAndApply()
 
     // Set initial translation language based on current locale config
     const translationFile = this.localeService.getTranslationFile();

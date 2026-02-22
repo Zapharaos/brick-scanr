@@ -28,6 +28,7 @@ import {InputIcon} from 'primeng/inputicon';
 import {InputText} from 'primeng/inputtext';
 import {ProgressBar} from 'primeng/progressbar';
 import {ScrollToTopComponent} from '@shared/components/scroll-to-top/scroll-to-top.component';
+import {ThemeUtils} from '@shared/utils/theme';
 
 @Component({
   selector: 'app-brick',
@@ -180,7 +181,7 @@ export class BrickComponent implements OnInit {
 
     // Find the best image based on theme
 
-    const isDarkTheme = this.isDarkTheme();
+    const isDarkTheme = ThemeUtils.isDark();
 
     // Find PNG images, excluding those with colored backgrounds
     const pngBricks = this.alternates.filter(brick => {
@@ -220,17 +221,6 @@ export class BrickComponent implements OnInit {
       const bestBrick = idealBrick || fallbackBrick || pngBricks[0];
       this.brick.image_url = bestBrick.image_url;
     }
-  }
-
-  private isDarkTheme(): boolean {
-    // Check if dark theme is applied
-    const theme = localStorage.getItem('theme');
-    if (theme) {
-      return theme === 'dark';
-    }
-    // Fallback to checking document root class
-    const hasDarkClass = document.documentElement.classList.contains('dark');
-    return hasDarkClass;
   }
 
   private hasColoredBackground(hex: string | undefined): boolean {

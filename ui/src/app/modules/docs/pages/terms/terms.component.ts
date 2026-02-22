@@ -3,6 +3,7 @@ import {BasicLayoutComponent} from '@shared/layouts/basic-layout/basic-layout.co
 import {Button} from 'primeng/button';
 import {RouterLink} from '@angular/router';
 import {TranslatePipe} from '@ngx-translate/core';
+import {ScrollToTopComponent} from '@shared/components/scroll-to-top/scroll-to-top.component';
 
 @Component({
     selector: 'app-terms',
@@ -10,7 +11,8 @@ import {TranslatePipe} from '@ngx-translate/core';
     BasicLayoutComponent,
     Button,
     RouterLink,
-    TranslatePipe
+    TranslatePipe,
+    ScrollToTopComponent
   ],
     templateUrl: './terms.component.html',
     styleUrl: './terms.component.scss'

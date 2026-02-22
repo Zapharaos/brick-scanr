@@ -2,10 +2,12 @@ import {Component, EventEmitter, Input, OnInit, Output, OnChanges, SimpleChanges
 import {TranslateModule, TranslateService} from "@ngx-translate/core";
 import {FormsModule} from "@angular/forms";
 import {Select} from "primeng/select";
-import {ToggleSwitch} from "primeng/toggleswitch";
+import {SelectButton} from "primeng/selectbutton";
 import {LocaleService} from "@core/services/locale.service";
 import {Dialog} from "primeng/dialog";
 import {Router} from '@angular/router';
+import {PrimeTemplate} from 'primeng/api';
+import {ThemeUtils} from '@shared/utils/theme';
 
 @Component({
   selector: 'app-settings-dialog',
@@ -13,8 +15,9 @@ import {Router} from '@angular/router';
     TranslateModule,
     FormsModule,
     Select,
-    ToggleSwitch,
-    Dialog
+    SelectButton,
+    Dialog,
+    PrimeTemplate
   ],
   templateUrl: './settings-dialog.component.html',
   styleUrl: './settings-dialog.component.scss'
@@ -24,7 +27,12 @@ export class SettingsDialogComponent implements OnInit, OnChanges {
   @Input() visible: boolean = false;
   @Output() visibleChange = new EventEmitter<boolean>();
 
-  darkMode: boolean = false;
+  themeMode: string = 'system';
+  themeOptions = [
+    { label: 'Light', value: 'light', icon: 'pi pi-sun' },
+    { label: 'Dark', value: 'dark', icon: 'pi pi-moon' },
+    { label: 'System', value: 'system', icon: 'pi pi-desktop' }
+  ];
   selectedLocale: string = '';
   private pendingLocaleChange: string | null = null;
 
@@ -34,9 +42,11 @@ export class SettingsDialogComponent implements OnInit, OnChanges {
   }
 
   ngOnInit(): void {
-    // Check if dark theme is already applied
-    const theme = localStorage.getItem('theme');
-    this.darkMode = theme === 'dark';
+    // Get theme from localStorage, default to 'system'
+    this.themeMode = ThemeUtils.get();
+
+    // Apply the theme
+    ThemeUtils.apply(this.themeMode);
 
     // Set current locale from service
     this.selectedLocale = this.localeService.getUrlPath();
@@ -54,18 +64,8 @@ export class SettingsDialogComponent implements OnInit, OnChanges {
     return this.localeService.getAvailableLocales();
   }
 
-  toggleTheme(): void {
-    const element = document.querySelector('html');
-    if (!element) {
-      return;
-    }
-    element.classList.toggle('dark');
-
-    if (this.darkMode) {
-      localStorage.setItem('theme', 'dark');
-    } else {
-      localStorage.setItem('theme', 'light');
-    }
+  onThemeChange(): void {
+    ThemeUtils.setAndApply(this.themeMode);
   }
 
   changeLocale(urlPath: string): void {

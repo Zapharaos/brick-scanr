@@ -31,7 +31,6 @@ export class SearchListBrickComponent implements AfterViewInit {
 
   ngAfterViewInit() {
     this.checkTruncation();
-    console.log(this.item.id.element_id, "-", this.item.id.design_id, this.item.ids.length)
   }
 
   checkTruncation() {

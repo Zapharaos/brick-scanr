@@ -7,23 +7,27 @@
   header="{{ 'shared.settings-dialog.title' | translate }}">
 
   <div class="flex flex-col gap-4 mt-4">
-    <!-- Theme Toggle -->
+    <!-- Theme Selector -->
     <div class="flex items-center justify-between">
-      <label for="themeSwitch" class="font-medium text-sm mr-4">
-        {{ 'shared.settings-dialog.switch-dark-light-mode' | translate }}
+      <label for="themeSelect" class="font-bold mr-4">
+        {{ 'shared.settings-dialog.theme' | translate }}
       </label>
-      <p-toggleswitch
-        id="themeSwitch"
-        [(ngModel)]="darkMode"
-        (onChange)="toggleTheme()"
-        class="ml-4">
-      </p-toggleswitch>
+      <p-selectbutton
+        [options]="themeOptions"
+        [(ngModel)]="themeMode"
+        (onChange)="onThemeChange()"
+        optionLabel="label"
+        optionValue="value">
+        <ng-template let-option pTemplate="item">
+          <i class="pi" [class]="option.icon"></i>
+        </ng-template>
+      </p-selectbutton>
     </div>
 
     <!-- Locale Selector (Language + Region + Currency) -->
     <div class="flex items-center justify-between">
-      <label for="localeSelect" class="font-medium text-sm mr-4">
-        {{ 'shared.settings-dialog.select-locale' | translate }}
+      <label for="localeSelect" class="font-bold mr-4">
+        {{ 'shared.settings-dialog.locale' | translate }}
       </label>
       <p-select
         id="localeSelect"

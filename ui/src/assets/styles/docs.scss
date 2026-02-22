@@ -17,7 +17,13 @@ section .wrapper {
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  margin-left: 3rem !important;
+  margin-left: 0 !important;
+}
+
+@media (min-width: 600px) {
+  section .wrapper {
+    margin-left: 3rem !important;
+  }
 }
 
 .docs h1 {
@@ -27,13 +33,13 @@ section .wrapper {
 }
 
 .docs h2 {
-  font-weight: 600; // font-bold
+  font-weight: 700; // font-bold
   font-size: 1.25rem; /* text-xl ; 20px */
   line-height: 1.75rem; /* text-xl ; 28px */
 }
 
 .docs h3 {
-  font-weight: 600; // font-semibold
+  font-weight: 650; // font-semibold
   font-size: 1.125rem; /* text-lg ; 18px */
   line-height: 1.75rem; /* text-lg ; 28px */
 }
@@ -68,10 +74,18 @@ section .wrapper {
 }
 
 .docs a {
-  color: var(--p-primary-color);
+  color: var(--text-primary-color);
 }
 .docs a:hover {
   color: var(--p-primary-hover-color);
   text-decoration: underline;
+}
+
+.docs .p-button {
+  color: var(--text-primary-color);
+}
+
+.docs .p-button:hover {
+  color: var(--p-primary-hover-color);
 }
 
