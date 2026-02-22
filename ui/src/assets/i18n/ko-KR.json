@@ -1,0 +1,288 @@
+{
+  "actions": {
+    "export": "내보내기",
+    "search": "검색"
+  },
+  "app": {
+    "title": "BrickScanr",
+    "author": "Matthieu Freitag"
+  },
+  "brick": {
+    "alternatives": {
+      "basic": "대체품:",
+      "matching-designs": "요청한 디자인과 일치하는 다음 디자인을 찾았습니다:",
+      "param": "대체품: {{ids_length}}",
+      "results-summary": "결과는 다음과 같습니다:"
+    },
+    "brick": "브릭",
+    "color": "색상",
+    "colors": "색상들",
+    "colors-param": "{{count}} 색상",
+    "design": "디자인",
+    "element": "요소",
+    "elements": "요소들",
+    "elements-param": "{{count}} 요소",
+    "empty-alternatives": "대체품을 찾을 수 없습니다.",
+    "image": "이미지",
+    "index": "인덱스",
+    "lego-com": "Lego.com",
+    "price-pickabrick": "단가",
+    "price-total": "총 가격",
+    "quantity": "수량",
+    "search-placeholder": {
+      "brick": "색상, 디자인, 요소, ...",
+      "set": "이름, 색상, 디자인, 요소, ..."
+    },
+    "status": {
+      "available": "사용 가능",
+      "label": "상태",
+      "out-of-stock": "재고 없음",
+      "unknown": "알 수 없음"
+    }
+  },
+  "footer": {
+    "copyright": "© {{year}} BrickScanr",
+    "privacy-policy": "개인정보 처리방침",
+    "terms-of-service": "서비스 약관"
+  },
+  "home": {
+    "headline": "브릭 스캐너가 준비되었습니다.",
+    "search": {
+      "errors": {
+        "brick-failed": "브릭을 불러오는 데 실패했습니다. 나중에 다시 시도하세요.",
+        "brick-not-found": "브릭을 찾을 수 없습니다.",
+        "failed": "검색에 실패했습니다. 나중에 다시 시도하세요.",
+        "set-failed": "세트를 불러오는 데 실패했습니다. 나중에 다시 시도하세요.",
+        "set-not-found": "세트를 찾을 수 없습니다."
+      },
+      "filter": {
+        "all": "모두",
+        "bricks-only": "브릭만",
+        "label": "필터:",
+        "placeholder": "유형으로 필터",
+        "sets-only": "세트만"
+      },
+      "loading": {
+        "bricks": "브릭 로딩 중...",
+        "default": "로딩 중...",
+        "prices": "가격 로딩 중...",
+        "set": "세트 상세 로딩 중..."
+      },
+      "no-results": "검색 결과가 없습니다.",
+      "placeholder": "LEGO® 세트 또는 브릭 검색",
+      "results-found": "{{count}} 결과",
+      "sort": {
+        "a-z": "A-Z",
+        "id": "식별자",
+        "label": "정렬 기준:",
+        "placeholder": "정렬 기준",
+        "price-high-low": "가격: 높은순",
+        "price-low-high": "가격: 낮은순",
+        "status": "상태"
+      }
+    }
+  },
+  "privacy": {
+    "agreement": {
+      "notice": "BrickScanr(\"우리\", \"저희\" 또는 \"당사\")에 대한 본 개인정보 처리방침은 서비스(\"서비스\")를 사용할 때 귀하의 개인 정보를 어떻게 그리고 왜 처리하는지에 대해 설명합니다. 포함하여 귀하가:",
+      "questions": "<span class=\"font-medium\">질문이나 우려 사항이 있으신가요?</span> 이 개인정보 처리방침을 읽으면 귀하의 개인정보 권리와 선택사항을 이해하는 데 도움이 됩니다. 당사는 귀하의 개인 정보가 어떻게 처리되는지에 대한 결정을 책임집니다. 당사의 정책 및 관행에 동의하지 않으면 서비스를 사용하지 마십시오. 여전히 질문이나 우려 사항이 있는 경우 <a href=\"mailto:contact@freits.fr\">contact&#64;freits.fr</a>로 문의하십시오.",
+      "title": "개인정보 처리방침에 대한 동의",
+      "website": "당사 웹사이트 <a href=\"https://www.freits.fr\" target=\"_blank\">https://www.freits.fr</a> 또는 본 개인정보 처리방침에 연결된 당사 웹사이트를 방문하십시오"
+    },
+    "contact": {
+      "company": "BrickScanr",
+      "country": "프랑스",
+      "email": "contact&#64;freits.fr",
+      "intro": "본 고지에 대한 질문이나 의견이 있는 경우 다음 주소로 이메일을 보내실 수 있습니다:",
+      "title": "7. 본 고지에 대해 어떻게 연락할 수 있나요?"
+    },
+    "cookies": {
+      "description": "BrickScanr은 쿠키를 사용하지 않습니다.",
+      "title": "2. 쿠키를 사용하나요?"
+    },
+    "external-links": {
+      "description": "BrickScanr은 외부 웹사이트로의 링크를 포함할 수 있습니다. BrickScanr은 이러한 사이트의 콘텐츠 또는 개인정보 처리 관행에 대해 책임을 지지 않습니다.",
+      "title": "4. 외부 링크"
+    },
+    "info-collect": {
+      "automatic": {
+        "intro": "당사가 수집하는 정보는 다음을 포함합니다:",
+        "no-advertising": "광고 없음",
+        "no-analytics": "분석 없음",
+        "no-profiling": "프로파일링 없음",
+        "no-tracking": "추적 없음",
+        "title": "자동으로 수집되는 정보"
+      },
+      "personal": {
+        "no-accounts": "사용자 계정 없음",
+        "no-forms": "문의 양식 없음",
+        "none": "당사는 개인 데이터를 수집, 저장 또는 처리하지 않습니다",
+        "particular": "특히:",
+        "title": "귀하가 제공하는 개인 정보"
+      },
+      "title": "1. 어떤 정보를 수집하나요?"
+    },
+    "last-updated": "마지막 업데이트 2026년 2월 21일",
+    "policy-updates": {
+      "description": "당사는 수시로 본 개인정보 처리방침을 업데이트할 수 있습니다. 업데이트된 버전은 본 개인정보 처리방침 상단의 업데이트된 \"Revised\" 날짜로 표시됩니다. 자주 검토하시길 권장합니다.",
+      "title": "6. 본 고지를 업데이트하나요?"
+    },
+    "third-party": {
+      "bricklink": "BrickLink",
+      "disclaimer": "BrickScanr은 이러한 제3자가 데이터를 어떻게 처리하는지 통제하지 않습니다. 사용자는 해당 사이트의 개인정보 처리방침을 확인하시기 바랍니다.",
+      "intro": "BrickScanr은 다음을 포함하여 제3자 서비스에서 검색한 데이터를 표시합니다:",
+      "lego": "LEGO®",
+      "title": "3. 제3자 데이터 출처"
+    },
+    "title": "개인정보 처리방침",
+    "toc": {
+      "contact": "7. 본 고지에 대해 어떻게 연락할 수 있나요?",
+      "cookies": "2. 쿠키를 사용하나요?",
+      "external-links": "4. 외부 링크",
+      "info-collect": "1. 어떤 정보를 수집하나요?",
+      "policy-updates": "6. 본 고지를 업데이트하나요?",
+      "third-party": "3. 제3자 데이터 출처",
+      "title": "목차",
+      "user-rights": "5. 사용자 권리"
+    },
+    "user-rights": {
+      "description": "BrickScanr은 개인 데이터를 수집하거나 처리하지 않으므로 개인 데이터에 대한 요청(액세스, 수정, 삭제)은 적용되지 않습니다.",
+      "title": "5. 사용자 권리"
+    }
+  },
+  "set": {
+    "empty-inventory": "이 세트에는 재고가 없습니다.",
+    "export": {
+      "fail": "인벤토리 내보내기 실패. 나중에 다시 시도하세요.",
+      "success": "인벤토리 내보내기 성공."
+    },
+    "instructions": "지침",
+    "lego-com": "Lego.com",
+    "price-pickabrick": "Pick-a-Brick 가격:",
+    "references-not-found": "참조를 찾을 수 없습니다:",
+    "released": "출시:",
+    "status": {
+      "available": "사용 가능",
+      "backorder": "재주문",
+      "out-of-stock": "재고 없음",
+      "retired": "단종",
+      "unknown": "알 수 없음"
+    },
+    "total-parts": "총 부품 수:"
+  },
+  "shared": {
+    "errors": {
+      "too-many-errors": "너무 많은 오류가 발생했습니다. 나중에 다시 시도하세요.",
+      "too-many-requests": "요청이 너무 많습니다. 나중에 다시 시도하세요.",
+      "unknown": "알 수 없는 오류가 발생했습니다. 나중에 다시 시도하세요."
+    },
+    "navigation": {
+      "scroll-top-label": "위로 스크롤"
+    },
+    "not-found": {
+      "alt-image": "슬픈 Brickhead",
+      "button": "홈으로 돌아가기",
+      "message": "페이지를 찾을 수 없습니다"
+    },
+    "settings-dialog": {
+      "locale": "언어",
+      "theme": "테마",
+      "title": "설정"
+    },
+    "websocket": {
+      "error": {
+        "failed": "서버 연결 실패. 나중에 다시 시도하세요.",
+        "fetch": "구성요소를 불러오지 못했습니다. 나중에 다시 시도하세요.",
+        "internal": "내부 오류가 발생했습니다. 나중에 다시 시도하세요."
+      }
+    }
+  },
+  "terms": {
+    "acceptable-use": {
+      "intro": "다음 행위를 하지 않기로 동의합니다:",
+      "restrictions": {
+        "compete": "BrickScanr 또는 원 데이터 제공업체와 경쟁하기 위해 서비스를 사용하거나 표시된 데이터를 사용하는 행위.",
+        "interfere": "서비스의 작동을 방해하거나 중단하는 행위,",
+        "reverse": "기저 소프트웨어를 리버스 엔지니어링하거나 복사하려는 시도,",
+        "scraping": "무단 스크래핑, 크롤링 또는 자동화된 접근 수행,",
+        "violate": "적용 법률 또는 규정을 위반하여 서비스를 사용하는 행위,"
+      },
+      "title": "5. 허용되는 사용"
+    },
+    "agreement": {
+      "binding": "이 법적 약관은 귀하(개인 또는 단체를 대리하는 경우)와 BrickScanr 간의 법적 구속력이 있는 계약을 구성합니다. 서비스를 이용함으로써 귀하는 이 약관을 읽었고 이해했으며 이에 동의함을 확인합니다. 이 약관에 동의하지 않는 경우 서비스를 사용하지 마십시오.",
+      "company": "우리는 BrickScanr입니다(\"회사\", \"우리\", \"당사\", \"우리의\").",
+      "contact": "문의는 <a href=\"mailto:contact@freits.fr\">contact&#64;freits.fr</a>로 이메일을 보내주십시오.",
+      "print": "이 법적 약관의 사본을 인쇄하여 보관하시길 권장합니다.",
+      "title": "법적 약관에 대한 동의",
+      "website": "우리는 https://www.freits.fr 웹사이트 및 이 법적 약관을 참조하는 관련 제품 및 서비스를 운영합니다."
+    },
+    "contact": {
+      "company": "BrickScanr",
+      "country": "프랑스",
+      "email": "contact&#64;freits.fr",
+      "intro": "서비스에 대한 불만을 해결하거나 추가 정보를 얻으려면 다음 주소로 문의하십시오:",
+      "title": "12. 문의하기"
+    },
+    "disclaimer": {
+      "as-is": "서비스는 \"있는 그대로\" 및 \"이용 가능할 때\" 제공되며 어떠한 보증도 제공하지 않습니다.",
+      "liability": {
+        "damages": "서비스 사용 또는 사용 불가로 인해 발생하는 모든 직접적 또는 간접적 손해.",
+        "decisions": "표시된 정보를 기반으로 한 결정,",
+        "inaccuracies": "타사 데이터의 부정확성, 오류 또는 누락,",
+        "interruptions": "서비스 중단, 지연 또는 기술적 장애,"
+      },
+      "liability-intro": "법이 허용하는 한도 내에서 BrickScanr은 다음에 대해 책임을 지지 않습니다:",
+      "title": "8. 책임의 부인 및 제한"
+    },
+    "external-links": {
+      "description": "서비스는 제3자 웹사이트로의 링크를 포함할 수 있습니다. BrickScanr은 이러한 사이트를 통제하지 않으며 그 내용이나 관행에 대해 책임지지 않습니다.",
+      "title": "7. 외부 링크"
+    },
+    "ip": {
+      "brickscanr": {
+        "branding": "\"BrickScanr\"라는 이름과 관련 브랜딩.",
+        "design": "디자인, 레이아웃 및 사용자 인터페이스,",
+        "intro": "BrickScanr은 다음에 대한 모든 권리를 보유합니다:",
+        "source-code": "웹사이트의 소스 코드,",
+        "structure": "사이트 구조 및 기능,",
+        "title": "BrickScanr 콘텐츠"
+      },
+      "third-party": {
+        "description": "BrickScanr은 LEGO®, BrickLink® 또는 기타 외부 출처에서 제공되는 타사 데이터, 상표, 제품 이름, 이미지 또는 기타 자료에 대한 소유권을 주장하지 않습니다.",
+        "title": "타사 콘텐츠"
+      },
+      "title": "3. 지적 재산권"
+    },
+    "title": "약관",
+    "toc": {
+      "acceptable-use": "5. 허용되는 사용",
+      "contact": "12. 문의하기",
+      "disclaimer": "8. 책임의 부인 및 제한",
+      "external-links": "7. 외부 링크",
+      "ip": "3. 지적 재산권",
+      "law": "11. 준거법 및 관할권",
+      "license": "4. 라이선스",
+      "modifications": "10. 서비스 및 약관의 변경",
+      "no-professional-advice": "6. 전문가의 조언 금지",
+      "privacy": "9. 개인정보",
+      "services": "1. 당사의 서비스",
+      "title": "목차",
+      "tpdsc": "2. 제3자 출처 및 준수"
+    },
+    "tpdsc": {
+      "bricklink": {
+        "affiliation": "BrickScanr은 BrickLink와 제휴하지 않으며, 승인되거나 후원되지 않았습니다. 사용자는 BrickLink 데이터 사용 시 BrickLink의 적용 약관을 준수해야 합니다.",
+        "title": "BrickLink®",
+        "usage": "BrickLink®은 제3자 서비스이자 상표입니다. BrickScanr은 BrickLink API 사용 약관에 따라 BrickLink 데이터를 사용합니다."
+      },
+      "lego": {
+        "rights": "모든 LEGO 관련 이름, 제품 참조 및 데이터는 각 권리 보유자의 독점 재산입니다. BrickScanr을 통한 이러한 데이터의 사용은 추가 권한을 부여하지 않습니다.",
+        "title": "LEGO®",
+        "trademark": "LEGO®는 LEGO Group의 상표입니다. BrickScanr은 LEGO Group과 제휴하거나 승인받지 않았습니다."
+      },
+      "title": "2. 제3자 출처 및 준수"
+    }
+  }
+}
+

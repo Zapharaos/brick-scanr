@@ -1,0 +1,287 @@
+{
+  "actions": {
+    "export": "Exportar",
+    "search": "Buscar"
+  },
+  "app": {
+    "title": "BrickScanr",
+    "author": "Matthieu Freitag"
+  },
+  "brick": {
+    "alternatives": {
+      "basic": "Alternativas:",
+      "matching-designs": "Hemos encontrado los siguientes diseños que coinciden con el diseño solicitado:",
+      "param": "Alternativas: {{ids_length}}",
+      "results-summary": "Lo que resulta en:"
+    },
+    "brick": "Ladrillo",
+    "color": "Color",
+    "colors": "Colores",
+    "colors-param": "{{count}} colores",
+    "design": "Diseño",
+    "element": "Elemento",
+    "elements": "Elementos",
+    "elements-param": "{{count}} elementos",
+    "empty-alternatives": "No se encontraron alternativas.",
+    "image": "Imagen",
+    "index": "Índice",
+    "lego-com": "Lego.com",
+    "price-pickabrick": "Precio unitario",
+    "price-total": "Precio total",
+    "quantity": "Cantidad",
+    "search-placeholder": {
+      "brick": "Color, diseño, elemento, ...",
+      "set": "Nombre, color, diseño, elemento, ..."
+    },
+    "status": {
+      "available": "Disponible",
+      "label": "Estado",
+      "out-of-stock": "Agotado",
+      "unknown": "Desconocido"
+    }
+  },
+  "footer": {
+    "copyright": "© {{year}} BrickScanr por ",
+    "privacy-policy": "Política de privacidad",
+    "terms-of-service": "Términos de servicio"
+  },
+  "home": {
+    "headline": "El escáner de piezas está listo.",
+    "search": {
+      "errors": {
+        "brick-failed": "No se pudo cargar la pieza. Por favor, inténtelo de nuevo más tarde.",
+        "brick-not-found": "Pieza no encontrada.",
+        "failed": "Búsqueda fallida. Por favor, inténtelo de nuevo más tarde.",
+        "set-failed": "No se pudo cargar el set. Por favor, inténtelo de nuevo más tarde.",
+        "set-not-found": "Set no encontrado."
+      },
+      "filter": {
+        "all": "Todos",
+        "bricks-only": "Solo piezas",
+        "label": "Filtrar por:",
+        "placeholder": "Filtrar por tipo",
+        "sets-only": "Solo sets"
+      },
+      "loading": {
+        "bricks": "Cargando piezas...",
+        "default": "Cargando...",
+        "prices": "Cargando precios...",
+        "set": "Cargando detalles del set..."
+      },
+      "no-results": "No se encontraron resultados para su búsqueda.",
+      "placeholder": "Buscar un set o pieza de LEGO®",
+      "results-found": "{{count}} resultado(s)",
+      "sort": {
+        "a-z": "A-Z",
+        "id": "Identificador",
+        "label": "Ordenar por:",
+        "placeholder": "Ordenar por",
+        "price-high-low": "Precio: alto a bajo",
+        "price-low-high": "Precio: bajo a alto",
+        "status": "Estado"
+      }
+    }
+  },
+  "privacy": {
+    "agreement": {
+      "notice": "Este Aviso de Privacidad para BrickScanr (\"nosotros\", \"nos\" o \"nuestro\") describe cómo y por qué podemos acceder, recopilar, almacenar, usar y/o compartir (\"procesar\") su información personal cuando utiliza nuestros servicios (\"Servicios\"), incluyendo cuando usted:",
+      "questions": "<span class=\"font-medium\">¿Preguntas o inquietudes?</span> Leer este Aviso de Privacidad le ayudará a comprender sus derechos y opciones de privacidad. Somos responsables de tomar decisiones sobre cómo se procesan sus datos personales. Si no está de acuerdo con nuestras políticas y prácticas, no utilice nuestros Servicios. Si aún tiene preguntas o inquietudes, contáctenos en <a href=\"mailto:contact@freits.fr\">contact&#64;freits.fr</a>.",
+      "title": "ACUERDO CON NUESTRA POLÍTICA DE PRIVACIDAD",
+      "website": "Visite nuestro sitio web en <a href=\"https://www.freits.fr\" target=\"_blank\">https://www.freits.fr</a>, o cualquier sitio nuestro que enlace a este Aviso de Privacidad"
+    },
+    "contact": {
+      "company": "BrickScanr",
+      "country": "Francia",
+      "email": "contact&#64;freits.fr",
+      "intro": "Si tiene preguntas o comentarios sobre este aviso, puede enviarnos un correo electrónico a:",
+      "title": "7. ¿CÓMO PUEDE CONTACTARNOS SOBRE ESTE AVISO?"
+    },
+    "cookies": {
+      "description": "BrickScanr no utiliza cookies.",
+      "title": "2. ¿UTILIZAMOS COOKIES?"
+    },
+    "external-links": {
+      "description": "BrickScanr puede contener enlaces a sitios web externos. BrickScanr no es responsable del contenido o las prácticas de privacidad de esos sitios.",
+      "title": "4. ENLACES EXTERNOS"
+    },
+    "info-collect": {
+      "automatic": {
+        "intro": "La información que recopilamos incluye:",
+        "no-advertising": "Sin publicidad",
+        "no-analytics": "Sin analítica",
+        "no-profiling": "Sin perfilado",
+        "no-tracking": "Sin seguimiento",
+        "title": "Información recopilada automáticamente"
+      },
+      "personal": {
+        "no-accounts": "Sin cuentas de usuario",
+        "no-forms": "Sin formularios de contacto",
+        "none": "No recopilamos, almacenamos ni procesamos datos personales",
+        "particular": "En particular:",
+        "title": "Información personal que nos proporciona"
+      },
+      "title": "1. ¿QUÉ INFORMACIÓN RECOPILAMOS?"
+    },
+    "last-updated": "Última actualización 21 de febrero de 2026",
+    "policy-updates": {
+      "description": "Podemos actualizar este Aviso de Privacidad de vez en cuando. La versión actualizada se marcará con una fecha \"Revised\" actualizada en la parte superior de este Aviso. Le recomendamos revisar este Aviso con frecuencia.",
+      "title": "6. ¿ACTUALIZAMOS ESTE AVISO?"
+    },
+    "third-party": {
+      "bricklink": "BrickLink",
+      "disclaimer": "BrickScanr no controla cómo estos terceros procesan datos. Se aconseja a los usuarios consultar sus políticas de privacidad.",
+      "intro": "BrickScanr muestra datos recuperados de servicios de terceros, incluidos:",
+      "lego": "LEGO®",
+      "title": "3. FUENTES DE DATOS DE TERCEROS"
+    },
+    "title": "POLÍTICA DE PRIVACIDAD",
+    "toc": {
+      "contact": "7. ¿CÓMO PUEDE CONTACTARNOS SOBRE ESTE AVISO?",
+      "cookies": "2. ¿UTILIZAMOS COOKIES?",
+      "external-links": "4. ENLACES EXTERNOS",
+      "info-collect": "1. ¿QUÉ INFORMACIÓN RECOPILAMOS?",
+      "policy-updates": "6. ¿ACTUALIZAMOS ESTE AVISO?",
+      "third-party": "3. FUENTES DE DATOS DE TERCEROS",
+      "title": "TABLA DE CONTENIDOS",
+      "user-rights": "5. DERECHOS DEL USUARIO"
+    },
+    "user-rights": {
+      "description": "Como BrickScanr no recopila ni procesa datos personales, las solicitudes relacionadas con datos personales (acceso, rectificación, eliminación) no son aplicables.",
+      "title": "5. DERECHOS DEL USUARIO"
+    }
+  },
+  "set": {
+    "empty-inventory": "Este set no tiene inventario.",
+    "export": {
+      "fail": "Error al exportar el inventario. Por favor, inténtelo de nuevo más tarde.",
+      "success": "Inventario exportado correctamente."
+    },
+    "instructions": "Instrucciones",
+    "lego-com": "Lego.com",
+    "price-pickabrick": "Precio Pick-a-Brick:",
+    "references-not-found": "Referencias no encontradas:",
+    "released": "Publicado:",
+    "status": {
+      "available": "Disponible",
+      "backorder": "Pedido pendiente",
+      "out-of-stock": "Agotado",
+      "retired": "Descatalogado",
+      "unknown": "Desconocido"
+    },
+    "total-parts": "Total de piezas:"
+  },
+  "shared": {
+    "errors": {
+      "too-many-errors": "Han ocurrido demasiados errores. Por favor, inténtelo de nuevo más tarde.",
+      "too-many-requests": "Demasiadas solicitudes. Por favor, inténtelo de nuevo más tarde.",
+      "unknown": "Ha ocurrido un error desconocido. Por favor, inténtelo de nuevo más tarde."
+    },
+    "navigation": {
+      "scroll-top-label": "Desplazar arriba"
+    },
+    "not-found": {
+      "alt-image": "Brickhead triste",
+      "button": "Volver al inicio",
+      "message": "Página no encontrada"
+    },
+    "settings-dialog": {
+      "locale": "Idioma",
+      "theme": "Tema",
+      "title": "Ajustes"
+    },
+    "websocket": {
+      "error": {
+        "failed": "Conexión al servidor fallida. Por favor, inténtelo de nuevo más tarde.",
+        "fetch": "Error al cargar componentes. Por favor, inténtelo de nuevo más tarde.",
+        "internal": "Ocurrió un error interno. Por favor, inténtelo de nuevo más tarde."
+      }
+    }
+  },
+  "terms": {
+    "acceptable-use": {
+      "intro": "Usted acepta no hacer lo siguiente:",
+      "restrictions": {
+        "compete": "utilizar los Servicios o los datos mostrados para competir con BrickScanr o los proveedores de datos originales.",
+        "interfere": "interferir con o interrumpir el funcionamiento de los Servicios,",
+        "reverse": "intentar ingeniería inversa o copiar el software subyacente,",
+        "scraping": "realizar scraping no autorizado, crawling o acceso automatizado,",
+        "violate": "utilizar los Servicios en violación de las leyes o regulaciones aplicables,"
+      },
+      "title": "5. USO ACEPTABLE"
+    },
+    "agreement": {
+      "binding": "Estos Términos Legales constituyen un acuerdo legalmente vinculante entre usted y BrickScanr. Al acceder a los Servicios, confirma que ha leído, entendido y acepta estar sujeto a todos estos Términos. SI NO ESTÁ DE ACUERDO CON TODOS ESTOS TÉRMINOS, NO USE LOS SERVICIOS Y DEBE DESCONTINUAR SU USO DE INMEDIATO.",
+      "company": "Somos BrickScanr (\"Compañía\", \"nosotros\", \"nos\", \"nuestro\").",
+      "contact": "Puede contactarnos por correo electrónico en <a href=\"mailto:contact@freits.fr\">contact&#64;freits.fr</a>.",
+      "print": "Recomendamos imprimir una copia de estos Términos Legales para sus registros.",
+      "title": "ACUERDO CON NUESTROS TÉRMINOS LEGALES",
+      "website": "Operamos el sitio web https://www.freits.fr así como otros productos y servicios relacionados que remiten a estos Términos Legales."
+    },
+    "contact": {
+      "company": "BrickScanr",
+      "country": "Francia",
+      "email": "contact&#64;freits.fr",
+      "intro": "Para resolver una queja sobre los Servicios o recibir más información sobre el uso de los Servicios, por favor contáctenos en:",
+      "title": "12. CONTÁCTENOS"
+    },
+    "disclaimer": {
+      "as-is": "Los Servicios se proporcionan \"tal como están\" y \"según disponibilidad\", sin garantías de ningún tipo.",
+      "liability": {
+        "damages": "cualquier daño directo o indirecto resultante del uso o la imposibilidad de usar los Servicios.",
+        "decisions": "decisiones tomadas en base a la información mostrada,",
+        "inaccuracies": "inexactitudes, errores u omisiones en datos de terceros,",
+        "interruptions": "interrupciones del servicio, retrasos o fallos técnicos,"
+      },
+      "liability-intro": "En la medida permitida por la ley, BrickScanr no será responsable de:",
+      "title": "8. RENUNCIA DE RESPONSABILIDAD Y LIMITACIÓN DE RESPONSABILIDAD"
+    },
+    "external-links": {
+      "description": "Los Servicios pueden contener enlaces a sitios web de terceros. BrickScanr no controla estos sitios y no es responsable por su contenido o prácticas.",
+      "title": "7. ENLACES EXTERNOS"
+    },
+    "ip": {
+      "brickscanr": {
+        "branding": "el nombre \"BrickScanr\" y la marca asociada.",
+        "design": "diseño, maquetación e interfaz de usuario,",
+        "intro": "BrickScanr se reserva todos los derechos sobre:",
+        "source-code": "el código fuente del sitio web,",
+        "structure": "estructura del sitio y funcionalidad,",
+        "title": "Contenido de BrickScanr"
+      },
+      "third-party": {
+        "description": "BrickScanr no reclama propiedad sobre datos de terceros, marcas comerciales, nombres de productos, imágenes u otros materiales originarios de LEGO®, BrickLink® u otras fuentes externas.",
+        "title": "Contenido de terceros"
+      },
+      "title": "3. PROPIEDAD INTELECTUAL"
+    },
+    "title": "TÉRMINOS Y CONDICIONES",
+    "toc": {
+      "acceptable-use": "5. USO ACEPTABLE",
+      "contact": "12. CONTÁCTENOS",
+      "disclaimer": "8. RENUNCIA DE RESPONSABILIDAD Y LIMITACIÓN DE RESPONSABILIDAD",
+      "external-links": "7. ENLACES EXTERNOS",
+      "ip": "3. PROPIEDAD INTELECTUAL",
+      "law": "11. LEY APLICABLE Y JURISDICCIÓN",
+      "license": "4. LICENCIA",
+      "modifications": "10. MODIFICACIONES A LOS SERVICIOS Y TÉRMINOS",
+      "no-professional-advice": "6. SIN ASESORAMIENTO PROFESIONAL",
+      "privacy": "9. PRIVACIDAD",
+      "services": "1. NUESTROS SERVICIOS",
+      "title": "TABLA DE CONTENIDOS",
+      "tpdsc": "2. FUENTES DE DATOS DE TERCEROS Y CUMPLIMIENTO"
+    },
+    "tpdsc": {
+      "bricklink": {
+        "affiliation": "BrickScanr no está afiliado, respaldado ni patrocinado por BrickLink. Los usuarios están sujetos a los términos aplicables de BrickLink cuando interactúan con o confían en datos de BrickLink.",
+        "title": "BrickLink®",
+        "usage": "BrickLink® es un servicio de terceros y una marca registrada. BrickScanr utiliza datos de BrickLink de acuerdo con los términos de uso de la API de BrickLink."
+      },
+      "lego": {
+        "rights": "Todos los nombres, referencias de productos y datos relacionados con LEGO son propiedad exclusiva de sus respectivos propietarios. El uso de dichos datos a través de BrickScanr no otorga derechos adicionales.",
+        "title": "LEGO®",
+        "trademark": "LEGO® es una marca registrada del Grupo LEGO. BrickScanr no está afiliado, respaldado ni autorizado por el Grupo LEGO."
+      },
+      "title": "2. FUENTES DE DATOS DE TERCEROS Y CUMPLIMIENTO"
+    }
+  }
+}

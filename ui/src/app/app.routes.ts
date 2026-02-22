@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { localeGuard } from '@core/guards/locale.guard';
+import { detectBrowserLocale } from '@core/config/locale.config';
 
 export const routes: Routes = [
   {
@@ -30,7 +31,7 @@ export const routes: Routes = [
   },
   {
     path: '',
-    redirectTo: '/en-us',
+    redirectTo: () => detectBrowserLocale(),
     pathMatch: 'full'
   },
   {

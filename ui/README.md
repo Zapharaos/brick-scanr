@@ -127,7 +127,7 @@ For single-page application routing, ensure your server redirects all requests t
 
 ## 🌍 Internationalization
 
-BrickScanr supports multiple languages. Translation files are located in `src/assets/i18n/`:
+BrickScanr supports multiple languages. Translation files are located in `src/assets/i18n/`, for example:
 - `en-US.json` - English (US)
 - `fr-FR.json` - French (France)
 

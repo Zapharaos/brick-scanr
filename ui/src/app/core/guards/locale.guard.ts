@@ -1,7 +1,7 @@
 import { inject } from '@angular/core';
 import { Router, ActivatedRouteSnapshot } from '@angular/router';
 import { LocaleService } from '@core/services/locale.service';
-import { isValidLocale } from '@core/config/locale.config';
+import { isValidLocale, detectBrowserLocale } from '@core/config/locale.config';
 import { TranslateService } from '@ngx-translate/core';
 
 /**
@@ -21,9 +21,10 @@ export const localeGuard = (route: ActivatedRouteSnapshot) => {
   const locale = route.paramMap.get('locale');
 
   if (!locale || !isValidLocale(locale)) {
-    // Redirect to default locale
+    // Redirect to best locale for this user (detected from browser, falls back to en-us)
+    const detectedLocale = detectBrowserLocale();
     const currentPath = route.url.map(segment => segment.path).join('/');
-    return router.createUrlTree(['/en-us', currentPath]);
+    return router.createUrlTree([`/${detectedLocale}`, currentPath]);
   }
 
   // Set locale from URL
