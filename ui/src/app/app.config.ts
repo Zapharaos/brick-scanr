@@ -12,6 +12,8 @@ import { DEFAULT_LOCALE } from "@core/services/locale.service";
 import {PresetDefault} from '../assets/presets/default';
 import {ConfirmationService, MessageService} from 'primeng/api';
 import {languageInterceptor} from '@core/interceptors/language.interceptor';
+import {provideApi} from '@core/api/provide-api';
+import {environment} from '../environments/environment';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -21,6 +23,7 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(withInterceptors([
       languageInterceptor,
     ])),
+    provideApi(environment.apiUrl),
     providePrimeNG({
       theme: {
         preset: PresetDefault,
