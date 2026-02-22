@@ -1,4 +1,4 @@
-import { Component, HostListener, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectorRef, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Button } from 'primeng/button';
 import {TranslatePipe} from '@ngx-translate/core';
@@ -10,7 +10,7 @@ import {TranslatePipe} from '@ngx-translate/core';
   templateUrl: './scroll-to-top.component.html',
   styleUrl: './scroll-to-top.component.scss'
 })
-export class ScrollToTopComponent implements OnInit, OnDestroy {
+export class ScrollToTopComponent implements OnInit, AfterViewInit, OnDestroy {
   isVisible = false;
   private scrollContainer: HTMLElement | null = null;
   private boundOnScroll: () => void;
@@ -20,12 +20,19 @@ export class ScrollToTopComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit() {
-    // Find the scrollable container (the div with overflow-y-auto)
-    this.scrollContainer = document.querySelector('.overflow-y-auto') as HTMLElement;
+    // Initialization logic moved to ngAfterViewInit
+  }
 
-    if (this.scrollContainer) {
-      this.scrollContainer.addEventListener('scroll', this.boundOnScroll);
-    }
+  ngAfterViewInit() {
+    // Use setTimeout to ensure DOM is fully rendered
+    setTimeout(() => {
+      // Find the scrollable container (the div with overflow-y-auto)
+      this.scrollContainer = document.querySelector('.overflow-y-auto') as HTMLElement;
+
+      if (this.scrollContainer) {
+        this.scrollContainer.addEventListener('scroll', this.boundOnScroll);
+      }
+    }, 0);
   }
 
   ngOnDestroy() {

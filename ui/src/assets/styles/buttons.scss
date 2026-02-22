@@ -44,6 +44,14 @@
   border-color: var(--button-outlined-hover-border-color);
 }
 
+a.link {
+  color: var(--text-primary-color);
+}
+a.link:hover {
+  color: var(--p-primary-hover-color);
+  text-decoration: underline;
+}
+
 .clickable-id {
   cursor: pointer;
   transition: all 0.2s ease;

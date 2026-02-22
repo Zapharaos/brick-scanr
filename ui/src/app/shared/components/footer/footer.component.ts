@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import {Button} from "primeng/button";
+import {Button, ButtonDirective} from "primeng/button";
 import {TranslatePipe} from "@ngx-translate/core";
 import {RouterLink} from "@angular/router";
 
@@ -9,6 +9,7 @@ import {RouterLink} from "@angular/router";
     Button,
     TranslatePipe,
     RouterLink,
+    ButtonDirective,
   ],
   templateUrl: './footer.component.html',
   styleUrl: './footer.component.scss'

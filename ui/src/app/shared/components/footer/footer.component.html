@@ -1,12 +1,13 @@
-<footer class="bg sm:mt-4 md:mt-8 lg:mt-16 mb-1 sm:mb-5 lg:mb-7">
-  <div class="flex flex-col sm:flex-row sm:gap-3 md:gap-9 lg:gap-12 justify-center items-center">
-    <div class="flex flex-row gap-3">
+<footer class="container mx-auto px-6 py-[3rem]">
+  <div class="w-full flex flex-col sm:flex-row gap-9 md:gap-9 lg:gap-12 justify-between items-center">
+    <div class="flex flex-col sm:flex-row items-center sm:justify-normal gap-3">
       <img [src]="logoPath" alt="BrickScanr Logo" [width]="20" [height]="20"/>
-      <span class="text-light">
+      <span class="text-light text-center sm:text-left">
         {{ 'footer.copyright' | translate : { year: year} }}
+        <a href="https://www.matthieu-freitag.com" target="_blank" class="link">{{ 'app.author' | translate }}</a>
       </span>
     </div>
-    <ul class="flex justify-center">
+    <ul class="flex justify-center flex-wrap sm:gap-5 md:gap-7 lg:gap-9">
       <li>
         <p-button [link]="true"
                   routerLink="/terms"

@@ -1,11 +1,28 @@
 // Header
-header > div:first-of-type {
+header {
+  background-color: var(--ground-background);
+  transition: transform 0.3s ease-in-out;
+  transform: translateY(0);
+}
+
+header.header-hidden {
+  transform: translateY(-100%);
+}
+
+header > div > div {
   height: var(--header-height);
 }
+
 header .logo {
   fill: var(--primary-color);
   height: calc(var(--header-height) * 3/4);
   max-width: 100%;
+}
+::ng-deep header .p-button {
+  border-color: transparent;
+}
+::ng-deep header .p-button span {
+  font-size: 1.25rem;
 }
 
 // Content
