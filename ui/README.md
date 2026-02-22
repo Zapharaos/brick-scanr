@@ -182,7 +182,7 @@ Contributions are welcome! Please follow these guidelines:
 
 This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
 
-Copyright (c) 2025 Matthieu FREITAG
+Copyright (c) 2026 Matthieu FREITAG
 
 ## 📚 Additional Resources
 
