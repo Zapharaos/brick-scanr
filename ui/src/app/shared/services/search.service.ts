@@ -2,7 +2,17 @@ import { Injectable } from '@angular/core';
 import { Observable, Subject, finalize, of } from 'rxjs';
 import { Router } from '@angular/router';
 import { LocaleService } from '@core/services/locale.service';
-import {BrickLocale, HandlersSearchResponseItem, HandlersSearchResponseType, SetExternal, SetService} from '@core/api';
+import {
+  BrickLocale,
+  BrickService,
+  HandlersSearchResponseItem,
+  HandlersSearchResponseType,
+  SearchruntimePacket,
+  SearchruntimePacketType,
+  SetExternal,
+} from '@core/api';
+import { WebSocketSubject } from 'rxjs/internal/observable/dom/WebSocketSubject';
+import { environment } from '../../../environments/environment';
 
 export enum SEARCH_STATUS {
   DEFAULT = 'default',
@@ -34,20 +44,24 @@ export class SearchService {
   private searchSubject = new Subject<SearchResult>();
   public searchResults$ = this.searchSubject.asObservable();
 
+  /** Active search WebSocket (at most one at a time) */
+  private activeSearchWs?: WebSocketSubject<any>;
+
   constructor(
-    private setService: SetService,
+    private brickService: BrickService,
     private router: Router,
     private localeService: LocaleService,
   ) { }
 
   /**
-   * Performs a search for sets. Can handle multiple concurrent searches.
-   * Emits results through searchResults$ observable.
+   * Performs a search. Returns an observable with loading/results/status.
+   * When the server returns a websocket_id the observable emits { loading: true, websocketId }
+   * and the caller should open the WebSocket via connectSearchWebSocket().
    *
    * @param query The search query string
-   * @returns Observable with loading state and results
+   * @returns Observable with loading state and results (or websocketId for WS mode)
    */
-  search(query: string): Observable<{ loading: boolean; results?: any[]; status?: SEARCH_STATUS }> {
+  search(query: string): Observable<{ loading: boolean; results?: any[]; status?: SEARCH_STATUS; websocketId?: string }> {
     const trimmed = query?.trim();
 
     if (!trimmed) {
@@ -57,43 +71,121 @@ export class SearchService {
     return new Observable(observer => {
       observer.next({ loading: true });
 
-      this.setService.search(trimmed).pipe(
+      this.brickService.search(trimmed).pipe(
         finalize(() => {
-          observer.next({ loading: false });
           observer.complete();
         })
       ).subscribe({
-        next: (results: any[]) => {
-          let status: SEARCH_STATUS;
-
-          if (!results || results.length === 0) {
-            status = SEARCH_STATUS.NO_RESULTS;
-          } else if (results.length === 1) {
-            status = SEARCH_STATUS.SINGLE;
-          } else {
-            status = SEARCH_STATUS.MULTIPLE;
+        next: (response: any) => {
+          // Legacy fallback: if response is already an array, treat it as sync items
+          if (Array.isArray(response)) {
+            this._handleSyncItems(response, trimmed, observer);
+            return;
           }
 
-          const searchResult: SearchResult = {
-            status,
-            results: results || [],
-            query: trimmed
-          };
-
-          // Emit the results
-          this.searchSubject.next(searchResult);
-
-          observer.next({
-            loading: false,
-            results: results || [],
-            status
-          });
+          if (response?.websocket_id) {
+            // WebSocket mode — let caller know to open WS stream
+            observer.next({ loading: true, websocketId: response.websocket_id });
+          } else {
+            // Sync mode — items contained in response.items
+            this._handleSyncItems(response?.items ?? [], trimmed, observer);
+          }
         },
         error: (error: any) => {
+          observer.next({ loading: false });
           observer.error(error);
         }
       });
     });
+  }
+
+  private _handleSyncItems(items: any[], query: string, observer: any): void {
+    let status: SEARCH_STATUS;
+
+    if (!items || items.length === 0) {
+      status = SEARCH_STATUS.NO_RESULTS;
+    } else if (items.length === 1) {
+      status = SEARCH_STATUS.SINGLE;
+    } else {
+      status = SEARCH_STATUS.MULTIPLE;
+    }
+
+    const searchResult: SearchResult = { status, results: items || [], query };
+    this.searchSubject.next(searchResult);
+    observer.next({ loading: false, results: items || [], status });
+  }
+
+  /**
+   * Opens a WebSocket to /api/v1/search/ws/{websocketId} and returns an
+   * Observable of typed SearchruntimePacket messages.
+   * Completes automatically on `complete` or `error` packets, or on socket close.
+   */
+  connectSearchWebSocket(websocketId: string): Observable<SearchruntimePacket> {
+    this.disconnectSearchWebSocket();
+
+    const url = `${environment.wsUrl}/api/v1/search/ws/${websocketId}`;
+    const ws = new WebSocketSubject<any>(url);
+    this.activeSearchWs = ws;
+
+    return new Observable<SearchruntimePacket>(observer => {
+      const sub = ws.subscribe({
+        next: (message: any) => {
+          const packet = message as SearchruntimePacket;
+          observer.next(packet);
+
+          if (
+            packet.type === SearchruntimePacketType.PacketTypeComplete ||
+            packet.type === SearchruntimePacketType.PacketTypeError
+          ) {
+            observer.complete();
+            this.disconnectSearchWebSocket();
+          }
+        },
+        error: (err: any) => {
+          console.error('[Search WS] Socket error:', err);
+          observer.error(err);
+          this.disconnectSearchWebSocket();
+        },
+        complete: () => {
+          observer.complete();
+        }
+      });
+
+      // Teardown: close WS when the consumer unsubscribes
+      return () => {
+        sub.unsubscribe();
+        this.disconnectSearchWebSocket();
+      };
+    });
+  }
+
+  /** Close the active search WebSocket (if any) */
+  disconnectSearchWebSocket(): void {
+    if (this.activeSearchWs) {
+      try {
+        this.activeSearchWs.complete();
+      } catch (_) { /* already closed */ }
+      this.activeSearchWs = undefined;
+    }
+  }
+
+  /**
+   * Emit partial/progressive results during WS streaming so UI updates in real time.
+   */
+  emitPartialResults(items: any[], query: string): void {
+    const status = items.length === 0
+      ? SEARCH_STATUS.NO_RESULTS
+      : items.length === 1
+        ? SEARCH_STATUS.SINGLE
+        : SEARCH_STATUS.MULTIPLE;
+    this.searchSubject.next({ status, results: items, query });
+  }
+
+  /**
+   * Emit a complete search result (e.g. after WS `complete` packet).
+   */
+  emitSearchResult(result: SearchResult): void {
+    this.searchSubject.next(result);
   }
 
   /**
@@ -142,23 +234,9 @@ export class SearchService {
         break;
 
       case SEARCH_STATUS.MULTIPLE:
-        this.router.navigate([locale], {
-          state: {
-            searchResults: results,
-            searchQuery: query,
-            searchStatus: status
-          },
-          queryParams: { q: query }
-        });
-        break;
-
       case SEARCH_STATUS.NO_RESULTS:
         this.router.navigate([locale], {
-          state: {
-            searchResults: results,
-            searchQuery: query,
-            searchStatus: status
-          },
+          state: { searchResults: results, searchQuery: query, searchStatus: status },
           queryParams: { q: query }
         });
         break;
@@ -201,12 +279,8 @@ export class SearchService {
     try {
       const v = localStorage.getItem(DATAVIEW_FILTER_STORAGE_KEY);
       if (v !== null) {
-        // Try to parse as number (for type filter: 0 or 1)
-        const numValue = Number(v);
-        if (!isNaN(numValue)) {
-          return numValue;
-        }
-        return v;
+        const n = Number(v);
+        return isNaN(n) ? v : n;
       }
     } catch (e) {
       // ignore storage errors and fall back to default

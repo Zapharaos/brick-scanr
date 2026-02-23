@@ -129,7 +129,7 @@
 
           <!-- MOBILE : Export : Loading status tag -->
           @if (exportLoading) {
-            <p-tag class="block sm:hidden w-fit" [value]="'Exporting...'" />
+            <p-tag class="block sm:hidden w-fit" [value]="'set.export.loading' | translate" />
           }
         </div>
       </div>
@@ -167,7 +167,7 @@
 
               <!-- NON MOBILE : Export : Loading status tag -->
               @if (exportLoading) {
-                <p-tag class="hidden sm:block" [value]="'Exporting...'" />
+                <p-tag class="hidden sm:block" [value]="'set.export.loading' | translate" />
               }
 
               <!-- Export button -->

@@ -22,6 +22,7 @@ import {SearchGridBrickComponent} from '@modules/common/components/search-grid-b
 import {SelectItem} from 'primeng/api';
 import {Select} from 'primeng/select';
 import {ScrollToTopComponent} from '@shared/components/scroll-to-top/scroll-to-top.component';
+import {Tag} from 'primeng/tag';
 
 @Component({
   selector: 'app-home',
@@ -44,6 +45,7 @@ import {ScrollToTopComponent} from '@shared/components/scroll-to-top/scroll-to-t
     SearchGridSetComponent,
     SearchGridBrickComponent,
     ScrollToTopComponent,
+    Tag,
   ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
@@ -55,6 +57,9 @@ export class HomeComponent implements OnInit, AfterViewInit {
   results = signal<any[]>([]);
   loading = signal<boolean>(false);
   searchQuery = signal<string>('');
+
+  /** WebSocket search progress: null when not in WS mode, { done, total } while streaming */
+  wsProgress = signal<{ done: number; total: number } | null>(null);
 
   sortOptions!: SelectItem[];
   sortKey: string = 'a-z';
@@ -196,7 +201,11 @@ export class HomeComponent implements OnInit, AfterViewInit {
       this.results.set(result.results);
       this.status.set(result.status);
       this.searchQuery.set(result.query);
-      this.loading.set(false); // Search completed
+      // Only clear loading when NOT in an active WS stream —
+      // during streaming the searchbar component owns the loading state via loadingChange.
+      if (!this.wsProgress()) {
+        this.loading.set(false);
+      }
       this.applyFilterAndSort();
     });
   }
@@ -281,6 +290,20 @@ export class HomeComponent implements OnInit, AfterViewInit {
     this.loading.set(isLoading);
   }
 
+  /**
+   * Called when the searchbar emits WebSocket progress updates.
+   * null means WS mode is not active / has completed.
+   */
+  onWsProgress(progress: { done: number; total: number } | null): void {
+    this.wsProgress.set(progress);
+  }
+
+  isWsLoading(): boolean {
+    // wsProgress is non-null for the entire duration of a WS stream.
+    // The searchbar sets it to null only when the stream ends (complete/error).
+    return this.wsProgress() !== null;
+  }
+
   onClickResult(item: any): void {
     switch (item.type) {
       case HandlersSearchResponseType.SearchResponseTypeSet:
@@ -313,4 +336,15 @@ export class HomeComponent implements OnInit, AfterViewInit {
   }
 
   protected readonly HandlersSearchResponseType = HandlersSearchResponseType;
+
+  protected getStateLabel() {
+    let label = this.translateService.instant('home.search.loading.default');
+    if (this.wsProgress() === null) {
+      return label
+    }
+    if (this.wsProgress()!.total !== 0) {
+      label += ` (${this.wsProgress()!.done}/${this.wsProgress()!.total})`
+    }
+    return label;
+  }
 }

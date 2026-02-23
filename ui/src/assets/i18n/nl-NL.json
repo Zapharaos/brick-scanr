@@ -153,6 +153,7 @@
   "set": {
     "empty-inventory": "Deze set heeft geen inventaris.",
     "export": {
+      "loading": "Exporteren...",
       "fail": "Exporteren van inventaris mislukt. Probeer het later opnieuw.",
       "success": "Inventaris succesvol geëxporteerd."
     },

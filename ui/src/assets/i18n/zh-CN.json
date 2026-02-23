@@ -153,6 +153,7 @@
   "set": {
     "empty-inventory": "此套装无库存。",
     "export": {
+      "loading": "正在导出库存...",
       "fail": "导出库存失败。请稍后再试。",
       "success": "库存导出成功。"
     },

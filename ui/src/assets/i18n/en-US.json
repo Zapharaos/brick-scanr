@@ -153,6 +153,7 @@
   "set": {
     "empty-inventory": "This set has no inventory.",
     "export": {
+      "loading": "Exporting...",
       "fail": "Failed to export inventory. Please try again later.",
       "success": "Inventory exported successfully."
     },

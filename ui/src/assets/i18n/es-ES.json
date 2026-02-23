@@ -153,6 +153,7 @@
   "set": {
     "empty-inventory": "Este set no tiene inventario.",
     "export": {
+      "loading": "Exportando...",
       "fail": "Error al exportar el inventario. Por favor, inténtelo de nuevo más tarde.",
       "success": "Inventario exportado correctamente."
     },

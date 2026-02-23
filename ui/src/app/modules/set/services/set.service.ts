@@ -12,22 +12,21 @@ import {
   SetBrick,
   SetExternal, SetFetchErrorStep, SetruntimeBatchStatus, SetruntimePacket,
   SetruntimePacketFatal, SetruntimePacketInit,
-  SetruntimePacketInventoryBatch, SetruntimePacketSet, SetruntimePacketType, SetruntimeProgress
+  SetruntimePacketInventoryBatch, SetruntimePacketSet, SetruntimePacketType, WsruntimeProgress
 } from '@core/api';
-import {PriceUtils} from '@shared/utils/price';
 
 interface SetSession {
   wsId: string;
   ws: WebSocketSubject<any>;
   wsErrorsCount: number;
   wsLastError?: Date;
-  runtimeProgress?: SetruntimeProgress;
+  runtimeProgress?: WsruntimeProgress;
   loading: boolean;
   currentState: SetState;
   set?: SetExternal;
   setSubject: BehaviorSubject<SetExternal | undefined>;
   stateSubject: BehaviorSubject<SetState>;
-  progressSubject: BehaviorSubject<SetruntimeProgress | undefined>;
+  progressSubject: BehaviorSubject<WsruntimeProgress | undefined>;
   bricksMap: Map<string, SetBrick>;
 }
 
@@ -83,10 +82,10 @@ export class SetService {
   /**
    * Get the progress observable for a specific WebSocket session
    */
-  getProgress$(wsId: string): BehaviorSubject<SetruntimeProgress | undefined> {
+  getProgress$(wsId: string): BehaviorSubject<WsruntimeProgress | undefined> {
     const session = this.sessions.get(wsId);
     if (!session) {
-      return new BehaviorSubject<SetruntimeProgress | undefined>(undefined);
+      return new BehaviorSubject<WsruntimeProgress | undefined>(undefined);
     }
     return session.progressSubject;
   }
@@ -101,7 +100,7 @@ export class SetService {
 
   // Accessor methods for session
 
-  getStateLabel(wsId?: string, state?: SetState, progress?: SetruntimeProgress) {
+  getStateLabel(wsId?: string, state?: SetState, progress?: WsruntimeProgress) {
     const currentState = state ?? this.sessions.get(wsId || '')?.currentState ?? SetState.WAITING_INIT;
     const currentProgress = progress ?? this.sessions.get(wsId || '')?.runtimeProgress;
 
@@ -165,7 +164,7 @@ export class SetService {
       currentState: SetState.WAITING_INIT,
       setSubject: new BehaviorSubject<SetExternal | undefined>(undefined),
       stateSubject: new BehaviorSubject<SetState>(SetState.WAITING_INIT),
-      progressSubject: new BehaviorSubject<SetruntimeProgress | undefined>(undefined),
+      progressSubject: new BehaviorSubject<WsruntimeProgress | undefined>(undefined),
       bricksMap: new Map<string, SetBrick>(),
     };
 
@@ -240,8 +239,8 @@ export class SetService {
   private handleReceivedMessage(wsId: string, message: any) {
     const packet = message as SetruntimePacket;
 
-    console.log(packet.type, packet);
-    console.log(this.sessions.get(wsId)?.set)
+    // console.log(packet.type, packet);
+    // console.log(this.sessions.get(wsId)?.set)
 
     switch (packet.type) {
       case SetruntimePacketType.PacketTypeInit:
@@ -314,7 +313,7 @@ export class SetService {
     // If incoming packet has no bricks but session already has bricks, preserve existing bricks
     if (!SetUtils.hasBricks(packet.set) && SetUtils.hasBricks(session.set)) {
       packet.set.bricks = session.set?.bricks ? [...session.set.bricks] : [];
-      console.log('preserved bricks on set packet without bricks:');
+      // console.log('preserved bricks on set packet without bricks:');
     } else if (SetUtils.hasBricks(packet.set)) {
       // Update bricksMap with new bricks from the packet
       session.bricksMap.clear();

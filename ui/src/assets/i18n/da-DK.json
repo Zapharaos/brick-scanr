@@ -153,6 +153,7 @@
   "set": {
     "empty-inventory": "Dette sæt har intet inventar.",
     "export": {
+      "loading": "Eksporterer...",
       "fail": "Eksport af inventar mislykkedes. Prøv igen senere.",
       "success": "Inventar eksporteret successfully."
     },

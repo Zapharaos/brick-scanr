@@ -145,6 +145,7 @@
   "set": {
     "empty-inventory": "Cet ensemble n'a pas d'inventaire.",
     "export": {
+      "loading": "Exportation...",
       "fail": "Impossible d'exporter l'inventaire. Veuillez réessayer plus tard.",
       "success": "L'inventaire a été exporté avec succès."
     },
