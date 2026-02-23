@@ -279,6 +279,8 @@ export class BrickComponent implements OnInit {
       .filter(brick => PriceUtils.hasPrice(brick.price))
       .map(brick => brick.price?.cent_amount || 0);
 
+    console.log(prices)
+
     const currencyCode = this.alternates.find(brick => PriceUtils.hasPrice(brick.price))?.price?.currency_code;
 
     if (prices.length === 0) {

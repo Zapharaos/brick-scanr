@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Observable, Subject, finalize, of } from 'rxjs';
+import { Observable, Subject, Subscription, finalize, of } from 'rxjs';
 import { Router } from '@angular/router';
 import { LocaleService } from '@core/services/locale.service';
 import {
@@ -8,6 +8,9 @@ import {
   HandlersSearchResponseItem,
   HandlersSearchResponseType,
   SearchruntimePacket,
+  SearchruntimePacketBatch,
+  SearchruntimePacketError,
+  SearchruntimePacketInit,
   SearchruntimePacketType,
   SetExternal,
 } from '@core/api';
@@ -36,6 +39,7 @@ export enum DataviewLayoutOptions {
 const DATAVIEW_LAYOUT_STORAGE_KEY = 'dataview.layout';
 const DATAVIEW_FILTER_STORAGE_KEY = 'dataview.filter';
 const DATAVIEW_SORT_STORAGE_KEY = 'dataview.sort';
+const SEARCH_RESULT_CACHE_KEY = 'search.last_result';
 
 @Injectable({
   providedIn: 'root'
@@ -46,6 +50,8 @@ export class SearchService {
 
   /** Active search WebSocket (at most one at a time) */
   private activeSearchWs?: WebSocketSubject<any>;
+  /** Internal subscription that keeps the WS alive across navigation */
+  private activeWsSubscription?: Subscription;
 
   constructor(
     private brickService: BrickService,
@@ -112,6 +118,7 @@ export class SearchService {
 
     const searchResult: SearchResult = { status, results: items || [], query };
     this.searchSubject.next(searchResult);
+    this.cacheSearchResult(searchResult);
     observer.next({ loading: false, results: items || [], status });
   }
 
@@ -167,6 +174,178 @@ export class SearchService {
       } catch (_) { /* already closed */ }
       this.activeSearchWs = undefined;
     }
+    if (this.activeWsSubscription) {
+      this.activeWsSubscription.unsubscribe();
+      this.activeWsSubscription = undefined;
+    }
+  }
+
+  /**
+   * Runs the full WebSocket search flow inside the service so the subscription
+   * survives Angular route navigation (the service is a singleton).
+   *
+   * @param websocketId  ID returned by the HTTP search endpoint
+   * @param query        Original search query string
+   * @param autoNavigate Whether to call handleSearchNavigation on results
+   * @param callbacks    Hooks so the originating component can update its own UI state
+   */
+  runSearchWebSocket(
+    websocketId: string,
+    query: string,
+    autoNavigate: boolean,
+    callbacks: {
+      onProgress: (p: { done: number; total: number } | null) => void;
+      onLoadingDone: () => void;
+      onError: (err: any) => void;
+    }
+  ): void {
+    // Cancel any previous WS run
+    this.disconnectSearchWebSocket();
+
+    const accumulated: any[] = [];
+    let expectedTotal = 0;
+    let navigatedEarly = false;
+
+    this.activeWsSubscription = this.connectSearchWebSocket(websocketId).subscribe({
+      next: packet => {
+        switch (packet.type) {
+          case SearchruntimePacketType.PacketTypeInit: {
+            const initPacket = packet as SearchruntimePacketInit;
+            expectedTotal = initPacket.total ?? 0;
+            callbacks.onProgress({ done: 0, total: expectedTotal });
+
+            if (expectedTotal !== 1) {
+              navigatedEarly = true;
+              const status = expectedTotal === 0
+                ? SEARCH_STATUS.NO_RESULTS
+                : SEARCH_STATUS.MULTIPLE;
+              this.emitSearchResult({ status, results: [], query });
+              if (autoNavigate) {
+                this.handleSearchNavigation(status, [], query);
+              }
+            }
+            break;
+          }
+
+          case SearchruntimePacketType.PacketTypeBatch: {
+            const batchPacket = packet as SearchruntimePacketBatch;
+            const mapped = (batchPacket.items ?? []).map((si: any) => ({
+              type: this._mapWsItemType(si.type),
+              item: si.item,
+            }));
+            accumulated.push(...mapped);
+
+            callbacks.onProgress({ done: batchPacket.done ?? 0, total: batchPacket.total ?? 0 });
+
+            if (expectedTotal === 1 && accumulated.length >= 1) {
+              if (autoNavigate) {
+                this.handleSearchNavigation(SEARCH_STATUS.SINGLE, accumulated, query);
+              }
+              this.emitSearchResult({ status: SEARCH_STATUS.SINGLE, results: accumulated, query });
+            } else {
+              this.emitPartialResults(accumulated, query);
+            }
+            break;
+          }
+
+          case SearchruntimePacketType.PacketTypeComplete: {
+            if (!navigatedEarly) {
+              this._finaliseWsResults(accumulated, query, autoNavigate);
+            } else {
+              const finalStatus = accumulated.length === 0
+                ? SEARCH_STATUS.NO_RESULTS
+                : SEARCH_STATUS.MULTIPLE;
+              this.emitSearchResult({ status: finalStatus, results: accumulated, query });
+            }
+            callbacks.onProgress(null);
+            callbacks.onLoadingDone();
+            break;
+          }
+
+          case SearchruntimePacketType.PacketTypeError: {
+            const errPacket = packet as SearchruntimePacketError;
+            console.error('[Search WS] error packet:', errPacket.message);
+            callbacks.onProgress(null);
+            callbacks.onError(errPacket.message);
+            callbacks.onLoadingDone();
+            break;
+          }
+        }
+      },
+      error: err => {
+        console.error('[Search WS] Socket error:', err);
+        callbacks.onProgress(null);
+        callbacks.onError(err);
+        callbacks.onLoadingDone();
+      },
+      complete: () => {
+        callbacks.onLoadingDone();
+      }
+    });
+  }
+
+  private _mapWsItemType(type: 'set' | 'brickElement' | 'brickDesign'): number {
+    switch (type) {
+      case 'set':          return HandlersSearchResponseType.SearchResponseTypeSet;
+      case 'brickElement': return HandlersSearchResponseType.SearchResponseTypeBrickElement;
+      case 'brickDesign':  return HandlersSearchResponseType.SearchResponseTypeBrickDesign;
+      default:             return HandlersSearchResponseType.SearchResponseTypeSet;
+    }
+  }
+
+  private _finaliseWsResults(items: any[], query: string, autoNavigate: boolean): void {
+    let status: SEARCH_STATUS;
+    if (!items || items.length === 0) {
+      status = SEARCH_STATUS.NO_RESULTS;
+    } else if (items.length === 1) {
+      status = SEARCH_STATUS.SINGLE;
+    } else {
+      status = SEARCH_STATUS.MULTIPLE;
+    }
+    this.emitSearchResult({ status, results: items, query });
+    if (autoNavigate) {
+      this.handleSearchNavigation(status, items, query);
+    }
+  }
+
+  /**
+   * Persist a completed search result to sessionStorage so it can be restored on page reload.
+   */
+  cacheSearchResult(result: SearchResult): void {
+    try {
+      sessionStorage.setItem(SEARCH_RESULT_CACHE_KEY, JSON.stringify(result));
+    } catch (e) {
+      // ignore storage errors
+    }
+  }
+
+  /**
+   * Restore the last completed search result from sessionStorage.
+   * Returns null when no cached result exists or the query doesn't match.
+   */
+  getCachedSearchResult(query: string): SearchResult | null {
+    try {
+      const raw = sessionStorage.getItem(SEARCH_RESULT_CACHE_KEY);
+      if (!raw) return null;
+      const cached: SearchResult = JSON.parse(raw);
+      if (cached.query?.trim().toLowerCase() === query?.trim().toLowerCase()) {
+        return cached;
+      }
+    } catch (e) {
+      // ignore parse/storage errors
+    }
+    return null;
+  }
+
+  /**
+   * Clear the cached search result from sessionStorage.
+   */
+  clearCachedSearchResult(): void {
+    try {
+      sessionStorage.removeItem(SEARCH_RESULT_CACHE_KEY);
+    } catch (e) {
+      // ignore storage errors
+    }
   }
 
   /**
@@ -183,9 +362,11 @@ export class SearchService {
 
   /**
    * Emit a complete search result (e.g. after WS `complete` packet).
+   * Also persists the result to sessionStorage for reload recovery.
    */
   emitSearchResult(result: SearchResult): void {
     this.searchSubject.next(result);
+    this.cacheSearchResult(result);
   }
 
   /**

@@ -276,8 +276,20 @@ export class HomeComponent implements OnInit, AfterViewInit {
     this.route.queryParams.pipe(take(1)).subscribe(params => {
       const q = params['q'];
       if (q && !this.results().length) {
-        // Trigger search automatically when page loads with a query
-        // Loading state will be managed by searchbar component
+        // On page reload the Angular router state is lost. Before triggering a fresh
+        // HTTP/WebSocket search (which may fail for an expired WS session), try to
+        // restore the last completed result for this query from sessionStorage.
+        const cached = this.searchService.getCachedSearchResult(q);
+        if (cached) {
+          this.results.set(cached.results);
+          this.status.set(cached.status);
+          this.searchQuery.set(cached.query);
+          this.applyFilterAndSort();
+          return;
+        }
+
+        // No cached result — trigger a fresh search.
+        // Loading state will be managed by searchbar component.
         this.searchbarComponent.onSearch(q);
       }
     });
