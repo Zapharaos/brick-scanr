@@ -1,4 +1,5 @@
 .gitignore
+.openapi-generator-ignore
 README.md
 api.base.service.ts
 api.module.ts
@@ -14,6 +15,8 @@ model/brickDesignStatus.ts
 model/brickDesignWithBricks.ts
 model/brickID.ts
 model/brickLocale.ts
+model/handlersBrickByElementIDResponse.ts
+model/handlersSearchResponse.ts
 model/handlersSearchResponseItem.ts
 model/handlersSearchResponseType.ts
 model/models.ts
@@ -32,9 +35,9 @@ model/setruntimePacketInventoryBatch.ts
 model/setruntimePacketSet.ts
 model/setruntimePacketSpec.ts
 model/setruntimePacketType.ts
-model/setruntimeProgress.ts
 model/utilsPrice.ts
 model/utilsStatus.ts
+model/wsruntimeProgress.ts
 param.ts
 provide-api.ts
 query.params.ts

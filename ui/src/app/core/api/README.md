@@ -1,8 +1,8 @@
 # @
 
-BrickScanr API Swagger
+BrickScanr API for LEGO brick and set information
 
-The version of the OpenAPI document: 1.0
+The version of the OpenAPI document: v1
 
 ## Building
 
