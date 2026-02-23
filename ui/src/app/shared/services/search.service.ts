@@ -153,7 +153,14 @@ export class SearchService {
         break;
 
       case SEARCH_STATUS.NO_RESULTS:
-        // Don't navigate, just stay on current page
+        this.router.navigate([locale], {
+          state: {
+            searchResults: results,
+            searchQuery: query,
+            searchStatus: status
+          },
+          queryParams: { q: query }
+        });
         break;
 
       default:
