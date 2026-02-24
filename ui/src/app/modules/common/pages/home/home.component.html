@@ -95,7 +95,7 @@
               </div>
             </ng-template>
 
-            @if (loading() || (isWsLoading() && results().length === 0)) {
+            @if (loading() && !isWsLoading()) {
               <ng-template #list let-items>
                 <div class="grid grid-cols-12 grid-nogutter">
                   <div class="col-span-12" *ngFor="let _ of [1, 2, 3]; let first = first">
