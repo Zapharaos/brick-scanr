@@ -2,6 +2,8 @@
 
 **BrickScanr** is a modern web application for searching, browsing, and analyzing LEGO® sets and bricks. It provides a comprehensive database with detailed information about LEGO elements, including pricing data, availability, colors, and inventory lists. The application features real-time search, multi-language support, and an intuitive interface for LEGO enthusiasts and collectors.
 
+![landing image](docs/landing.png)
+
 ## 🎯 What is BrickScanr?
 
 BrickScanr helps users:
