@@ -9,13 +9,13 @@ export class SetUtils {
    */
   static getStatusSeverity(
     set?: SetExternal
-  ): string {
+  ): 'success' | 'warn' | 'danger' {
     switch (set?.status) {
       case UtilsStatus.StatusAvailable:
         return 'success';
       case UtilsStatus.StatusBackorder:
       case UtilsStatus.StatusOutOfStock:
-        return 'warning';
+        return 'warn';
       default:
         break;
     }

@@ -1,5 +1,5 @@
 import { mergeApplicationConfig, ApplicationConfig } from '@angular/core';
-import { provideServerRendering } from '@angular/platform-server';
+import { provideServerRendering } from '@angular/ssr';
 import { TranslateLoader } from '@ngx-translate/core';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';

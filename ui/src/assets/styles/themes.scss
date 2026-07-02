@@ -3,6 +3,10 @@
 :root {
   --ground-background: #FFFCF3;
 
+  // PrimeNG font family (remplace le token `semantic.fontFamily`, retiré dans
+  // @primeuix/themes v2). Aligne les composants PrimeNG sur la police de l'appli.
+  --p-font-family: 'Nunito Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
   --text-secondary-color: var(--p-surface-500);
   --text-secondary-hover-color: var(--p-surface-700);
 

@@ -310,7 +310,6 @@ export const PresetDefault = definePreset(Aura, {
         disabledOpacity: "0.6",
         iconSize: "1rem",
         anchorGutter: "2px",
-        fontFamily: "'Nunito Sans', sans-serif",
         primary: {
             50: "#fffdf2",
             100: "#fff5c2",

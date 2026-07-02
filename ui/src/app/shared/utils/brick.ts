@@ -66,7 +66,7 @@ export class BrickUtils {
       case UtilsStatus.StatusAvailable:
         return 'success';
       case UtilsStatus.StatusOutOfStock:
-        return 'warning';
+        return 'warn';
       default:
         break;
     }
