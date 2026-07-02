@@ -8,7 +8,8 @@ import {LocaleService} from "@core/services/locale.service";
     // Clone the request and set both Accept-Language and X-Locale headers
     const modifiedReq = req.clone({
       setHeaders: {
-        'Accept-Language': localeService.getXLocale(),
+        'Accept-Language': localeService.getAcceptLanguage(),
+        'X-Locale': localeService.getXLocale(),
       }
     });
     return next(modifiedReq);
