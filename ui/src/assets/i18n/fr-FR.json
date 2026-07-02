@@ -1,4 +1,29 @@
 {
+  "seo": {
+    "og": {
+      "title": "Recherchez et estimez tout set ou brique LEGO®",
+      "subtitle": "Prix, disponibilité, couleurs et inventaires détaillés — au même endroit."
+    },
+    "default": {
+      "title": "BrickScanr",
+      "desc": "Recherchez, explorez et analysez les sets et briques LEGO®."
+    },
+    "home": {
+      "title": "BrickScanr — Recherchez les sets & briques LEGO®, prix et inventaires",
+      "desc": "Recherchez, explorez et analysez les sets et briques LEGO® — prix, disponibilité, couleurs et inventaires détaillés."
+    },
+    "terms": {
+      "title": "Mentions légales — BrickScanr",
+      "desc": "Les conditions légales régissant l'utilisation de BrickScanr."
+    },
+    "privacy": {
+      "title": "Politique de confidentialité — BrickScanr",
+      "desc": "Comment BrickScanr traite vos données."
+    },
+    "breadcrumb": {
+      "home": "Accueil"
+    }
+  },
   "actions": {
     "export": "Export",
     "search": "Rechercher"

@@ -1,4 +1,29 @@
 {
+  "seo": {
+    "og": {
+      "title": "Zoek en prijs elk LEGO®-set of -steen",
+      "subtitle": "Prijzen, beschikbaarheid, kleuren en gedetailleerde voorraden — op één plek."
+    },
+    "default": {
+      "title": "BrickScanr",
+      "desc": "Zoek, blader en analyseer LEGO®-sets en -stenen."
+    },
+    "home": {
+      "title": "BrickScanr — Zoek LEGO®-sets en -stenen, prijzen en voorraden",
+      "desc": "Zoek, blader en analyseer LEGO®-sets en -stenen — met prijzen, beschikbaarheid, kleuren en gedetailleerde voorraden."
+    },
+    "terms": {
+      "title": "Juridische voorwaarden — BrickScanr",
+      "desc": "De juridische voorwaarden voor het gebruik van BrickScanr."
+    },
+    "privacy": {
+      "title": "Privacyverklaring — BrickScanr",
+      "desc": "Hoe BrickScanr met je gegevens omgaat."
+    },
+    "breadcrumb": {
+      "home": "Home"
+    }
+  },
   "actions": {
     "export": "Exporteren",
     "search": "Zoeken"

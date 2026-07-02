@@ -1,4 +1,29 @@
 {
+  "seo": {
+    "og": {
+      "title": "搜索并估价任意 LEGO® 套装或积木",
+      "subtitle": "价格、库存、颜色与详细清单，尽在一处。"
+    },
+    "default": {
+      "title": "BrickScanr",
+      "desc": "搜索、浏览和分析 LEGO® 套装与积木。"
+    },
+    "home": {
+      "title": "BrickScanr — 搜索 LEGO® 套装与积木、价格和库存",
+      "desc": "搜索、浏览和分析 LEGO® 套装与积木 — 包含价格、库存、颜色和详细清单。"
+    },
+    "terms": {
+      "title": "法律条款 — BrickScanr",
+      "desc": "管辖 BrickScanr 使用的法律条款。"
+    },
+    "privacy": {
+      "title": "隐私政策 — BrickScanr",
+      "desc": "BrickScanr 如何处理您的数据。"
+    },
+    "breadcrumb": {
+      "home": "首页"
+    }
+  },
   "actions": {
     "export": "导出",
     "search": "搜索"

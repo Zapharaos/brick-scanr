@@ -1,8 +1,10 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnInit, PLATFORM_ID, inject} from '@angular/core';
+import {isPlatformBrowser} from '@angular/common';
 import { RouterOutlet } from '@angular/router';
 import {PrimeNG} from "primeng/config";
 import {TranslateService} from "@ngx-translate/core";
 import {LocaleService} from "@core/services/locale.service";
+import {SeoService} from "@core/services/seo.service";
 import {Toast} from 'primeng/toast';
 import {ThemeUtils} from '@shared/utils/theme';
 
@@ -13,9 +15,12 @@ import {ThemeUtils} from '@shared/utils/theme';
   styleUrl: './app.component.scss'
 })
 export class AppComponent implements OnInit {
+  readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+
   constructor(private config: PrimeNG,
               private translateService: TranslateService,
-              private localeService: LocaleService) {
+              private localeService: LocaleService,
+              private seo: SeoService) {
   }
 
   ngOnInit() {
@@ -27,5 +32,8 @@ export class AppComponent implements OnInit {
     // Set initial translation language based on current locale config
     const translationFile = this.localeService.getTranslationFile();
     this.translateService.use(translationFile);
+
+    // Meta/OG/canonical/hreflang per route (subscribes to navigation).
+    this.seo.init();
   }
 }

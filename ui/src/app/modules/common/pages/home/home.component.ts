@@ -175,9 +175,11 @@ export class HomeComponent implements OnInit, AfterViewInit {
       this.initializeOptions();
     });
 
-    // Check if we have search results passed via navigation state
+    // Check if we have search results passed via navigation state.
+    // `history` is browser-only → guard for SSR / prerender.
     const navigation = this.router.getCurrentNavigation();
-    const state = navigation?.extras.state || history.state;
+    const state = navigation?.extras.state
+      || (typeof history !== 'undefined' ? history.state : undefined);
 
     if (state && state.searchResults) {
       this.results.set(state.searchResults);

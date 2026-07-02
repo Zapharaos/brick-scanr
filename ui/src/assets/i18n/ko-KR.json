@@ -1,4 +1,29 @@
 {
+  "seo": {
+    "og": {
+      "title": "모든 LEGO® 세트와 브릭 검색·시세 확인",
+      "subtitle": "가격, 재고, 색상, 상세 인벤토리를 한곳에서."
+    },
+    "default": {
+      "title": "BrickScanr",
+      "desc": "LEGO® 세트와 브릭을 검색, 탐색, 분석하세요."
+    },
+    "home": {
+      "title": "BrickScanr — LEGO® 세트와 브릭, 가격 및 재고 검색",
+      "desc": "LEGO® 세트와 브릭을 검색, 탐색, 분석 — 가격, 재고, 색상 및 상세 인벤토리 제공."
+    },
+    "terms": {
+      "title": "법적 고지 — BrickScanr",
+      "desc": "BrickScanr 이용에 적용되는 법적 약관."
+    },
+    "privacy": {
+      "title": "개인정보 처리방침 — BrickScanr",
+      "desc": "BrickScanr가 데이터를 처리하는 방식."
+    },
+    "breadcrumb": {
+      "home": "홈"
+    }
+  },
   "actions": {
     "export": "내보내기",
     "search": "검색"

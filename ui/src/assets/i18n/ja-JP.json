@@ -1,4 +1,29 @@
 {
+  "seo": {
+    "og": {
+      "title": "LEGO®のセットとパーツを検索・価格確認",
+      "subtitle": "価格、在庫、色、詳細なインベントリをまとめてチェック。"
+    },
+    "default": {
+      "title": "BrickScanr",
+      "desc": "LEGO®のセットとパーツを検索・閲覧・分析。"
+    },
+    "home": {
+      "title": "BrickScanr — LEGO®のセットとパーツ、価格と在庫を検索",
+      "desc": "LEGO®のセットとパーツを検索・閲覧・分析 — 価格、在庫、色、詳細なインベントリ付き。"
+    },
+    "terms": {
+      "title": "利用規約 — BrickScanr",
+      "desc": "BrickScanrの利用を規定する利用規約。"
+    },
+    "privacy": {
+      "title": "プライバシーポリシー — BrickScanr",
+      "desc": "BrickScanrによるデータの取り扱いについて。"
+    },
+    "breadcrumb": {
+      "home": "ホーム"
+    }
+  },
   "actions": {
     "export": "エクスポート",
     "search": "検索"

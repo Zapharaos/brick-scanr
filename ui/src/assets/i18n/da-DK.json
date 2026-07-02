@@ -1,4 +1,29 @@
 {
+  "seo": {
+    "og": {
+      "title": "Søg og prissæt ethvert LEGO®-sæt eller klods",
+      "subtitle": "Priser, tilgængelighed, farver og detaljerede lagre — samlet ét sted."
+    },
+    "default": {
+      "title": "BrickScanr",
+      "desc": "Søg, gennemse og analyser LEGO®-sæt og -klodser."
+    },
+    "home": {
+      "title": "BrickScanr — Søg LEGO®-sæt og -klodser, priser og lagre",
+      "desc": "Søg, gennemse og analyser LEGO®-sæt og -klodser — med priser, tilgængelighed, farver og detaljerede lagre."
+    },
+    "terms": {
+      "title": "Juridiske vilkår — BrickScanr",
+      "desc": "De juridiske vilkår for brug af BrickScanr."
+    },
+    "privacy": {
+      "title": "Privatlivspolitik — BrickScanr",
+      "desc": "Hvordan BrickScanr håndterer dine data."
+    },
+    "breadcrumb": {
+      "home": "Hjem"
+    }
+  },
   "actions": {
     "export": "Eksport",
     "search": "Søg"

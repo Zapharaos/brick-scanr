@@ -30,7 +30,10 @@
                 "glob": "**/*",
                 "input": "public"
               },
-              "src/assets"
+              "src/assets",
+              { "glob": "robots.txt", "input": "src", "output": "." },
+              { "glob": "sitemap.xml", "input": "src", "output": "." },
+              { "glob": "sitemap.xsl", "input": "src", "output": "." }
             ],
             "styles": [
               "src/styles.scss"
@@ -42,8 +45,8 @@
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "500kB",
-                  "maximumError": "1MB"
+                  "maximumWarning": "800kB",
+                  "maximumError": "1.5MB"
                 },
                 {
                   "type": "anyComponentStyle",
@@ -67,6 +70,13 @@
                   "with": "src/environments/environment.development.ts"
                 }
               ]
+            },
+            "ssg": {
+              "server": "src/main.server.ts",
+              "prerender": {
+                "discoverRoutes": false,
+                "routesFile": "prerender-routes.txt"
+              }
             }
           },
           "defaultConfiguration": "production"

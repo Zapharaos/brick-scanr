@@ -2,10 +2,31 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>BrickScanr</title>
+  <title>BrickScanr — Search LEGO® sets & bricks, prices and inventories</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/x-icon" href="assets/img/logo.svg">
+
+  <!-- SEO — valeurs par défaut (surchargées par route via SeoService) -->
+  <meta name="description" content="BrickScanr is a LEGO® database to search, browse and analyze sets and bricks — with pricing, availability, colors and detailed inventories.">
+  <link rel="canonical" href="https://www.brickscanr.freits.fr/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BrickScanr">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="BrickScanr — Search LEGO® sets & bricks, prices and inventories">
+  <meta property="og:description" content="A LEGO® database to search, browse and analyze sets and bricks — with pricing, availability, colors and detailed inventories.">
+  <meta property="og:url" content="https://www.brickscanr.freits.fr/">
+  <meta property="og:image" content="https://www.brickscanr.freits.fr/assets/img/og/og-en-us.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BrickScanr — Search LEGO® sets & bricks, prices and inventories">
+  <meta name="twitter:description" content="A LEGO® database to search, browse and analyze sets and bricks.">
+  <meta name="twitter:image" content="https://www.brickscanr.freits.fr/assets/img/og/og-en-us.png">
 
   <!-- Preconnect to image origins for faster loading -->
   <link rel="preconnect" href="https://www.lego.com" crossorigin>
@@ -14,6 +35,23 @@
   <link rel="dns-prefetch" href="https://cdn.bricklink.com">
   <link rel="preconnect" href="https://img.bricklink.com" crossorigin>
   <link rel="dns-prefetch" href="https://img.bricklink.com">
+
+  <!-- Google Search Console -->
+  <meta name="google-site-verification" content="LRQ_u0H7ylLhgwmTYun5MfYvTwM6a9eh2Y1oeCQZcNk" />
+
+  <!-- Données structurées (Schema.org) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "BrickScanr",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "url": "https://www.brickscanr.freits.fr/",
+    "description": "BrickScanr is a LEGO® database to search, browse and analyze sets and bricks — with pricing, availability, colors and detailed inventories.",
+    "inLanguage": "en"
+  }
+  </script>
 </head>
 <body>
   <app-root></app-root>

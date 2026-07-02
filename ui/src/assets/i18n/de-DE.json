@@ -1,4 +1,29 @@
 {
+  "seo": {
+    "og": {
+      "title": "LEGO®-Sets & -Steine suchen und bewerten",
+      "subtitle": "Preise, Verfügbarkeit, Farben und detaillierte Inventare — alles an einem Ort."
+    },
+    "default": {
+      "title": "BrickScanr",
+      "desc": "Suche, durchsuche und analysiere LEGO®-Sets und -Steine."
+    },
+    "home": {
+      "title": "BrickScanr — LEGO®-Sets & -Steine suchen, Preise und Inventare",
+      "desc": "Suche, durchsuche und analysiere LEGO®-Sets und -Steine — mit Preisen, Verfügbarkeit, Farben und detaillierten Inventaren."
+    },
+    "terms": {
+      "title": "Rechtliche Hinweise — BrickScanr",
+      "desc": "Die rechtlichen Bedingungen für die Nutzung von BrickScanr."
+    },
+    "privacy": {
+      "title": "Datenschutzerklärung — BrickScanr",
+      "desc": "Wie BrickScanr mit deinen Daten umgeht."
+    },
+    "breadcrumb": {
+      "home": "Startseite"
+    }
+  },
   "actions": {
     "export": "Exportieren",
     "search": "Suchen"

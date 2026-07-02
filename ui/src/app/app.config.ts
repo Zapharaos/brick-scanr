@@ -1,6 +1,6 @@
 import {ApplicationConfig, LOCALE_ID, provideZoneChangeDetection} from '@angular/core';
 import { provideRouter } from '@angular/router';
-import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
+import { provideAnimations } from '@angular/platform-browser/animations';
 import { providePrimeNG } from 'primeng/config';
 import {provideTranslateService} from "@ngx-translate/core";
 import {provideTranslateHttpLoader} from "@ngx-translate/http-loader";
@@ -12,6 +12,7 @@ import { DEFAULT_LOCALE } from "@core/services/locale.service";
 import {PresetDefault} from '../assets/presets/default';
 import {ConfirmationService, MessageService} from 'primeng/api';
 import {languageInterceptor} from '@core/interceptors/language.interceptor';
+import {prerenderInterceptor} from '@core/interceptors/prerender.interceptor';
 import {provideApi} from '@core/api/provide-api';
 import {environment} from '../environments/environment';
 
@@ -19,8 +20,10 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes),
-    provideAnimationsAsync(),
+    provideAnimations(),
     provideHttpClient(withInterceptors([
+      // prerenderInterceptor doit rester en premier (coupe HTTP au prerender).
+      prerenderInterceptor,
       languageInterceptor,
     ])),
     provideApi(environment.apiUrl),

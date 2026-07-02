@@ -185,6 +185,11 @@ export function isValidLocale(urlPath: string): boolean {
  * 3. Falls back to the default locale         (en-us)
  */
 export function detectBrowserLocale(): string {
+  // Guard for SSR / prerender: no `navigator` on the server → default locale.
+  if (typeof navigator === 'undefined') {
+    return DEFAULT_LOCALE_CONFIG.urlPath;
+  }
+
   const languages: readonly string[] =
     navigator.languages?.length ? navigator.languages : [navigator.language];
 
