@@ -11,6 +11,7 @@ import {
 } from '@core/api';
 import {ActivatedRoute, Router} from '@angular/router';
 import {LocaleService} from '@core/services/locale.service';
+import {AnalyticsService} from '@core/services/analytics.service';
 import {PriceUtils} from '@shared/utils/price';
 import {BasicLayoutComponent} from '@shared/layouts/basic-layout/basic-layout.component';
 import {Button} from 'primeng/button';
@@ -74,6 +75,7 @@ export class BrickComponent implements OnInit {
     private route: ActivatedRoute,
     private localeService: LocaleService,
     private translateService: TranslateService,
+    private analytics: AnalyticsService,
   ) {
   }
 
@@ -346,7 +348,10 @@ export class BrickComponent implements OnInit {
   }
 
   openUrl(url?: string): void {
-    if (url) window.open(url, '_blank');
+    if (url) {
+      this.analytics.trackOutbound(url, 'brick');
+      window.open(url, '_blank', 'noopener');
+    }
   }
 
   formatPrice(price?: UtilsPrice): string {
@@ -354,10 +359,12 @@ export class BrickComponent implements OnInit {
   }
 
   navigateToElement(elementId: string | null | undefined): void {
+    this.analytics.track('brick-alternative-click', { type: 'element', element_id: elementId ?? '' });
     BrickUtils.navigateToElement(this.router, elementId, this.localeService.getUrlPath());
   }
 
   navigateToDesign(designId: string | null | undefined): void {
+    this.analytics.track('brick-alternative-click', { type: 'design', design_id: designId ?? '' });
     BrickUtils.navigateToDesign(this.router, designId, this.localeService.getUrlPath());
   }
 

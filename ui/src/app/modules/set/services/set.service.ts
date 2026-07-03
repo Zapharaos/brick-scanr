@@ -8,6 +8,7 @@ import {SetState} from '@modules/set/enums/set-state';
 import {BehaviorSubject} from 'rxjs';
 import {SetUtils} from '@shared/utils/set';
 import {LocaleService} from '@core/services/locale.service';
+import {AnalyticsService} from '@core/services/analytics.service';
 import {
   SetBrick,
   SetExternal, SetFetchErrorStep, SetruntimeBatchStatus, SetruntimePacket,
@@ -41,7 +42,8 @@ export class SetService {
   constructor(private notificationUtilsService: NotificationUtilsService,
               private translateService: TranslateService,
               private router: Router,
-              private localeService: LocaleService) {
+              private localeService: LocaleService,
+              private analytics: AnalyticsService) {
   }
 
   /**
@@ -221,6 +223,7 @@ export class SetService {
 
     if (session.wsLastError && new Date().getTime() - session.wsLastError.getTime() < 10000) {
       if (session.wsErrorsCount > 3) {
+        this.analytics.track('ws-error', { reason: 'too-many-errors' });
         this.notificationUtilsService.showToastErrorWithTranslate('shared.errors.too-many-errors');
         this.disconnect(wsId);
         this.home();
@@ -285,6 +288,8 @@ export class SetService {
   private handlePacketFatal(wsId: string, packet: SetruntimePacketFatal) {
     const session = this.sessions.get(wsId);
     if (!session) return;
+
+    this.analytics.track('set-fetch-error', { step: String(packet.step ?? '') });
 
     switch (packet.step) {
       case SetFetchErrorStep.FetchErrorFetchInventory:

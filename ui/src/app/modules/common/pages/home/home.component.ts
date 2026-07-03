@@ -14,6 +14,7 @@ import {ProgressBar} from 'primeng/progressbar';
 import {Skeleton} from 'primeng/skeleton';
 import {TranslatePipe, TranslateService} from '@ngx-translate/core';
 import {LocaleService} from '@core/services/locale.service';
+import {AnalyticsService} from '@core/services/analytics.service';
 import {BrickLocale, HandlersSearchResponseType, SetExternal} from '@core/api';
 import {SearchListSetComponent} from '@modules/common/components/search-list-set/search-list-set.component';
 import {SearchListBrickComponent} from '@modules/common/components/search-list-brick/search-list-brick.component';
@@ -79,6 +80,7 @@ export class HomeComponent implements OnInit, AfterViewInit {
     private searchService: SearchService,
     private localeService: LocaleService,
     private translateService: TranslateService,
+    private analytics: AnalyticsService,
   ) {
     // Initialize layout from saved preference
     this.layout = this.searchService.getSavedLayout();
@@ -92,18 +94,31 @@ export class HomeComponent implements OnInit, AfterViewInit {
   onLayoutChange(newLayout: DataviewLayoutOptions) {
     this.layout = newLayout;
     this.searchService.saveLayout(newLayout);
+    this.analytics.track('layout-change', { layout: newLayout });
   }
 
   onSortChange(event: any): void {
     this.sortKey = event.value;
     this.searchService.saveSort(this.sortKey);
     this.applyFilterAndSort();
+    this.analytics.track('sort-change', { sort: this.sortKey });
   }
 
   onFilterChange(event: any): void {
     this.filterValue = event.value;
     this.searchService.saveFilter(this.filterValue);
     this.applyFilterAndSort();
+    this.analytics.track('filter-change', { filter: String(this.filterValue) });
+  }
+
+  /** Maps a search-result type to a stable analytics label. */
+  private resultTypeLabel(type: unknown): string {
+    switch (type) {
+      case HandlersSearchResponseType.SearchResponseTypeSet: return 'set';
+      case HandlersSearchResponseType.SearchResponseTypeBrickElement: return 'brick-element';
+      case HandlersSearchResponseType.SearchResponseTypeBrickDesign: return 'brick-design';
+      default: return 'unknown';
+    }
   }
 
   private applyFilterAndSort(): void {
@@ -203,7 +218,7 @@ export class HomeComponent implements OnInit, AfterViewInit {
       this.results.set(result.results);
       this.status.set(result.status);
       this.searchQuery.set(result.query);
-      // Only clear loading when NOT in an active WS stream —
+      // Only clear loading when NOT in an active WS stream -
       // during streaming the searchbar component owns the loading state via loadingChange.
       if (!this.wsProgress()) {
         this.loading.set(false);
@@ -290,7 +305,7 @@ export class HomeComponent implements OnInit, AfterViewInit {
           return;
         }
 
-        // No cached result — trigger a fresh search.
+        // No cached result - trigger a fresh search.
         // Loading state will be managed by searchbar component.
         this.searchbarComponent.onSearch(q);
       }
@@ -319,6 +334,7 @@ export class HomeComponent implements OnInit, AfterViewInit {
   }
 
   onClickResult(item: any): void {
+    this.analytics.track('result-click', { type: this.resultTypeLabel(item.type) });
     switch (item.type) {
       case HandlersSearchResponseType.SearchResponseTypeSet:
         this.navigateToSet(item.item);

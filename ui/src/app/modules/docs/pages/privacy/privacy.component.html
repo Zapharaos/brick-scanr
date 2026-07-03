@@ -87,15 +87,13 @@
                 {{ 'privacy.info-collect.automatic.no-tracking' | translate }}
               </li>
               <li>
-                {{ 'privacy.info-collect.automatic.no-analytics' | translate }}
-              </li>
-              <li>
                 {{ 'privacy.info-collect.automatic.no-advertising' | translate }}
               </li>
               <li>
                 {{ 'privacy.info-collect.automatic.no-profiling' | translate }}
               </li>
             </ul>
+            <div [innerHTML]="'privacy.info-collect.automatic.analytics' | translate"></div>
           </div>
         </div>
       </div>
@@ -157,7 +155,7 @@
         </div>
         <div>
           <div>{{ 'privacy.contact.company' | translate }}</div>
-          <a href="mailto:contact@freits.fr" [innerHTML]="'privacy.contact.email' | translate"></a>
+          <a href="mailto:contact@matthieu-freitag.com" [innerHTML]="'privacy.contact.email' | translate"></a>
           <div>{{ 'privacy.contact.country' | translate }}</div>
         </div>
       </div>

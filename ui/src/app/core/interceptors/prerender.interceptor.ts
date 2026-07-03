@@ -9,7 +9,7 @@ import { EMPTY } from 'rxjs';
  * Au prerender (côté Node), il n'y a pas d'utilisateur ni de backend joignable :
  * les appels d'API renverraient une erreur et feraient planter le rendu de la
  * route. Les données ne sont de toute façon pas nécessaires au HTML statique
- * (SEO) — le client refait les appels à l'hydratation.
+ * (SEO) - le client refait les appels à l'hydratation.
  *
  * Doit être enregistré **en premier** dans la chaîne d'intercepteurs.
  * No-op dans le navigateur (laisse passer normalement).

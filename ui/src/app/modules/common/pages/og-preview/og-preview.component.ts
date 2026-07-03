@@ -26,7 +26,7 @@ import { LocaleService } from '@core/services/locale.service';
   template: `
     <div class="og-wrapper">
       <p class="og-hint">
-        Gabarit OG — 1200×630px, langue : <strong>{{ localeLabel }}</strong>.
+        Gabarit OG - 1200×630px, langue : <strong>{{ localeLabel }}</strong>.
         DevTools → clic droit sur la carte → « Capture node screenshot », puis
         enregistrer en <code>src/assets/img/og/og-{{ localeUrl }}.png</code>.
       </p>
@@ -79,7 +79,7 @@ import { LocaleService } from '@core/services/locale.service';
     }
     .og-hint strong { color: #FFDB58; }
 
-    /* La carte EXACTE 1200×630 — c'est ce nœud qu'il faut capturer. */
+    /* La carte EXACTE 1200×630 - c'est ce nœud qu'il faut capturer. */
     .og-card {
       position: relative;
       width: 1200px;

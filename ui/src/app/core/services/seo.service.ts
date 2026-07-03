@@ -7,6 +7,8 @@ import { filter } from 'rxjs/operators';
 import { forkJoin } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { VALID_LOCALES, DEFAULT_LOCALE_CONFIG, getLocaleConfig } from '@core/config/locale.config';
+// Généré au build par scripts/generate-seo.js : locales ayant une image OG dédiée.
+import { OG_IMAGE_LOCALES } from '@core/config/og-image-locales.generated';
 
 /**
  * Métadonnées SEO portées par la `data` d'une route.
@@ -27,18 +29,11 @@ export interface SeoData {
 
 const SITE_NAME = 'BrickScanr';
 
+/** Texte alternatif de l'image OG (partagé, complète le nom du site). */
+const OG_IMAGE_ALT = 'Search LEGO® sets & bricks, prices and inventories';
+
 /** Dossier des images OG localisées (`og-{locale}.png`). */
 const OG_IMAGE_DIR = 'assets/img/og';
-
-/**
- * Locales disposant d'une image OG dédiée dans `OG_IMAGE_DIR`.
- * Les locales absentes retombent sur l'image de la locale par défaut
- * (`og-en-us.png`). Ajouter une entrée ici une fois l'image générée via
- * `/{locale}/og-preview` (cf. `OgPreviewComponent`).
- */
-const OG_IMAGE_LOCALES = new Set<string>([
-  DEFAULT_LOCALE_CONFIG.urlPath,
-]);
 
 @Injectable({ providedIn: 'root' })
 export class SeoService {
@@ -102,20 +97,23 @@ export class SeoService {
     const { locale, rest } = this.splitLocale(path);
     const localeConfig = getLocaleConfig(locale) ?? DEFAULT_LOCALE_CONFIG;
 
+    // Langue du document (accessibilité + SEO) - reflète la langue de la page.
+    this.doc.documentElement.lang = localeConfig.language;
+
     // Chemin canonique (relatif à la locale) : override éventuel via seo.canonical.
     const canonicalRest = seo.canonical ?? rest;
     const canonical = this.localeUrl(locale, canonicalRest);
     const image = this.absolute(seo.image ?? this.ogImage(locale));
     const isIndexable = seo.index === true;
 
-    // robots — par défaut on désindexe tout ce qui n'est pas explicitement public.
+    // robots - par défaut on désindexe tout ce qui n'est pas explicitement public.
     this.meta.updateTag({
       name: 'robots',
       content: isIndexable ? 'index, follow' : 'noindex, nofollow',
     });
 
     this.setCanonical(canonical);
-    // Liens alternatifs hreflang (une variante par locale) — uniquement sur les
+    // Liens alternatifs hreflang (une variante par locale) - uniquement sur les
     // pages indexables, sinon on nettoie ceux d'une navigation précédente.
     this.setAlternates(isIndexable ? canonicalRest : null);
 
@@ -123,8 +121,10 @@ export class SeoService {
     this.meta.updateTag({ property: 'og:type', content: 'website' });
     this.meta.updateTag({ property: 'og:site_name', content: SITE_NAME });
     this.meta.updateTag({ property: 'og:locale', content: this.ogLocale(localeConfig.xLocale) });
+    this.setOgLocaleAlternates(localeConfig.xLocale);
     this.meta.updateTag({ property: 'og:url', content: canonical });
     this.meta.updateTag({ property: 'og:image', content: image });
+    this.meta.updateTag({ property: 'og:image:alt', content: `${SITE_NAME} - ${OG_IMAGE_ALT}` });
     this.meta.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
     this.meta.updateTag({ name: 'twitter:image', content: image });
 
@@ -222,7 +222,7 @@ export class SeoService {
    * locale par défaut (fallback).
    */
   private ogImage(locale: string): string {
-    const l = OG_IMAGE_LOCALES.has(locale) ? locale : DEFAULT_LOCALE_CONFIG.urlPath;
+    const l = OG_IMAGE_LOCALES.includes(locale) ? locale : DEFAULT_LOCALE_CONFIG.urlPath;
     return `${OG_IMAGE_DIR}/og-${l}.png`;
   }
 
@@ -234,6 +234,24 @@ export class SeoService {
   /** `fr-FR` → `fr_FR` (format Open Graph). */
   private ogLocale(xLocale: string): string {
     return xLocale.replace('-', '_');
+  }
+
+  /**
+   * (Ré)écrit les balises `og:locale:alternate` : une par locale autre que la
+   * courante (permet aux crawlers sociaux de connaître les variantes de langue).
+   */
+  private setOgLocaleAlternates(currentXLocale: string): void {
+    this.doc.head
+      .querySelectorAll('meta[property="og:locale:alternate"]')
+      .forEach((el) => el.remove());
+
+    for (const l of VALID_LOCALES) {
+      if (l.xLocale === currentXLocale) continue;
+      const meta = this.doc.createElement('meta');
+      meta.setAttribute('property', 'og:locale:alternate');
+      meta.setAttribute('content', this.ogLocale(l.xLocale));
+      this.doc.head.appendChild(meta);
+    }
   }
 
   private setCanonical(href: string): void {

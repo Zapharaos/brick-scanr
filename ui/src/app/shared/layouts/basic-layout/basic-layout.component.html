@@ -11,8 +11,8 @@
             <img [ngSrc]="logoPath" alt="BrickScanr Logo" [width]="30" [height]="30"
                  priority tabindex="0" class="logo hover:cursor-pointer"/>
           </div>
-          <!-- Title -->
-          <h1 class="text-2xl font-bold">{{ "app.title" | translate }}</h1>
+          <!-- Brand (not a heading: each page keeps its own <h1>) -->
+          <span class="text-2xl font-bold">{{ "app.title" | translate }}</span>
         </div>
 
 

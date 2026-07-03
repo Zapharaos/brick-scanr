@@ -22,6 +22,7 @@ import {NgForOf, NgOptimizedImage} from '@angular/common';
 import {environment} from '../../../../../environments/environment';
 import {SetUtils} from '@shared/utils/set';
 import {LocaleService} from '@core/services/locale.service';
+import {AnalyticsService} from '@core/services/analytics.service';
 import {HttpResponse} from '@angular/common/http';
 import {downloadBlob, getFilenameFromContentDisposition} from '@shared/utils/file';
 import {ScrollToTopComponent} from '@shared/components/scroll-to-top/scroll-to-top.component';
@@ -69,6 +70,7 @@ export class SetComponent implements OnInit, OnDestroy {
     private route: ActivatedRoute,
     private localeService: LocaleService,
     private translateService: TranslateService,
+    private analytics: AnalyticsService,
   ) {}
 
   ngOnInit(): void {
@@ -194,6 +196,7 @@ export class SetComponent implements OnInit, OnDestroy {
       }), finalize(() => this.exportLoading = false))
       .subscribe({
         next: () => {
+          this.analytics.track('set-export', { brick_count: this.getSet()?.bricks?.length ?? 0 });
           this.notificationUtilsService.showToastSuccessWithTranslate('set.export.success');
         },
         error: (error) => {
@@ -212,7 +215,10 @@ export class SetComponent implements OnInit, OnDestroy {
   }
 
   openUrl(url?: string): void {
-    if (url) window.open(url, '_blank');
+    if (url) {
+      this.analytics.trackOutbound(url, 'set');
+      window.open(url, '_blank', 'noopener');
+    }
   }
 
   formatPrice(price?: UtilsPrice): string {

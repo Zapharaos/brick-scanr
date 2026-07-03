@@ -2,26 +2,30 @@
   "seo": {
     "og": {
       "title": "Recherchez et estimez tout set ou brique LEGO®",
-      "subtitle": "Prix, disponibilité, couleurs et inventaires détaillés — au même endroit."
+      "subtitle": "Prix, disponibilité, couleurs et inventaires détaillés - au même endroit."
     },
     "default": {
       "title": "BrickScanr",
       "desc": "Recherchez, explorez et analysez les sets et briques LEGO®."
     },
     "home": {
-      "title": "BrickScanr — Recherchez les sets & briques LEGO®, prix et inventaires",
-      "desc": "Recherchez, explorez et analysez les sets et briques LEGO® — prix, disponibilité, couleurs et inventaires détaillés."
+      "title": "BrickScanr - Recherchez les sets & briques LEGO®, prix et inventaires",
+      "desc": "Recherchez, explorez et analysez les sets et briques LEGO® - prix, disponibilité, couleurs et inventaires détaillés."
     },
     "terms": {
-      "title": "Mentions légales — BrickScanr",
+      "title": "Mentions légales - BrickScanr",
       "desc": "Les conditions légales régissant l'utilisation de BrickScanr."
     },
     "privacy": {
-      "title": "Politique de confidentialité — BrickScanr",
+      "title": "Politique de confidentialité - BrickScanr",
       "desc": "Comment BrickScanr traite vos données."
     },
     "breadcrumb": {
       "home": "Accueil"
+    },
+    "legal": {
+      "title": "Mentions légales - BrickScanr",
+      "desc": "Éditeur, hébergeur et informations légales de BrickScanr."
     }
   },
   "actions": {
@@ -68,10 +72,12 @@
   "footer": {
     "copyright": "© {{year}} BrickScanr par ",
     "privacy-policy": "Politique de confidentialité",
-    "terms-of-service": "Conditions d'utilisation"
+    "terms-of-service": "Conditions d'utilisation",
+    "legal-notice": "Mentions légales"
   },
   "home": {
     "headline": "Le scanner des briques est prêt.",
+    "description": "Recherchez n'importe quel set ou brique LEGO® - prix, disponibilité, couleurs et inventaires détaillés.",
     "search": {
       "errors": {
         "brick-failed": "Échec du chargement de la brique. Veuillez réessayer plus tard.",
@@ -102,19 +108,19 @@
   "privacy": {
     "agreement": {
       "notice": "Cet Avis de confidentialité de BrickScanr (« nous », « notre ») décrit comment et pourquoi nous pourrions accéder, collecter, stocker, utiliser et/ou partager (« traiter ») vos informations personnelles lorsque vous utilisez nos services (« Services »), notamment lorsque vous :",
-      "questions": "<span class=\"font-medium\">Questions ou préoccupations ?</span> La lecture de cet Avis de confidentialité vous aidera à comprendre vos droits et choix en matière de confidentialité. Nous sommes responsables des décisions concernant le traitement de vos informations personnelles. Si vous n'acceptez pas nos politiques et pratiques, veuillez ne pas utiliser nos Services. Si vous avez encore des questions ou des préoccupations, veuillez nous contacter à <a href=\"mailto:contact@freits.fr\">contact&#64;freits.fr</a>.",
+      "questions": "<span class=\"font-medium\">Questions ou préoccupations ?</span> La lecture de cet Avis de confidentialité vous aidera à comprendre vos droits et choix en matière de confidentialité. Nous sommes responsables des décisions concernant le traitement de vos informations personnelles. Si vous n'acceptez pas nos politiques et pratiques, veuillez ne pas utiliser nos Services. Si vous avez encore des questions ou des préoccupations, veuillez nous contacter à <a href=\"mailto:contact@matthieu-freitag.com\">contact&#64;matthieu-freitag.com</a>.",
       "title": "ACCEPTATION DE NOTRE POLITIQUE DE CONFIDENTIALITÉ",
-      "website": "Visitez notre site web à <a href=\"https://www.brickscanr.freits.fr\" target=\"_blank\">https://www.brickscanr.freits.fr</a>, ou tout site web qui renvoie à cet Avis de confidentialité"
+      "website": "Visitez notre site web à <a href=\"https://brickscanr.freits.fr\" target=\"_blank\">https://brickscanr.freits.fr</a>, ou tout site web qui renvoie à cet Avis de confidentialité"
     },
     "contact": {
       "company": "BrickScanr",
       "country": "France",
-      "email": "contact&#64;freits.fr",
+      "email": "contact&#64;matthieu-freitag.com",
       "intro": "Si vous avez des questions ou des commentaires sur cet avis, vous pouvez nous envoyer un e-mail à :",
       "title": "7. COMMENT NOUS CONTACTER AU SUJET DE CET AVIS ?"
     },
     "cookies": {
-      "description": "BrickScanr n'utilise pas de cookies.",
+      "description": "BrickScanr n’utilise pas de cookies - y compris notre outil de mesure d’audience, qui fonctionne sans cookie.",
       "title": "2. UTILISONS-NOUS DES COOKIES ?"
     },
     "external-links": {
@@ -123,12 +129,12 @@
     },
     "info-collect": {
       "automatic": {
-        "intro": "Les informations que nous collectons incluent :",
+        "intro": "Nous limitons la collecte automatique au strict minimum :",
         "no-advertising": "Pas de publicité",
-        "no-analytics": "Pas d'analytique",
         "no-profiling": "Pas de profilage",
-        "no-tracking": "Pas de suivi",
-        "title": "Informations collectées automatiquement"
+        "no-tracking": "Aucun suivi inter-sites ni individuel",
+        "title": "Informations collectées automatiquement",
+        "analytics": "Pour la mesure d’audience, nous utilisons <span class=\"font-medium\">umami</span> - un outil auto-hébergé et sans cookie que nous exploitons nous-mêmes ; aucune donnée n’est partagée avec une société d’analyse tierce. Il ne dépose aucun cookie, ne stocke pas votre adresse IP (utilisée brièvement pour déduire un pays, puis supprimée) et compte les visites via un identifiant rotatif non persistant plutôt que de vous identifier. Nous ne consultons que des chiffres agrégés - pages vues et quelques actions comme une recherche lancée ou un résultat ouvert. Répondant aux critères de la CNIL pour les outils de mesure d’audience exemptés, il ne nécessite pas votre consentement ; nous vous en informons par transparence."
       },
       "personal": {
         "no-accounts": "Pas de comptes utilisateurs",
@@ -139,7 +145,7 @@
       },
       "title": "1. QUELLES INFORMATIONS COLLECTONS-NOUS ?"
     },
-    "last-updated": "Dernière mise à jour : 21 février 2026",
+    "last-updated": "Dernière mise à jour le 3 juillet 2026",
     "policy-updates": {
       "description": "Nous pouvons mettre à jour cet Avis de confidentialité de temps en temps. La version mise à jour sera indiquée par une date « Révisé » mise à jour en haut de cet Avis de confidentialité. Nous vous encourageons à consulter fréquemment cet Avis de confidentialité pour être informé de la manière dont nous protégeons vos informations.",
       "title": "6. METTONS-NOUS À JOUR CET AVIS ?"
@@ -163,7 +169,7 @@
       "user-rights": "5. DROITS DES UTILISATEURS"
     },
     "user-rights": {
-      "description": "Comme BrickScanr ne collecte ni ne traite de données personnelles, aucune demande de données personnelles (accès, rectification, suppression) n'est applicable.",
+      "description": "BrickScanr ne collecte ni ne stocke de données personnelles, et sa mesure d’audience est anonyme et ne permet pas de vous identifier - aucune demande d’accès, de rectification ou de suppression ne s’applique donc. Vous pouvez néanmoins nous contacter pour toute question relative à la vie privée.",
       "title": "5. DROITS DES UTILISATEURS"
     }
   },
@@ -229,16 +235,16 @@
     },
     "agreement": {
       "binding": "Ces Conditions Légales constituent un accord juridiquement contraignant conclu entre vous, personnellement ou au nom d'une entité (« vous »), et BrickScanr, concernant votre accès et votre utilisation des Services. Vous acceptez qu'en accédant aux Services, vous avez lu, compris et accepté d'être lié par toutes ces Conditions Légales. SI VOUS N'ACCEPTEZ PAS TOUTES CES CONDITIONS LÉGALES, IL VOUS EST EXPRESSÉMENT INTERDIT D'UTILISER LES SERVICES ET VOUS DEVEZ CESSER IMMÉDIATEMENT LEUR UTILISATION.",
-      "company": "Nous sommes BrickScanr (« Société », « nous », « notre »).",
-      "contact": "Vous pouvez nous contacter par e-mail à <a href=\"mailto:contact@freits.fr\">contact&#64;freits.fr</a>.",
+      "company": "Nous sommes BrickScanr (« nous », « notre »).",
+      "contact": "Vous pouvez nous contacter par e-mail à <a href=\"mailto:contact@matthieu-freitag.com\">contact&#64;matthieu-freitag.com</a>.",
       "print": "Nous vous recommandons d'imprimer une copie de ces Conditions Légales pour vos dossiers.",
       "title": "ACCORD SUR NOS CONDITIONS LÉGALES",
-      "website": "Nous exploitons le site web <a href=\"https://www.brickscanr.freits.fr\" target=\"_blank\">https://www.brickscanr.freits.fr</a> (le « Site »), ainsi que tous les autres produits et services connexes qui font référence ou renvoient à ces conditions légales (les « Conditions Légales ») (collectivement, les « Services »)."
+      "website": "Nous exploitons le site web <a href=\"https://brickscanr.freits.fr\" target=\"_blank\">https://brickscanr.freits.fr</a> (le « Site »), ainsi que tous les autres produits et services connexes qui font référence ou renvoient à ces conditions légales (les « Conditions Légales ») (collectivement, les « Services »)."
     },
     "contact": {
       "company": "BrickScanr",
       "country": "France",
-      "email": "contact&#64;freits.fr",
+      "email": "contact&#64;matthieu-freitag.com",
       "intro": "Afin de résoudre une plainte concernant les Services ou de recevoir de plus amples informations sur l'utilisation des Services, veuillez nous contacter à :",
       "title": "12. NOUS CONTACTER"
     },
@@ -337,6 +343,30 @@
         "trademark": "LEGO® est une marque du groupe LEGO. BrickScanr n'est pas affilié, approuvé, parrainé ou autorisé par le groupe LEGO."
       },
       "title": "2. SOURCES DE DONNÉES TIERCES ET CONFORMITÉ"
+    }
+  },
+  "legal": {
+    "title": "Mentions légales",
+    "last-updated": "Dernière mise à jour le 3 juillet 2026",
+    "editor": {
+      "title": "Éditeur du site",
+      "description": "BrickScanr est un projet personnel et non commercial édité par Matthieu Freitag, une personne physique résidant en France. En tant que personne physique n'agissant pas à titre professionnel, l'adresse postale de l'éditeur n'est pas publiée ici, conformément à l'article 6-III de la loi française n°2004-575 du 21 juin 2004 (LCEN) ; elle a été communiquée à l'hébergeur ci-dessous. Vous pouvez contacter l'éditeur à"
+    },
+    "director": {
+      "title": "Directeur de la publication",
+      "description": "Matthieu Freitag."
+    },
+    "host": {
+      "title": "Hébergeur",
+      "description": "Ce site et sa mesure d'audience auto-hébergée sont hébergés par Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Allemagne - <a href=\"https://www.hetzner.com\" target=\"_blank\" rel=\"noopener noreferrer\">hetzner.com</a>."
+    },
+    "ip": {
+      "title": "Propriété intellectuelle & contenu",
+      "description": "Le nom, le logo et le design de l'interface de BrickScanr appartiennent à l'éditeur. BrickScanr est un outil d'information qui affiche des données récupérées auprès de tiers (LEGO®, BrickLink) ; ces noms, marques et données appartiennent à leurs propriétaires respectifs, et BrickScanr n'est ni affilié à eux ni approuvé par eux. Les prix et disponibilités affichés sont indicatifs et fournis sans garantie."
+    },
+    "contact": {
+      "title": "Contact",
+      "description": "Pour toute question concernant ces mentions, écrivez à"
     }
   }
 }

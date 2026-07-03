@@ -20,6 +20,6 @@ export const routes: Routes = [
     path: 'og-preview',
     canActivate: [devOnlyGuard],
     loadComponent: () => import('@modules/common/pages/og-preview/og-preview.component').then(m => m.OgPreviewComponent),
-    // Gabarit OG dev-only — non indexé (pas de data.seo.index).
+    // Gabarit OG dev-only - non indexé (pas de data.seo.index).
   },
 ];

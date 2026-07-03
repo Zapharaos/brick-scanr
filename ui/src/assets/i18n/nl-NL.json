@@ -2,26 +2,30 @@
   "seo": {
     "og": {
       "title": "Zoek en prijs elk LEGO®-set of -steen",
-      "subtitle": "Prijzen, beschikbaarheid, kleuren en gedetailleerde voorraden — op één plek."
+      "subtitle": "Prijzen, beschikbaarheid, kleuren en gedetailleerde voorraden - op één plek."
     },
     "default": {
       "title": "BrickScanr",
       "desc": "Zoek, blader en analyseer LEGO®-sets en -stenen."
     },
     "home": {
-      "title": "BrickScanr — Zoek LEGO®-sets en -stenen, prijzen en voorraden",
-      "desc": "Zoek, blader en analyseer LEGO®-sets en -stenen — met prijzen, beschikbaarheid, kleuren en gedetailleerde voorraden."
+      "title": "BrickScanr - Zoek LEGO®-sets en -stenen, prijzen en voorraden",
+      "desc": "Zoek, blader en analyseer LEGO®-sets en -stenen - met prijzen, beschikbaarheid, kleuren en gedetailleerde voorraden."
     },
     "terms": {
-      "title": "Juridische voorwaarden — BrickScanr",
+      "title": "Juridische voorwaarden - BrickScanr",
       "desc": "De juridische voorwaarden voor het gebruik van BrickScanr."
     },
     "privacy": {
-      "title": "Privacyverklaring — BrickScanr",
+      "title": "Privacyverklaring - BrickScanr",
       "desc": "Hoe BrickScanr met je gegevens omgaat."
     },
     "breadcrumb": {
       "home": "Home"
+    },
+    "legal": {
+      "title": "Juridische kennisgeving - BrickScanr",
+      "desc": "Uitgever-, hosting- en juridische informatie over BrickScanr."
     }
   },
   "actions": {
@@ -68,10 +72,12 @@
   "footer": {
     "copyright": "© {{year}} BrickScanr door ",
     "privacy-policy": "Privacybeleid",
-    "terms-of-service": "Gebruiksvoorwaarden"
+    "terms-of-service": "Gebruiksvoorwaarden",
+    "legal-notice": "Juridische kennisgeving"
   },
   "home": {
     "headline": "De steenscanner is klaar.",
+    "description": "Zoek elk LEGO®-set of -steen - prijzen, beschikbaarheid, kleuren en gedetailleerde voorraden.",
     "search": {
       "errors": {
         "brick-failed": "Het laden van de steen is mislukt. Probeer het later opnieuw.",
@@ -110,19 +116,19 @@
   "privacy": {
     "agreement": {
       "notice": "Deze privacyverklaring voor BrickScanr (\"wij\", \"ons\" of \"onze\") beschrijft hoe en waarom we uw persoonlijke informatie kunnen verwerken wanneer u onze diensten gebruikt (\"Diensten\"), inclusief wanneer u:",
-      "questions": "<span class=\"font-medium\">Vragen of zorgen?</span> Het lezen van deze privacyverklaring helpt u uw privacyrechten en -keuzes te begrijpen. Wij zijn verantwoordelijk voor beslissingen over hoe uw persoonsgegevens worden verwerkt. Als u het niet eens bent met ons beleid en onze praktijken, gebruik dan onze diensten niet. Als u nog vragen of zorgen heeft, neem dan contact met ons op via <a href=\"mailto:contact@freits.fr\">contact&#64;freits.fr</a>.",
+      "questions": "<span class=\"font-medium\">Vragen of zorgen?</span> Het lezen van deze privacyverklaring helpt u uw privacyrechten en -keuzes te begrijpen. Wij zijn verantwoordelijk voor beslissingen over hoe uw persoonsgegevens worden verwerkt. Als u het niet eens bent met ons beleid en onze praktijken, gebruik dan onze diensten niet. Als u nog vragen of zorgen heeft, neem dan contact met ons op via <a href=\"mailto:contact@matthieu-freitag.com\">contact&#64;matthieu-freitag.com</a>.",
       "title": "INSTEMMING MET ONZE PRIVACYVERKLARING",
-      "website": "Bezoek onze website op <a href=\"https://www.brickscanr.freits.fr\" target=\"_blank\">https://www.brickscanr.freits.fr</a> of een van onze sites die naar deze privacyverklaring verwijst"
+      "website": "Bezoek onze website op <a href=\"https://brickscanr.freits.fr\" target=\"_blank\">https://brickscanr.freits.fr</a> of een van onze sites die naar deze privacyverklaring verwijst"
     },
     "contact": {
       "company": "BrickScanr",
       "country": "Frankrijk",
-      "email": "contact&#64;freits.fr",
+      "email": "contact&#64;matthieu-freitag.com",
       "intro": "Als u vragen of opmerkingen heeft over deze verklaring, kunt u ons e-mailen:",
       "title": "7. HOE KUNT U CONTACT OPNEMEN OVER DEZE VERKLARING?"
     },
     "cookies": {
-      "description": "BrickScanr gebruikt geen cookies.",
+      "description": "BrickScanr gebruikt geen cookies - ook ons bezoekersmetingshulpmiddel is cookievrij.",
       "title": "2. GEBRUIKEN WE COOKIES?"
     },
     "external-links": {
@@ -131,12 +137,12 @@
     },
     "info-collect": {
       "automatic": {
-        "intro": "De informatie die we verzamelen omvat:",
+        "intro": "We houden automatische gegevensverzameling tot een strikt minimum:",
         "no-advertising": "Geen advertenties",
-        "no-analytics": "Geen analyse",
         "no-profiling": "Geen profilering",
-        "no-tracking": "Geen tracking",
-        "title": "Automatisch verzamelde informatie"
+        "no-tracking": "Geen tracking tussen sites of van individuen",
+        "title": "Automatisch verzamelde informatie",
+        "analytics": "Voor bezoekersmeting gebruiken we <span class=\"font-medium\">umami</span> - een zelf-gehost, cookievrij hulpmiddel dat we zelf beheren; er worden geen gegevens gedeeld met een extern analysebedrijf. Het plaatst geen cookies, slaat je IP-adres niet op (kort gebruikt om een land af te leiden en daarna verwijderd) en telt bezoeken met een roterende, niet-persistente identificator in plaats van je te identificeren. We bekijken alleen geaggregeerde cijfers - paginaweergaven en enkele acties zoals een uitgevoerde zoekopdracht of een geopend resultaat. Omdat het voldoet aan de criteria van de Franse CNIL voor vrijgestelde meettools, is je toestemming niet vereist; we vermelden het voor de transparantie."
       },
       "personal": {
         "no-accounts": "Geen gebruikersaccounts",
@@ -147,7 +153,7 @@
       },
       "title": "1. WELKE INFORMATIE VERZAMELEN WE?"
     },
-    "last-updated": "Laatst bijgewerkt 21 februari 2026",
+    "last-updated": "Laatst bijgewerkt op 3 juli 2026",
     "policy-updates": {
       "description": "We kunnen deze privacyverklaring van tijd tot tijd bijwerken. De bijgewerkte versie wordt aangegeven door een bijgewerkte \"Revised\"-datum bovenaan deze privacyverklaring. We raden u aan deze verklaring regelmatig te lezen.",
       "title": "6. UPDATEN WE DEZE VERKLARING?"
@@ -171,7 +177,7 @@
       "user-rights": "5. GEBRUIKERSRECHTEN"
     },
     "user-rights": {
-      "description": "Aangezien BrickScanr geen persoonlijke gegevens verzamelt of verwerkt, zijn verzoeken om persoonlijke gegevens (toegang, rectificatie, verwijdering) niet van toepassing.",
+      "description": "BrickScanr verzamelt of bewaart geen persoonsgegevens, en de bezoekersmeting is anoniem en kan je niet identificeren - er geldt dus geen verzoek om inzage, correctie of verwijdering. Je kunt ons nog steeds contacteren met elke privacyvraag.",
       "title": "5. GEBRUIKERSRECHTEN"
     }
   },
@@ -238,15 +244,15 @@
     "agreement": {
       "binding": "Deze juridische voorwaarden vormen een juridisch bindende overeenkomst tussen u en BrickScanr. Door toegang te krijgen tot de diensten bevestigt u dat u deze voorwaarden hebt gelezen, begrepen en ermee akkoord gaat. ALS U HET NIET EENS BENT MET DEZE VOORWAARDEN, MAG U DE DIENSTEN NIET GEBRUIKEN EN MOET U HET GEBRUIK ONMIDDELLIJK STOPPEN.",
       "company": "We zijn BrickScanr (\"Bedrijf\", \"we\", \"ons\", \"onze\").",
-      "contact": "U kunt contact met ons opnemen via e-mail op <a href=\"mailto:contact@freits.fr\">contact&#64;freits.fr</a>.",
+      "contact": "U kunt contact met ons opnemen via e-mail op <a href=\"mailto:contact@matthieu-freitag.com\">contact&#64;matthieu-freitag.com</a>.",
       "print": "We raden u aan een kopie van deze juridische voorwaarden af te drukken voor uw administratie.",
       "title": "AKKOORD MET ONZE JURIDISCHE VOORWAARDEN",
-      "website": "We exploiteren de website https://www.brickscanr.freits.fr en verwante producten en diensten die naar deze juridische voorwaarden verwijzen."
+      "website": "We exploiteren de website https://brickscanr.freits.fr en verwante producten en diensten die naar deze juridische voorwaarden verwijzen."
     },
     "contact": {
       "company": "BrickScanr",
       "country": "Frankrijk",
-      "email": "contact&#64;freits.fr",
+      "email": "contact&#64;matthieu-freitag.com",
       "intro": "Om een klacht over de diensten op te lossen of meer informatie te verkrijgen, neem contact met ons op via:",
       "title": "12. CONTACT"
     },
@@ -308,6 +314,30 @@
         "trademark": "LEGO® is een handelsmerk van de LEGO Group. BrickScanr is niet gelieerd aan of gemachtigd door de LEGO Group."
       },
       "title": "2. DERDEPARTIJBRONNEN & NALEVING"
+    }
+  },
+  "legal": {
+    "title": "Juridische kennisgeving",
+    "last-updated": "Laatst bijgewerkt op 3 juli 2026",
+    "editor": {
+      "title": "Uitgever van de site",
+      "description": "BrickScanr is een persoonlijk, niet-commercieel project uitgegeven door Matthieu Freitag, een particulier gevestigd in Frankrijk. Als particulier die niet beroepsmatig handelt, wordt het postadres van de uitgever hier niet gepubliceerd, conform artikel 6-III van de Franse wet nr. 2004-575 van 21 juni 2004 (LCEN); het is verstrekt aan de onderstaande hostingprovider. Je kunt de uitgever bereiken op"
+    },
+    "director": {
+      "title": "Verantwoordelijke uitgever",
+      "description": "Matthieu Freitag."
+    },
+    "host": {
+      "title": "Hostingprovider",
+      "description": "Deze website en haar zelf-gehoste bezoekersmeting worden gehost door Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Duitsland - <a href=\"https://www.hetzner.com\" target=\"_blank\" rel=\"noopener noreferrer\">hetzner.com</a>."
+    },
+    "ip": {
+      "title": "Intellectueel eigendom & inhoud",
+      "description": "De naam, het logo en het interfaceontwerp van BrickScanr behoren toe aan de uitgever. BrickScanr is een informatietool die gegevens van derden (LEGO®, BrickLink) weergeeft; die namen, merken en gegevens behoren toe aan hun respectieve eigenaren, en BrickScanr is niet aan hen gelieerd of door hen goedgekeurd. Getoonde prijzen en beschikbaarheid zijn indicatief en zonder garantie."
+    },
+    "contact": {
+      "title": "Contact",
+      "description": "Voor vragen over deze kennisgeving, schrijf naar"
     }
   }
 }

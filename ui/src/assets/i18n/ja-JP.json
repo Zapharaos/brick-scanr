@@ -9,19 +9,23 @@
       "desc": "LEGO®のセットとパーツを検索・閲覧・分析。"
     },
     "home": {
-      "title": "BrickScanr — LEGO®のセットとパーツ、価格と在庫を検索",
-      "desc": "LEGO®のセットとパーツを検索・閲覧・分析 — 価格、在庫、色、詳細なインベントリ付き。"
+      "title": "BrickScanr - LEGO®のセットとパーツ、価格と在庫を検索",
+      "desc": "LEGO®のセットとパーツを検索・閲覧・分析 - 価格、在庫、色、詳細なインベントリ付き。"
     },
     "terms": {
-      "title": "利用規約 — BrickScanr",
+      "title": "利用規約 - BrickScanr",
       "desc": "BrickScanrの利用を規定する利用規約。"
     },
     "privacy": {
-      "title": "プライバシーポリシー — BrickScanr",
+      "title": "プライバシーポリシー - BrickScanr",
       "desc": "BrickScanrによるデータの取り扱いについて。"
     },
     "breadcrumb": {
       "home": "ホーム"
+    },
+    "legal": {
+      "title": "運営者情報 - BrickScanr",
+      "desc": "BrickScanr の発行者・ホスティング・法的情報。"
     }
   },
   "actions": {
@@ -68,10 +72,12 @@
   "footer": {
     "copyright": "© {{year}} BrickScanr",
     "privacy-policy": "プライバシーポリシー",
-    "terms-of-service": "利用規約"
+    "terms-of-service": "利用規約",
+    "legal-notice": "運営者情報"
   },
   "home": {
     "headline": "ブロックスキャナーの準備ができました。",
+    "description": "あらゆるLEGO®のセットやパーツを検索 - 価格、在庫、色、詳細なインベントリ。",
     "search": {
       "errors": {
         "brick-failed": "ブロックの読み込みに失敗しました。後で再試行してください。",
@@ -110,19 +116,19 @@
   "privacy": {
     "agreement": {
       "notice": "BrickScanr（\"当社\"）に関するこのプライバシー通知は、サービス（\"サービス\"）を使用する際に当社があなたの個人情報にどのようにアクセス、収集、保存、使用および/または共有（\"処理\"）するかを説明します。含まれる場合があります:",
-      "questions": "<span class=\"font-medium\">ご質問やご不明点はありますか？</span> このプライバシー通知を読むことで、あなたのプライバシー権およびオプションを理解するのに役立ちます。当社はあなたの個人情報がどのように処理されるかについて決定を行う責任があります。当社の方針および慣行に同意しない場合は、当社のサービスを使用しないでください。ご不明な点がある場合は <a href=\"mailto:contact@freits.fr\">contact&#64;freits.fr</a> までお問い合わせください。",
+      "questions": "<span class=\"font-medium\">ご質問やご不明点はありますか？</span> このプライバシー通知を読むことで、あなたのプライバシー権およびオプションを理解するのに役立ちます。当社はあなたの個人情報がどのように処理されるかについて決定を行う責任があります。当社の方針および慣行に同意しない場合は、当社のサービスを使用しないでください。ご不明な点がある場合は <a href=\"mailto:contact@matthieu-freitag.com\">contact&#64;matthieu-freitag.com</a> までお問い合わせください。",
       "title": "プライバシーポリシーへの同意",
-      "website": "当社のウェブサイト <a href=\"https://www.brickscanr.freits.fr\" target=\"_blank\">https://www.brickscanr.freits.fr</a> をご覧いただくか、本プライバシー通知にリンクしている当社のサイトをご覧ください。"
+      "website": "当社のウェブサイト <a href=\"https://brickscanr.freits.fr\" target=\"_blank\">https://brickscanr.freits.fr</a> をご覧いただくか、本プライバシー通知にリンクしている当社のサイトをご覧ください。"
     },
     "contact": {
       "company": "BrickScanr",
       "country": "フランス",
-      "email": "contact&#64;freits.fr",
+      "email": "contact&#64;matthieu-freitag.com",
       "intro": "本通知に関するご質問やコメントがある場合は、次のメールアドレスにご連絡ください:",
       "title": "7. 本通知についてどのようにお問い合わせいただけますか？"
     },
     "cookies": {
-      "description": "BrickScanr はクッキーを使用していません。",
+      "description": "BrickScanr はクッキーを使用しません。アクセス測定ツールもクッキー不使用です。",
       "title": "2. クッキーを使用していますか？"
     },
     "external-links": {
@@ -131,12 +137,12 @@
     },
     "info-collect": {
       "automatic": {
-        "intro": "当社が収集する情報には次のものが含まれます:",
+        "intro": "自動的な情報収集は最小限にとどめています。",
         "no-advertising": "広告なし",
-        "no-analytics": "分析なし",
         "no-profiling": "プロファイリングなし",
-        "no-tracking": "追跡なし",
-        "title": "自動的に収集される情報"
+        "no-tracking": "サイト間・個人単位の追跡は行いません",
+        "title": "自動的に収集される情報",
+        "analytics": "アクセス測定には、当社が自ら運用する自己ホスト型・クッキー不使用のツール <span class=\"font-medium\">umami</span> を使用しています。第三者の分析会社にデータを共有することはありません。クッキーは設定せず、IPアドレスは保存せず（国を推定するために一時的に使用した後に破棄）、個人を識別する代わりに継続しない回転識別子で訪問を数えます。閲覧するのは集計値のみ（ページビューや、検索の実行・結果の表示といった一部の操作）です。フランスCNILの適用除外アクセス測定ツールの基準を満たすため同意は不要ですが、透明性のためにお知らせします。"
       },
       "personal": {
         "no-accounts": "ユーザーアカウントなし",
@@ -147,7 +153,7 @@
       },
       "title": "1. どのような情報を収集しますか？"
     },
-    "last-updated": "最終更新日: 2026年2月21日",
+    "last-updated": "最終更新日：2026年7月3日",
     "policy-updates": {
       "description": "当社はこのプライバシー通知を随時更新する場合があります。更新されたバージョンは、本通知の上部に更新された \"Revised\" 日付で示されます。頻繁にこの通知を確認することをお勧めします。",
       "title": "6. この通知を更新しますか？"
@@ -171,7 +177,7 @@
       "user-rights": "5. ユーザーの権利"
     },
     "user-rights": {
-      "description": "BrickScanr は個人データを収集または処理しないため、個人データに関する要求（アクセス、訂正、削除）は適用されません。",
+      "description": "BrickScanr は個人データを収集・保存せず、アクセス測定は匿名であなたを特定できないため、開示・訂正・削除の請求は該当しません。プライバシーに関するご懸念があればお問い合わせいただけます。",
       "title": "5. ユーザーの権利"
     }
   },
@@ -238,15 +244,15 @@
     "agreement": {
       "binding": "これらの法的条件は、あなたと BrickScanr の間の法的拘束力のある合意を構成します。サービスにアクセスすることで、あなたはこれらの条件を読み、理解し、同意したことを確認します。本条件に同意しない場合は、サービスを使用しないでください。",
       "company": "私たちは BrickScanr です（\"会社\"、\"私たち\"、\"当社\"、\"私たちの\"）。",
-      "contact": "お問い合わせは <a href=\"mailto:contact@freits.fr\">contact&#64;freits.fr</a> までメールでご連絡ください。",
+      "contact": "お問い合わせは <a href=\"mailto:contact@matthieu-freitag.com\">contact&#64;matthieu-freitag.com</a> までメールでご連絡ください。",
       "print": "記録のためにこれらの法的条件のコピーを印刷することをお勧めします。",
       "title": "当社の法的条件への同意",
-      "website": "当社は https://www.brickscanr.freits.fr を運営しており、本法的条件に関連する他の製品およびサービスも運営しています。"
+      "website": "当社は https://brickscanr.freits.fr を運営しており、本法的条件に関連する他の製品およびサービスも運営しています。"
     },
     "contact": {
       "company": "BrickScanr",
       "country": "フランス",
-      "email": "contact&#64;freits.fr",
+      "email": "contact&#64;matthieu-freitag.com",
       "intro": "サービスに関する苦情を解決するか、サービスの使用に関する追加情報を入手するには、次の連絡先にお問い合わせください:",
       "title": "12. お問い合わせ"
     },
@@ -309,6 +315,29 @@
       },
       "title": "2. 第三者データソースとコンプライアンス"
     }
+  },
+  "legal": {
+    "title": "運営者情報",
+    "last-updated": "最終更新日：2026年7月3日",
+    "editor": {
+      "title": "サイト運営者",
+      "description": "BrickScanr は、フランス在住の個人である Matthieu Freitag が公開する個人的・非営利のプロジェクトです。職業的活動を行わない個人であるため、運営者の住所は、2004年6月21日のフランス法第2004-575号（LCEN）第6-III条に従い、ここには掲載していません（下記のホスティング事業者には提供済みです）。運営者へのご連絡先："
+    },
+    "director": {
+      "title": "編集責任者",
+      "description": "Matthieu Freitag。"
+    },
+    "host": {
+      "title": "ホスティング事業者",
+      "description": "本ウェブサイトおよび自己ホスト型のアクセス測定は、Hetzner Online GmbH（Industriestr. 25, 91710 Gunzenhausen, ドイツ）がホストしています - <a href=\"https://www.hetzner.com\" target=\"_blank\" rel=\"noopener noreferrer\">hetzner.com</a>。"
+    },
+    "ip": {
+      "title": "知的財産およびコンテンツ",
+      "description": "BrickScanr の名称・ロゴ・インターフェースのデザインは運営者に帰属します。BrickScanr は第三者（LEGO®、BrickLink）から取得したデータを表示する情報ツールであり、これらの名称・商標・データはそれぞれの権利者に帰属します。BrickScanr はこれらと提携・承認関係にありません。表示される価格や在庫は参考情報であり、保証されるものではありません。"
+    },
+    "contact": {
+      "title": "お問い合わせ",
+      "description": "本情報に関するお問い合わせは、次の宛先までご連絡ください："
+    }
   }
 }
-

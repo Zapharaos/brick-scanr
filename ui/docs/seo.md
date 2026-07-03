@@ -1,4 +1,4 @@
-# SEO — BrickScanr frontend
+# SEO - BrickScanr frontend
 
 How the frontend handles SEO: per-route meta / Open Graph, robots, a multi-locale
 sitemap with `hreflang`, and structured data. Ported from `auto-split-frontend` and
@@ -10,10 +10,10 @@ adapted to BrickScanr's **locale-prefixed** routing (`/{locale}/...`, 11 locales
 
 BrickScanr's SEO relies on **two layers**:
 
-1. **Client-side (always on)** — `SeoService` updates `<title>`, meta, Open Graph,
+1. **Client-side (always on)** - `SeoService` updates `<title>`, meta, Open Graph,
    Twitter Card, canonical, `hreflang` alternates and the JSON-LD `BreadcrumbList` on
    every navigation. Google runs the JS at crawl time, so it sees these tags.
-2. **Prerendering / SSG (`npm run build:ssg`)** — public pages are rendered to static
+2. **Prerendering / SSG (`npm run build:ssg`)** - public pages are rendered to static
    HTML (per locale) so the tags are present **without executing JS**. Needed for social
    crawlers (LinkedIn, Facebook, Slack, WhatsApp, X) that don't run JS.
 
@@ -60,7 +60,7 @@ Each indexable route carries its metadata in `data.seo`:
 | `canonical` | path | Override the canonical path (relative to the locale) |
 | `image` | path | Page-specific OG/Twitter image (default `assets/img/og-image.png`) |
 
-**Important:** a route without `index: true` is **noindex by default** — this is why
+**Important:** a route without `index: true` is **noindex by default** - this is why
 dynamic pages (`set/:slug`, `brick/:number`) are not indexed. Add `data.seo` with
 `index: true` to opt one in.
 
@@ -78,8 +78,8 @@ Initialised once in `app.component.ts` (`this.seo.init()`).
 Served **at the site root** (`/robots.txt`, `/sitemap.xml`) via the `angular.json` assets
 mapping (`{ "glob": "…", "input": "src", "output": "." }`).
 
-- `src/robots.txt` — allows crawling, points to the sitemap.
-- `src/sitemap.xml` — **generated** by `scripts/generate-seo.js`, do not edit by hand.
+- `src/robots.txt` - allows crawling, points to the sitemap.
+- `src/sitemap.xml` - **generated** by `scripts/generate-seo.js`, do not edit by hand.
   One `<url>` per (locale × page) with `hreflang` alternates.
 
 ### Add / change an indexable public page
@@ -131,9 +131,9 @@ npm run build:ssg   # CSR + SSG prerender of the public pages (all locales)
 npm run seo         # regenerate sitemap.xml + prerender-routes.txt on demand
 ```
 
-- `npm run build` produces a plain SPA (CSR) — enough for Google.
+- `npm run build` produces a plain SPA (CSR) - enough for Google.
 - `npm run build:ssg` additionally prerenders every route in `prerender-routes.txt`
-  (public pages × locales) to static HTML with real per-page tags — use it for correct
+  (public pages × locales) to static HTML with real per-page tags - use it for correct
   social previews. It relies on the `ssg` configuration in `angular.json`
   (`server: src/main.server.ts` + `prerender.routesFile`).
 
@@ -144,25 +144,25 @@ stay in sync with `seo-routes.js`.
 
 Prerender runs the bootstrap on Node (no browser DOM). Rules:
 
-- **`BootstrapContext`** — `main.server.ts` must forward the SSR-engine context to
+- **`BootstrapContext`** - `main.server.ts` must forward the SSR-engine context to
   `bootstrapApplication` (else `NG0401` "Missing Platform" on every route).
-- **Browser APIs** must be guarded — `ThemeUtils` (localStorage/window/document) and
+- **Browser APIs** must be guarded - `ThemeUtils` (localStorage/window/document) and
   `detectBrowserLocale` (navigator) no-op on the server; `history.state` in the home
   page is guarded; storage getters in `SearchService` are `try/catch`-wrapped.
-- **Synchronous providers** — `provideAnimations()` (not the async variant),
+- **Synchronous providers** - `provideAnimations()` (not the async variant),
   `prerenderInterceptor` cuts all HTTP, and `SeoService` resolves titles synchronously
   on the server. Any async that outlives the render throws `NG0401`.
 - **Golden rule:** a component rendered on a public page must not touch `window`,
   `document`, `localStorage`, `sessionStorage`, `IntersectionObserver`, `ResizeObserver`
   in the constructor / `ngOnInit` / `ngAfterViewInit` without an `isPlatformBrowser`
-  guard, nor start unbounded async — otherwise `npm run build:ssg` breaks.
+  guard, nor start unbounded async - otherwise `npm run build:ssg` breaks.
 
 ---
 
 ## Production checklist
 
 - [ ] Confirm the canonical host (`environment.siteUrl`, `index.html`, `robots.txt`,
-      `seo-routes.js`) — currently `https://www.brickscanr.freits.fr`.
+      `seo-routes.js`) - currently `https://brickscanr.freits.fr`.
 - [ ] Ensure the web server serves `/robots.txt` and `/sitemap.xml` as real files.
 - [ ] **Deploy the `build:ssg` output** and set the SPA fallback to **`index.csr.html`**
       (not `index.html`). Prerendered pages exist as real `{locale}/…/index.html` files

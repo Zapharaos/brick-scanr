@@ -16,7 +16,9 @@
       <head>
         <meta charset="UTF-8"/>
         <meta name="viewport" content="width=device-width, initial-scale=1"/>
-        <title>BrickScanr — Sitemap</title>
+        <title>BrickScanr - Sitemap</title>
+        <link rel="icon" type="image/svg+xml" href="/assets/img/logo.svg"/>
+        <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/icon-192.png"/>
         <style>
           :root { color-scheme: light; }
           body {
@@ -46,7 +48,7 @@
       </head>
       <body>
         <div class="wrap">
-          <h1>BrickScanr — Sitemap</h1>
+          <h1>BrickScanr - Sitemap</h1>
           <p class="sub">
             <span class="count"><xsl:value-of select="count(s:urlset/s:url)"/></span> URLs.
             This XML sitemap is meant for search engines.

@@ -58,6 +58,30 @@ for (const locale of LOCALES) {
 }
 fs.writeFileSync(path.join(root, 'prerender-routes.txt'), prerenderRoutes.join('\n') + '\n', 'utf8');
 
+// ── og-image-locales.generated.ts ───────────────────────────────────────────
+// Détecte les locales qui ont une image OG dédiée (`assets/img/og/og-{locale}.png`)
+// pour que `SeoService` les serve automatiquement — déposer un PNG suffit, aucun
+// code à toucher. Les locales sans image retombent sur la locale par défaut.
+const ogDir = path.join(root, 'src', 'assets', 'img', 'og');
+const validLocales = new Set(LOCALES.map((l) => l.url));
+const ogLocales = new Set([DEFAULT_LOCALE]);
+if (fs.existsSync(ogDir)) {
+  for (const file of fs.readdirSync(ogDir)) {
+    const m = file.match(/^og-([a-z]{2}-[a-z]{2})\.png$/i);
+    if (m && validLocales.has(m[1].toLowerCase())) ogLocales.add(m[1].toLowerCase());
+  }
+}
+const ogList = [...ogLocales].sort();
+const ogTs = `// GÉNÉRÉ par scripts/generate-seo.js — ne pas éditer à la main.
+// Locales disposant d'une image OG dédiée dans assets/img/og/ (og-{locale}.png).
+export const OG_IMAGE_LOCALES: readonly string[] = ${JSON.stringify(ogList)};
+`;
+fs.writeFileSync(
+  path.join(root, 'src', 'app', 'core', 'config', 'og-image-locales.generated.ts'),
+  ogTs,
+  'utf8'
+);
+
 console.log(
-  `[generate-seo] ✔ sitemap.xml (${blocks.length} URLs) + prerender-routes.txt (${prerenderRoutes.length} routes) générés.`
+  `[generate-seo] ✔ sitemap.xml (${blocks.length} URLs) + prerender-routes.txt (${prerenderRoutes.length} routes) + og-image-locales (${ogList.join(', ')}) générés.`
 );

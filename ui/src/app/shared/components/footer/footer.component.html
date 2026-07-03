@@ -9,14 +9,19 @@
     </div>
     <ul class="flex justify-center flex-wrap sm:gap-5 md:gap-7 lg:gap-9">
       <li>
-        <p-button [link]="true"
-                  routerLink="/terms"
-                  label="{{'footer.terms-of-service' | translate}}"/>
+        <a class="link px-2 py-1 inline-block" [routerLink]="['/', locale, 'terms']">
+          {{ 'footer.terms-of-service' | translate }}
+        </a>
       </li>
       <li>
-        <p-button [link]="true"
-                  routerLink="/privacy"
-                  label="{{'footer.privacy-policy' | translate}}"/>
+        <a class="link px-2 py-1 inline-block" [routerLink]="['/', locale, 'privacy']">
+          {{ 'footer.privacy-policy' | translate }}
+        </a>
+      </li>
+      <li>
+        <a class="link px-2 py-1 inline-block" [routerLink]="['/', locale, 'legal']">
+          {{ 'footer.legal-notice' | translate }}
+        </a>
       </li>
     </ul>
   </div>

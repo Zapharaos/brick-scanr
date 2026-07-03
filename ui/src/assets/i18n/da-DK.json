@@ -2,26 +2,30 @@
   "seo": {
     "og": {
       "title": "Søg og prissæt ethvert LEGO®-sæt eller klods",
-      "subtitle": "Priser, tilgængelighed, farver og detaljerede lagre — samlet ét sted."
+      "subtitle": "Priser, tilgængelighed, farver og detaljerede lagre - samlet ét sted."
     },
     "default": {
       "title": "BrickScanr",
       "desc": "Søg, gennemse og analyser LEGO®-sæt og -klodser."
     },
     "home": {
-      "title": "BrickScanr — Søg LEGO®-sæt og -klodser, priser og lagre",
-      "desc": "Søg, gennemse og analyser LEGO®-sæt og -klodser — med priser, tilgængelighed, farver og detaljerede lagre."
+      "title": "BrickScanr - Søg LEGO®-sæt og -klodser, priser og lagre",
+      "desc": "Søg, gennemse og analyser LEGO®-sæt og -klodser - med priser, tilgængelighed, farver og detaljerede lagre."
     },
     "terms": {
-      "title": "Juridiske vilkår — BrickScanr",
+      "title": "Juridiske vilkår - BrickScanr",
       "desc": "De juridiske vilkår for brug af BrickScanr."
     },
     "privacy": {
-      "title": "Privatlivspolitik — BrickScanr",
+      "title": "Privatlivspolitik - BrickScanr",
       "desc": "Hvordan BrickScanr håndterer dine data."
     },
     "breadcrumb": {
       "home": "Hjem"
+    },
+    "legal": {
+      "title": "Juridisk meddelelse - BrickScanr",
+      "desc": "Udgiver-, hosting- og juridiske oplysninger om BrickScanr."
     }
   },
   "actions": {
@@ -68,10 +72,12 @@
   "footer": {
     "copyright": "© {{year}} BrickScanr af ",
     "privacy-policy": "Fortrolighedspolitik",
-    "terms-of-service": "Servicevilkår"
+    "terms-of-service": "Servicevilkår",
+    "legal-notice": "Juridisk meddelelse"
   },
   "home": {
     "headline": "Murstensscanneren er klar.",
+    "description": "Søg ethvert LEGO®-sæt eller klods - priser, tilgængelighed, farver og detaljerede lagre.",
     "search": {
       "errors": {
         "brick-failed": "Indlæsning af stenen mislykkedes. Prøv igen senere.",
@@ -110,19 +116,19 @@
   "privacy": {
     "agreement": {
       "notice": "Denne fortrolighedserklæring for BrickScanr (\"vi\", \"os\" eller \"vores\") beskriver, hvordan og hvorfor vi behandler personlige oplysninger, når du bruger vores tjenester (\"Tjenester\"), herunder når du:",
-      "questions": "<span class=\"font-medium\">Spørgsmål eller bekymringer?</span> Læs denne fortrolighedserklæring for at forstå dine privatlivsrettigheder og muligheder. Vi er ansvarlige for beslutninger om, hvordan dine personlige oplysninger behandles. Hvis du ikke er enig i vores politikker og praksis, bedes du ikke bruge vores tjenester. Hvis du har spørgsmål eller bekymringer, kontakt os på <a href=\"mailto:contact@freits.fr\">contact&#64;freits.fr</a>.",
+      "questions": "<span class=\"font-medium\">Spørgsmål eller bekymringer?</span> Læs denne fortrolighedserklæring for at forstå dine privatlivsrettigheder og muligheder. Vi er ansvarlige for beslutninger om, hvordan dine personlige oplysninger behandles. Hvis du ikke er enig i vores politikker og praksis, bedes du ikke bruge vores tjenester. Hvis du har spørgsmål eller bekymringer, kontakt os på <a href=\"mailto:contact@matthieu-freitag.com\">contact&#64;matthieu-freitag.com</a>.",
       "title": "SAMTYKKE TIL VORES FORTROLIGHEDSPOLITIK",
-      "website": "Besøg vores hjemmeside på <a href=\"https://www.brickscanr.freits.fr\" target=\"_blank\">https://www.brickscanr.freits.fr</a> eller enhver side af os, der linker til denne fortrolighedserklæring"
+      "website": "Besøg vores hjemmeside på <a href=\"https://brickscanr.freits.fr\" target=\"_blank\">https://brickscanr.freits.fr</a> eller enhver side af os, der linker til denne fortrolighedserklæring"
     },
     "contact": {
       "company": "BrickScanr",
       "country": "Frankrig",
-      "email": "contact&#64;freits.fr",
+      "email": "contact&#64;matthieu-freitag.com",
       "intro": "Hvis du har spørgsmål eller kommentarer til denne erklæring, kan du sende os en e-mail:",
       "title": "7. HVORDAN KAN DU KONTAKTE OS OM DENNE ERKLÆRING?"
     },
     "cookies": {
-      "description": "BrickScanr bruger ingen cookies.",
+      "description": "BrickScanr bruger ikke cookies - heller ikke vores besøgsmålingsværktøj, som er cookiefrit.",
       "title": "2. BRUGER VI COOKIES?"
     },
     "external-links": {
@@ -131,12 +137,12 @@
     },
     "info-collect": {
       "automatic": {
-        "intro": "De oplysninger, vi indsamler, omfatter:",
+        "intro": "Vi holder automatisk dataindsamling på et strengt minimum:",
         "no-advertising": "Ingen annoncering",
-        "no-analytics": "Ingen analyse",
         "no-profiling": "Ingen profilering",
-        "no-tracking": "Ingen sporing",
-        "title": "Oplysninger indsamlet automatisk"
+        "no-tracking": "Ingen sporing på tværs af sider eller af enkeltpersoner",
+        "title": "Oplysninger indsamlet automatisk",
+        "analytics": "Til besøgsmåling bruger vi <span class=\"font-medium\">umami</span> - et selvhostet, cookiefrit værktøj, som vi selv driver; ingen data deles med et tredjeparts analysefirma. Det sætter ingen cookies, gemmer ikke din IP-adresse (bruges kun kortvarigt til at udlede et land og kasseres derefter) og tæller besøg med en roterende, ikke-vedvarende identifikator i stedet for at identificere dig. Vi ser kun samlede tal - sidevisninger og enkelte handlinger som en udført søgning eller et åbnet resultat. Da det opfylder den franske CNIL’s kriterier for undtagne måleværktøjer, kræver det ikke dit samtykke; vi nævner det for gennemsigtighedens skyld."
       },
       "personal": {
         "no-accounts": "Ingen brugerkonti",
@@ -147,7 +153,7 @@
       },
       "title": "1. HVILKE OPLYSNINGER INDSAMLER VI?"
     },
-    "last-updated": "Sidst opdateret 21. februar 2026",
+    "last-updated": "Senest opdateret 3. juli 2026",
     "policy-updates": {
       "description": "Vi kan opdatere denne fortrolighedserklæring fra tid til anden. Den opdaterede version vil være markeret med en opdateret \"Revised\"-dato øverst i denne fortrolighedserklæring. Vi opfordrer dig til at gennemse denne erklæring regelmæssigt.",
       "title": "6. OPDATERER VI DENNE ERKLÆRING?"
@@ -171,7 +177,7 @@
       "user-rights": "5. BRUGERRETTIGHEDER"
     },
     "user-rights": {
-      "description": "Da BrickScanr ikke indsamler eller behandler personlige data, gælder anmodninger om personlige data (adgang, rettelse, sletning) ikke.",
+      "description": "BrickScanr indsamler eller gemmer ikke persondata, og besøgsmålingen er anonym og kan ikke identificere dig - derfor gælder ingen anmodning om indsigt, berigtigelse eller sletning. Du kan stadig kontakte os om enhver privatlivsbekymring.",
       "title": "5. BRUGERRETTIGHEDER"
     }
   },
@@ -238,15 +244,15 @@
     "agreement": {
       "binding": "Disse juridiske vilkår udgør en juridisk bindende aftale mellem dig og BrickScanr. Ved at få adgang til tjenesterne bekræfter du, at du har læst, forstået og accepteret disse vilkår. HVIS DU IKKE ER ENIG I DISSE VILKÅR, MÅ DU IKKE BRUGE TJENESTERNE OG SKAL STOPPE MED AT BRUGE DEM MED DET SAMME.",
       "company": "Vi er BrickScanr (\"Selskab\", \"vi\", \"os\", \"vores\").",
-      "contact": "Du kan kontakte os via e-mail på <a href=\"mailto:contact@freits.fr\">contact&#64;freits.fr</a>.",
+      "contact": "Du kan kontakte os via e-mail på <a href=\"mailto:contact@matthieu-freitag.com\">contact&#64;matthieu-freitag.com</a>.",
       "print": "Vi anbefaler, at du udskriver en kopi af disse juridiske vilkår til dine optegnelser.",
       "title": "ENIGHED MED VORES JURIDISKE VILKÅR",
-      "website": "Vi driver webstedet https://www.brickscanr.freits.fr samt relaterede produkter og tjenester, der henviser til disse juridiske vilkår."
+      "website": "Vi driver webstedet https://brickscanr.freits.fr samt relaterede produkter og tjenester, der henviser til disse juridiske vilkår."
     },
     "contact": {
       "company": "BrickScanr",
       "country": "Frankrig",
-      "email": "contact&#64;freits.fr",
+      "email": "contact&#64;matthieu-freitag.com",
       "intro": "For at løse en klage vedrørende tjenesterne eller få yderligere oplysninger, kontakt os venligst på:",
       "title": "12. KONTAKT OS"
     },
@@ -308,6 +314,30 @@
         "trademark": "LEGO® er et varemærke for LEGO Group. BrickScanr er ikke tilknyttet LEGO Group eller autoriseret af dem."
       },
       "title": "2. TREDJEPARTSKILDER & OVERHOLDELSE"
+    }
+  },
+  "legal": {
+    "title": "Juridisk meddelelse",
+    "last-updated": "Senest opdateret 3. juli 2026",
+    "editor": {
+      "title": "Udgiver af webstedet",
+      "description": "BrickScanr er et personligt, ikke-kommercielt projekt udgivet af Matthieu Freitag, en privatperson bosat i Frankrig. Som privatperson, der ikke handler erhvervsmæssigt, offentliggøres udgiverens postadresse ikke her, i overensstemmelse med artikel 6-III i fransk lov nr. 2004-575 af 21. juni 2004 (LCEN); den er oplyst til nedenstående hostingudbyder. Du kan kontakte udgiveren på"
+    },
+    "director": {
+      "title": "Ansvarshavende redaktør",
+      "description": "Matthieu Freitag."
+    },
+    "host": {
+      "title": "Hostingudbyder",
+      "description": "Dette websted og dets selvhostede besøgsmåling hostes af Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Tyskland - <a href=\"https://www.hetzner.com\" target=\"_blank\" rel=\"noopener noreferrer\">hetzner.com</a>."
+    },
+    "ip": {
+      "title": "Immaterielle rettigheder og indhold",
+      "description": "Navnet, logoet og grænsefladedesignet for BrickScanr tilhører udgiveren. BrickScanr er et informationsværktøj, der viser data hentet fra tredjeparter (LEGO®, BrickLink); disse navne, varemærker og data tilhører deres respektive ejere, og BrickScanr er hverken tilknyttet eller godkendt af dem. Viste priser og tilgængelighed er vejledende og uden garanti."
+    },
+    "contact": {
+      "title": "Kontakt",
+      "description": "For spørgsmål om denne meddelelse, skriv til"
     }
   }
 }

@@ -6,6 +6,7 @@ import {SettingsDialogComponent} from '@shared/components/settings-dialog/settin
 import {NgOptimizedImage} from '@angular/common';
 import {FooterComponent} from '@shared/components/footer/footer.component';
 import {LocaleService} from '@core/services/locale.service';
+import {Router} from '@angular/router';
 
 @Component({
     selector: 'app-basic-layout',
@@ -29,12 +30,12 @@ export class BasicLayoutComponent {
 
   constructor(
     private localeService: LocaleService,
+    private router: Router,
   ) {
   }
 
   home() {
-    // Hard reset to home URL - forces a full page reload
-    window.location.href = `/${this.localeService.getUrlPath()}`;
+    this.router.navigate([`/${this.localeService.getUrlPath()}`]);
   }
 
   openSettingsDialog() {

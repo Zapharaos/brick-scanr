@@ -59,7 +59,7 @@ export class SearchbarComponent implements OnInit, OnDestroy {
     if (this.searchSubscription) {
       this.searchSubscription.unsubscribe();
     }
-    // Do NOT disconnect/cancel the WS here — the service owns it and must keep it
+    // Do NOT disconnect/cancel the WS here - the service owns it and must keep it
     // alive across navigation so that batch packets are not lost.
   }
 
@@ -120,7 +120,7 @@ export class SearchbarComponent implements OnInit, OnDestroy {
   }
 
   private _openSearchWebSocket(websocketId: string, query: string): void {
-    // Delegate entirely to the service — it holds the subscription so navigation
+    // Delegate entirely to the service - it holds the subscription so navigation
     // of this component cannot tear down the WebSocket stream prematurely.
     this.searchService.runSearchWebSocket(websocketId, query, this.autoNavigate, {
       onProgress: p => this.wsProgress.emit(p),
@@ -132,7 +132,7 @@ export class SearchbarComponent implements OnInit, OnDestroy {
       onError: err => {
         if (!this.wsRetried) {
           this.wsRetried = true;
-          console.warn('[Search WS] Connection failed — retrying search for:', query);
+          console.warn('[Search WS] Connection failed - retrying search for:', query);
           this.onSearch(query);
         } else {
           this.toastService.showToastErrorWithTranslate('home.search.errors.failed', err);

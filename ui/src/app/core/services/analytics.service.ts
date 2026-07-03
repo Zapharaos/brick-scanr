@@ -1,0 +1,71 @@
+import { Injectable, inject, PLATFORM_ID } from '@angular/core';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+import { environment } from '../../../environments/environment';
+
+declare global {
+  interface Window {
+    umami?: { track(eventName: string, data?: Record<string, unknown>): void };
+  }
+}
+
+/**
+ * Injecte le script de tracking umami (self-hosted, voir ../umami) et expose
+ * `track()` pour les événements custom.
+ *
+ * SSR-safe : no-op côté serveur / prerender (aucun script dans le HTML statique),
+ * et no-op si `environment.umami.host`/`websiteId` sont vides (ex. prod avant
+ * déploiement d'umami) - `track()` peut donc être appelé sans garde côté appelant.
+ */
+@Injectable({ providedIn: 'root' })
+export class AnalyticsService {
+  private readonly doc = inject(DOCUMENT);
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+
+  /** À appeler une seule fois (depuis AppComponent). */
+  init(): void {
+    if (!this.isBrowser) return;
+
+    const { host, websiteId, hostUrl } = environment.umami;
+    if (!host || !websiteId) return;
+
+    // Nom du script configurable (umami `TRACKER_SCRIPT_NAME`) - permet de le
+    // renommer pour limiter le blocage par les bloqueurs de pub. Défaut: script.js.
+    const scriptName = environment.umami.scriptName || 'script.js';
+
+    const script = this.doc.createElement('script');
+    script.defer = true;
+    script.src = `${host.replace(/\/$/, '')}/${scriptName.replace(/^\//, '')}`;
+    script.setAttribute('data-website-id', websiteId);
+    // Montage first-party : `data-host-url` = domaine (le tien) vers lequel le
+    // script envoie les events, proxifié ensuite vers umami. Absent = envoi vers
+    // l'origine du script.
+    if (hostUrl) {
+      script.setAttribute('data-host-url', hostUrl.replace(/\/$/, ''));
+    }
+    this.doc.head.appendChild(script);
+  }
+
+  /** Enregistre un événement custom. Sûr à appeler sans condition - no-op tant que le script umami n'est pas chargé. */
+  track(eventName: string, data?: Record<string, unknown>): void {
+    if (!this.isBrowser) return;
+    this.doc.defaultView?.umami?.track(eventName, data);
+  }
+
+  /**
+   * Enregistre un clic sortant en classant l'URL par revendeur :
+   * `outbound-lego` / `outbound-bricklink` / `outbound-other`.
+   * @param context d'où vient le clic (ex. 'set', 'brick')
+   */
+  trackOutbound(url: string | null | undefined, context: string): void {
+    if (!url) return;
+    let retailer = 'other';
+    try {
+      const host = new URL(url).hostname;
+      if (host.includes('lego')) retailer = 'lego';
+      else if (host.includes('bricklink')) retailer = 'bricklink';
+    } catch {
+      // URL invalide → 'other'
+    }
+    this.track(`outbound-${retailer}`, { context });
+  }
+}

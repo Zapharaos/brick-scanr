@@ -11,7 +11,7 @@
  * Ajouter une page publique indexable = ajouter une entrée dans `ROUTES` ici,
  * puis le `data.seo` de la route et les clés i18n `seo.*`.
  */
-const SITE_URL = 'https://www.brickscanr.freits.fr';
+const SITE_URL = 'https://brickscanr.freits.fr';
 
 /**
  * Locales publiques. `url` = segment d'URL (cf. `locale.config.ts` → urlPath),
@@ -45,6 +45,7 @@ const ROUTES = [
   { path: '',        changefreq: 'weekly', priority: 1.0 },
   { path: 'terms',   changefreq: 'yearly', priority: 0.3 },
   { path: 'privacy', changefreq: 'yearly', priority: 0.3 },
+  { path: 'legal',   changefreq: 'yearly', priority: 0.3 },
 ];
 
 module.exports = { SITE_URL, LOCALES, DEFAULT_LOCALE, ROUTES };

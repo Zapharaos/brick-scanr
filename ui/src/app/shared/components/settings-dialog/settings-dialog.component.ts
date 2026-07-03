@@ -8,6 +8,7 @@ import {Dialog} from "primeng/dialog";
 import {Router} from '@angular/router';
 import {PrimeTemplate} from 'primeng/api';
 import {ThemeUtils} from '@shared/utils/theme';
+import {AnalyticsService} from '@core/services/analytics.service';
 
 @Component({
   selector: 'app-settings-dialog',
@@ -38,7 +39,8 @@ export class SettingsDialogComponent implements OnInit, OnChanges {
 
   constructor(private translateService: TranslateService,
               private localeService: LocaleService,
-              private router: Router) {
+              private router: Router,
+              private analytics: AnalyticsService) {
   }
 
   ngOnInit(): void {
@@ -66,6 +68,7 @@ export class SettingsDialogComponent implements OnInit, OnChanges {
 
   onThemeChange(): void {
     ThemeUtils.setAndApply(this.themeMode);
+    this.analytics.track('theme-change', { theme: this.themeMode });
   }
 
   changeLocale(urlPath: string): void {
@@ -87,6 +90,7 @@ export class SettingsDialogComponent implements OnInit, OnChanges {
   }
 
   private applyLocaleChange(urlPath: string): void {
+    this.analytics.track('locale-change', { to: urlPath });
     // Get current URL and extract the path after the locale
     const currentUrl = this.router.url;
     const urlSegments = currentUrl.split('/').filter(segment => segment.length > 0);

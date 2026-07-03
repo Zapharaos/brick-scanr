@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { Observable, Subject, Subscription, finalize, of } from 'rxjs';
 import { Router } from '@angular/router';
 import { LocaleService } from '@core/services/locale.service';
+import { AnalyticsService } from '@core/services/analytics.service';
 import {
   BrickLocale,
   BrickService,
@@ -57,7 +58,22 @@ export class SearchService {
     private brickService: BrickService,
     private router: Router,
     private localeService: LocaleService,
+    private analytics: AnalyticsService,
   ) { }
+
+  /** Tronque la requête pour le tracking (évite les chaînes anormalement longues). */
+  private capQuery(query: string): string {
+    return (query ?? '').trim().slice(0, 100);
+  }
+
+  /** Émet les événements analytics d'une recherche terminée (search + search-no-results). */
+  private trackSearch(status: SEARCH_STATUS, resultCount: number, query: string): void {
+    const q = this.capQuery(query);
+    this.analytics.track('search', { status, result_count: resultCount, query: q });
+    if (resultCount === 0) {
+      this.analytics.track('search-no-results', { query: q });
+    }
+  }
 
   /**
    * Performs a search. Returns an observable with loading/results/status.
@@ -90,10 +106,10 @@ export class SearchService {
           }
 
           if (response?.websocket_id) {
-            // WebSocket mode — let caller know to open WS stream
+            // WebSocket mode - let caller know to open WS stream
             observer.next({ loading: true, websocketId: response.websocket_id });
           } else {
-            // Sync mode — items contained in response.items
+            // Sync mode - items contained in response.items
             this._handleSyncItems(response?.items ?? [], trimmed, observer);
           }
         },
@@ -119,6 +135,7 @@ export class SearchService {
     const searchResult: SearchResult = { status, results: items || [], query };
     this.searchSubject.next(searchResult);
     this.cacheSearchResult(searchResult);
+    this.trackSearch(status, items?.length ?? 0, query);
     observer.next({ loading: false, results: items || [], status });
   }
 
@@ -256,6 +273,7 @@ export class SearchService {
                 ? SEARCH_STATUS.NO_RESULTS
                 : SEARCH_STATUS.MULTIPLE;
               this.emitSearchResult({ status: finalStatus, results: accumulated, query });
+              this.trackSearch(finalStatus, accumulated.length, query);
             }
             callbacks.onProgress(null);
             callbacks.onLoadingDone();
@@ -265,6 +283,7 @@ export class SearchService {
           case SearchruntimePacketType.PacketTypeError: {
             const errPacket = packet as SearchruntimePacketError;
             console.error('[Search WS] error packet:', errPacket.message);
+            this.analytics.track('search-error', { query: this.capQuery(query) });
             callbacks.onProgress(null);
             callbacks.onError(errPacket.message);
             callbacks.onLoadingDone();
@@ -274,6 +293,7 @@ export class SearchService {
       },
       error: err => {
         console.error('[Search WS] Socket error:', err);
+        this.analytics.track('search-error', { query: this.capQuery(query) });
         callbacks.onProgress(null);
         callbacks.onError(err);
         callbacks.onLoadingDone();
@@ -303,6 +323,7 @@ export class SearchService {
       status = SEARCH_STATUS.MULTIPLE;
     }
     this.emitSearchResult({ status, results: items, query });
+    this.trackSearch(status, items?.length ?? 0, query);
     if (autoNavigate) {
       this.handleSearchNavigation(status, items, query);
     }

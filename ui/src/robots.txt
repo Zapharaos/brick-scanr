@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.brickscanr.freits.fr/sitemap.xml
+Sitemap: https://brickscanr.freits.fr/sitemap.xml
