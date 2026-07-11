@@ -15,6 +15,7 @@ import { UtilsStatus } from './utilsStatus';
 
 export interface BrickLocale { 
     color?: BrickColor;
+    fallback_image_url?: string;
     id?: BrickID;
     ids?: Array<BrickID>;
     image_url?: string;

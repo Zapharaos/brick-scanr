@@ -27,6 +27,7 @@ export interface BrickDesignWithBricks {
      * Refers to brick:<elementID>:<locale>
      */
     element_ids?: Array<string>;
+    fallback_image_url?: string;
     id?: BrickID;
     ids?: Array<BrickID>;
     image_url?: string;

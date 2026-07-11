@@ -39,9 +39,10 @@
 
         <!-- Image -->
         @if (brick?.image_url) {
-          <div class="self-center w-fit h-fit rounded-border overflow-hidden">
+          <div class="self-center w-[240px] h-[240px] md:w-[360px] md:h-[360px] lg:w-[480px] lg:h-[380px] rounded-border flex items-center justify-center">
             <img [src]="brick?.image_url || ''" [alt]="brick?.name || ''"
-                 class="w-[180px] h-auto md:w-[240px] lg:w-[360px]"/>
+                 (error)="$any($event.target).onerror=null; $any($event.target).src=brick?.fallback_image_url"
+                 class="max-w-full max-h-full object-contain"/>
           </div>
         }
 
@@ -262,7 +263,9 @@
             <!-- Column : Image -->
             <td>
               <div class="relative w-20 h-20 flex items-center justify-center overflow-hidden">
-                <img [ngSrc]="item.image_url || ''" [alt]="item.name || ''" fill class="object-contain" />
+                <img [src]="item.image_url || ''" [alt]="item.name || ''"
+                     (error)="$any($event.target).onerror=null; $any($event.target).src=item.fallback_image_url"
+                     class="w-full h-full object-contain" />
               </div>
             </td>
 

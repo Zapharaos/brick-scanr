@@ -1,5 +1,4 @@
 .gitignore
-.openapi-generator-ignore
 README.md
 api.base.service.ts
 api.module.ts
@@ -21,6 +20,13 @@ model/handlersSearchResponseItem.ts
 model/handlersSearchResponseType.ts
 model/models.ts
 model/renderErrorResponse.ts
+model/searchruntimePacket.ts
+model/searchruntimePacketBatch.ts
+model/searchruntimePacketComplete.ts
+model/searchruntimePacketError.ts
+model/searchruntimePacketInit.ts
+model/searchruntimePacketSpec.ts
+model/searchruntimePacketType.ts
 model/setBrick.ts
 model/setDetailsResponse.ts
 model/setExternal.ts
