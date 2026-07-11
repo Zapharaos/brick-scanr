@@ -4,7 +4,10 @@ import { environment } from '../../../environments/environment';
 
 declare global {
   interface Window {
-    umami?: { track(eventName: string, data?: Record<string, unknown>): void };
+    umami?: {
+      track(eventName: string, data?: Record<string, unknown>): void;
+      track(callback: (props: Record<string, unknown>) => Record<string, unknown>): void;
+    };
   }
 }
 
@@ -21,6 +24,11 @@ export class AnalyticsService {
   private readonly doc = inject(DOCUMENT);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
+  private static readonly UTM_KEYS = [
+    'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content',
+    'gclid', 'fbclid', 'msclkid', 'twclid',
+  ];
+
   /** À appeler une seule fois (depuis AppComponent). */
   init(): void {
     if (!this.isBrowser) return;
@@ -28,21 +36,46 @@ export class AnalyticsService {
     const { host, websiteId, hostUrl } = environment.umami;
     if (!host || !websiteId) return;
 
-    // Nom du script configurable (umami `TRACKER_SCRIPT_NAME`) - permet de le
-    // renommer pour limiter le blocage par les bloqueurs de pub. Défaut: script.js.
+    const utmData = this.extractAndCleanUtmParams();
+
     const scriptName = environment.umami.scriptName || 'script.js';
 
     const script = this.doc.createElement('script');
     script.defer = true;
     script.src = `${host.replace(/\/$/, '')}/${scriptName.replace(/^\//, '')}`;
     script.setAttribute('data-website-id', websiteId);
-    // Montage first-party : `data-host-url` = domaine (le tien) vers lequel le
-    // script envoie les events, proxifié ensuite vers umami. Absent = envoi vers
-    // l'origine du script.
+    script.setAttribute('data-auto-track', 'false');
     if (hostUrl) {
       script.setAttribute('data-host-url', hostUrl.replace(/\/$/, ''));
     }
+
+    script.onload = () => {
+      const w = this.doc.defaultView as Window & typeof globalThis;
+      const cleanUrl = w.location.pathname + w.location.search + w.location.hash;
+      w.umami?.track(props => ({ ...props, url: cleanUrl, ...utmData }));
+    };
+
     this.doc.head.appendChild(script);
+  }
+
+  private extractAndCleanUtmParams(): Record<string, string> {
+    const w = this.doc.defaultView as Window & typeof globalThis;
+    const url = new URL(w.location.href);
+    const utmData: Record<string, string> = {};
+
+    for (const key of AnalyticsService.UTM_KEYS) {
+      const value = url.searchParams.get(key);
+      if (value) {
+        utmData[key] = value;
+        url.searchParams.delete(key);
+      }
+    }
+
+    if (Object.keys(utmData).length > 0) {
+      w.history.replaceState({}, '', url.toString());
+    }
+
+    return utmData;
   }
 
   /** Enregistre un événement custom. Sûr à appeler sans condition - no-op tant que le script umami n'est pas chargé. */
