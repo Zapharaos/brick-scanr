@@ -191,8 +191,23 @@
     "instructions": "Instructions",
     "lego-com": "Lego.com",
     "price-pickabrick": "Pick-a-Brick Price:",
+    "eta": "{{seconds}}s remaining",
+    "eta-long": "{{minutes}}min {{seconds}}s remaining",
     "references-not-found": "References not found:",
     "released": "Released:",
+    "throttle": {
+      "slowed": "The LEGO servers are responding slowly, retrieval is slowed down. Nothing is wrong — it will speed back up.",
+      "paused-help": "Paused on purpose to respect server limits and avoid getting blocked. Retrieval resumes automatically.",
+      "blocked-help": "Too many requests: the servers temporarily blocked us. Retrieval resumes automatically — nothing is lost.",
+      "countdown": "{{seconds}}s",
+      "short": {
+        "slowed": "Slow servers",
+        "paused": "Paused",
+        "blocked": "Servers saturated",
+        "resuming": "resuming shortly",
+        "retrying": "retrying"
+      }
+    },
     "status": {
       "available": "Available",
       "backorder": "Backorder",

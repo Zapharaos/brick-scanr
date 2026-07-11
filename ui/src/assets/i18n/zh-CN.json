@@ -191,7 +191,22 @@
     "instructions": "说明",
     "lego-com": "Lego.com",
     "price-pickabrick": "Pick-a-Brick 价格：",
+    "eta": "剩余 {{seconds}} 秒",
+    "eta-long": "剩余 {{minutes}} 分 {{seconds}} 秒",
     "references-not-found": "未找到引用：",
+    "throttle": {
+      "slowed": "LEGO 服务器响应缓慢，正在降低获取速度。一切正常，稍后会恢复。",
+      "paused-help": "为遵守服务器限制并避免被封禁而主动暂停。获取将自动恢复。",
+      "blocked-help": "请求过多：服务器暂时阻止了我们。获取将自动恢复，不会丢失任何数据。",
+      "countdown": "{{seconds}} 秒",
+      "short": {
+        "slowed": "服务器缓慢",
+        "paused": "已暂停",
+        "blocked": "服务器繁忙",
+        "resuming": "即将恢复",
+        "retrying": "正在重试"
+      }
+    },
     "released": "发行：",
     "status": {
       "available": "有货",

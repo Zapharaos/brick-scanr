@@ -191,7 +191,22 @@
     "instructions": "手順",
     "lego-com": "Lego.com",
     "price-pickabrick": "Pick-a-Brick 価格:",
+    "eta": "残り{{seconds}}秒",
+    "eta-long": "残り{{minutes}}分{{seconds}}秒",
     "references-not-found": "参照が見つかりません:",
+    "throttle": {
+      "slowed": "LEGOのサーバーの応答が遅く、取得を抑えています。異常ではなく、また速くなります。",
+      "paused-help": "サーバーの制限を守り、ブロックを避けるために意図的に一時停止しています。取得は自動的に再開します。",
+      "blocked-help": "リクエストが多すぎて、サーバーから一時的にブロックされました。取得は自動的に再開し、データは失われません。",
+      "countdown": "{{seconds}}秒",
+      "short": {
+        "slowed": "サーバーが低速",
+        "paused": "一時停止中",
+        "blocked": "サーバー混雑",
+        "resuming": "まもなく再開",
+        "retrying": "再試行中"
+      }
+    },
     "released": "リリース:",
     "status": {
       "available": "利用可能",

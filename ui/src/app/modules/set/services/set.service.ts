@@ -13,8 +13,15 @@ import {
   SetBrick,
   SetExternal, SetFetchErrorStep, SetruntimeBatchStatus, SetruntimePacket,
   SetruntimePacketFatal, SetruntimePacketInit,
-  SetruntimePacketInventoryBatch, SetruntimePacketSet, SetruntimePacketType, WsruntimeProgress
+  SetruntimePacketInventoryBatch, SetruntimePacketSet,
+  SetruntimePacketThrottleStatus, SetruntimePacketType,
+  ThrottleState, WsruntimeProgress
 } from '@core/api';
+
+export interface ThrottleStatus {
+  state: ThrottleState;
+  resumeAt?: number;
+}
 
 interface SetSession {
   wsId: string;
@@ -28,8 +35,12 @@ interface SetSession {
   setSubject: BehaviorSubject<SetExternal | undefined>;
   stateSubject: BehaviorSubject<SetState>;
   progressSubject: BehaviorSubject<WsruntimeProgress | undefined>;
+  throttleSubject: BehaviorSubject<ThrottleStatus>;
+  etaSubject: BehaviorSubject<number | undefined>;
   bricksMap: Map<string, SetBrick>;
 }
+
+const NORMAL_THROTTLE: ThrottleStatus = { state: ThrottleState.StateNormal };
 
 @Injectable({
   providedIn: 'root'
@@ -90,6 +101,36 @@ export class SetService {
       return new BehaviorSubject<WsruntimeProgress | undefined>(undefined);
     }
     return session.progressSubject;
+  }
+
+  /**
+   * Get the upstream throttling status observable for a specific WebSocket session
+   */
+  getThrottle$(wsId: string): BehaviorSubject<ThrottleStatus> {
+    const session = this.sessions.get(wsId);
+    if (!session) {
+      return new BehaviorSubject<ThrottleStatus>(NORMAL_THROTTLE);
+    }
+    return session.throttleSubject;
+  }
+
+  private resetThrottle(wsId: string) {
+    const session = this.sessions.get(wsId);
+    if (session) {
+      session.throttleSubject.next(NORMAL_THROTTLE);
+    }
+  }
+
+  /**
+   * Get the estimated-remaining-time observable (in seconds) for a specific WebSocket session.
+   * Emits undefined when no estimate is available (unknown / 0).
+   */
+  getEta$(wsId: string): BehaviorSubject<number | undefined> {
+    const session = this.sessions.get(wsId);
+    if (!session) {
+      return new BehaviorSubject<number | undefined>(undefined);
+    }
+    return session.etaSubject;
   }
 
   private setState(wsId: string, state: SetState) {
@@ -167,6 +208,8 @@ export class SetService {
       setSubject: new BehaviorSubject<SetExternal | undefined>(undefined),
       stateSubject: new BehaviorSubject<SetState>(SetState.WAITING_INIT),
       progressSubject: new BehaviorSubject<WsruntimeProgress | undefined>(undefined),
+      throttleSubject: new BehaviorSubject<ThrottleStatus>(NORMAL_THROTTLE),
+      etaSubject: new BehaviorSubject<number | undefined>(undefined),
       bricksMap: new Map<string, SetBrick>(),
     };
 
@@ -192,6 +235,11 @@ export class SetService {
     if (wsId) {
       // Disconnect specific session
       const session = this.sessions.get(wsId);
+      if (session) {
+        // Clear any lingering throttling banner / ETA before tearing down the session
+        session.throttleSubject.next(NORMAL_THROTTLE);
+        session.etaSubject.next(undefined);
+      }
       if (session?.ws) {
         session.ws.complete();
       }
@@ -242,9 +290,6 @@ export class SetService {
   private handleReceivedMessage(wsId: string, message: any) {
     const packet = message as SetruntimePacket;
 
-    // console.log(packet.type, packet);
-    // console.log(this.sessions.get(wsId)?.set)
-
     switch (packet.type) {
       case SetruntimePacketType.PacketTypeInit:
         this.handlePacketInit(wsId, packet as SetruntimePacketInit);
@@ -257,6 +302,9 @@ export class SetService {
         break;
       case SetruntimePacketType.PacketTypeInventoryBatch:
         this.handlePacketBatch(wsId, packet as SetruntimePacketInventoryBatch);
+        break;
+      case SetruntimePacketType.PacketTypeThrottleStatus:
+        this.handlePacketThrottle(wsId, packet as SetruntimePacketThrottleStatus);
         break;
       default:
         console.error('Unknown packet type', packet);
@@ -271,6 +319,10 @@ export class SetService {
     session.set = initPacket.set;
     session.loading = true;
     this.setState(wsId, SetState.INITIALIZED);
+
+    // A new fetch session starts with no throttling and no ETA
+    this.resetThrottle(wsId);
+    session.etaSubject.next(undefined);
 
     // Populate bricksMap with initial bricks if present
     if (session.set?.bricks) {
@@ -350,6 +402,10 @@ export class SetService {
       session.set.bricks = [];
     }
 
+    // Publish the estimated remaining time for the current phase.
+    // etaSeconds is omitted or 0 when unknown -> normalize to undefined (no "0s").
+    session.etaSubject.next(packet.etaSeconds && packet.etaSeconds > 0 ? packet.etaSeconds : undefined);
+
     switch (packet.status) {
       case SetruntimeBatchStatus.BatchStatusBricklinkInventory:
 
@@ -381,6 +437,27 @@ export class SetService {
         session.setSubject.next(session.set);
         break;
     }
+  }
+
+  private handlePacketThrottle(wsId: string, packet: SetruntimePacketThrottleStatus) {
+    const session = this.sessions.get(wsId);
+    if (!session) return;
+
+    const state = packet.state ?? ThrottleState.StateNormal;
+
+    // A normal (or missing) state always clears the banner
+    if (state === ThrottleState.StateNormal) {
+      session.throttleSubject.next(NORMAL_THROTTLE);
+      return;
+    }
+
+    // resumeAt (countdown) is only meaningful for paused / blocked
+    const hasCountdown = state === ThrottleState.StatePaused || state === ThrottleState.StateBlocked;
+
+    session.throttleSubject.next({
+      state,
+      resumeAt: hasCountdown ? packet.resumeAt : undefined,
+    });
   }
 
   /**

@@ -16,6 +16,10 @@ import { SetBrick } from './setBrick';
 export interface SetruntimePacketInventoryBatch { 
     bricks?: Array<SetBrick>;
     bricksProgress?: WsruntimeProgress;
+    /**
+     * EtaSeconds is the estimated remaining time for the current phase, based on the processing rate over the last 30s. Omitted when it cannot be estimated (0 = unknown), e.g. too little history or a stall due to upstream throttling.
+     */
+    etaSeconds?: number;
     hash?: string;
     status?: SetruntimeBatchStatus;
     type?: SetruntimePacketType;

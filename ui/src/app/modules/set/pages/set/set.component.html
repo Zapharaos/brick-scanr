@@ -1,5 +1,13 @@
 <app-basic-layout>
 
+  <!-- Reusable status tag: throttling state or ETA. Purely informative, never blocks interaction.
+       Reuses p-tag so it matches the "Loading…" tag styling. -->
+  <ng-template #statusPill>
+    @if (statusTag(); as tag) {
+      <p-tag [value]="tag.label" [severity]="tag.severity" [icon]="tag.icon" [pTooltip]="tag.tooltip ?? ''" />
+    }
+  </ng-template>
+
   <div class="flex-1 items-center justify-end gap-7 container mx-auto px-6 py-8 flex flex-col search-container query-mode">
 
     <app-searchbar/>
@@ -128,6 +136,11 @@
             <p-tag class="block sm:hidden w-fit" [value]="getStateLabel()" />
           }
 
+          <!-- MOBILE : Throttling / ETA status pill -->
+          <span class="block sm:hidden w-fit">
+            <ng-container [ngTemplateOutlet]="statusPill"></ng-container>
+          </span>
+
           <!-- MOBILE : Export : Loading status tag -->
           @if (exportLoading) {
             <p-tag class="block sm:hidden w-fit" [value]="'set.export.loading' | translate" />
@@ -159,7 +172,12 @@
               />
             </p-iconfield>
 
-            <div class="flex justify-between items-center gap-8">
+            <div class="flex justify-between items-center gap-4">
+
+              <!-- NON MOBILE : Throttling / ETA status pill (next to the loading tag) -->
+              <span class="hidden sm:inline-flex">
+                <ng-container [ngTemplateOutlet]="statusPill"></ng-container>
+              </span>
 
               <!-- NON MOBILE : Loading status tag -->
               @if (isLoading() && getStateLabel() !== '') {

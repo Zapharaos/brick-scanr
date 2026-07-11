@@ -191,7 +191,22 @@
     "instructions": "Instruktioner",
     "lego-com": "Lego.com",
     "price-pickabrick": "Pick-a-Brick pris:",
+    "eta": "{{seconds}} s tilbage",
+    "eta-long": "{{minutes}} min {{seconds}} s tilbage",
     "references-not-found": "Referencer ikke fundet:",
+    "throttle": {
+      "slowed": "LEGO-serverne svarer langsomt, hentningen bremses. Der er intet galt — det speeder op igen.",
+      "paused-help": "Bevidst sat på pause for at overholde servernes grænser og undgå at blive blokeret. Hentningen genoptages automatisk.",
+      "blocked-help": "For mange forespørgsler: serverne har midlertidigt blokeret os. Hentningen genoptages automatisk, intet går tabt.",
+      "countdown": "{{seconds}} s",
+      "short": {
+        "slowed": "Langsomme servere",
+        "paused": "På pause",
+        "blocked": "Servere overbelastet",
+        "resuming": "genoptages snart",
+        "retrying": "prøver igen"
+      }
+    },
     "released": "Udgivet:",
     "status": {
       "available": "Tilgængelig",

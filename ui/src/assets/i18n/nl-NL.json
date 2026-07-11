@@ -191,7 +191,22 @@
     "instructions": "Instructies",
     "lego-com": "Lego.com",
     "price-pickabrick": "Pick-a-Brick prijs:",
+    "eta": "{{seconds}} s resterend",
+    "eta-long": "{{minutes}} min {{seconds}} s resterend",
     "references-not-found": "Referenties niet gevonden:",
+    "throttle": {
+      "slowed": "De LEGO-servers reageren traag, het ophalen wordt vertraagd. Er is niets mis — het versnelt weer.",
+      "paused-help": "Bewust gepauzeerd om de serverlimieten te respecteren en blokkering te voorkomen. Het ophalen wordt automatisch hervat.",
+      "blocked-help": "Te veel verzoeken: de servers hebben ons tijdelijk geblokkeerd. Het ophalen wordt automatisch hervat, er gaat niets verloren.",
+      "countdown": "{{seconds}} s",
+      "short": {
+        "slowed": "Trage servers",
+        "paused": "Gepauzeerd",
+        "blocked": "Servers overbelast",
+        "resuming": "bijna hervat",
+        "retrying": "opnieuw proberen"
+      }
+    },
     "released": "Uitgebracht:",
     "status": {
       "available": "Beschikbaar",

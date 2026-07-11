@@ -11,6 +11,7 @@ import { SetruntimePacketInventoryBatch } from './setruntimePacketInventoryBatch
 import { SetruntimePacketInit } from './setruntimePacketInit';
 import { SetruntimePacketFatal } from './setruntimePacketFatal';
 import { SetruntimePacketSet } from './setruntimePacketSet';
+import { SetruntimePacketThrottleStatus } from './setruntimePacketThrottleStatus';
 import { SetruntimePacket } from './setruntimePacket';
 
 
@@ -20,5 +21,6 @@ export interface SetruntimePacketSpec {
     packetInit?: SetruntimePacketInit;
     packetInventoryBatch?: SetruntimePacketInventoryBatch;
     packetSet?: SetruntimePacketSet;
+    packetThrottleStatus?: SetruntimePacketThrottleStatus;
 }
 

@@ -183,7 +183,22 @@
     "instructions": "Instructions",
     "lego-com": "Lego.com",
     "price-pickabrick": "Prix Pick-a-Brick :",
+    "eta": "{{seconds}} s restantes",
+    "eta-long": "{{minutes}} min {{seconds}} s restantes",
     "references-not-found": "Références non trouvées :",
+    "throttle": {
+      "slowed": "Les serveurs LEGO répondent lentement, récupération ralentie. Rien d'anormal, ça va réaccélérer.",
+      "paused-help": "En pause volontaire pour respecter les limites des serveurs et éviter d'être bloqués. La récupération reprend automatiquement.",
+      "blocked-help": "Trop de requêtes : les serveurs nous ont temporairement bloqués. La récupération reprend automatiquement, rien n'est perdu.",
+      "countdown": "{{seconds}} s",
+      "short": {
+        "slowed": "Serveurs lents",
+        "paused": "En pause",
+        "blocked": "Serveurs saturés",
+        "resuming": "reprise imminente",
+        "retrying": "nouvelle tentative"
+      }
+    },
     "released": "Sortie :",
     "status": {
       "available": "Disponible",

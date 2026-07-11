@@ -40,7 +40,9 @@ model/setruntimePacketInit.ts
 model/setruntimePacketInventoryBatch.ts
 model/setruntimePacketSet.ts
 model/setruntimePacketSpec.ts
+model/setruntimePacketThrottleStatus.ts
 model/setruntimePacketType.ts
+model/throttleState.ts
 model/utilsPrice.ts
 model/utilsStatus.ts
 model/wsruntimeProgress.ts

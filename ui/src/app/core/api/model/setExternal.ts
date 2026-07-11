@@ -26,6 +26,7 @@ export interface SetExternal {
      * Inventory information
      */
     bricks?: Array<SetBrick>;
+    fallback_image_url?: string;
     fetch_error?: SetFetchError;
     /**
      * Fetching status and error
