@@ -6,7 +6,7 @@ import {SetUtils} from "@shared/utils/set";
 import {UtilsPrice} from '@core/api';
 import {PriceUtils} from '@shared/utils/price';
 import {LocaleService} from '@core/services/locale.service';
-import {NgOptimizedImage} from '@angular/common';
+import {ItemImageComponent} from '@shared/components/item-image/item-image.component';
 
 @Component({
   selector: 'app-search-list-set',
@@ -14,7 +14,7 @@ import {NgOptimizedImage} from '@angular/common';
         Tag,
         Tooltip,
         TranslatePipe,
-        NgOptimizedImage
+        ItemImageComponent
     ],
   templateUrl: './search-list-set.component.html',
   styleUrl: './search-list-set.component.scss'

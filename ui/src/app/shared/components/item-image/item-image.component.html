@@ -1,0 +1,6 @@
+@if (src && !failed) {
+  <img [src]="src" [alt]="alt || ''" (error)="onError($event)"
+       class="absolute inset-0 w-full h-full object-contain rounded-border" />
+} @else {
+  <i class="pi pi-image text-3xl text-surface-300"></i>
+}

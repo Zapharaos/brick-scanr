@@ -6,7 +6,7 @@ import {Tag} from 'primeng/tag';
 import {Tooltip} from 'primeng/tooltip';
 import {TranslatePipe} from '@ngx-translate/core';
 import {BrickUtils} from '@shared/utils/brick';
-import {NgOptimizedImage} from '@angular/common';
+import {ItemImageComponent} from '@shared/components/item-image/item-image.component';
 
 @Component({
   selector: 'app-search-grid-brick',
@@ -14,7 +14,7 @@ import {NgOptimizedImage} from '@angular/common';
     Tag,
     Tooltip,
     TranslatePipe,
-    NgOptimizedImage
+    ItemImageComponent
   ],
   templateUrl: './search-grid-brick.component.html',
   styleUrl: './search-grid-brick.component.scss'

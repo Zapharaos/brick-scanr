@@ -5,7 +5,7 @@ import {SetUtils} from '@shared/utils/set';
 import {UtilsPrice} from '@core/api';
 import {LocaleService} from '@core/services/locale.service';
 import {PriceUtils} from '@shared/utils/price';
-import {NgOptimizedImage} from '@angular/common';
+import {ItemImageComponent} from '@shared/components/item-image/item-image.component';
 import {Tooltip} from 'primeng/tooltip';
 
 @Component({
@@ -13,7 +13,7 @@ import {Tooltip} from 'primeng/tooltip';
   imports: [
     Tag,
     TranslatePipe,
-    NgOptimizedImage,
+    ItemImageComponent,
     Tooltip
   ],
   templateUrl: './search-grid-set.component.html',
