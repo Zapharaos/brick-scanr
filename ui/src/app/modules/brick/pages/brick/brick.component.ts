@@ -15,7 +15,7 @@ import {AnalyticsService} from '@core/services/analytics.service';
 import {PriceUtils} from '@shared/utils/price';
 import {BasicLayoutComponent} from '@shared/layouts/basic-layout/basic-layout.component';
 import {Button} from 'primeng/button';
-import {NgForOf, NgOptimizedImage} from '@angular/common';
+import {NgForOf} from '@angular/common';
 import {Tag} from 'primeng/tag';
 import {TranslatePipe, TranslateService} from '@ngx-translate/core';
 import {BrickUtils} from '@shared/utils/brick';
@@ -37,7 +37,6 @@ import {ThemeUtils} from '@shared/utils/theme';
     BasicLayoutComponent,
     SearchbarComponent,
     Button,
-    NgOptimizedImage,
     Tag,
     TranslatePipe,
     Skeleton,

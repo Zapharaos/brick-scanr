@@ -20,7 +20,7 @@ import {BasicLayoutComponent} from '@shared/layouts/basic-layout/basic-layout.co
 import {SearchbarComponent} from '@shared/components/search/search.component';
 import {finalize, map, Subscription} from 'rxjs';
 import {Skeleton} from 'primeng/skeleton';
-import {NgForOf, NgOptimizedImage, NgTemplateOutlet} from '@angular/common';
+import {NgForOf, NgTemplateOutlet} from '@angular/common';
 import {environment} from '../../../../../environments/environment';
 import {SetUtils} from '@shared/utils/set';
 import {LocaleService} from '@core/services/locale.service';
@@ -46,7 +46,6 @@ import {ScrollToTopComponent} from '@shared/components/scroll-to-top/scroll-to-t
     SearchbarComponent,
     Skeleton,
     NgForOf,
-    NgOptimizedImage,
     NgTemplateOutlet,
     ScrollToTopComponent,
   ],

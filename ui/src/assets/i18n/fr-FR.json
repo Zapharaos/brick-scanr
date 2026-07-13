@@ -92,6 +92,12 @@
         "label": "Filtrer par :",
         "sets-only": "Sets uniquement"
       },
+      "loading": {
+        "bricks": "Chargement des briques...",
+        "default": "Chargement...",
+        "prices": "Chargement des prix...",
+        "set": "Chargement des détails du set..."
+      },
       "no-results": "Aucun résultat pour votre recherche.",
       "placeholder": "Rechercher un set ou une brique LEGO®",
       "results-found": "{{count}} résultat(s)",
@@ -145,16 +151,17 @@
       },
       "title": "1. QUELLES INFORMATIONS COLLECTONS-NOUS ?"
     },
-    "last-updated": "Dernière mise à jour le 3 juillet 2026",
+    "last-updated": "Dernière mise à jour le 13 juillet 2026",
     "policy-updates": {
       "description": "Nous pouvons mettre à jour cet Avis de confidentialité de temps en temps. La version mise à jour sera indiquée par une date « Révisé » mise à jour en haut de cet Avis de confidentialité. Nous vous encourageons à consulter fréquemment cet Avis de confidentialité pour être informé de la manière dont nous protégeons vos informations.",
       "title": "6. METTONS-NOUS À JOUR CET AVIS ?"
     },
     "third-party": {
       "bricklink": "BrickLink",
-      "disclaimer": "BrickScanr ne contrôle pas la manière dont ces tiers traitent les données. Les utilisateurs sont encouragés à consulter leurs politiques de confidentialité respectives.",
+      "disclaimer": "Certaines images peuvent être chargées par votre navigateur directement depuis les serveurs de ces tiers, qui reçoivent alors votre adresse IP dans le cadre de la requête d'image normale. BrickScanr ne contrôle pas la manière dont ces tiers traitent les données. Les utilisateurs sont encouragés à consulter leurs politiques de confidentialité respectives.",
       "intro": "BrickScanr affiche des données récupérées auprès de services tiers, notamment :",
       "lego": "LEGO®",
+      "rebrickable": "Rebrickable",
       "title": "3. SOURCES DE DONNÉES TIERCES"
     },
     "title": "POLITIQUE DE CONFIDENTIALITÉ",
@@ -288,12 +295,12 @@
         "title": "Contenu BrickScanr"
       },
       "third-party": {
-        "description": "BrickScanr ne revendique pas la propriété des données, marques, noms de produits, images ou autres matériels tiers provenant de LEGO®, BrickLink® ou de toute autre source externe. Tous ces droits restent la propriété de leurs propriétaires respectifs.",
+        "description": "BrickScanr ne revendique pas la propriété des données, marques, noms de produits, images ou autres matériels tiers provenant de LEGO®, BrickLink®, Rebrickable® ou de toute autre source externe. Tous ces droits restent la propriété de leurs propriétaires respectifs.",
         "title": "Contenu tiers"
       },
       "title": "3. PROPRIÉTÉ INTELLECTUELLE"
     },
-    "last-updated": "Dernière mise à jour : 21 février 2026",
+    "last-updated": "Dernière mise à jour : 13 juillet 2026",
     "law": {
       "consumer": "Si vous êtes un consommateur résidant dans l'Union européenne, vous pouvez également bénéficier des dispositions obligatoires de protection des consommateurs applicables dans votre pays de résidence.",
       "disputes": "Tout litige découlant de ces Conditions relève de la compétence des tribunaux français compétents.",
@@ -320,12 +327,12 @@
       "title": "6. PAS DE CONSEIL PROFESSIONNEL"
     },
     "privacy": {
-      "description": "BrickScanr ne collecte pas de données personnelles, ne fournit pas de comptes utilisateurs et n'utilise pas de cookies de suivi ou de publicité. Un stockage local limité du navigateur peut être utilisé uniquement pour stocker les préférences de l'utilisateur (telles que le thème, la langue ou la devise).",
+      "description": "BrickScanr ne collecte pas de données personnelles, ne fournit pas de comptes utilisateurs et n'utilise pas de cookies de suivi ou de publicité. La mesure d'audience est réalisée avec un outil d'analyse auto-hébergé, sans cookie et anonyme. Un stockage local limité du navigateur peut être utilisé uniquement pour stocker les préférences de l'utilisateur (telles que le thème, la langue ou la devise).",
       "refer": "Pour plus d'informations, veuillez consulter :",
       "title": "9. CONFIDENTIALITÉ"
     },
     "services": {
-      "data-source": "BrickScanr ne crée pas, ne possède pas et ne contrôle pas les données sous-jacentes affichées sur les Services. Toutes les informations sur les ensembles, les inventaires, les détails des pièces et les données de prix proviennent de sources tierces, notamment BrickLink et LEGO®.",
+      "data-source": "BrickScanr ne crée pas, ne possède pas et ne contrôle pas les données sous-jacentes affichées sur les Services. Toutes les informations sur les ensembles, les inventaires, les détails des pièces, les images et les données de prix proviennent de sources tierces, notamment BrickLink, LEGO® et Rebrickable.",
       "description": "BrickScanr est un site web personnel et non commercial qui fournit des outils pour rechercher des ensembles LEGO®, afficher des informations agrégées et comparer certains prix.",
       "purpose": "Les Services sont fournis à titre informatif uniquement.",
       "title": "1. NOS SERVICES"
@@ -357,12 +364,17 @@
         "title": "LEGO®",
         "trademark": "LEGO® est une marque du groupe LEGO. BrickScanr n'est pas affilié, approuvé, parrainé ou autorisé par le groupe LEGO."
       },
+      "rebrickable": {
+        "affiliation": "BrickScanr n'est pas affilié, approuvé ou parrainé par Rebrickable. Les utilisateurs restent soumis aux conditions applicables de Rebrickable lorsqu'ils interagissent avec ou s'appuient sur des données provenant de Rebrickable.",
+        "title": "Rebrickable®",
+        "usage": "Rebrickable® est un service tiers et une marque de Rebrickable Pty Ltd. Une partie des données de catalogue et des images affichées sur les Services (notamment certaines images de pièces et de sets) provient de Rebrickable et est utilisée conformément aux Conditions d'utilisation de l'API Rebrickable."
+      },
       "title": "2. SOURCES DE DONNÉES TIERCES ET CONFORMITÉ"
     }
   },
   "legal": {
     "title": "Mentions légales",
-    "last-updated": "Dernière mise à jour le 3 juillet 2026",
+    "last-updated": "Dernière mise à jour le 13 juillet 2026",
     "editor": {
       "title": "Éditeur du site",
       "description": "BrickScanr est un projet personnel et non commercial édité par Matthieu Freitag, une personne physique résidant en France. En tant que personne physique n'agissant pas à titre professionnel, l'adresse postale de l'éditeur n'est pas publiée ici, conformément à l'article 6-III de la loi française n°2004-575 du 21 juin 2004 (LCEN) ; elle a été communiquée à l'hébergeur ci-dessous. Vous pouvez contacter l'éditeur à"
@@ -377,7 +389,7 @@
     },
     "ip": {
       "title": "Propriété intellectuelle & contenu",
-      "description": "Le nom, le logo et le design de l'interface de BrickScanr appartiennent à l'éditeur. BrickScanr est un outil d'information qui affiche des données récupérées auprès de tiers (LEGO®, BrickLink) ; ces noms, marques et données appartiennent à leurs propriétaires respectifs, et BrickScanr n'est ni affilié à eux ni approuvé par eux. Les prix et disponibilités affichés sont indicatifs et fournis sans garantie."
+      "description": "Le nom, le logo et le design de l'interface de BrickScanr appartiennent à l'éditeur. BrickScanr est un outil d'information qui affiche des données récupérées auprès de tiers (LEGO®, BrickLink, Rebrickable) ; ces noms, marques et données appartiennent à leurs propriétaires respectifs, et BrickScanr n'est ni affilié à eux ni approuvé par eux. Les prix et disponibilités affichés sont indicatifs et fournis sans garantie."
     },
     "contact": {
       "title": "Contact",

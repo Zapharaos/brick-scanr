@@ -153,16 +153,17 @@
       },
       "title": "1. WELKE INFORMATIE VERZAMELEN WE?"
     },
-    "last-updated": "Laatst bijgewerkt op 3 juli 2026",
+    "last-updated": "Laatst bijgewerkt op 13 juli 2026",
     "policy-updates": {
       "description": "We kunnen deze privacyverklaring van tijd tot tijd bijwerken. De bijgewerkte versie wordt aangegeven door een bijgewerkte \"Revised\"-datum bovenaan deze privacyverklaring. We raden u aan deze verklaring regelmatig te lezen.",
       "title": "6. UPDATEN WE DEZE VERKLARING?"
     },
     "third-party": {
       "bricklink": "BrickLink",
-      "disclaimer": "BrickScanr beheert niet hoe deze derden gegevens verwerken. Gebruikers worden aangemoedigd om hun privacyverklaringen te raadplegen.",
+      "disclaimer": "Sommige afbeeldingen kunnen door je browser rechtstreeks van de servers van deze derden worden geladen, die daarbij je IP-adres ontvangen als onderdeel van het normale afbeeldingsverzoek. BrickScanr beheert niet hoe deze derden gegevens verwerken. Gebruikers worden aangemoedigd om hun privacyverklaringen te raadplegen.",
       "intro": "BrickScanr toont gegevens die zijn opgehaald bij externe diensten, waaronder:",
       "lego": "LEGO®",
+      "rebrickable": "Rebrickable",
       "title": "3. DERDEPARTIJBRONNEN"
     },
     "title": "PRIVACYBELEID",
@@ -296,7 +297,7 @@
         "title": "BrickScanr-inhoud"
       },
       "third-party": {
-        "description": "BrickScanr claimt geen eigendom over gegevens van derden, handelsmerken, productnamen, afbeeldingen of ander materiaal afkomstig van LEGO®, BrickLink® of andere externe bronnen.",
+        "description": "BrickScanr claimt geen eigendom over gegevens van derden, handelsmerken, productnamen, afbeeldingen of ander materiaal afkomstig van LEGO®, BrickLink®, Rebrickable® of andere externe bronnen.",
         "title": "Inhoud van derden"
       },
       "title": "3. INTELLECTUELE EIGENDOM"
@@ -328,12 +329,17 @@
         "title": "LEGO®",
         "trademark": "LEGO® is een handelsmerk van de LEGO Group. BrickScanr is niet gelieerd aan of gemachtigd door de LEGO Group."
       },
+      "rebrickable": {
+        "affiliation": "BrickScanr is niet gelieerd aan, goedgekeurd door of gesponsord door Rebrickable. Gebruikers zijn onderworpen aan de voorwaarden van Rebrickable bij gebruik van gegevens afkomstig van Rebrickable.",
+        "title": "Rebrickable®",
+        "usage": "Rebrickable® is een derde partij service en handelsmerk van Rebrickable Pty Ltd. Een deel van de catalogusgegevens en afbeeldingen op de Diensten (met name bepaalde onderdeel- en setafbeeldingen) is afkomstig van Rebrickable en wordt gebruikt in overeenstemming met de Rebrickable API gebruiksvoorwaarden."
+      },
       "title": "2. DERDEPARTIJBRONNEN & NALEVING"
     }
   },
   "legal": {
     "title": "Juridische kennisgeving",
-    "last-updated": "Laatst bijgewerkt op 3 juli 2026",
+    "last-updated": "Laatst bijgewerkt op 13 juli 2026",
     "editor": {
       "title": "Uitgever van de site",
       "description": "BrickScanr is een persoonlijk, niet-commercieel project uitgegeven door Matthieu Freitag, een particulier gevestigd in Frankrijk. Als particulier die niet beroepsmatig handelt, wordt het postadres van de uitgever hier niet gepubliceerd, conform artikel 6-III van de Franse wet nr. 2004-575 van 21 juni 2004 (LCEN); het is verstrekt aan de onderstaande hostingprovider. Je kunt de uitgever bereiken op"
@@ -348,7 +354,7 @@
     },
     "ip": {
       "title": "Intellectueel eigendom & inhoud",
-      "description": "De naam, het logo en het interfaceontwerp van BrickScanr behoren toe aan de uitgever. BrickScanr is een informatietool die gegevens van derden (LEGO®, BrickLink) weergeeft; die namen, merken en gegevens behoren toe aan hun respectieve eigenaren, en BrickScanr is niet aan hen gelieerd of door hen goedgekeurd. Getoonde prijzen en beschikbaarheid zijn indicatief en zonder garantie."
+      "description": "De naam, het logo en het interfaceontwerp van BrickScanr behoren toe aan de uitgever. BrickScanr is een informatietool die gegevens van derden (LEGO®, BrickLink, Rebrickable) weergeeft; die namen, merken en gegevens behoren toe aan hun respectieve eigenaren, en BrickScanr is niet aan hen gelieerd of door hen goedgekeurd. Getoonde prijzen en beschikbaarheid zijn indicatief en zonder garantie."
     },
     "contact": {
       "title": "Contact",

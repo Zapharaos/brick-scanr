@@ -153,16 +153,17 @@
       },
       "title": "1. HVILKE OPLYSNINGER INDSAMLER VI?"
     },
-    "last-updated": "Senest opdateret 3. juli 2026",
+    "last-updated": "Senest opdateret 13. juli 2026",
     "policy-updates": {
       "description": "Vi kan opdatere denne fortrolighedserklæring fra tid til anden. Den opdaterede version vil være markeret med en opdateret \"Revised\"-dato øverst i denne fortrolighedserklæring. Vi opfordrer dig til at gennemse denne erklæring regelmæssigt.",
       "title": "6. OPDATERER VI DENNE ERKLÆRING?"
     },
     "third-party": {
       "bricklink": "BrickLink",
-      "disclaimer": "BrickScanr kontrollerer ikke, hvordan disse tredjepartsleverandører behandler data. Brugere opfordres til at konsultere deres privatlivspolitikker.",
+      "disclaimer": "Nogle billeder kan blive indlæst af din browser direkte fra disse tredjeparters servere, som derved modtager din IP-adresse som en del af den normale billedanmodning. BrickScanr kontrollerer ikke, hvordan disse tredjepartsleverandører behandler data. Brugere opfordres til at konsultere deres privatlivspolitikker.",
       "intro": "BrickScanr viser data hentet fra tredjeparts tjenester, herunder:",
       "lego": "LEGO®",
+      "rebrickable": "Rebrickable",
       "title": "3. TREDJEPARTSKILDER"
     },
     "title": "FORTROLIGHEDSPOLITIK",
@@ -296,7 +297,7 @@
         "title": "BrickScanr-indhold"
       },
       "third-party": {
-        "description": "BrickScanr gør ikke krav på ejerskab af tredjepartsdata, varemærker, produktnavne, billeder eller andet materiale fra LEGO®, BrickLink® eller andre eksterne kilder.",
+        "description": "BrickScanr gør ikke krav på ejerskab af tredjepartsdata, varemærker, produktnavne, billeder eller andet materiale fra LEGO®, BrickLink®, Rebrickable® eller andre eksterne kilder.",
         "title": "Tredjepartsindhold"
       },
       "title": "3. INTELLEKTUEL EJENDOM"
@@ -328,12 +329,17 @@
         "title": "LEGO®",
         "trademark": "LEGO® er et varemærke for LEGO Group. BrickScanr er ikke tilknyttet LEGO Group eller autoriseret af dem."
       },
+      "rebrickable": {
+        "affiliation": "BrickScanr er ikke tilknyttet, godkendt af eller sponsoreret af Rebrickable. Brugere er underlagt Rebrickables gældende vilkår ved brug af data fra Rebrickable.",
+        "title": "Rebrickable®",
+        "usage": "Rebrickable® er en tredjepartstjeneste og et varemærke tilhørende Rebrickable Pty Ltd. En del af katalogdataene og billederne på Tjenesterne (især visse billeder af dele og sæt) stammer fra Rebrickable og bruges i overensstemmelse med Rebrickable API's brugsbetingelser."
+      },
       "title": "2. TREDJEPARTSKILDER & OVERHOLDELSE"
     }
   },
   "legal": {
     "title": "Juridisk meddelelse",
-    "last-updated": "Senest opdateret 3. juli 2026",
+    "last-updated": "Senest opdateret 13. juli 2026",
     "editor": {
       "title": "Udgiver af webstedet",
       "description": "BrickScanr er et personligt, ikke-kommercielt projekt udgivet af Matthieu Freitag, en privatperson bosat i Frankrig. Som privatperson, der ikke handler erhvervsmæssigt, offentliggøres udgiverens postadresse ikke her, i overensstemmelse med artikel 6-III i fransk lov nr. 2004-575 af 21. juni 2004 (LCEN); den er oplyst til nedenstående hostingudbyder. Du kan kontakte udgiveren på"
@@ -348,7 +354,7 @@
     },
     "ip": {
       "title": "Immaterielle rettigheder og indhold",
-      "description": "Navnet, logoet og grænsefladedesignet for BrickScanr tilhører udgiveren. BrickScanr er et informationsværktøj, der viser data hentet fra tredjeparter (LEGO®, BrickLink); disse navne, varemærker og data tilhører deres respektive ejere, og BrickScanr er hverken tilknyttet eller godkendt af dem. Viste priser og tilgængelighed er vejledende og uden garanti."
+      "description": "Navnet, logoet og grænsefladedesignet for BrickScanr tilhører udgiveren. BrickScanr er et informationsværktøj, der viser data hentet fra tredjeparter (LEGO®, BrickLink, Rebrickable); disse navne, varemærker og data tilhører deres respektive ejere, og BrickScanr er hverken tilknyttet eller godkendt af dem. Viste priser og tilgængelighed er vejledende og uden garanti."
     },
     "contact": {
       "title": "Kontakt",
