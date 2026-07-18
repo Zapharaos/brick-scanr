@@ -1,3 +1,8 @@
+![GitHub License](https://img.shields.io/github/license/Zapharaos/brick-scout-ui)
+![Angular](https://img.shields.io/badge/Angular-21-DD0031?logo=angular&logoColor=white)
+
+**Backend:** [brick-scanr-backend](https://github.com/Zapharaos/brick-scanr-backend)
+
 # BrickScanr
 
 **BrickScanr** is a modern web application for searching, browsing, and analyzing LEGO® sets and bricks. It provides a comprehensive database with detailed information about LEGO elements, including pricing data, availability, colors, and inventory lists. The application features real-time search, multi-language support, and an intuitive interface for LEGO enthusiasts and collectors.
@@ -17,7 +22,7 @@ BrickScanr helps users:
 
 Built with modern web technologies:
 
-- **Angular 19** - Modern TypeScript-based web framework
+- **Angular 21** - Modern TypeScript-based web framework
 - **PrimeNG** - Rich UI component library
 - **Tailwind CSS** - Utility-first CSS framework
 - **ngx-translate** - Internationalization support
@@ -33,8 +38,8 @@ Built with modern web technologies:
 
 1. Clone the repository:
 ```bash
-git clone <repository-url>
-cd brick-scanr-ui
+git clone https://github.com/Zapharaos/brick-scout-ui.git
+cd brick-scout-ui
 ```
 
 2. Install dependencies:
@@ -95,10 +100,11 @@ Tests are written using Jasmine and run in a Chrome browser instance.
 ### Building for Production
 
 ```bash
-pnpm build
-# or
-ng build
+pnpm build        # CSR build
+pnpm build:ssg    # + prerender (SSG) of public pages
 ```
+
+> Use **`pnpm build`**, not `ng build` alone — the script regenerates the sitemap + prerender routes first.
 
 Production build artifacts will be generated in the `dist/brick-scanr-ui/` directory. The production build:
 - Uses `src/environments/environment.ts` configuration
@@ -160,10 +166,13 @@ The application uses PrimeNG with custom Tailwind CSS theming. Theme configurati
 
 ```bash
 pnpm start          # Start development server
-pnpm build          # Build for production
+pnpm build          # Regenerate sitemap/prerender-routes then build (CSR)
+pnpm build:ssg      # + prerender (SSG) of public pages
 pnpm test           # Run unit tests
 pnpm watch          # Build in watch mode
 ```
+
+> Use **`pnpm build`**, not `ng build` alone: the script regenerates the sitemap + prerender routes first.
 
 ## 🤝 Contributing
 
