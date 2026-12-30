@@ -1,0 +1,50 @@
+<p-dialog
+  [(visible)]="visible"
+  (onHide)="onDialogHide()"
+  [draggable]="false"
+  [modal]="true"
+  [style]="{ width: '25rem' }"
+  header="{{ 'shared.settings-dialog.title' | translate }}">
+
+  <div class="flex flex-col gap-4 mt-4">
+    <!-- Theme Selector -->
+    <div class="flex items-center justify-between">
+      <label for="themeSelect" class="font-bold mr-4">
+        {{ 'shared.settings-dialog.theme' | translate }}
+      </label>
+      <p-selectbutton
+        [options]="themeOptions"
+        [(ngModel)]="themeMode"
+        (onChange)="onThemeChange()"
+        optionLabel="label"
+        optionValue="value">
+        <ng-template let-option pTemplate="item">
+          <i class="pi" [class]="option.icon"></i>
+        </ng-template>
+      </p-selectbutton>
+    </div>
+
+    <!-- Locale Selector (Language + Region + Currency) -->
+    <div class="flex items-center justify-between">
+      <label for="localeSelect" class="font-bold mr-4">
+        {{ 'shared.settings-dialog.locale' | translate }}
+      </label>
+      <p-select
+        id="localeSelect"
+        [options]="availableLocales"
+        [(ngModel)]="selectedLocale"
+        (onChange)="changeLocale($event.value)"
+        appendTo="body"
+        optionLabel="label"
+        optionValue="code"
+        class="ml-4 min-w-[10rem]">
+        <ng-template let-locale pTemplate="item">
+          <div class="flex items-center gap-2">
+            <span>{{ locale.label }}</span>
+            <span class="text-xs text-gray-500">({{ locale.currency }})</span>
+          </div>
+        </ng-template>
+      </p-select>
+    </div>
+  </div>
+</p-dialog>

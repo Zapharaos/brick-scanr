@@ -1,0 +1,364 @@
+{
+  "seo": {
+    "og": {
+      "title": "Søg og prissæt ethvert LEGO®-sæt eller klods",
+      "subtitle": "Priser, tilgængelighed, farver og detaljerede lagre - samlet ét sted."
+    },
+    "default": {
+      "title": "BrickScanr",
+      "desc": "Søg, gennemse og analyser LEGO®-sæt og -klodser."
+    },
+    "home": {
+      "title": "BrickScanr - Søg LEGO®-sæt og -klodser, priser og lagre",
+      "desc": "Søg, gennemse og analyser LEGO®-sæt og -klodser - med priser, tilgængelighed, farver og detaljerede lagre."
+    },
+    "terms": {
+      "title": "Juridiske vilkår - BrickScanr",
+      "desc": "De juridiske vilkår for brug af BrickScanr."
+    },
+    "privacy": {
+      "title": "Privatlivspolitik - BrickScanr",
+      "desc": "Hvordan BrickScanr håndterer dine data."
+    },
+    "breadcrumb": {
+      "home": "Hjem"
+    },
+    "legal": {
+      "title": "Juridisk meddelelse - BrickScanr",
+      "desc": "Udgiver-, hosting- og juridiske oplysninger om BrickScanr."
+    }
+  },
+  "actions": {
+    "export": "Eksport",
+    "search": "Søg"
+  },
+  "app": {
+    "title": "BrickScanr",
+    "author": "Matthieu Freitag"
+  },
+  "brick": {
+    "alternatives": {
+      "basic": "Alternativer:",
+      "matching-designs": "Vi har fundet følgende designs, der matcher det ønskede design:",
+      "param": "Alternativer: {{ids_length}}",
+      "results-summary": "Hvilket resulterer i:"
+    },
+    "brick": "Mursten",
+    "color": "Farve",
+    "colors": "Farver",
+    "colors-param": "{{count}} farver",
+    "design": "Design",
+    "element": "Element",
+    "elements": "Elementer",
+    "elements-param": "{{count}} elementer",
+    "empty-alternatives": "Ingen alternativer fundet.",
+    "image": "Billede",
+    "index": "Indeks",
+    "lego-com": "Lego.com",
+    "price-pickabrick": "Enhedspris",
+    "price-total": "Total pris",
+    "quantity": "Antal",
+    "search-placeholder": {
+      "brick": "Farve, design, element, ...",
+      "set": "Navn, farve, design, element, ..."
+    },
+    "status": {
+      "available": "Tilgængelig",
+      "label": "Status",
+      "out-of-stock": "Udsolgt",
+      "unknown": "Ukendt"
+    }
+  },
+  "footer": {
+    "copyright": "© {{year}} BrickScanr af ",
+    "privacy-policy": "Fortrolighedspolitik",
+    "terms-of-service": "Servicevilkår",
+    "legal-notice": "Juridisk meddelelse"
+  },
+  "home": {
+    "headline": "Murstensscanneren er klar.",
+    "description": "Søg ethvert LEGO®-sæt eller klods - priser, tilgængelighed, farver og detaljerede lagre.",
+    "search": {
+      "errors": {
+        "brick-failed": "Indlæsning af stenen mislykkedes. Prøv igen senere.",
+        "brick-not-found": "Sten ikke fundet.",
+        "failed": "Søgning mislykkedes. Prøv igen senere.",
+        "set-failed": "Indlæsning af sæt mislykkedes. Prøv igen senere.",
+        "set-not-found": "Sæt ikke fundet."
+      },
+      "filter": {
+        "all": "Alle",
+        "bricks-only": "Kun mursten",
+        "label": "Filtrer efter:",
+        "placeholder": "Filtrer efter type",
+        "sets-only": "Kun sæt"
+      },
+      "loading": {
+        "bricks": "Indlæser mursten...",
+        "default": "Indlæser...",
+        "prices": "Indlæser priser...",
+        "set": "Indlæser sætoplysninger..."
+      },
+      "no-results": "Ingen resultater for din søgning.",
+      "placeholder": "Søg efter et LEGO®-sæt eller en mursten",
+      "results-found": "{{count}} resultat(er)",
+      "sort": {
+        "a-z": "A-Z",
+        "id": "Identifikator",
+        "label": "Sorter efter:",
+        "placeholder": "Sorter efter",
+        "price-high-low": "Pris: høj til lav",
+        "price-low-high": "Pris: lav til høj",
+        "status": "Status"
+      }
+    }
+  },
+  "privacy": {
+    "agreement": {
+      "notice": "Denne fortrolighedserklæring for BrickScanr (\"vi\", \"os\" eller \"vores\") beskriver, hvordan og hvorfor vi behandler personlige oplysninger, når du bruger vores tjenester (\"Tjenester\"), herunder når du:",
+      "questions": "<span class=\"font-medium\">Spørgsmål eller bekymringer?</span> Læs denne fortrolighedserklæring for at forstå dine privatlivsrettigheder og muligheder. Vi er ansvarlige for beslutninger om, hvordan dine personlige oplysninger behandles. Hvis du ikke er enig i vores politikker og praksis, bedes du ikke bruge vores tjenester. Hvis du har spørgsmål eller bekymringer, kontakt os på <a href=\"mailto:contact@matthieu-freitag.com\">contact&#64;matthieu-freitag.com</a>.",
+      "title": "SAMTYKKE TIL VORES FORTROLIGHEDSPOLITIK",
+      "website": "Besøg vores hjemmeside på <a href=\"https://brickscanr.freits.fr\" target=\"_blank\">https://brickscanr.freits.fr</a> eller enhver side af os, der linker til denne fortrolighedserklæring"
+    },
+    "contact": {
+      "company": "BrickScanr",
+      "country": "Frankrig",
+      "email": "contact&#64;matthieu-freitag.com",
+      "intro": "Hvis du har spørgsmål eller kommentarer til denne erklæring, kan du sende os en e-mail:",
+      "title": "7. HVORDAN KAN DU KONTAKTE OS OM DENNE ERKLÆRING?"
+    },
+    "cookies": {
+      "description": "BrickScanr bruger ikke cookies - heller ikke vores besøgsmålingsværktøj, som er cookiefrit.",
+      "title": "2. BRUGER VI COOKIES?"
+    },
+    "external-links": {
+      "description": "BrickScanr kan indeholde links til eksterne websites. BrickScanr er ikke ansvarlig for indholdet eller privatlivspraksis på disse sider.",
+      "title": "4. EKSTERNE LINKS"
+    },
+    "info-collect": {
+      "automatic": {
+        "intro": "Vi holder automatisk dataindsamling på et strengt minimum:",
+        "no-advertising": "Ingen annoncering",
+        "no-profiling": "Ingen profilering",
+        "no-tracking": "Ingen sporing på tværs af sider eller af enkeltpersoner",
+        "title": "Oplysninger indsamlet automatisk",
+        "analytics": "Til besøgsmåling bruger vi <span class=\"font-medium\">umami</span> - et selvhostet, cookiefrit værktøj, som vi selv driver; ingen data deles med et tredjeparts analysefirma. Det sætter ingen cookies, gemmer ikke din IP-adresse (bruges kun kortvarigt til at udlede et land og kasseres derefter) og tæller besøg med en roterende, ikke-vedvarende identifikator i stedet for at identificere dig. Vi ser kun samlede tal - sidevisninger og enkelte handlinger som en udført søgning eller et åbnet resultat. Da det opfylder den franske CNIL’s kriterier for undtagne måleværktøjer, kræver det ikke dit samtykke; vi nævner det for gennemsigtighedens skyld."
+      },
+      "personal": {
+        "no-accounts": "Ingen brugerkonti",
+        "no-forms": "Ingen kontaktformularer",
+        "none": "Vi indsamler, gemmer eller behandler ingen personlige data",
+        "particular": "Især:",
+        "title": "Personlige oplysninger, du giver os"
+      },
+      "title": "1. HVILKE OPLYSNINGER INDSAMLER VI?"
+    },
+    "last-updated": "Senest opdateret 13. juli 2026",
+    "policy-updates": {
+      "description": "Vi kan opdatere denne fortrolighedserklæring fra tid til anden. Den opdaterede version vil være markeret med en opdateret \"Revised\"-dato øverst i denne fortrolighedserklæring. Vi opfordrer dig til at gennemse denne erklæring regelmæssigt.",
+      "title": "6. OPDATERER VI DENNE ERKLÆRING?"
+    },
+    "third-party": {
+      "bricklink": "BrickLink",
+      "disclaimer": "Nogle billeder kan blive indlæst af din browser direkte fra disse tredjeparters servere, som derved modtager din IP-adresse som en del af den normale billedanmodning. BrickScanr kontrollerer ikke, hvordan disse tredjepartsleverandører behandler data. Brugere opfordres til at konsultere deres privatlivspolitikker.",
+      "intro": "BrickScanr viser data hentet fra tredjeparts tjenester, herunder:",
+      "lego": "LEGO®",
+      "rebrickable": "Rebrickable",
+      "title": "3. TREDJEPARTSKILDER"
+    },
+    "title": "FORTROLIGHEDSPOLITIK",
+    "toc": {
+      "contact": "7. HVORDAN KAN DU KONTAKTE OS OM DENNE ERKLÆRING?",
+      "cookies": "2. BRUGER VI COOKIES?",
+      "external-links": "4. EKSTERNE LINKS",
+      "info-collect": "1. HVILKE OPLYSNINGER INDSAMLER VI?",
+      "policy-updates": "6. OPDATERER VI DENNE ERKLÆRING?",
+      "third-party": "3. TREDJEPARTSKILDER",
+      "title": "INDHOLDSFORTEGNELSE",
+      "user-rights": "5. BRUGERRETTIGHEDER"
+    },
+    "user-rights": {
+      "description": "BrickScanr indsamler eller gemmer ikke persondata, og besøgsmålingen er anonym og kan ikke identificere dig - derfor gælder ingen anmodning om indsigt, berigtigelse eller sletning. Du kan stadig kontakte os om enhver privatlivsbekymring.",
+      "title": "5. BRUGERRETTIGHEDER"
+    }
+  },
+  "set": {
+    "empty-inventory": "Dette sæt har intet inventar.",
+    "export": {
+      "loading": "Eksporterer...",
+      "fail": "Eksport af inventar mislykkedes. Prøv igen senere.",
+      "success": "Inventar eksporteret successfully."
+    },
+    "instructions": "Instruktioner",
+    "lego-com": "Lego.com",
+    "price-pickabrick": "Pick-a-Brick pris:",
+    "eta": "{{seconds}} s tilbage",
+    "eta-long": "{{minutes}} min {{seconds}} s tilbage",
+    "references-not-found": "Referencer ikke fundet:",
+    "throttle": {
+      "slowed": "LEGO-serverne svarer langsomt, hentningen bremses. Der er intet galt — det speeder op igen.",
+      "paused-help": "Bevidst sat på pause for at overholde servernes grænser og undgå at blive blokeret. Hentningen genoptages automatisk.",
+      "blocked-help": "For mange forespørgsler: serverne har midlertidigt blokeret os. Hentningen genoptages automatisk, intet går tabt.",
+      "countdown": "{{seconds}} s",
+      "short": {
+        "slowed": "Langsomme servere",
+        "paused": "På pause",
+        "blocked": "Servere overbelastet",
+        "resuming": "genoptages snart",
+        "retrying": "prøver igen"
+      }
+    },
+    "released": "Udgivet:",
+    "status": {
+      "available": "Tilgængelig",
+      "backorder": "Efterbestilling",
+      "out-of-stock": "Udsolgt",
+      "retired": "Udkørt",
+      "unknown": "Ukendt"
+    },
+    "total-parts": "Samlede dele:"
+  },
+  "shared": {
+    "errors": {
+      "too-many-errors": "For mange fejl opstod. Prøv igen senere.",
+      "too-many-requests": "For mange forespørgsler. Prøv igen senere.",
+      "unknown": "En ukendt fejl opstod. Prøv igen senere."
+    },
+    "navigation": {
+      "scroll-top-label": "Rul til toppen"
+    },
+    "not-found": {
+      "alt-image": "Brickhead trist",
+      "button": "Tilbage til start",
+      "message": "Siden findes ikke"
+    },
+    "settings-dialog": {
+      "locale": "Sprog",
+      "theme": "Tema",
+      "title": "Indstillinger"
+    },
+    "websocket": {
+      "error": {
+        "failed": "Serverforbindelse mislykkedes. Prøv igen senere.",
+        "fetch": "Indlæsning af komponenter mislykkedes. Prøv igen senere.",
+        "internal": "Der opstod en intern fejl. Prøv igen senere."
+      }
+    }
+  },
+  "terms": {
+    "acceptable-use": {
+      "intro": "Du accepterer at undlade følgende:",
+      "restrictions": {
+        "compete": "at bruge tjenesterne eller viste data til at konkurrere med BrickScanr eller de oprindelige dataleverandører.",
+        "interfere": "at forstyrre eller afbryde tjenesterne,",
+        "reverse": "at forsøge at reverse-engineere eller kopiere den underliggende software,",
+        "scraping": "at udføre uautoriseret scraping, crawling eller automatiseret adgang,",
+        "violate": "at bruge tjenesterne i strid med gældende love eller forskrifter,"
+      },
+      "title": "5. TILLADT BRUG"
+    },
+    "agreement": {
+      "binding": "Disse juridiske vilkår udgør en juridisk bindende aftale mellem dig og BrickScanr. Ved at få adgang til tjenesterne bekræfter du, at du har læst, forstået og accepteret disse vilkår. HVIS DU IKKE ER ENIG I DISSE VILKÅR, MÅ DU IKKE BRUGE TJENESTERNE OG SKAL STOPPE MED AT BRUGE DEM MED DET SAMME.",
+      "company": "Vi er BrickScanr (\"Selskab\", \"vi\", \"os\", \"vores\").",
+      "contact": "Du kan kontakte os via e-mail på <a href=\"mailto:contact@matthieu-freitag.com\">contact&#64;matthieu-freitag.com</a>.",
+      "print": "Vi anbefaler, at du udskriver en kopi af disse juridiske vilkår til dine optegnelser.",
+      "title": "ENIGHED MED VORES JURIDISKE VILKÅR",
+      "website": "Vi driver webstedet https://brickscanr.freits.fr samt relaterede produkter og tjenester, der henviser til disse juridiske vilkår."
+    },
+    "contact": {
+      "company": "BrickScanr",
+      "country": "Frankrig",
+      "email": "contact&#64;matthieu-freitag.com",
+      "intro": "For at løse en klage vedrørende tjenesterne eller få yderligere oplysninger, kontakt os venligst på:",
+      "title": "12. KONTAKT OS"
+    },
+    "disclaimer": {
+      "as-is": "Tjenesterne leveres \"som beset\" og \"som tilgængelige\", uden garantier af nogen art.",
+      "liability": {
+        "damages": "eventuelle direkte eller indirekte skader som følge af brugen af eller manglende evne til at bruge tjenesterne.",
+        "decisions": "beslutninger truffet baseret på de viste oplysninger,",
+        "inaccuracies": "unøjagtigheder, fejl eller udeladelser i tredjepartsdata,",
+        "interruptions": "serviceafbrydelser, forsinkelser eller tekniske fejl,"
+      },
+      "liability-intro": "I det omfang det er tilladt ved lov, er BrickScanr ikke ansvarlig for:",
+      "title": "8. ANSVARSFRASKRIVELSE & ANSVARSBEGRÆNSNING"
+    },
+    "external-links": {
+      "description": "Tjenesterne kan indeholde links til tredjepartswebsteder. BrickScanr kontrollerer ikke disse sider og er ikke ansvarlig for deres indhold eller praksisser.",
+      "title": "7. EKSTERNE LINKS"
+    },
+    "ip": {
+      "brickscanr": {
+        "branding": "navnet \"BrickScanr\" og tilknyttet branding.",
+        "design": "design, layout og brugergrænseflade,",
+        "intro": "BrickScanr bevarer alle rettigheder til:",
+        "source-code": "webstedets kildekode,",
+        "structure": "sidestruktur og funktionalitet,",
+        "title": "BrickScanr-indhold"
+      },
+      "third-party": {
+        "description": "BrickScanr gør ikke krav på ejerskab af tredjepartsdata, varemærker, produktnavne, billeder eller andet materiale fra LEGO®, BrickLink®, Rebrickable® eller andre eksterne kilder.",
+        "title": "Tredjepartsindhold"
+      },
+      "title": "3. INTELLEKTUEL EJENDOM"
+    },
+    "title": "VILKÅR",
+    "toc": {
+      "acceptable-use": "5. TILLADT BRUG",
+      "contact": "12. KONTAKT OS",
+      "disclaimer": "8. ANSVARSFRASKRIVELSE & ANSVARSBEGRÆNSNING",
+      "external-links": "7. EKSTERNE LINKS",
+      "ip": "3. INTELLEKTUEL EJENDOM",
+      "law": "11. GÆLDENDE LOV & VÆRNETING",
+      "license": "4. LICENSTILKNYTTELSE",
+      "modifications": "10. ÆNDRINGER TIL TJENESTERNE & VILKÅR",
+      "no-professional-advice": "6. INGEN PROFESSIONEL RÅDGIVNING",
+      "privacy": "9. FORTROLIGHED",
+      "services": "1. VORES TJENESTER",
+      "title": "INDHOLDSFORTEGNELSE",
+      "tpdsc": "2. TREDJEPARTSKILDER & OVERHOLDELSE"
+    },
+    "tpdsc": {
+      "bricklink": {
+        "affiliation": "BrickScanr er ikke tilknyttet, godkendt af eller sponsoreret af BrickLink. Brugere er underlagt BrickLinks vilkår ved brug af BrickLink-data.",
+        "title": "BrickLink®",
+        "usage": "BrickLink® er en tredjepartstjeneste og et varemærke. BrickScanr bruger BrickLink-data i overensstemmelse med BrickLink API's brugsbetingelser."
+      },
+      "lego": {
+        "rights": "Alle LEGO-relaterede navne, produktoplysninger og data forbliver ejendom tilhørende de respektive ejere. Brug af disse data via BrickScanr giver ingen yderligere rettigheder.",
+        "title": "LEGO®",
+        "trademark": "LEGO® er et varemærke for LEGO Group. BrickScanr er ikke tilknyttet LEGO Group eller autoriseret af dem."
+      },
+      "rebrickable": {
+        "affiliation": "BrickScanr er ikke tilknyttet, godkendt af eller sponsoreret af Rebrickable. Brugere er underlagt Rebrickables gældende vilkår ved brug af data fra Rebrickable.",
+        "title": "Rebrickable®",
+        "usage": "Rebrickable® er en tredjepartstjeneste og et varemærke tilhørende Rebrickable Pty Ltd. En del af katalogdataene og billederne på Tjenesterne (især visse billeder af dele og sæt) stammer fra Rebrickable og bruges i overensstemmelse med Rebrickable API's brugsbetingelser."
+      },
+      "title": "2. TREDJEPARTSKILDER & OVERHOLDELSE"
+    }
+  },
+  "legal": {
+    "title": "Juridisk meddelelse",
+    "last-updated": "Senest opdateret 13. juli 2026",
+    "editor": {
+      "title": "Udgiver af webstedet",
+      "description": "BrickScanr er et personligt, ikke-kommercielt projekt udgivet af Matthieu Freitag, en privatperson bosat i Frankrig. Som privatperson, der ikke handler erhvervsmæssigt, offentliggøres udgiverens postadresse ikke her, i overensstemmelse med artikel 6-III i fransk lov nr. 2004-575 af 21. juni 2004 (LCEN); den er oplyst til nedenstående hostingudbyder. Du kan kontakte udgiveren på"
+    },
+    "director": {
+      "title": "Ansvarshavende redaktør",
+      "description": "Matthieu Freitag."
+    },
+    "host": {
+      "title": "Hostingudbyder",
+      "description": "Dette websted og dets selvhostede besøgsmåling hostes af Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Tyskland - <a href=\"https://www.hetzner.com\" target=\"_blank\" rel=\"noopener noreferrer\">hetzner.com</a>."
+    },
+    "ip": {
+      "title": "Immaterielle rettigheder og indhold",
+      "description": "Navnet, logoet og grænsefladedesignet for BrickScanr tilhører udgiveren. BrickScanr er et informationsværktøj, der viser data hentet fra tredjeparter (LEGO®, BrickLink, Rebrickable); disse navne, varemærker og data tilhører deres respektive ejere, og BrickScanr er hverken tilknyttet eller godkendt af dem. Viste priser og tilgængelighed er vejledende og uden garanti."
+    },
+    "contact": {
+      "title": "Kontakt",
+      "description": "For spørgsmål om denne meddelelse, skriv til"
+    }
+  }
+}

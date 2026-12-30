@@ -1,0 +1,336 @@
+<app-basic-layout>
+
+  <div class="flex-1 items-center justify-end gap-7 container mx-auto px-6 py-8 flex flex-col search-container query-mode">
+
+    <app-searchbar/>
+
+    @if (loading) {
+      <div class="flex flex-col w-full justify-start items-start mt-8 mb-2 pl-8 pr-8 sm:pl-0 sm:pr-0
+                  sm:flex-row sm:w-auto sm:justify-between sm:items-center gap-8 md:gap-12 lg:gap-16">
+
+        <div class="self-center">
+          <p-skeleton width="300px" height="225px"/>
+        </div>
+
+        <div class="flex flex-col gap-4 md:gap-6 lg:gap-8 max-w-xl">
+          <div class="flex flex-col md:flex-row justify-between gap-8 md:gap-24 lg:gap-48">
+            <div class="flex flex-col gap-1 md:gap-2">
+              <p-skeleton width="6rem" borderRadius="16px" />
+              <p-skeleton width="20rem" height="3rem" borderRadius="16px" />
+            </div>
+            <div class="flex flex-col md:place-items-end gap-2">
+              <p-skeleton width="4rem" height="2rem" borderRadius="16px" />
+              <p-skeleton width="6rem" height="3rem" borderRadius="16px" />
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <p-skeleton width="8rem" borderRadius="16px" />
+            <p-skeleton width="6rem" borderRadius="16px" />
+            <p-skeleton width="10rem" borderRadius="16px" />
+            <p-skeleton width="6rem" borderRadius="16px" />
+          </div>
+
+        </div>
+      </div>
+    } @else {
+      <div class="flex flex-col w-full justify-start items-start mt-8 mb-2 pl-8 pr-8 sm:pl-0 sm:pr-0
+                  sm:flex-row sm:w-auto sm:justify-between sm:items-center gap-8 md:gap-12 lg:gap-16">
+
+        <!-- Image -->
+        @if (brick?.image_url) {
+          <div class="self-center w-[240px] h-[240px] md:w-[360px] md:h-[360px] lg:w-[480px] lg:h-[380px] rounded-border flex items-center justify-center">
+            <img [src]="brick?.image_url || ''" [alt]="brick?.name || ''"
+                 (error)="$any($event.target).onerror=null; $any($event.target).src=brick?.fallback_image_url"
+                 class="max-w-full max-h-full object-contain"/>
+          </div>
+        }
+
+        <div class="flex flex-col gap-4 md:gap-6 lg:gap-8 max-w-xl">
+          <div class="flex flex-col md:flex-row justify-between gap-8 md:gap-24 lg:gap-48">
+            <div class="flex flex-col gap-2">
+
+              <!-- ID & Name -->
+              <h1 class="text-lg sm:text-xl md:text-xl font-extrabold line-clamp-3">
+                {{brick?.name}}
+              </h1>
+              @if (brick?.pickabrick_url) {
+                <p-button class="link button-outlined" rounded outlined
+                          icon="pi pi-link" label="{{'set.lego-com' | translate}}"
+                          (onClick)="openUrl(brick?.pickabrick_url)"/>
+              }
+            </div>
+
+            <!-- Status & Price -->
+            <div class="flex flex-col md:place-items-end gap-2">
+              <!-- Brick search info -->
+              @if (brickLocaleSpecific) {
+                <p-tag class="w-fit" [severity]="BrickUtils.getStatusSeverity(brick)" value="{{BrickUtils.getStatusLabel(brick) | translate}}" />
+                <p class="text-xl font-bold text-left md:text-right ">
+                  {{ formatPrice(brick?.price) }}
+                </p>
+              } @else if (alternates.length > 0) {
+                <p class="text-xl font-bold text-left md:text-right text-nowrap">
+                  {{ getDesignPriceRange() }}
+                </p>
+              }
+            </div>
+          </div>
+
+          <!-- Brick search info -->
+
+          @if (brickLocaleSpecific) {
+
+            <div>
+              <div class="flex flex-row items-center gap-1 whitespace-nowrap">
+                <i class="light-icon pi pi-hashtag h-[1.25rem] w-[1.25rem] !flex justify-center"></i>
+                <p>{{'brick.element' | translate}}:
+                  <span class="text-light">{{brick?.id?.element_id}}</span>
+                </p>
+              </div>
+
+              <div class="flex flex-row items-center gap-1 whitespace-nowrap">
+                <i class="light-icon pi pi-sparkles h-[1.25rem] w-[1.25rem] !flex justify-center"></i>
+                <p>{{'brick.design' | translate}}:
+                  <span class="text-light">{{brick?.id?.design_id}}</span>
+                </p>
+              </div>
+
+              <div class="flex flex-row items-center gap-1 whitespace-nowrap">
+                <i class="light-icon pi pi-palette h-[1.25rem] w-[1.25rem] !flex justify-center"></i>
+                <p>{{'brick.color' | translate}}:
+                <div class="flex items-center gap-2">
+                  <span class="text-light">{{ brick?.color?.name }}</span>
+                  @if (brick?.color?.hex) {
+                    <span class="color-indicator" [style.background-color]="brick?.color?.hex"></span>
+                  }
+                </div>
+              </div>
+            </div>
+
+            @if (brickLocaleSpecific && countDesigns(brick?.id?.design_id) > 0) {
+              <div class="flex flex-col gap-6">
+                <div class="flex flex-col gap-1">
+                  <p>{{'brick.alternatives.matching-designs' | translate}}</p>
+                  <p class="text-light">{{ getDesignAlternativesString(brick?.id?.design_id) }}</p>
+                </div>
+
+                <div class="flex flex-col gap-1">
+                  <p>{{'brick.alternatives.results-summary' | translate}}</p>
+                  <ul class="list-disc list-inside">
+                    <li class="text-light">
+                      {{'brick.elements-param' | translate: { count: getDesignElementsCount() } }}
+                    </li>
+                    <li class="text-light">
+                      {{'brick.colors-param' | translate: { count: getDesignColorsCount() } }}
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            }
+
+          } @else {
+
+            <div class="flex flex-col gap-6">
+              <div class="flex flex-col gap-1">
+                <div class="flex flex-row items-center gap-1 whitespace-nowrap">
+                  <i class="light-icon pi pi-sparkles h-[1.25rem] w-[1.25rem] !flex justify-center"></i>
+                  <p>{{'brick.design' | translate}}:
+                    <span class="text-light">{{brick?.id?.design_id}}</span>
+                  </p>
+                </div>
+
+                @if (countDesigns(brick?.id?.design_id) > 0) {
+                  <div>
+                    <div class="flex flex-row items-center gap-1 whitespace-nowrap">
+                      <i class="light-icon pi pi-clone h-[1.25rem] w-[1.25rem] !flex justify-center"></i>
+                      <p>{{'brick.alternatives.basic' | translate}}
+                    </div>
+                    <span class="text-light">{{ getDesignAlternativesString(brick?.id?.design_id) }}</span>
+                  </div>
+                }
+              </div>
+
+              @if (alternates.length > 0) {
+                <div class="flex flex-col gap-1">
+                  <div class="flex flex-row items-center gap-1 whitespace-nowrap">
+                    <i class="light-icon pi pi-hashtag h-[1.25rem] w-[1.25rem] !flex justify-center"></i>
+                    <p>{{'brick.elements' | translate}}:
+                      <span class="text-light">{{ getDesignElementsCount() }}</span>
+                    </p>
+                  </div>
+
+                  <div class="flex flex-row items-center gap-1 whitespace-nowrap">
+                    <i class="light-icon pi pi-palette h-[1.25rem] w-[1.25rem] !flex justify-center"></i>
+                    <p>{{'brick.colors' | translate}}:
+                    <div class="flex items-center gap-2">
+                      <span class="text-light">{{ getDesignColorsCount() }}</span>
+                    </div>
+                  </div>
+                </div>
+              }
+            </div>
+
+          }
+        </div>
+      </div>
+      }
+
+    <div class="table-wrapper">
+      <p-table #dt
+               [loading]="loading" [showLoader]="false"
+               [value]="getAlternates()"
+               [rowHover]="true"
+               sortMode="multiple"
+               [tableStyle]="{ 'min-width': '50rem' }" [scrollable]="true">
+        <ng-template pTemplate="caption">
+          <div class="flex justify-between gap-2 pb-4">
+            <!-- Search bar -->
+            <p-iconfield iconPosition="left" styleClass="flex h-fit">
+              <p-inputicon>
+                <i class="pi pi-search"></i>
+              </p-inputicon>
+              <input
+                pInputText
+                type="text"
+                (input)="onGlobalFilter($event)"
+                placeholder="{{'brick.search-placeholder.brick' | translate}}"
+              />
+            </p-iconfield>
+          </div>
+
+          <!-- Loading bar -->
+          @if (loading) {
+            <div class="loader-container">
+              <p-progressBar mode="indeterminate" [style]="{ height: '6px' }" />
+            </div>
+          }
+        </ng-template>
+        <ng-template pTemplate="header">
+          <tr>
+            <th class="min-w-10">
+              {{'brick.image' | translate}}
+            </th>
+            <th pSortableColumn="color.name">
+              <div class="flex items-center gap-2 flex-nowrap text-nowrap">
+                {{'brick.color' | translate}}
+                <p-sortIcon field="color.name"></p-sortIcon>
+              </div>
+            </th>
+            <th pSortableColumn="id.element_id">
+              <div class="flex items-center gap-2 flex-nowrap text-nowrap">
+                {{'brick.element' | translate}}
+                <p-sortIcon field="element"></p-sortIcon>
+              </div>
+            </th>
+            <th pSortableColumn="id.design_id">
+              <div class="flex items-center gap-2 flex-nowrap text-nowrap">
+                {{'brick.design' | translate}}
+                <p-sortIcon field="design"></p-sortIcon>
+              </div>
+            </th>
+            <th pSortableColumn="status">
+              <div class="flex items-center gap-2 flex-nowrap text-nowrap">
+                {{'brick.status.label' | translate}}
+                <p-sortIcon field="status"></p-sortIcon>
+              </div>
+            </th>
+            <th pSortableColumn="price.cent_amount">
+              <div class="flex items-center gap-2 flex-nowrap text-nowrap">
+                {{'brick.price-pickabrick' | translate}}
+                <p-sortIcon field="price.cent_amount"></p-sortIcon>
+              </div>
+            </th>
+            <th>
+              {{'brick.lego-com' | translate}}
+            </th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="loadingbody">
+          <tr *ngFor="let _ of [1, 2, 3]">
+            <td><p-skeleton width="100%" height="2rem"></p-skeleton></td>
+            <td><p-skeleton width="100%" height="2rem"></p-skeleton></td>
+            <td><p-skeleton width="100%" height="2rem"></p-skeleton></td>
+            <td><p-skeleton width="100%" height="2rem"></p-skeleton></td>
+            <td><p-skeleton width="100%" height="2rem"></p-skeleton></td>
+            <td><p-skeleton width="100%" height="2rem"></p-skeleton></td>
+            <td><p-skeleton width="100%" height="2rem"></p-skeleton></td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-item>
+          <tr>
+
+            <!-- Column : Image -->
+            <td>
+              <div class="relative w-20 h-20 flex items-center justify-center overflow-hidden">
+                <img [src]="item.image_url || ''" [alt]="item.name || ''"
+                     (error)="$any($event.target).onerror=null; $any($event.target).src=item.fallback_image_url"
+                     class="w-full h-full object-contain" />
+              </div>
+            </td>
+
+            <!-- Column : Color -->
+            <td>
+              <div class="flex items-center gap-2">
+                @if (item.color?.hex) {
+                  <span class="color-indicator" [style.background-color]="item.color.hex"></span>
+                }
+                <span>{{ item.color?.name }}</span>
+              </div>
+            </td>
+
+            <!-- Column : Element ID -->
+            <td>
+              @if (BrickUtils.isElementIdClickable(item.id.element_id)) {
+                <span class="clickable-id" (click)="navigateToElement(item.id.element_id)">
+                  {{ item.id.element_id }}
+                </span>
+              } @else {
+                {{ item.id.element_id }}
+              }
+            </td>
+
+            <!-- Column : Design ID -->
+            <td>
+              @if (BrickUtils.isDesignIdClickable(item.id.design_id)) {
+                <span class="clickable-id" (click)="navigateToDesign(item.id.design_id)">
+                  {{ item.id.design_id }}
+                </span>
+              } @else {
+                {{ item.id.design_id }}
+              }
+            </td>
+
+            <!-- Column : Status -->
+            <td>
+              <p-tag [severity]="BrickUtils.getStatusSeverity(item)" value="{{ BrickUtils.getStatusLabel(item) | translate}}"/>
+            </td>
+
+            <!-- Column : Price (unit) -->
+            <td>
+              @if (PriceUtils.hasPrice(item.price)) {
+                {{ formatPrice(item.price) }}
+              }
+            </td>
+
+            <!-- Column : Lego (URL) -->
+            <td>
+              @if (item.pickabrick_url) {
+                <p-button class="link button-outlined" size="large" rounded outlined
+                          icon="pi pi-external-link" (onClick)="openUrl(item.pickabrick_url)"/>
+              }
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr class="emptymessage">
+            <td colspan="8" class="text-center">{{'brick.empty-alternatives'|translate}}</td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+
+  </div>
+
+  <app-scroll-to-top />
+</app-basic-layout>

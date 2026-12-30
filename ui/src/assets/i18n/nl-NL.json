@@ -1,0 +1,364 @@
+{
+  "seo": {
+    "og": {
+      "title": "Zoek en prijs elk LEGO®-set of -steen",
+      "subtitle": "Prijzen, beschikbaarheid, kleuren en gedetailleerde voorraden - op één plek."
+    },
+    "default": {
+      "title": "BrickScanr",
+      "desc": "Zoek, blader en analyseer LEGO®-sets en -stenen."
+    },
+    "home": {
+      "title": "BrickScanr - Zoek LEGO®-sets en -stenen, prijzen en voorraden",
+      "desc": "Zoek, blader en analyseer LEGO®-sets en -stenen - met prijzen, beschikbaarheid, kleuren en gedetailleerde voorraden."
+    },
+    "terms": {
+      "title": "Juridische voorwaarden - BrickScanr",
+      "desc": "De juridische voorwaarden voor het gebruik van BrickScanr."
+    },
+    "privacy": {
+      "title": "Privacyverklaring - BrickScanr",
+      "desc": "Hoe BrickScanr met je gegevens omgaat."
+    },
+    "breadcrumb": {
+      "home": "Home"
+    },
+    "legal": {
+      "title": "Juridische kennisgeving - BrickScanr",
+      "desc": "Uitgever-, hosting- en juridische informatie over BrickScanr."
+    }
+  },
+  "actions": {
+    "export": "Exporteren",
+    "search": "Zoeken"
+  },
+  "app": {
+    "title": "BrickScanr",
+    "author": "Matthieu Freitag"
+  },
+  "brick": {
+    "alternatives": {
+      "basic": "Alternatieven:",
+      "matching-designs": "We hebben de volgende ontwerpen gevonden die overeenkomen met het gevraagde ontwerp:",
+      "param": "Alternatieven: {{ids_length}}",
+      "results-summary": "Wat resulteert in:"
+    },
+    "brick": "Steen",
+    "color": "Kleur",
+    "colors": "Kleuren",
+    "colors-param": "{{count}} kleuren",
+    "design": "Ontwerp",
+    "element": "Element",
+    "elements": "Elementen",
+    "elements-param": "{{count}} elementen",
+    "empty-alternatives": "Geen alternatieven gevonden.",
+    "image": "Afbeelding",
+    "index": "Index",
+    "lego-com": "Lego.com",
+    "price-pickabrick": "Stukprijs",
+    "price-total": "Totale prijs",
+    "quantity": "Aantal",
+    "search-placeholder": {
+      "brick": "Kleur, ontwerp, element, ...",
+      "set": "Naam, kleur, ontwerp, element, ..."
+    },
+    "status": {
+      "available": "Beschikbaar",
+      "label": "Status",
+      "out-of-stock": "Niet op voorraad",
+      "unknown": "Onbekend"
+    }
+  },
+  "footer": {
+    "copyright": "© {{year}} BrickScanr door ",
+    "privacy-policy": "Privacybeleid",
+    "terms-of-service": "Gebruiksvoorwaarden",
+    "legal-notice": "Juridische kennisgeving"
+  },
+  "home": {
+    "headline": "De steenscanner is klaar.",
+    "description": "Zoek elk LEGO®-set of -steen - prijzen, beschikbaarheid, kleuren en gedetailleerde voorraden.",
+    "search": {
+      "errors": {
+        "brick-failed": "Het laden van de steen is mislukt. Probeer het later opnieuw.",
+        "brick-not-found": "Steen niet gevonden.",
+        "failed": "Zoeken mislukt. Probeer het later opnieuw.",
+        "set-failed": "Het laden van het set is mislukt. Probeer het later opnieuw.",
+        "set-not-found": "Set niet gevonden."
+      },
+      "filter": {
+        "all": "Alles",
+        "bricks-only": "Alleen stenen",
+        "label": "Filteren op:",
+        "placeholder": "Filter op type",
+        "sets-only": "Alleen sets"
+      },
+      "loading": {
+        "bricks": "Laden van stenen...",
+        "default": "Laden...",
+        "prices": "Laden van prijzen...",
+        "set": "Laden van setgegevens..."
+      },
+      "no-results": "Geen resultaten gevonden voor uw zoekopdracht.",
+      "placeholder": "Zoek naar een LEGO®-set of steen",
+      "results-found": "{{count}} resultaat(en)",
+      "sort": {
+        "a-z": "A-Z",
+        "id": "Identificatie",
+        "label": "Sorteren op:",
+        "placeholder": "Sorteer op",
+        "price-high-low": "Prijs: Hoog naar Laag",
+        "price-low-high": "Prijs: Laag naar Hoog",
+        "status": "Status"
+      }
+    }
+  },
+  "privacy": {
+    "agreement": {
+      "notice": "Deze privacyverklaring voor BrickScanr (\"wij\", \"ons\" of \"onze\") beschrijft hoe en waarom we uw persoonlijke informatie kunnen verwerken wanneer u onze diensten gebruikt (\"Diensten\"), inclusief wanneer u:",
+      "questions": "<span class=\"font-medium\">Vragen of zorgen?</span> Het lezen van deze privacyverklaring helpt u uw privacyrechten en -keuzes te begrijpen. Wij zijn verantwoordelijk voor beslissingen over hoe uw persoonsgegevens worden verwerkt. Als u het niet eens bent met ons beleid en onze praktijken, gebruik dan onze diensten niet. Als u nog vragen of zorgen heeft, neem dan contact met ons op via <a href=\"mailto:contact@matthieu-freitag.com\">contact&#64;matthieu-freitag.com</a>.",
+      "title": "INSTEMMING MET ONZE PRIVACYVERKLARING",
+      "website": "Bezoek onze website op <a href=\"https://brickscanr.freits.fr\" target=\"_blank\">https://brickscanr.freits.fr</a> of een van onze sites die naar deze privacyverklaring verwijst"
+    },
+    "contact": {
+      "company": "BrickScanr",
+      "country": "Frankrijk",
+      "email": "contact&#64;matthieu-freitag.com",
+      "intro": "Als u vragen of opmerkingen heeft over deze verklaring, kunt u ons e-mailen:",
+      "title": "7. HOE KUNT U CONTACT OPNEMEN OVER DEZE VERKLARING?"
+    },
+    "cookies": {
+      "description": "BrickScanr gebruikt geen cookies - ook ons bezoekersmetingshulpmiddel is cookievrij.",
+      "title": "2. GEBRUIKEN WE COOKIES?"
+    },
+    "external-links": {
+      "description": "BrickScanr kan links naar externe websites bevatten. BrickScanr is niet verantwoordelijk voor de inhoud of privacypraktijken van die sites.",
+      "title": "4. EXTERNE LINKS"
+    },
+    "info-collect": {
+      "automatic": {
+        "intro": "We houden automatische gegevensverzameling tot een strikt minimum:",
+        "no-advertising": "Geen advertenties",
+        "no-profiling": "Geen profilering",
+        "no-tracking": "Geen tracking tussen sites of van individuen",
+        "title": "Automatisch verzamelde informatie",
+        "analytics": "Voor bezoekersmeting gebruiken we <span class=\"font-medium\">umami</span> - een zelf-gehost, cookievrij hulpmiddel dat we zelf beheren; er worden geen gegevens gedeeld met een extern analysebedrijf. Het plaatst geen cookies, slaat je IP-adres niet op (kort gebruikt om een land af te leiden en daarna verwijderd) en telt bezoeken met een roterende, niet-persistente identificator in plaats van je te identificeren. We bekijken alleen geaggregeerde cijfers - paginaweergaven en enkele acties zoals een uitgevoerde zoekopdracht of een geopend resultaat. Omdat het voldoet aan de criteria van de Franse CNIL voor vrijgestelde meettools, is je toestemming niet vereist; we vermelden het voor de transparantie."
+      },
+      "personal": {
+        "no-accounts": "Geen gebruikersaccounts",
+        "no-forms": "Geen contactformulieren",
+        "none": "We verzamelen, bewaren of verwerken geen persoonlijke gegevens",
+        "particular": "In het bijzonder:",
+        "title": "Persoonlijke informatie die u ons verstrekt"
+      },
+      "title": "1. WELKE INFORMATIE VERZAMELEN WE?"
+    },
+    "last-updated": "Laatst bijgewerkt op 13 juli 2026",
+    "policy-updates": {
+      "description": "We kunnen deze privacyverklaring van tijd tot tijd bijwerken. De bijgewerkte versie wordt aangegeven door een bijgewerkte \"Revised\"-datum bovenaan deze privacyverklaring. We raden u aan deze verklaring regelmatig te lezen.",
+      "title": "6. UPDATEN WE DEZE VERKLARING?"
+    },
+    "third-party": {
+      "bricklink": "BrickLink",
+      "disclaimer": "Sommige afbeeldingen kunnen door je browser rechtstreeks van de servers van deze derden worden geladen, die daarbij je IP-adres ontvangen als onderdeel van het normale afbeeldingsverzoek. BrickScanr beheert niet hoe deze derden gegevens verwerken. Gebruikers worden aangemoedigd om hun privacyverklaringen te raadplegen.",
+      "intro": "BrickScanr toont gegevens die zijn opgehaald bij externe diensten, waaronder:",
+      "lego": "LEGO®",
+      "rebrickable": "Rebrickable",
+      "title": "3. DERDEPARTIJBRONNEN"
+    },
+    "title": "PRIVACYBELEID",
+    "toc": {
+      "contact": "7. HOE KUNT U CONTACT OPNEMEN OVER DEZE VERKLARING?",
+      "cookies": "2. GEBRUIKEN WE COOKIES?",
+      "external-links": "4. EXTERNE LINKS",
+      "info-collect": "1. WELKE INFORMATIE VERZAMELEN WE?",
+      "policy-updates": "6. UPDATEN WE DEZE VERKLARING?",
+      "third-party": "3. DERDEPARTIJBRONNEN",
+      "title": "INHOUDSOPGAVE",
+      "user-rights": "5. GEBRUIKERSRECHTEN"
+    },
+    "user-rights": {
+      "description": "BrickScanr verzamelt of bewaart geen persoonsgegevens, en de bezoekersmeting is anoniem en kan je niet identificeren - er geldt dus geen verzoek om inzage, correctie of verwijdering. Je kunt ons nog steeds contacteren met elke privacyvraag.",
+      "title": "5. GEBRUIKERSRECHTEN"
+    }
+  },
+  "set": {
+    "empty-inventory": "Deze set heeft geen inventaris.",
+    "export": {
+      "loading": "Exporteren...",
+      "fail": "Exporteren van inventaris mislukt. Probeer het later opnieuw.",
+      "success": "Inventaris succesvol geëxporteerd."
+    },
+    "instructions": "Instructies",
+    "lego-com": "Lego.com",
+    "price-pickabrick": "Pick-a-Brick prijs:",
+    "eta": "{{seconds}} s resterend",
+    "eta-long": "{{minutes}} min {{seconds}} s resterend",
+    "references-not-found": "Referenties niet gevonden:",
+    "throttle": {
+      "slowed": "De LEGO-servers reageren traag, het ophalen wordt vertraagd. Er is niets mis — het versnelt weer.",
+      "paused-help": "Bewust gepauzeerd om de serverlimieten te respecteren en blokkering te voorkomen. Het ophalen wordt automatisch hervat.",
+      "blocked-help": "Te veel verzoeken: de servers hebben ons tijdelijk geblokkeerd. Het ophalen wordt automatisch hervat, er gaat niets verloren.",
+      "countdown": "{{seconds}} s",
+      "short": {
+        "slowed": "Trage servers",
+        "paused": "Gepauzeerd",
+        "blocked": "Servers overbelast",
+        "resuming": "bijna hervat",
+        "retrying": "opnieuw proberen"
+      }
+    },
+    "released": "Uitgebracht:",
+    "status": {
+      "available": "Beschikbaar",
+      "backorder": "Nabestelling",
+      "out-of-stock": "Niet op voorraad",
+      "retired": "Uit productie",
+      "unknown": "Onbekend"
+    },
+    "total-parts": "Totaal aantal onderdelen:"
+  },
+  "shared": {
+    "errors": {
+      "too-many-errors": "Te veel fouten opgetreden. Probeer het later opnieuw.",
+      "too-many-requests": "Te veel aanvragen. Probeer het later opnieuw.",
+      "unknown": "Er is een onbekende fout opgetreden. Probeer het later opnieuw."
+    },
+    "navigation": {
+      "scroll-top-label": "Scroll naar boven"
+    },
+    "not-found": {
+      "alt-image": "Brickhead verdrietig",
+      "button": "Terug naar home",
+      "message": "Pagina niet gevonden"
+    },
+    "settings-dialog": {
+      "locale": "Taal",
+      "theme": "Thema",
+      "title": "Instellingen"
+    },
+    "websocket": {
+      "error": {
+        "failed": "Serververbinding mislukt. Probeer het later opnieuw.",
+        "fetch": "Laden van componenten mislukt. Probeer het later opnieuw.",
+        "internal": "Er is een interne fout opgetreden. Probeer het later opnieuw."
+      }
+    }
+  },
+  "terms": {
+    "acceptable-use": {
+      "intro": "U stemt ermee in het volgende niet te doen:",
+      "restrictions": {
+        "compete": "de diensten of weergegeven gegevens te gebruiken om te concurreren met BrickScanr of de oorspronkelijke gegevensleveranciers.",
+        "interfere": "de werking van de diensten te verstoren of te onderbreken,",
+        "reverse": "te proberen de onderliggende software te reverse-engineeren of te kopiëren,",
+        "scraping": "ongeautoriseerd scraping, crawlen of geautomatiseerde toegang uit te voeren,",
+        "violate": "de diensten te gebruiken in strijd met toepasselijke wetten of voorschriften,"
+      },
+      "title": "5. TOEGESTANE GEBRUIK"
+    },
+    "agreement": {
+      "binding": "Deze juridische voorwaarden vormen een juridisch bindende overeenkomst tussen u en BrickScanr. Door toegang te krijgen tot de diensten bevestigt u dat u deze voorwaarden hebt gelezen, begrepen en ermee akkoord gaat. ALS U HET NIET EENS BENT MET DEZE VOORWAARDEN, MAG U DE DIENSTEN NIET GEBRUIKEN EN MOET U HET GEBRUIK ONMIDDELLIJK STOPPEN.",
+      "company": "We zijn BrickScanr (\"Bedrijf\", \"we\", \"ons\", \"onze\").",
+      "contact": "U kunt contact met ons opnemen via e-mail op <a href=\"mailto:contact@matthieu-freitag.com\">contact&#64;matthieu-freitag.com</a>.",
+      "print": "We raden u aan een kopie van deze juridische voorwaarden af te drukken voor uw administratie.",
+      "title": "AKKOORD MET ONZE JURIDISCHE VOORWAARDEN",
+      "website": "We exploiteren de website https://brickscanr.freits.fr en verwante producten en diensten die naar deze juridische voorwaarden verwijzen."
+    },
+    "contact": {
+      "company": "BrickScanr",
+      "country": "Frankrijk",
+      "email": "contact&#64;matthieu-freitag.com",
+      "intro": "Om een klacht over de diensten op te lossen of meer informatie te verkrijgen, neem contact met ons op via:",
+      "title": "12. CONTACT"
+    },
+    "disclaimer": {
+      "as-is": "De diensten worden geleverd \"zoals gezien\" en \"zoals beschikbaar\", zonder enige garanties.",
+      "liability": {
+        "damages": "eventuele directe of indirecte schade als gevolg van het gebruik van of de onmogelijkheid om de diensten te gebruiken.",
+        "decisions": "beslissingen op basis van de weergegeven informatie,",
+        "inaccuracies": "onjuistheden, fouten of weglatingen in gegevens van derden,",
+        "interruptions": "serviceonderbrekingen, vertragingen of technische fouten,"
+      },
+      "liability-intro": "Voor zover toegestaan door de wet is BrickScanr niet aansprakelijk voor:",
+      "title": "8. DISCLAIMER & AANSPRAKELIJKHEIDSBEPERKING"
+    },
+    "external-links": {
+      "description": "De diensten kunnen links naar websites van derden bevatten. BrickScanr beheert deze inhoud niet en is niet verantwoordelijk voor de nauwkeurigheid of praktijken van die sites.",
+      "title": "7. EXTERNE LINKS"
+    },
+    "ip": {
+      "brickscanr": {
+        "branding": "de naam \"BrickScanr\" en bijbehorende branding.",
+        "design": "ontwerp, indeling en gebruikersinterface,",
+        "intro": "BrickScanr behoudt alle rechten op:",
+        "source-code": "de broncode van de website,",
+        "structure": "site-structuur en functionaliteit,",
+        "title": "BrickScanr-inhoud"
+      },
+      "third-party": {
+        "description": "BrickScanr claimt geen eigendom over gegevens van derden, handelsmerken, productnamen, afbeeldingen of ander materiaal afkomstig van LEGO®, BrickLink®, Rebrickable® of andere externe bronnen.",
+        "title": "Inhoud van derden"
+      },
+      "title": "3. INTELLECTUELE EIGENDOM"
+    },
+    "title": "VOORWAARDEN",
+    "toc": {
+      "acceptable-use": "5. TOEGESTANE GEBRUIK",
+      "contact": "12. CONTACT",
+      "disclaimer": "8. DISCLAIMER & AANSPRAKELIJKHEIDSBEPERKING",
+      "external-links": "7. EXTERNE LINKS",
+      "ip": "3. INTELLECTUELE EIGENDOM",
+      "law": "11. TOEPASSELIJK RECHT & FORUM",
+      "license": "4. LICENTIE",
+      "modifications": "10. WIJZIGINGEN AAN DIENSTEN & VOORWAARDEN",
+      "no-professional-advice": "6. GEEN PROFESSIONEEL ADVIES",
+      "privacy": "9. PRIVACY",
+      "services": "1. ONZE DIENSTEN",
+      "title": "INHOUDSOPGAVE",
+      "tpdsc": "2. DERDEPARTIJBRONNEN & NALEVING"
+    },
+    "tpdsc": {
+      "bricklink": {
+        "affiliation": "BrickScanr is niet gelieerd aan, goedgekeurd door of gesponsord door BrickLink. Gebruikers zijn onderworpen aan BrickLink's voorwaarden bij gebruik van BrickLink-gegevens.",
+        "title": "BrickLink®",
+        "usage": "BrickLink® is een derde partij service en handelsmerk. BrickScanr gebruikt BrickLink-gegevens in overeenstemming met de BrickLink API gebruiksvoorwaarden."
+      },
+      "lego": {
+        "rights": "Alle LEGO-gerelateerde namen, productvermeldingen en gegevens blijven eigendom van de respectieve eigenaren. Het gebruik van deze gegevens via BrickScanr verleent geen extra rechten.",
+        "title": "LEGO®",
+        "trademark": "LEGO® is een handelsmerk van de LEGO Group. BrickScanr is niet gelieerd aan of gemachtigd door de LEGO Group."
+      },
+      "rebrickable": {
+        "affiliation": "BrickScanr is niet gelieerd aan, goedgekeurd door of gesponsord door Rebrickable. Gebruikers zijn onderworpen aan de voorwaarden van Rebrickable bij gebruik van gegevens afkomstig van Rebrickable.",
+        "title": "Rebrickable®",
+        "usage": "Rebrickable® is een derde partij service en handelsmerk van Rebrickable Pty Ltd. Een deel van de catalogusgegevens en afbeeldingen op de Diensten (met name bepaalde onderdeel- en setafbeeldingen) is afkomstig van Rebrickable en wordt gebruikt in overeenstemming met de Rebrickable API gebruiksvoorwaarden."
+      },
+      "title": "2. DERDEPARTIJBRONNEN & NALEVING"
+    }
+  },
+  "legal": {
+    "title": "Juridische kennisgeving",
+    "last-updated": "Laatst bijgewerkt op 13 juli 2026",
+    "editor": {
+      "title": "Uitgever van de site",
+      "description": "BrickScanr is een persoonlijk, niet-commercieel project uitgegeven door Matthieu Freitag, een particulier gevestigd in Frankrijk. Als particulier die niet beroepsmatig handelt, wordt het postadres van de uitgever hier niet gepubliceerd, conform artikel 6-III van de Franse wet nr. 2004-575 van 21 juni 2004 (LCEN); het is verstrekt aan de onderstaande hostingprovider. Je kunt de uitgever bereiken op"
+    },
+    "director": {
+      "title": "Verantwoordelijke uitgever",
+      "description": "Matthieu Freitag."
+    },
+    "host": {
+      "title": "Hostingprovider",
+      "description": "Deze website en haar zelf-gehoste bezoekersmeting worden gehost door Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Duitsland - <a href=\"https://www.hetzner.com\" target=\"_blank\" rel=\"noopener noreferrer\">hetzner.com</a>."
+    },
+    "ip": {
+      "title": "Intellectueel eigendom & inhoud",
+      "description": "De naam, het logo en het interfaceontwerp van BrickScanr behoren toe aan de uitgever. BrickScanr is een informatietool die gegevens van derden (LEGO®, BrickLink, Rebrickable) weergeeft; die namen, merken en gegevens behoren toe aan hun respectieve eigenaren, en BrickScanr is niet aan hen gelieerd of door hen goedgekeurd. Getoonde prijzen en beschikbaarheid zijn indicatief en zonder garantie."
+    },
+    "contact": {
+      "title": "Contact",
+      "description": "Voor vragen over deze kennisgeving, schrijf naar"
+    }
+  }
+}

@@ -1,0 +1,39 @@
+<div class="h-full flex flex-col gap-3">
+  <div class="w-[190px] h-[190px] lg:w-[240px] lg:h-[240px] bg-white rounded-border self-center justify-self-center flex items-center justify-center flex-shrink-0 relative overflow-hidden">
+    <app-item-image [src]="item.image_url" [fallbackSrc]="item.fallback_image_url" [alt]="item.name || ''" />
+  </div>
+
+  <div class="flex flex-row justify-between">
+    @if (item.id.element_id) {
+      <div class="flex flex-row items-center gap-1 whitespace-nowrap">
+        <i class="light-icon pi pi-hashtag h-[1.25rem] w-[1.25rem] !flex justify-center"></i>
+        <span class="text-light">{{item?.id?.element_id}}</span>
+      </div>
+    } @else if (item.id.design_id) {
+      <div class="flex flex-row items-center gap-1 whitespace-nowrap">
+        <i class="light-icon pi pi-sparkles h-[1.25rem] w-[1.25rem] !flex justify-center"></i>
+        <span class="text-light">{{item?.id?.design_id}}</span>
+      </div>
+    }
+    @if (item.ids && item.ids.length > 1) {
+      <div class="flex flex-row items-center gap-1 whitespace-nowrap">
+        <i class="light-icon pi pi-clone h-[1.25rem] w-[1.25rem] !flex justify-center"></i>
+        <span class="text-light">{{ item.ids.length - 1}}</span>
+<!--        -1 because of the active design ID -->
+      </div>
+    }
+  </div>
+
+  <div class="flex h-full">
+    <p #nameElement class="name line-clamp-3 text-lg sm:text-xl font-extrabold" [pTooltip]="isTruncated ? item.name : ''" tooltipPosition="top">
+      {{item.name}}
+    </p>
+  </div>
+
+  <div class="flex flex-row justify-between">
+    <p-tag [severity]="BrickUtils.getStatusSeverity(item)" value="{{BrickUtils.getStatusLabel(item) | translate}}" />
+    <span class="text-md sm:text-lg md:text-xl font-semibold text-surface-900 dark:text-surface-0">
+    {{ formatPrice(item.price) }}
+  </span>
+  </div>
+</div>

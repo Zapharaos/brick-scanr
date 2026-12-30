@@ -1,0 +1,119 @@
+@use "assets/styles/buttons";
+@use "assets/styles/themes";
+@use "assets/styles/tables";
+@use "assets/styles/docs";
+
+@layer tailwind-base, primeng, tailwind-utilities;
+
+@layer tailwind-base {
+  @tailwind base;
+}
+
+@layer tailwind-utilities {
+  @tailwind components;
+  @tailwind utilities;
+}
+
+@import "primeicons/primeicons.css";
+
+/* Nunito Sans Font from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap');
+
+html {
+  font-size: 14px;
+  overflow-y: hidden;
+}
+
+body {
+  font-family: 'Nunito Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background-color: var(--ground-background);
+  padding: 0;
+  margin: 0;
+  min-height: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  width: 100%;
+}
+
+/* Ensure consistent container width across all sections */
+.container {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Apply Tailwind container breakpoints for consistent max-width */
+@media (min-width: 640px) {
+  .container {
+    max-width: 640px;
+  }
+}
+
+@media (min-width: 768px) {
+  .container {
+    max-width: 768px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    max-width: 1024px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container {
+    max-width: 1280px;
+  }
+}
+
+@media (min-width: 1536px) {
+  .container {
+    max-width: 1536px;
+  }
+}
+
+.m-0-auto {
+  margin: 0 auto;
+}
+
+.text-light {
+  color: var(--text-secondary-color);
+}
+
+.bricks {
+  mask: url(https://assets.lego.com/icons/v7.7.0/brick-one-by-one-iso.svg) no-repeat center;
+  mask-size: contain;
+  -webkit-mask: url(https://assets.lego.com/icons/v7.7.0/brick-one-by-one-iso.svg) no-repeat center;
+  -webkit-mask-size: contain;
+}
+
+.\!flex {
+  display: flex !important;
+}
+
+.loader-container {
+  position: relative;
+  overflow: clip;
+  border-radius: var(--p-progressbar-border-radius);
+}
+
+.color-indicator {
+  display: inline-block;
+  width: 0.75rem;
+  min-width: 0.75rem;
+  max-width: 0.75rem;
+  height: 0.75rem;
+  min-height: 0.75rem;
+  max-height: 0.75rem;
+  border-radius: 50%;
+  border: 1px solid var(--p-surface-border);
+}
+
+.light-icon {
+  color: var(--text-primary-color);
+}
+
+.bg-light-icon {
+  background-color: var(--text-primary-color);
+}

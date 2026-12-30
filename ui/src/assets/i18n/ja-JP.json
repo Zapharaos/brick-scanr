@@ -1,0 +1,364 @@
+{
+  "seo": {
+    "og": {
+      "title": "LEGO®のセットとパーツを検索・価格確認",
+      "subtitle": "価格、在庫、色、詳細なインベントリをまとめてチェック。"
+    },
+    "default": {
+      "title": "BrickScanr",
+      "desc": "LEGO®のセットとパーツを検索・閲覧・分析。"
+    },
+    "home": {
+      "title": "BrickScanr - LEGO®のセットとパーツ、価格と在庫を検索",
+      "desc": "LEGO®のセットとパーツを検索・閲覧・分析 - 価格、在庫、色、詳細なインベントリ付き。"
+    },
+    "terms": {
+      "title": "利用規約 - BrickScanr",
+      "desc": "BrickScanrの利用を規定する利用規約。"
+    },
+    "privacy": {
+      "title": "プライバシーポリシー - BrickScanr",
+      "desc": "BrickScanrによるデータの取り扱いについて。"
+    },
+    "breadcrumb": {
+      "home": "ホーム"
+    },
+    "legal": {
+      "title": "運営者情報 - BrickScanr",
+      "desc": "BrickScanr の発行者・ホスティング・法的情報。"
+    }
+  },
+  "actions": {
+    "export": "エクスポート",
+    "search": "検索"
+  },
+  "app": {
+    "title": "BrickScanr",
+    "author": "Matthieu Freitag"
+  },
+  "brick": {
+    "alternatives": {
+      "basic": "代替:",
+      "matching-designs": "要求されたデザインに一致する次のデザインが見つかりました:",
+      "param": "代替: {{ids_length}}",
+      "results-summary": "結果は次のとおりです:"
+    },
+    "brick": "ブロック",
+    "color": "色",
+    "colors": "色",
+    "colors-param": "{{count}} 色",
+    "design": "デザイン",
+    "element": "要素",
+    "elements": "要素",
+    "elements-param": "{{count}} 要素",
+    "empty-alternatives": "代替は見つかりませんでした。",
+    "image": "画像",
+    "index": "インデックス",
+    "lego-com": "Lego.com",
+    "price-pickabrick": "単価",
+    "price-total": "合計金額",
+    "quantity": "数量",
+    "search-placeholder": {
+      "brick": "色、デザイン、要素、...",
+      "set": "名前、色、デザイン、要素、..."
+    },
+    "status": {
+      "available": "利用可能",
+      "label": "ステータス",
+      "out-of-stock": "在庫なし",
+      "unknown": "不明"
+    }
+  },
+  "footer": {
+    "copyright": "© {{year}} BrickScanr",
+    "privacy-policy": "プライバシーポリシー",
+    "terms-of-service": "利用規約",
+    "legal-notice": "運営者情報"
+  },
+  "home": {
+    "headline": "ブロックスキャナーの準備ができました。",
+    "description": "あらゆるLEGO®のセットやパーツを検索 - 価格、在庫、色、詳細なインベントリ。",
+    "search": {
+      "errors": {
+        "brick-failed": "ブロックの読み込みに失敗しました。後で再試行してください。",
+        "brick-not-found": "ブロックが見つかりません。",
+        "failed": "検索に失敗しました。後で再試行してください。",
+        "set-failed": "セットの読み込みに失敗しました。後で再試行してください。",
+        "set-not-found": "セットが見つかりません。"
+      },
+      "filter": {
+        "all": "すべて",
+        "bricks-only": "ブロックのみ",
+        "label": "フィルター:",
+        "placeholder": "タイプでフィルター",
+        "sets-only": "セットのみ"
+      },
+      "loading": {
+        "bricks": "ブロックを読み込み中...",
+        "default": "読み込み中...",
+        "prices": "価格を読み込み中...",
+        "set": "セットの詳細を読み込み中..."
+      },
+      "no-results": "検索結果が見つかりません。",
+      "placeholder": "LEGO® のセットまたはブロックを検索",
+      "results-found": "{{count}} 件の結果",
+      "sort": {
+        "a-z": "A-Z",
+        "id": "識別子",
+        "label": "並べ替え:",
+        "placeholder": "並べ替え",
+        "price-high-low": "価格: 高い順",
+        "price-low-high": "価格: 安い順",
+        "status": "ステータス"
+      }
+    }
+  },
+  "privacy": {
+    "agreement": {
+      "notice": "BrickScanr（\"当社\"）に関するこのプライバシー通知は、サービス（\"サービス\"）を使用する際に当社があなたの個人情報にどのようにアクセス、収集、保存、使用および/または共有（\"処理\"）するかを説明します。含まれる場合があります:",
+      "questions": "<span class=\"font-medium\">ご質問やご不明点はありますか？</span> このプライバシー通知を読むことで、あなたのプライバシー権およびオプションを理解するのに役立ちます。当社はあなたの個人情報がどのように処理されるかについて決定を行う責任があります。当社の方針および慣行に同意しない場合は、当社のサービスを使用しないでください。ご不明な点がある場合は <a href=\"mailto:contact@matthieu-freitag.com\">contact&#64;matthieu-freitag.com</a> までお問い合わせください。",
+      "title": "プライバシーポリシーへの同意",
+      "website": "当社のウェブサイト <a href=\"https://brickscanr.freits.fr\" target=\"_blank\">https://brickscanr.freits.fr</a> をご覧いただくか、本プライバシー通知にリンクしている当社のサイトをご覧ください。"
+    },
+    "contact": {
+      "company": "BrickScanr",
+      "country": "フランス",
+      "email": "contact&#64;matthieu-freitag.com",
+      "intro": "本通知に関するご質問やコメントがある場合は、次のメールアドレスにご連絡ください:",
+      "title": "7. 本通知についてどのようにお問い合わせいただけますか？"
+    },
+    "cookies": {
+      "description": "BrickScanr はクッキーを使用しません。アクセス測定ツールもクッキー不使用です。",
+      "title": "2. クッキーを使用していますか？"
+    },
+    "external-links": {
+      "description": "BrickScanr には外部ウェブサイトへのリンクが含まれる場合があります。BrickScanr はこれらのサイトのコンテンツやプライバシー慣行について責任を負いません。",
+      "title": "4. 外部リンク"
+    },
+    "info-collect": {
+      "automatic": {
+        "intro": "自動的な情報収集は最小限にとどめています。",
+        "no-advertising": "広告なし",
+        "no-profiling": "プロファイリングなし",
+        "no-tracking": "サイト間・個人単位の追跡は行いません",
+        "title": "自動的に収集される情報",
+        "analytics": "アクセス測定には、当社が自ら運用する自己ホスト型・クッキー不使用のツール <span class=\"font-medium\">umami</span> を使用しています。第三者の分析会社にデータを共有することはありません。クッキーは設定せず、IPアドレスは保存せず（国を推定するために一時的に使用した後に破棄）、個人を識別する代わりに継続しない回転識別子で訪問を数えます。閲覧するのは集計値のみ（ページビューや、検索の実行・結果の表示といった一部の操作）です。フランスCNILの適用除外アクセス測定ツールの基準を満たすため同意は不要ですが、透明性のためにお知らせします。"
+      },
+      "personal": {
+        "no-accounts": "ユーザーアカウントなし",
+        "no-forms": "連絡フォームなし",
+        "none": "当社は個人データを収集、保存、または処理しません",
+        "particular": "特に:",
+        "title": "あなたが当社に提供する個人情報"
+      },
+      "title": "1. どのような情報を収集しますか？"
+    },
+    "last-updated": "最終更新日：2026年7月13日",
+    "policy-updates": {
+      "description": "当社はこのプライバシー通知を随時更新する場合があります。更新されたバージョンは、本通知の上部に更新された \"Revised\" 日付で示されます。頻繁にこの通知を確認することをお勧めします。",
+      "title": "6. この通知を更新しますか？"
+    },
+    "third-party": {
+      "bricklink": "BrickLink",
+      "disclaimer": "一部の画像は、お使いのブラウザがこれらの第三者のサーバーから直接読み込む場合があり、その際、通常の画像リクエストの一部としてあなたの IP アドレスが第三者に送信されます。BrickScanr は、これらの第三者がデータをどのように処理するかを管理しません。ユーザーは各サイトのプライバシーポリシーを参照してください。",
+      "intro": "BrickScanr は、次を含む第三者サービスから取得したデータを表示します:",
+      "lego": "LEGO®",
+      "rebrickable": "Rebrickable",
+      "title": "3. 第三者データソース"
+    },
+    "title": "プライバシーポリシー",
+    "toc": {
+      "contact": "7. 本通知についてどのようにお問い合わせいただけますか？",
+      "cookies": "2. クッキーを使用していますか？",
+      "external-links": "4. 外部リンク",
+      "info-collect": "1. どのような情報を収集しますか？",
+      "policy-updates": "6. この通知を更新しますか？",
+      "third-party": "3. 第三者データソース",
+      "title": "目次",
+      "user-rights": "5. ユーザーの権利"
+    },
+    "user-rights": {
+      "description": "BrickScanr は個人データを収集・保存せず、アクセス測定は匿名であなたを特定できないため、開示・訂正・削除の請求は該当しません。プライバシーに関するご懸念があればお問い合わせいただけます。",
+      "title": "5. ユーザーの権利"
+    }
+  },
+  "set": {
+    "empty-inventory": "このセットには在庫がありません。",
+    "export": {
+      "loading": "インベントリをエクスポート中...",
+      "fail": "インベントリのエクスポートに失敗しました。後で再試行してください。",
+      "success": "インベントリが正常にエクスポートされました。"
+    },
+    "instructions": "手順",
+    "lego-com": "Lego.com",
+    "price-pickabrick": "Pick-a-Brick 価格:",
+    "eta": "残り{{seconds}}秒",
+    "eta-long": "残り{{minutes}}分{{seconds}}秒",
+    "references-not-found": "参照が見つかりません:",
+    "throttle": {
+      "slowed": "LEGOのサーバーの応答が遅く、取得を抑えています。異常ではなく、また速くなります。",
+      "paused-help": "サーバーの制限を守り、ブロックを避けるために意図的に一時停止しています。取得は自動的に再開します。",
+      "blocked-help": "リクエストが多すぎて、サーバーから一時的にブロックされました。取得は自動的に再開し、データは失われません。",
+      "countdown": "{{seconds}}秒",
+      "short": {
+        "slowed": "サーバーが低速",
+        "paused": "一時停止中",
+        "blocked": "サーバー混雑",
+        "resuming": "まもなく再開",
+        "retrying": "再試行中"
+      }
+    },
+    "released": "リリース:",
+    "status": {
+      "available": "利用可能",
+      "backorder": "取り寄せ",
+      "out-of-stock": "在庫なし",
+      "retired": "販売終了",
+      "unknown": "不明"
+    },
+    "total-parts": "合計パーツ数:"
+  },
+  "shared": {
+    "errors": {
+      "too-many-errors": "エラーが多すぎます。後で再試行してください。",
+      "too-many-requests": "リクエストが多すぎます。後で再試行してください。",
+      "unknown": "不明なエラーが発生しました。後で再試行してください。"
+    },
+    "navigation": {
+      "scroll-top-label": "トップにスクロール"
+    },
+    "not-found": {
+      "alt-image": "悲しい Brickhead",
+      "button": "ホームに戻る",
+      "message": "ページが見つかりません"
+    },
+    "settings-dialog": {
+      "locale": "言語",
+      "theme": "テーマ",
+      "title": "設定"
+    },
+    "websocket": {
+      "error": {
+        "failed": "サーバー接続に失敗しました。後で再試行してください。",
+        "fetch": "コンポーネントの読み込みに失敗しました。後で再試行してください。",
+        "internal": "内部エラーが発生しました。後で再試行してください。"
+      }
+    }
+  },
+  "terms": {
+    "acceptable-use": {
+      "intro": "以下の行為を行わないことに同意します:",
+      "restrictions": {
+        "compete": "表示されたデータやサービスを使用して BrickScanr または元のデータ提供者と競合すること。",
+        "interfere": "サービスの運用を妨害または中断すること、",
+        "reverse": "基礎となるソフトウェアをリバースエンジニアリングまたはコピーしようとすること、",
+        "scraping": "無断のスクレイピング、クローリング、または自動化されたアクセスを行うこと、",
+        "violate": "適用される法令や規則に違反してサービスを使用すること、"
+      },
+      "title": "5. 許可された使用"
+    },
+    "agreement": {
+      "binding": "これらの法的条件は、あなたと BrickScanr の間の法的拘束力のある合意を構成します。サービスにアクセスすることで、あなたはこれらの条件を読み、理解し、同意したことを確認します。本条件に同意しない場合は、サービスを使用しないでください。",
+      "company": "私たちは BrickScanr です（\"会社\"、\"私たち\"、\"当社\"、\"私たちの\"）。",
+      "contact": "お問い合わせは <a href=\"mailto:contact@matthieu-freitag.com\">contact&#64;matthieu-freitag.com</a> までメールでご連絡ください。",
+      "print": "記録のためにこれらの法的条件のコピーを印刷することをお勧めします。",
+      "title": "当社の法的条件への同意",
+      "website": "当社は https://brickscanr.freits.fr を運営しており、本法的条件に関連する他の製品およびサービスも運営しています。"
+    },
+    "contact": {
+      "company": "BrickScanr",
+      "country": "フランス",
+      "email": "contact&#64;matthieu-freitag.com",
+      "intro": "サービスに関する苦情を解決するか、サービスの使用に関する追加情報を入手するには、次の連絡先にお問い合わせください:",
+      "title": "12. お問い合わせ"
+    },
+    "disclaimer": {
+      "as-is": "サービスは \"現状のまま\" および \"利用可能な場合に\" 提供され、いかなる保証もありません。",
+      "liability": {
+        "damages": "サービスの使用または使用できないことから生じるあらゆる直接的または間接的な損害。",
+        "decisions": "表示された情報に基づく判断、",
+        "inaccuracies": "第三者データの不正確さ、エラー、または欠落、",
+        "interruptions": "サービスの中断、遅延、または技術的な障害、"
+      },
+      "liability-intro": "法律で許容される範囲で、BrickScanr は以下について責任を負いません:",
+      "title": "8. 免責事項および責任の制限"
+    },
+    "external-links": {
+      "description": "サービスには第三者ウェブサイトへのリンクが含まれる場合があります。BrickScanr はそれらのサイトを制御しておらず、その内容や実践について責任を負いません。",
+      "title": "7. 外部リンク"
+    },
+    "ip": {
+      "brickscanr": {
+        "branding": "名前 \"BrickScanr\" および関連ブランディング。",
+        "design": "デザイン、レイアウト、ユーザーインターフェイス、",
+        "intro": "BrickScanr は次の権利を保持します:",
+        "source-code": "サイトのソースコード、",
+        "structure": "サイト構造および機能、",
+        "title": "BrickScanr のコンテンツ"
+      },
+      "third-party": {
+        "description": "BrickScanr は、LEGO®、BrickLink®、Rebrickable®、またはその他の外部ソースに由来する第三者のデータ、商標、製品名、画像、その他の素材に対する所有権を主張しません。",
+        "title": "第三者のコンテンツ"
+      },
+      "title": "3. 知的財産"
+    },
+    "title": "利用規約",
+    "toc": {
+      "acceptable-use": "5. 許可された使用",
+      "contact": "12. お問い合わせ",
+      "disclaimer": "8. 免責事項および責任の制限",
+      "external-links": "7. 外部リンク",
+      "ip": "3. 知的財産",
+      "law": "11. 準拠法と裁判管轄",
+      "license": "4. ライセンス",
+      "modifications": "10. サービスおよび利用規約の変更",
+      "no-professional-advice": "6. 専門的な助言ではないこと",
+      "privacy": "9. プライバシー",
+      "services": "1. 当社のサービス",
+      "title": "目次",
+      "tpdsc": "2. 第三者ソースとコンプライアンス"
+    },
+    "tpdsc": {
+      "bricklink": {
+        "affiliation": "BrickScanr は BrickLink と提携しておらず、承認もスポンサーもしていません。ユーザーは BrickLink のデータを利用する際、BrickLink の適用される利用規約に従うものとします。",
+        "title": "BrickLink®",
+        "usage": "BrickLink® は第三者のサービスおよび商標です。BrickScanr は BrickLink API の利用規約に従って BrickLink のデータを使用します。"
+      },
+      "lego": {
+        "rights": "LEGO に関連するすべての名前、製品の参照およびデータはそれぞれの権利所有者の専有財産です。BrickScanr を通じたこれらデータの使用は追加の権利を付与するものではありません。",
+        "title": "LEGO®",
+        "trademark": "LEGO® は LEGO Group の商標です。BrickScanr は LEGO Group と提携しておらず、承認もされていません。"
+      },
+      "rebrickable": {
+        "affiliation": "BrickScanr は Rebrickable と提携しておらず、承認もスポンサーもされていません。ユーザーは Rebrickable に由来するデータを利用する際、Rebrickable の適用される利用規約に従うものとします。",
+        "title": "Rebrickable®",
+        "usage": "Rebrickable® は第三者のサービスであり、Rebrickable Pty Ltd の商標です。本サービスに表示されるカタログデータおよび画像の一部（特に一部のパーツおよびセットの画像）は Rebrickable に由来し、Rebrickable API の利用規約に従って使用されています。"
+      },
+      "title": "2. 第三者データソースとコンプライアンス"
+    }
+  },
+  "legal": {
+    "title": "運営者情報",
+    "last-updated": "最終更新日：2026年7月13日",
+    "editor": {
+      "title": "サイト運営者",
+      "description": "BrickScanr は、フランス在住の個人である Matthieu Freitag が公開する個人的・非営利のプロジェクトです。職業的活動を行わない個人であるため、運営者の住所は、2004年6月21日のフランス法第2004-575号（LCEN）第6-III条に従い、ここには掲載していません（下記のホスティング事業者には提供済みです）。運営者へのご連絡先："
+    },
+    "director": {
+      "title": "編集責任者",
+      "description": "Matthieu Freitag。"
+    },
+    "host": {
+      "title": "ホスティング事業者",
+      "description": "本ウェブサイトおよび自己ホスト型のアクセス測定は、Hetzner Online GmbH（Industriestr. 25, 91710 Gunzenhausen, ドイツ）がホストしています - <a href=\"https://www.hetzner.com\" target=\"_blank\" rel=\"noopener noreferrer\">hetzner.com</a>。"
+    },
+    "ip": {
+      "title": "知的財産およびコンテンツ",
+      "description": "BrickScanr の名称・ロゴ・インターフェースのデザインは運営者に帰属します。BrickScanr は第三者（LEGO®、BrickLink、Rebrickable）から取得したデータを表示する情報ツールであり、これらの名称・商標・データはそれぞれの権利者に帰属します。BrickScanr はこれらと提携・承認関係にありません。表示される価格や在庫は参考情報であり、保証されるものではありません。"
+    },
+    "contact": {
+      "title": "お問い合わせ",
+      "description": "本情報に関するお問い合わせは、次の宛先までご連絡ください："
+    }
+  }
+}

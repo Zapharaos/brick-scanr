@@ -1,0 +1,15 @@
+{
+  "name": "BrickScanr",
+  "short_name": "BrickScanr",
+  "description": "Search, browse and analyze LEGO® sets and bricks - prices, availability, colors and detailed inventories.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FFFCF3",
+  "theme_color": "#FFFCF3",
+  "icons": [
+    { "src": "/assets/img/logo.svg", "type": "image/svg+xml", "sizes": "any", "purpose": "any maskable" },
+    { "src": "/assets/img/icon-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "/assets/img/icon-512.png", "type": "image/png", "sizes": "512x512" }
+  ]
+}
