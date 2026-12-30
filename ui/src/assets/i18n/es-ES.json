@@ -82,6 +82,24 @@
       "unknown": "Desconocido"
     }
   },
+  "compare": {
+    "title": "Comparación de precios",
+    "source": "Fuente",
+    "all-sources": "Todas las fuentes",
+    "all-conditions": "Nuevo y usado",
+    "new": "Brick Owl, nuevo (media)",
+    "used": "Brick Owl, usado (media)",
+    "cheapest": "Fuente más barata",
+    "total": "Total",
+    "missing": "Líneas sin precio",
+    "min": "Precio mín. ({{currency}})",
+    "max": "Precio máx. ({{currency}})",
+    "not-comparable": "Estos totales no son comparables: no incluyen las líneas sin precio.",
+    "other-currency": "Los precios de Brick Owl se excluyen de la comparación: están en {{market}} y se desconoce su tipo de cambio a {{currency}}.",
+    "shipping": "Los gastos de envío y los pedidos mínimos de las tiendas no están incluidos.",
+    "show": "Comparar precios",
+    "hide": "Ocultar la comparación"
+  },
   "footer": {
     "copyright": "© {{year}} BrickScanr por ",
     "privacy-policy": "Política de privacidad",
@@ -158,7 +176,7 @@
     },
     "cookies": {
       "description": "BrickScanr no utiliza cookies - incluida nuestra herramienta de medición de audiencia, que funciona sin cookies.",
-      "local-storage": "Sus preferencias de visualización y sus búsquedas recientes se guardan en su navegador, en este dispositivo. Puede borrar sus búsquedas recientes desde el campo de búsqueda en cualquier momento. Su colección (inventario, lista de deseos y datos de compra) también se guarda allí y no se envía a nuestros servidores. Puede eliminar sus entradas o exportarlas desde la página de la colección.",
+      "local-storage": "Sus preferencias de visualización y sus búsquedas recientes se guardan en su navegador, en este dispositivo. Puede borrar sus búsquedas recientes desde el campo de búsqueda en cualquier momento. Su colección (inventario, lista de deseos y datos de compra) también se guarda allí y no se envía a nuestros servidores, con una excepción: cuando compara los precios de su colección, los números de sus sets y piezas se envían sin ningún otro dato, y no se almacenan ni se registran. Puede eliminar sus entradas o exportarlas desde la página de la colección.",
       "title": "2. ¿UTILIZAMOS COOKIES?"
     },
     "external-links": {

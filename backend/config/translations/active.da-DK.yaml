@@ -1,6 +1,14 @@
 set:
   export:
     sheet: "Sæt"
+    totals: "I alt (antal × enhedspris)"
+    missing: "Linjer uden pris"
+
+    notice:
+      shipping: "Fragt og butikkernes minimumsordrer er ikke inkluderet."
+      not-comparable: "Totalerne kan ikke sammenlignes: nogle linjer mangler en pris hos nogle kilder."
+      approximate: "≈ Omtrentligt beløb, omregnet fra GBP"
+      other-currency: "Brick Owl-priserne indgår ikke i sammenligningen: de er i en anden valuta, hvis kurs er ukendt."
 
     columns:
       index: "Indeks"
@@ -11,6 +19,10 @@ set:
       quantity: "Antal"
       price-unit: "Enhedspris"
       price-total: "Samlet pris"
+      new-average: "Ny, gennemsnit"
+      used-average: "Brugt, gennemsnit"
+      cheapest: "Billigste kilde"
+      price-date: "Prisdato"
       url: "Lego.com"
 
 status:

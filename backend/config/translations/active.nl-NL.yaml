@@ -1,6 +1,14 @@
 set:
   export:
     sheet: "Set"
+    totals: "Totaal (aantal × stukprijs)"
+    missing: "Regels zonder prijs"
+
+    notice:
+      shipping: "Verzendkosten en minimale bestelbedragen van winkels zijn niet inbegrepen."
+      not-comparable: "De totalen zijn niet vergelijkbaar: sommige regels hebben bij sommige bronnen geen prijs."
+      approximate: "≈ Bedrag bij benadering, omgerekend vanuit GBP"
+      other-currency: "De prijzen van Brick Owl tellen niet mee in de vergelijking: ze zijn in een andere valuta, waarvan de wisselkoers onbekend is."
 
     columns:
       index: "Index"
@@ -11,6 +19,10 @@ set:
       quantity: "Aantal"
       price-unit: "Stukprijs"
       price-total: "Totale prijs"
+      new-average: "Nieuw, gemiddelde"
+      used-average: "Gebruikt, gemiddelde"
+      cheapest: "Goedkoopste bron"
+      price-date: "Prijsdatum"
       url: "Lego.com"
 
 status:

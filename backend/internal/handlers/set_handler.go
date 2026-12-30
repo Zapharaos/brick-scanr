@@ -259,7 +259,7 @@ func (h *Handler) SetDetailsWebSocket(w http.ResponseWriter, r *http.Request) {
 //	@Id				ExportSet
 //
 //	@Summary		Export set
-//	@Description	Exports set
+//	@Description	Exports the parts of a set with their prices per source: Pick-a-Brick, and Brick Owl when its prices are available
 //	@Tags			Set
 //	@Accept			json
 //	@Produce		octet-stream
@@ -314,9 +314,15 @@ func ExportSet(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	// The export does not need the marketplace prices: without them, they are shown as unknown
+	market, err := marketplacePrices(r.Context(), set.MarketplaceQueries(sLocale.Bricks), locale)
+	if err != nil {
+		zap.L().Error("Failed to read the marketplace prices of an export", zap.Error(err))
+	}
+
 	// Generate export table
 	startTime := time.Now()
-	table := set.ExportBuildTable(sLocale, localizer, locale)
+	table := set.ExportBuildTable(sLocale, localizer, locale, market)
 
 	zap.L().Info("Set export table generated",
 		zap.String("setID", sLocale.ID.String()),

@@ -15,21 +15,30 @@ import {Select} from 'primeng/select';
 import {SelectButton} from 'primeng/selectbutton';
 import {MenuItem, PrimeTemplate} from 'primeng/api';
 import {map, Subscription, timeout} from 'rxjs';
-import {BrickService, UtilsPrice} from '@core/api';
+import {BrickowlQuery, BrickService, UtilsPrice} from '@core/api';
+import {AnalyticsService} from '@core/services/analytics.service';
 import {LocaleService} from '@core/services/locale.service';
+import {ComparisonTotalsComponent} from '@shared/components/comparison-totals/comparison-totals.component';
 import {CollectionDialogComponent} from '@shared/components/collection-dialog/collection-dialog.component';
 import {ItemImageComponent} from '@shared/components/item-image/item-image.component';
 import {BasicLayoutComponent} from '@shared/layouts/basic-layout/basic-layout.component';
 import {CollectionItem, CollectionList, CollectionService, findSetSlug, parseBackup, totalPaid} from '@shared/services/collection.service';
 import {NotificationUtilsService} from '@shared/services/notification-utils.service';
+import {comparePrices, Comparison, legoOffer, Market, PRICE_SOURCES, PriceComparisonService, totalBySource} from '@shared/services/price-comparison.service';
 import {parseSearchType} from '@shared/services/search.service';
 import {BrickUtils} from '@shared/utils/brick';
 import {downloadBlob} from '@shared/utils/file';
 
+/** Like the server, takes a LEGO.com price for unknown after 30 days. */
+const LEGO_PRICE_MAX_AGE = 30 * 24 * 3600 * 1000;
+
+const itemQueries = ({number, element_id}: CollectionItem): BrickowlQuery[] =>
+  number ? [{type: 'set', id: number}] : element_id ? [{type: 'part', id: element_id}] : [];
+
 @Component({
   selector: 'app-collection',
   imports: [
-    BasicLayoutComponent, Button, CollectionDialogComponent, ConfirmDialog, DataView, FormsModule, IconField, InputIcon,
+    BasicLayoutComponent, Button, CollectionDialogComponent, ComparisonTotalsComponent, ConfirmDialog, DataView, FormsModule, IconField, InputIcon,
     InputNumber, InputText, ItemImageComponent, Menu, PrimeTemplate, RouterLink, Select, SelectButton, TranslatePipe,
   ],
   templateUrl: './collection.component.html',
@@ -43,6 +52,8 @@ export class CollectionComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly api = inject(BrickService);
   private readonly destroyRef = inject(DestroyRef);
+  protected readonly prices = inject(PriceComparisonService);
+  protected readonly analytics = inject(AnalyticsService);
 
   protected readonly rows = 25;
   protected readonly lists: CollectionList[] = ['inventory', 'wishlist'];
@@ -76,6 +87,22 @@ export class CollectionComponent implements OnInit {
   protected readonly totals = computed(() => totalPaid(this.listed()));
   protected readonly unpriced = computed(() => this.listed().filter(({price}) => !price).length);
 
+  protected readonly sources = PRICE_SOURCES;
+  /** False when the server has no marketplace prices. */
+  protected readonly comparable = toSignal(this.prices.isAvailable(), {initialValue: false});
+  protected readonly comparing = signal(false);
+  /** Only asked for on demand: the numbers of the items are then sent to the server. */
+  protected readonly market = signal<Market | undefined>(undefined);
+  protected readonly comparisons = computed(() => {
+    const market = this.market();
+    return new Map(market && this.listed().map((item): [number, Comparison] => {
+      const recent = item.lego_date && Date.now() - Date.parse(item.lego_date) < LEGO_PRICE_MAX_AGE;
+      return [item.id!, comparePrices(legoOffer(recent ? item.lego_price : undefined), itemQueries(item), market, this.localeService.getCurrency())];
+    }));
+  });
+  protected readonly sourceTotals = computed(() =>
+    totalBySource(this.listed().map(({id, quantity}) => ({quantity, comparison: this.comparisons().get(id!)!}))));
+
   ngOnInit(): void {
     this.collection.load().catch(() => this.showError()).finally(() => this.loaded.set(true));
   }
@@ -86,6 +113,19 @@ export class CollectionComponent implements OnInit {
     this.router.navigate([], {
       queryParams: {list: list === 'wishlist' ? list : null, type: kind === 'all' ? null : kind},
       replaceUrl: true,
+    });
+  }
+
+  protected toggleComparison(): void {
+    if (this.market()) {
+      this.market.set(undefined);
+      return;
+    }
+    this.comparing.set(true);
+    this.prices.load(this.all().flatMap(itemQueries)).pipe(takeUntilDestroyed(this.destroyRef)).subscribe(market => {
+      this.comparing.set(false);
+      this.market.set(market);
+      if (!market) this.toast.showToastErrorWithTranslate('marketplace.unavailable');
     });
   }
 
@@ -151,6 +191,7 @@ export class CollectionComponent implements OnInit {
       return;
     }
 
+    this.market.set(undefined); // it does not have the prices of the new items
     const replace = () => this.collection.replaceAll(items).then(
       () => this.toast.showToastSuccessWithTranslate('collection.import.done'),
       () => this.showError());

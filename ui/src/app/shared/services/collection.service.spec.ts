@@ -4,6 +4,7 @@ describe('CollectionService', () => {
   const falcon: CollectionItem = {
     list: 'inventory', kind: 'set', number: '75192', name: 'Millennium Falcon', quantity: 2,
     price: {cent_amount: 64999, currency_code: 'EUR'}, date: '2026-12-24', condition: 'new',
+    lego_price: {cent_amount: 84999, currency_code: 'EUR'}, lego_date: '2026-12-24',
   };
   const brick: CollectionItem = {
     list: 'wishlist', kind: 'brick', element_id: '300126', design_id: '3001', color: 'Black', name: 'Brick 2x4', quantity: 40,
@@ -48,7 +49,7 @@ describe('CollectionService', () => {
     expect(parseBackup(file(brick)).length).toBe(2);
     for (const wrong of [
       {quantity: 0}, {quantity: 1.5}, {quantity: '2'}, {list: 'other'}, {kind: 'set'}, {name: 1}, {date: '2026-13-45'},
-      {condition: 'broken'}, {price: {cent_amount: 10}}, {price: {cent_amount: -1, currency_code: 'EUR'}}, {color: {}},
+      {condition: 'broken'}, {price: {cent_amount: 10}}, {price: {cent_amount: -1, currency_code: 'EUR'}}, {color: {}}, {lego_price: {cent_amount: 10}}, {lego_date: 'x'},
     ]) {
       expect(() => parseBackup(file({...brick, ...wrong}))).withContext(JSON.stringify(wrong)).toThrow();
     }

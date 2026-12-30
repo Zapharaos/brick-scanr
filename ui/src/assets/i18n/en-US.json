@@ -82,6 +82,24 @@
       "unknown": "Unknown"
     }
   },
+  "compare": {
+    "title": "Price comparison",
+    "source": "Source",
+    "all-sources": "All sources",
+    "all-conditions": "New and used",
+    "new": "Brick Owl, new (average)",
+    "used": "Brick Owl, used (average)",
+    "cheapest": "Cheapest source",
+    "total": "Total",
+    "missing": "Lines without a price",
+    "min": "Min. price ({{currency}})",
+    "max": "Max. price ({{currency}})",
+    "not-comparable": "These totals cannot be compared: they do not include the lines without a price.",
+    "other-currency": "The Brick Owl prices are left out of the comparison: they are in {{market}}, and their exchange rate to {{currency}} is unknown.",
+    "shipping": "Shipping and store minimums are not included.",
+    "show": "Compare prices",
+    "hide": "Hide the comparison"
+  },
   "footer": {
     "copyright": "© {{year}} BrickScanr by ",
     "privacy-policy": "Privacy Policy",
@@ -158,7 +176,7 @@
     },
     "cookies": {
       "description": "BrickScanr does not use cookies - including our audience-measurement tool, which is cookieless.",
-      "local-storage": "Your display preferences and recent searches are saved in your browser, on this device. You can delete your recent searches from the search field at any time. Your collection (inventory, wishlist and purchase details) is also saved there and is not sent to our servers. You can delete its entries or export them from the collection page.",
+      "local-storage": "Your display preferences and recent searches are saved in your browser, on this device. You can delete your recent searches from the search field at any time. Your collection (inventory, wishlist and purchase details) is also saved there and is not sent to our servers, with one exception: when you compare the prices of your collection, the numbers of its sets and bricks are sent without any other detail, and are neither stored nor logged. You can delete its entries or export them from the collection page.",
       "title": "2. DO WE USE COOKIES?"
     },
     "external-links": {

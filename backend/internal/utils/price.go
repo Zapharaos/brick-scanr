@@ -1,6 +1,7 @@
 package utils
 
 import (
+	"math"
 	"time"
 
 	"github.com/Zapharaos/brick-scanr-backend/internal/lego"
@@ -8,6 +9,7 @@ import (
 	"golang.org/x/text/currency"
 	"golang.org/x/text/language"
 	"golang.org/x/text/message"
+	"golang.org/x/text/number"
 )
 
 type Price struct {
@@ -55,37 +57,23 @@ func (p *Price) Formatted(tag language.Tag) string {
 		tag = GetLocale()
 	}
 
-	// Parse the currency unit from the currency code (e.g., "EUR", "USD")
-	unit, err := currency.ParseISO(p.CurrencyCode)
-	if err != nil {
-		// If currency code is invalid, return a simple formatted string
-		return p.CurrencyCode + " " + formatCentAmount(p.CentAmount, tag)
-	}
-
-	// Create a printer for the specified language tag
-	printer := message.NewPrinter(tag)
-
-	// Convert cent amount to the actual currency amount (divide by 100)
-	amount := float64(p.CentAmount) / 100.0
-
-	// Format the currency using locale-aware formatting
-	// This automatically handles symbol position (e.g., "$50.00" for en-US, "50,00 €" for fr-FR)
-	return printer.Sprint(currency.Symbol(unit.Amount(amount)))
+	return FormatAmount(float64(p.CentAmount)/100, p.CurrencyCode, tag)
 }
 
-// formatCentAmount is a helper function to format cent amounts as decimal strings
-func formatCentAmount(centAmount int, tag language.Tag) string {
-	// Default if no tag provided
-	if tag == (language.Tag{}) {
-		tag = GetLocale()
+// FormatAmount formats an amount of 4 decimals at most, like the pages do: lower than a cent, it must not read as 0
+func FormatAmount(amount float64, currencyCode string, tag language.Tag) string {
+	var symbol interface{} = currencyCode
+	if unit, err := currency.ParseISO(currencyCode); err == nil {
+		symbol = currency.Symbol(unit)
 	}
-
-	dollars := centAmount / 100
-	cents := centAmount % 100
-	if cents < 10 {
-		return message.NewPrinter(tag).Sprintf("%d.0%d", dollars, cents)
+	digits := 2
+	if amount < 0.1 {
+		digits = 4
+	} else {
+		// Half a cent is rounded up, as browsers do, and not to the even cent
+		amount = math.Round(math.Round(amount*10000)/100) / 100
 	}
-	return message.NewPrinter(tag).Sprintf("%d.%d", dollars, cents)
+	return message.NewPrinter(tag).Sprint(symbol, " ", number.Decimal(amount, number.MinFractionDigits(2), number.MaxFractionDigits(digits)))
 }
 
 // MapPriceFromPickabrick maps a pickabrick.Price to internal Price representation

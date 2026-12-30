@@ -82,6 +82,24 @@
       "unknown": "Unbekannt"
     }
   },
+  "compare": {
+    "title": "Preisvergleich",
+    "source": "Quelle",
+    "all-sources": "Alle Quellen",
+    "all-conditions": "Neu und gebraucht",
+    "new": "Brick Owl, neu (Durchschnitt)",
+    "used": "Brick Owl, gebraucht (Durchschnitt)",
+    "cheapest": "Günstigste Quelle",
+    "total": "Gesamt",
+    "missing": "Zeilen ohne Preis",
+    "min": "Min. Preis ({{currency}})",
+    "max": "Max. Preis ({{currency}})",
+    "not-comparable": "Diese Gesamtpreise sind nicht vergleichbar: Sie enthalten die Zeilen ohne Preis nicht.",
+    "other-currency": "Die Brick-Owl-Preise werden nicht verglichen: Sie sind in {{market}}, und ihr Wechselkurs zu {{currency}} ist unbekannt.",
+    "shipping": "Versandkosten und Mindestbestellwerte der Shops sind nicht enthalten.",
+    "show": "Preise vergleichen",
+    "hide": "Vergleich ausblenden"
+  },
   "footer": {
     "copyright": "© {{year}} BrickScanr von ",
     "privacy-policy": "Datenschutzerklärung",
@@ -158,7 +176,7 @@
     },
     "cookies": {
       "description": "BrickScanr verwendet keine Cookies - auch unser Tool zur Reichweitenmessung arbeitet cookiefrei.",
-      "local-storage": "Ihre Anzeigeeinstellungen und letzten Suchen werden in Ihrem Browser auf diesem Gerät gespeichert. Sie können Ihre letzten Suchen jederzeit über das Suchfeld löschen. Ihre Sammlung (Bestand, Wunschliste und Kaufdetails) wird ebenfalls dort gespeichert und nicht an unsere Server gesendet. Sie können ihre Einträge auf der Sammlungsseite löschen oder exportieren.",
+      "local-storage": "Ihre Anzeigeeinstellungen und letzten Suchen werden in Ihrem Browser auf diesem Gerät gespeichert. Sie können Ihre letzten Suchen jederzeit über das Suchfeld löschen. Ihre Sammlung (Bestand, Wunschliste und Kaufdetails) wird ebenfalls dort gespeichert und nicht an unsere Server gesendet, mit einer Ausnahme: Wenn Sie die Preise Ihrer Sammlung vergleichen, werden die Nummern ihrer Sets und Steine ohne weitere Angaben gesendet und weder gespeichert noch protokolliert. Sie können ihre Einträge auf der Sammlungsseite löschen oder exportieren.",
       "title": "2. VERWENDEN WIR COOKIES?"
     },
     "external-links": {

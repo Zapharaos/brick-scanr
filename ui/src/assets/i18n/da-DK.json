@@ -82,6 +82,24 @@
       "unknown": "Ukendt"
     }
   },
+  "compare": {
+    "title": "Prissammenligning",
+    "source": "Kilde",
+    "all-sources": "Alle kilder",
+    "all-conditions": "Ny og brugt",
+    "new": "Brick Owl, ny (gennemsnit)",
+    "used": "Brick Owl, brugt (gennemsnit)",
+    "cheapest": "Billigste kilde",
+    "total": "I alt",
+    "missing": "Linjer uden pris",
+    "min": "Min. pris ({{currency}})",
+    "max": "Maks. pris ({{currency}})",
+    "not-comparable": "Disse totaler kan ikke sammenlignes: de omfatter ikke linjerne uden pris.",
+    "other-currency": "Brick Owl-priserne indgår ikke i sammenligningen: de er i {{market}}, og deres kurs til {{currency}} er ukendt.",
+    "shipping": "Fragt og butikkernes minimumsordrer er ikke inkluderet.",
+    "show": "Sammenlign priser",
+    "hide": "Skjul sammenligningen"
+  },
   "footer": {
     "copyright": "© {{year}} BrickScanr af ",
     "privacy-policy": "Fortrolighedspolitik",
@@ -158,7 +176,7 @@
     },
     "cookies": {
       "description": "BrickScanr bruger ikke cookies - heller ikke vores besøgsmålingsværktøj, som er cookiefrit.",
-      "local-storage": "Dine visningsindstillinger og seneste søgninger gemmes i din browser på denne enhed. Du kan slette dine seneste søgninger fra søgefeltet når som helst. Din samling (beholdning, ønskeliste og købsoplysninger) gemmes også dér og sendes ikke til vores servere. Du kan slette eller eksportere posterne fra samlingssiden.",
+      "local-storage": "Dine visningsindstillinger og seneste søgninger gemmes i din browser på denne enhed. Du kan slette dine seneste søgninger fra søgefeltet når som helst. Din samling (beholdning, ønskeliste og købsoplysninger) gemmes også dér og sendes ikke til vores servere, med én undtagelse: når du sammenligner priserne i din samling, sendes numrene på dens sæt og klodser uden andre oplysninger, og de hverken gemmes eller logges. Du kan slette eller eksportere posterne fra samlingssiden.",
       "title": "2. BRUGER VI COOKIES?"
     },
     "external-links": {

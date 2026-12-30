@@ -52,7 +52,15 @@
             }
           </div>
         }
+        @if (comparable()) {
+          <p-button class="w-full sm:w-auto" styleClass="w-full" severity="secondary" [outlined]="true" icon="pi pi-chart-bar" [loading]="comparing()"
+                    [label]="(market() ? 'compare.hide' : 'compare.show') | translate" (onClick)="toggleComparison()"/>
+        }
       </div>
+
+      @if (market(); as market) {
+        <app-comparison-totals [totals]="sourceTotals()" [market]="market" legoLabel="LEGO.com" page="collection"/>
+      }
     }
 
     @if (loaded()) {
@@ -94,6 +102,25 @@
                       <span>{{ 'collection.condition.' + item.condition | translate }}</span>
                     }
                   </p>
+                  @if (comparisons().get(item.id); as comparison) {
+                    <ul class="mt-1 sm:flex sm:flex-wrap sm:items-baseline sm:gap-x-5" [attr.aria-label]="'compare.title' | translate">
+                      @for (source of sources; track source) {
+                        <li [class.font-bold]="comparison.cheapest === source">
+                          {{ source === 'lego' ? 'LEGO.com' : ('compare.' + source | translate) }}:
+                          @if (prices.format(comparison.offers[source]); as price) {
+                            @if (source === 'lego') {
+                              {{ price }} ({{ formatDate(item.lego_date) }})
+                            } @else {
+                              <a class="clickable-id" [href]="comparison.url" target="_blank" rel="noopener" (click)="analytics.trackOutbound(comparison.url, 'collection')">{{ price }}</a>
+                            }
+                          } @else {
+                            {{ 'brick.status.unknown' | translate }}
+                          }
+                          @if (comparison.cheapest === source) { · {{ 'compare.cheapest' | translate }} }
+                        </li>
+                      }
+                    </ul>
+                  }
                 </div>
 
                 <div class="flex items-center gap-1 ml-auto">

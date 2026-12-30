@@ -122,6 +122,41 @@ p-sorticon {
 
     .cell-quantity::after { content: ' ×'; }
     .cell-total:not(:empty)::before { content: '= '; }
+
+    // Prices compared between sources: one line each
+    .part-row.compared {
+      grid-template-areas:
+        "image name name name name"
+        "image color color color status"
+        "image lego lego lego link"
+        "image quantity unit total link"
+        "image new new new new"
+        "image used used used used"
+        "image cheapest cheapest cheapest cheapest";
+
+      &::before {
+        content: 'Pick-a-Brick';
+        grid-area: lego;
+      }
+
+      .cell-image { align-self: start; }
+    }
+
+    .cell-new { grid-area: new; }
+    .cell-used { grid-area: used; }
+    .cell-cheapest { grid-area: cheapest; font-weight: 700; }
+
+    .cell-new,
+    .cell-used,
+    .cell-cheapest {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      column-gap: 0.5rem;
+
+      &::before { content: attr(data-label); }
+    }
   }
 
   // Bricks have two identifiers and a single price instead of a name and totals
