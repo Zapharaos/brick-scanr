@@ -61,6 +61,13 @@ p-sorticon {
   font-variant-numeric: tabular-nums;
 }
 
+// The three more columns of a comparison must fit without scrolling sideways on a laptop
+@media (min-width: 640px) {
+  .parts-table:has(.compared) :is(th, td) {
+    padding-inline: 0.375rem;
+  }
+}
+
 // Phones: each part becomes a block, so its name and price show without scrolling sideways
 @media (max-width: 639px) {
   .parts-table {
