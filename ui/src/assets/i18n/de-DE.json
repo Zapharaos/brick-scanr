@@ -93,6 +93,11 @@
         "set-failed": "Laden des Sets fehlgeschlagen. Bitte versuchen Sie es später erneut.",
         "set-not-found": "Set nicht gefunden."
       },
+      "history": {
+        "clear": "Alle löschen",
+        "remove": "{{query}} aus den letzten Suchen entfernen",
+        "title": "Letzte Suchen"
+      },
       "loading": {
         "bricks": "Lade Steine...",
         "default": "Lädt...",
@@ -141,6 +146,7 @@
     },
     "cookies": {
       "description": "BrickScanr verwendet keine Cookies - auch unser Tool zur Reichweitenmessung arbeitet cookiefrei.",
+      "local-storage": "Ihre Anzeigeeinstellungen und letzten Suchen werden in Ihrem Browser auf diesem Gerät gespeichert. Sie können Ihre letzten Suchen jederzeit über das Suchfeld löschen.",
       "title": "2. VERWENDEN WIR COOKIES?"
     },
     "external-links": {
@@ -165,7 +171,7 @@
       },
       "title": "1. WELCHE INFORMATIONEN SAMMELN WIR?"
     },
-    "last-updated": "Zuletzt aktualisiert am 13. Juli 2026",
+    "last-updated": "Zuletzt aktualisiert am 30. Dezember 2026",
     "policy-updates": {
       "description": "Wir können diese Datenschutzerklärung von Zeit zu Zeit aktualisieren. Die aktualisierte Version wird durch ein aktualisiertes \"Revised\"-Datum oben in dieser Datenschutzerklärung angezeigt. Wir empfehlen, diese Datenschutzerklärung regelmäßig zu überprüfen.",
       "title": "6. NEHMEN WIR ÄNDERUNGEN AN DIESER ERKLÄRUNG VOR?"

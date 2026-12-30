@@ -93,6 +93,11 @@
         "set-failed": "Indlæsning af sæt mislykkedes. Prøv igen senere.",
         "set-not-found": "Sæt ikke fundet."
       },
+      "history": {
+        "clear": "Ryd alt",
+        "remove": "Fjern {{query}} fra seneste søgninger",
+        "title": "Seneste søgninger"
+      },
       "loading": {
         "bricks": "Indlæser mursten...",
         "default": "Indlæser...",
@@ -141,6 +146,7 @@
     },
     "cookies": {
       "description": "BrickScanr bruger ikke cookies - heller ikke vores besøgsmålingsværktøj, som er cookiefrit.",
+      "local-storage": "Dine visningsindstillinger og seneste søgninger gemmes i din browser på denne enhed. Du kan slette dine seneste søgninger fra søgefeltet når som helst.",
       "title": "2. BRUGER VI COOKIES?"
     },
     "external-links": {
@@ -165,7 +171,7 @@
       },
       "title": "1. HVILKE OPLYSNINGER INDSAMLER VI?"
     },
-    "last-updated": "Senest opdateret 13. juli 2026",
+    "last-updated": "Senest opdateret 30. december 2026",
     "policy-updates": {
       "description": "Vi kan opdatere denne fortrolighedserklæring fra tid til anden. Den opdaterede version vil være markeret med en opdateret \"Revised\"-dato øverst i denne fortrolighedserklæring. Vi opfordrer dig til at gennemse denne erklæring regelmæssigt.",
       "title": "6. OPDATERER VI DENNE ERKLÆRING?"
