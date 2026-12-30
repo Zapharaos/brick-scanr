@@ -8,24 +8,20 @@ import (
 	"go.uber.org/zap"
 )
 
-// Pool processes items concurrently using a worker pool
-// Supports both batching mode (when batchHandler is provided) and streaming mode (when nil)
+// Pool processes items concurrently and hands the results over in batches
 type Pool[TJob any, TResult any] struct {
-	config         Config
-	workerFunc     WorkerFunc[TJob, TResult]
-	batchHandler   BatchHandler[TResult]  // Optional: nil for streaming mode
-	resultHandler  ResultHandler[TResult] // Optional: for streaming mode
-	errorHandler   ErrorHandler
-	ctx            context.Context
-	cancel         context.CancelFunc
-	jobs           chan TJob
-	results        chan TResult
-	collectorDone  chan error
-	wg             sync.WaitGroup
-	resultsMutex   sync.Mutex
-	totalJobs      int
-	processedCount int
-	currentBatch   []TResult
+	config        Config
+	workerFunc    WorkerFunc[TJob, TResult]
+	batchHandler  BatchHandler[TResult]
+	errorHandler  ErrorHandler
+	ctx           context.Context
+	cancel        context.CancelFunc
+	jobs          chan TJob
+	results       chan TResult
+	collectorDone chan error
+	wg            sync.WaitGroup
+	totalJobs     int
+	currentBatch  []TResult
 }
 
 // WorkerFunc processes a job and returns a result
@@ -34,19 +30,15 @@ type WorkerFunc[TJob any, TResult any] func(ctx context.Context, job TJob) (TRes
 // ErrorHandler handles errors from workers
 type ErrorHandler func(err error)
 
-// BatchHandler handles a batch of results (batching mode)
+// BatchHandler handles a batch of results
 type BatchHandler[TResult any] func(batch []TResult) error
 
-// ResultHandler handles individual results as they arrive (streaming mode)
-type ResultHandler[TResult any] func(result TResult) error
-
 // NewPool creates a new worker pool
-// Pass batchHandler=nil for streaming mode, or provide a handler for batching mode
 func NewPool[TJob any, TResult any](
 	ctx context.Context,
 	config Config,
 	workerFunc WorkerFunc[TJob, TResult],
-	batchHandler BatchHandler[TResult], // Optional: pass nil for streaming mode
+	batchHandler BatchHandler[TResult],
 ) *Pool[TJob, TResult] {
 	poolCtx, cancel := context.WithCancel(ctx)
 
@@ -55,24 +47,11 @@ func NewPool[TJob any, TResult any](
 		config.Workers = 1
 	}
 
-	// Adjust batch configuration based on mode
-	if batchHandler != nil {
-		// Batching mode: use configured batch settings
-		if config.BatchSize < 1 {
-			config.BatchSize = 10
-		}
-		if config.FlushInterval == 0 {
-			config.FlushInterval = 500 * time.Millisecond
-		}
-	} else {
-		// Streaming mode: disable batching
-		config.BatchSize = 1
-		config.FlushInterval = 0
+	if config.BatchSize < 1 {
+		config.BatchSize = 10
 	}
-
-	batchCapacity := config.BatchSize
-	if batchCapacity < 1 {
-		batchCapacity = 1
+	if config.FlushInterval == 0 {
+		config.FlushInterval = 500 * time.Millisecond
 	}
 
 	return &Pool[TJob, TResult]{
@@ -84,19 +63,13 @@ func NewPool[TJob any, TResult any](
 		jobs:          make(chan TJob, config.Workers*2),
 		results:       make(chan TResult, config.Workers*2),
 		collectorDone: make(chan error, 1),
-		currentBatch:  make([]TResult, 0, batchCapacity),
+		currentBatch:  make([]TResult, 0, config.BatchSize),
 	}
 }
 
 // SetErrorHandler sets a custom error handler
 func (p *Pool[TJob, TResult]) SetErrorHandler(handler ErrorHandler) {
 	p.errorHandler = handler
-}
-
-// SetResultHandler sets a handler for individual results (streaming mode only)
-// Use this when batchHandler is nil to process results as they arrive
-func (p *Pool[TJob, TResult]) SetResultHandler(handler ResultHandler[TResult]) {
-	p.resultHandler = handler
 }
 
 // Process processes all jobs and returns when complete
@@ -107,13 +80,7 @@ func (p *Pool[TJob, TResult]) Process(jobs []TJob) error {
 		return nil
 	}
 
-	mode := "streaming"
-	if p.batchHandler != nil {
-		mode = "batching"
-	}
-
 	zap.L().Debug("starting worker pool",
-		zap.String("mode", mode),
 		zap.Int("num_workers", p.config.Workers),
 		zap.Int("total_jobs", p.totalJobs),
 		zap.Int("batch_size", p.config.BatchSize),
@@ -126,7 +93,7 @@ func (p *Pool[TJob, TResult]) Process(jobs []TJob) error {
 	}
 
 	// Start result collector
-	go p.collectResults()
+	go p.collectBatched()
 
 	// Submit jobs
 	for _, job := range jobs {
@@ -180,18 +147,6 @@ func (p *Pool[TJob, TResult]) worker(workerID int) {
 	}
 }
 
-// collectResults collects results and sends batches or streams them individually
-func (p *Pool[TJob, TResult]) collectResults() {
-	// Batching mode
-	if p.batchHandler != nil {
-		p.collectBatched()
-		return
-	}
-
-	// Streaming mode
-	p.collectStreaming()
-}
-
 // collectBatched collects results and sends them in batches
 func (p *Pool[TJob, TResult]) collectBatched() {
 	flushTicker := time.NewTicker(p.config.FlushInterval)
@@ -220,7 +175,6 @@ func (p *Pool[TJob, TResult]) collectBatched() {
 
 			// Add to current batch
 			p.currentBatch = append(p.currentBatch, result)
-			p.processedCount++
 
 			// Send batch if full
 			if len(p.currentBatch) >= p.config.BatchSize {
@@ -244,37 +198,4 @@ func (p *Pool[TJob, TResult]) collectBatched() {
 			}
 		}
 	}
-}
-
-// collectStreaming collects results and streams them individually
-func (p *Pool[TJob, TResult]) collectStreaming() {
-	for {
-		select {
-		case <-p.ctx.Done():
-			p.collectorDone <- p.ctx.Err()
-			return
-
-		case result, ok := <-p.results:
-			if !ok {
-				// Channel closed - all results processed
-				p.collectorDone <- nil
-				return
-			}
-
-			// Process result individually
-			if p.resultHandler != nil {
-				if err := p.resultHandler(result); err != nil {
-					p.cancel()
-					p.collectorDone <- err
-					return
-				}
-			}
-			p.processedCount++
-		}
-	}
-}
-
-// Cancel cancels the pool
-func (p *Pool[TJob, TResult]) Cancel() {
-	p.cancel()
 }

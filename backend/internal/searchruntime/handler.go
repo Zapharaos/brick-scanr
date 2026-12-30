@@ -60,16 +60,16 @@ func (h *Handler) RunSearch(
 
 	key := buildKey(query, locale)
 
-	// Reuse a healthy running runtime for the same query+locale
+	// Reuse a running or just finished runtime for the same query+locale
 	if rt, ok := h.byKey[key]; ok {
-		if rt.IsAlive() {
+		if rt.IsReusable() {
 			zap.L().Info("Reusing existing search runtime",
 				zap.String("key", key),
 				zap.String("runtime_id", rt.ID.String()),
 			)
 			return rt
 		}
-		// Stale / failed – remove it and create a new one
+		// Failed – remove it and create a new one
 		h.removeRuntimeLocked(rt.ID)
 	}
 

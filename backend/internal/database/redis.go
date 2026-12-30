@@ -5,37 +5,26 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/go-redsync/redsync/v4"
-	"github.com/go-redsync/redsync/v4/redis/goredis/v9"
 	"github.com/redis/go-redis/v9"
 	"github.com/spf13/viper"
 	"go.uber.org/zap"
 )
 
 type RedisDB struct {
-	Client  *redis.Client
-	Redsync *redsync.Redsync
-	TTLS    TTLS
-	Lock    LockConfig
+	Client *redis.Client
+	TTLS   TTLS
 }
 
 type TTLS struct {
-	Set                      time.Duration
-	SetPrice                 time.Duration // physical Redis TTL (how long the key survives)
+	Set                      time.Duration // physical Redis TTL (how long the keys survive)
 	SetPriceFreshness        time.Duration // logical freshness TTL (when a price is considered stale)
-	Brick                    time.Duration
-	BrickPrice               time.Duration // physical Redis TTL (how long the key survives)
+	Brick                    time.Duration // physical Redis TTL (how long the keys survive)
 	BrickPriceFreshness      time.Duration // logical freshness TTL (when a price is considered stale)
 	SetBricklinkMinThreshold time.Duration
 }
 
-type LockConfig struct {
-	Expiry     time.Duration
-	RetryDelay time.Duration
-	Tries      int
-}
-
-// NewRedisDB creates a new Redis client.
+// NewRedisDB creates a new Redis client. It is usable even when Redis is unreachable: the
+// client (re)connects by itself as soon as Redis is back.
 func NewRedisDB() RedisDB {
 	zap.L().Info("Connecting to Redis...")
 
@@ -55,49 +44,23 @@ func NewRedisDB() RedisDB {
 
 	_, err := client.Ping(ctx).Result()
 	if err != nil {
-		zap.L().Error("Failed to connect to Redis", zap.Error(err))
-		return RedisDB{
-			Client:  nil,
-			Redsync: nil,
-		}
+		zap.L().Error("Redis is unreachable for now", zap.Error(err))
+	} else {
+		zap.L().Info("Connected to Redis")
 	}
-
-	// Initialize Redsync for distributed locking
-	pool := goredis.NewPool(client)
-	rs := redsync.New(pool)
 
 	// Load TTL settings, converted from seconds to time.Duration
 	ttls := TTLS{
 		Set:                      viper.GetDuration("redis.ttls.set") * time.Second,
-		SetPrice:                 viper.GetDuration("redis.ttls.set_price") * time.Second,
 		SetPriceFreshness:        viper.GetDuration("redis.ttls.set_price_freshness") * time.Second,
 		Brick:                    viper.GetDuration("redis.ttls.brick") * time.Second,
-		BrickPrice:               viper.GetDuration("redis.ttls.brick_price") * time.Second,
 		BrickPriceFreshness:      viper.GetDuration("redis.ttls.brick_price_freshness") * time.Second,
 		SetBricklinkMinThreshold: viper.GetDuration("redis.ttls.set_bricklink_min_threshold") * time.Second,
 	}
 
-	// Load lock configuration settings
-	lockConfig := LockConfig{
-		Expiry:     viper.GetDuration("redis.lock.expiry") * time.Second,
-		RetryDelay: viper.GetDuration("redis.lock.retry_delay") * time.Millisecond,
-		Tries:      viper.GetInt("redis.lock.tries"),
-	}
-
-	zap.L().Info("Loaded Redis lock configuration",
-		zap.Duration("expiry", lockConfig.Expiry),
-		zap.Duration("retry_delay", lockConfig.RetryDelay),
-		zap.Int("tries", lockConfig.Tries),
-		zap.Duration("max_wait_time", lockConfig.RetryDelay*time.Duration(lockConfig.Tries)),
-	)
-
-	zap.L().Info("Connected to Redis")
-
 	return RedisDB{
-		Client:  client,
-		Redsync: rs,
-		TTLS:    ttls,
-		Lock:    lockConfig,
+		Client: client,
+		TTLS:   ttls,
 	}
 }
 

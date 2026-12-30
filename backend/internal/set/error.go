@@ -32,30 +32,3 @@ func (e Error) IsValid() (bool, error) {
 
 	return true, nil
 }
-
-// NewWarningError creates a new warning error
-func NewWarningError(scope, message string) Error {
-	return Error{
-		Scope:    scope,
-		Message:  message,
-		Severity: "warning",
-	}
-}
-
-// NewError creates a new error
-func NewError(scope, message string) Error {
-	return Error{
-		Scope:    scope,
-		Message:  message,
-		Severity: "error",
-	}
-}
-
-// NewCriticalError creates a new critical error
-func NewCriticalError(scope, message string) Error {
-	return Error{
-		Scope:    scope,
-		Message:  message,
-		Severity: "critical",
-	}
-}

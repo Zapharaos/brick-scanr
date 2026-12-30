@@ -1,8 +1,8 @@
 package searchruntime
 
 import (
-	"fmt"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"github.com/google/uuid"
@@ -10,8 +10,12 @@ import (
 	"golang.org/x/text/language"
 )
 
+// lingerTimeout is how long a finished search stays reachable, so that a client whose
+// WebSocket opens after the processing ended still receives the results.
+const lingerTimeout = 30 * time.Second
+
 // RuntimeStatus tracks the lifecycle of a search runtime
-type RuntimeStatus int
+type RuntimeStatus int32
 
 const (
 	RuntimeStatusRunning  RuntimeStatus = iota
@@ -24,7 +28,12 @@ type Runtime struct {
 	ID     uuid.UUID    // unique ID used as the websocket session identifier
 	Query  string       // original search query
 	Locale language.Tag // requested locale
-	Status RuntimeStatus
+	status atomic.Int32 // RuntimeStatus, written by run() and read by the handler
+
+	// received holds everything broadcast so far, merged per category, and final the
+	// terminal packet. Both are replayed to late clients and only accessed from run().
+	received []batchChange
+	final    Packet
 
 	*clientHolder
 	register   chan Client
@@ -61,7 +70,6 @@ func NewRuntime(query string, locale language.Tag, totalResults int, wg *sync.Wa
 		ID:           uuid.New(),
 		Query:        query,
 		Locale:       locale,
-		Status:       RuntimeStatusRunning,
 		totalResults: totalResults,
 		clientHolder: newClientHolder(),
 		register:     make(chan Client, opt.ClientChanCap),
@@ -78,16 +86,6 @@ func NewRuntime(query string, locale language.Tag, totalResults int, wg *sync.Wa
 // Start begins the runtime event loop
 func (rt *Runtime) Start() {
 	go rt.run()
-}
-
-// Register returns the register channel for new clients
-func (rt *Runtime) Register() chan Client {
-	return rt.register
-}
-
-// Unregister returns the unregister channel for disconnected clients
-func (rt *Runtime) Unregister() chan uuid.UUID {
-	return rt.unregister
 }
 
 // unregisterUUID returns the unregister channel as send-only, for use by wsruntime.BaseClient.
@@ -133,7 +131,9 @@ func (rt *Runtime) run() {
 	for {
 		select {
 		case cli := <-rt.register:
-			activityTimer.Reset(rt.opt.Timeout)
+			if rt.final == nil {
+				activityTimer.Reset(rt.opt.Timeout)
+			}
 			rt.handleClientConnect(cli)
 
 		case id := <-rt.unregister:
@@ -142,23 +142,17 @@ func (rt *Runtime) run() {
 		case change := <-rt.changeChan:
 			activityTimer.Reset(rt.opt.Timeout)
 			rt.handleChange(change)
-			if change.complete || change.fatal != "" {
-				return
+			if rt.final != nil {
+				activityTimer.Reset(lingerTimeout)
 			}
 
 		case <-clientExpire.C:
 			rt.runClientExpireChecker()
 
 		case <-activityTimer.C:
-			zap.L().Info("Search runtime timed out",
-				zap.String("runtime_id", rt.ID.String()),
-				zap.String("query", rt.Query),
-			)
-			rt.stop()
 			return
 
 		case <-rt.done:
-			rt.stop()
 			return
 		}
 	}
@@ -168,6 +162,15 @@ func (rt *Runtime) handleClientConnect(c Client) {
 	rt.registerClient(c)
 	// Send init packet with total expected results
 	c.SendPacket(NewPacketInit(rt.totalResults))
+
+	// Catch up on what was broadcast before this client connected
+	for i := range rt.received {
+		c.SendPacket(rt.received[i].toPacket())
+	}
+	if rt.final != nil {
+		c.SendPacket(rt.final)
+		c.close()
+	}
 }
 
 func (rt *Runtime) handleClientDisconnect(id uuid.UUID) {
@@ -176,17 +179,36 @@ func (rt *Runtime) handleClientDisconnect(id uuid.UUID) {
 
 func (rt *Runtime) handleChange(change batchChange) {
 	if change.fatal != "" {
-		rt.Status = RuntimeStatusFailed
-		rt.broadcastPacket(NewPacketError(change.fatal))
+		rt.finish(RuntimeStatusFailed, NewPacketError(change.fatal))
 		return
 	}
 	if change.complete {
-		rt.Status = RuntimeStatusComplete
-		rt.broadcastPacket(NewPacketComplete())
+		rt.finish(RuntimeStatusComplete, NewPacketComplete())
 		return
 	}
 	// It's a batch of items
+	rt.remember(change)
 	rt.broadcastPacket(change.toPacket())
+}
+
+// remember merges a batch into the history replayed to late clients
+func (rt *Runtime) remember(change batchChange) {
+	for i := range rt.received {
+		if prev := &rt.received[i]; prev.category == change.category {
+			prev.items = append(prev.items, change.items...)
+			prev.done, prev.total = change.done, change.total
+			return
+		}
+	}
+	rt.received = append(rt.received, change)
+}
+
+// finish sends the terminal packet and disconnects the clients
+func (rt *Runtime) finish(status RuntimeStatus, final Packet) {
+	rt.status.Store(int32(status))
+	rt.final = final
+	rt.broadcastPacket(final)
+	rt.closeClients()
 }
 
 func (rt *Runtime) stop() {
@@ -195,14 +217,18 @@ func (rt *Runtime) stop() {
 		zap.String("query", rt.Query),
 	)
 
-	rt.clientMutex.RLock()
-	for _, c := range rt.clients {
-		c.close()
-	}
-	rt.clientMutex.RUnlock()
+	rt.closeClients()
 
 	if rt.onEnd != nil {
 		rt.onEnd(rt.ID)
+	}
+}
+
+func (rt *Runtime) closeClients() {
+	rt.clientMutex.RLock()
+	defer rt.clientMutex.RUnlock()
+	for _, c := range rt.clients {
+		c.close()
 	}
 }
 
@@ -235,12 +261,7 @@ func (bc *batchChange) toPacket() *PacketBatch {
 	return NewPacketBatch(items, bc.done, bc.total, bc.category)
 }
 
-// IsAlive reports whether the runtime is still processing
-func (rt *Runtime) IsAlive() bool {
-	return rt.Status == RuntimeStatusRunning
-}
-
-// String returns a human-readable key for the runtime
-func (rt *Runtime) String() string {
-	return fmt.Sprintf("%s_%s", rt.Query, rt.Locale)
+// IsReusable reports whether a new identical search can join this runtime
+func (rt *Runtime) IsReusable() bool {
+	return RuntimeStatus(rt.status.Load()) != RuntimeStatusFailed
 }

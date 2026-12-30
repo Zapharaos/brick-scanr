@@ -19,19 +19,11 @@ var (
 // Client handles all LEGO official API interactions
 type Client struct {
 	httpClient *http.Client
-	useMocks   bool
 	throttler  *throttle.Throttler
 }
 
 // NewClient creates a new LEGO client instance
 func NewClient() *Client {
-	// Load throttler config from viper
-	userAgents := viper.GetStringSlice("api_clients.lego.user_agents")
-	if len(userAgents) == 0 {
-		// Use OS-appropriate user agents if none configured
-		userAgents = throttle.GetUserAgentForClient("lego")
-	}
-
 	config := throttle.Config{
 		DelayMinMs:              viper.GetInt("api_clients.lego.delay_min_ms"),
 		DelayMaxMs:              viper.GetInt("api_clients.lego.delay_max_ms"),
@@ -41,9 +33,6 @@ func NewClient() *Client {
 		InitialBackoffMs:        viper.GetInt("api_clients.lego.retry.initial_backoff_ms"),
 		MaxBackoffMs:            viper.GetInt("api_clients.lego.retry.max_backoff_ms"),
 		BackoffMultiplier:       viper.GetFloat64("api_clients.lego.retry.backoff_multiplier"),
-		UserAgentEnabled:        viper.GetBool("api_clients.lego.user_agent_enabled"),
-		UserAgentRotation:       viper.GetBool("api_clients.lego.user_agent_rotation"),
-		UserAgents:              userAgents,
 		AdaptiveEnabled:         viper.GetBool("api_clients.lego.adaptive.enabled"),
 		BaselineResponseTimeMs:  viper.GetInt("api_clients.lego.adaptive.baseline_response_time_ms"),
 		SlowThresholdMultiplier: viper.GetFloat64("api_clients.lego.adaptive.slow_threshold_multiplier"),
@@ -53,7 +42,6 @@ func NewClient() *Client {
 		httpClient: &http.Client{
 			Timeout: 30 * time.Second,
 		},
-		useMocks:  false,
 		throttler: throttle.New("lego", config),
 	}
 }

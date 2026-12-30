@@ -6,11 +6,5 @@ import (
 
 // InitRedis init the redis database.
 func InitRedis() {
-	// Connect to Redis
-	redis := database.NewRedisDB()
-
-	// Verify connection
-	if redis.IsHealthy() {
-		database.DB().SetRedis(redis)
-	}
+	database.DB().SetRedis(database.NewRedisDB())
 }

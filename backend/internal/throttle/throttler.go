@@ -1,8 +1,6 @@
 package throttle
 
 import (
-	"fmt"
-	"math"
 	"net/http"
 	"strconv"
 	"sync"
@@ -26,11 +24,6 @@ type Config struct {
 	InitialBackoffMs  int
 	MaxBackoffMs      int
 	BackoffMultiplier float64
-
-	// User agent
-	UserAgentEnabled  bool // Whether to set a User-Agent header on requests at all
-	UserAgentRotation bool // Whether to rotate through UserAgents; if false a single stable UA is used
-	UserAgents        []string
 
 	// Adaptive throttling thresholds
 	BaselineResponseTimeMs  int     // Expected normal response time (ms)
@@ -187,77 +180,6 @@ func (t *Throttler) GetStatus() Status {
 	}
 
 	return t.status
-}
-
-// GetStats returns current throttler statistics
-func (t *Throttler) GetStats() map[string]interface{} {
-	t.mu.Lock()
-	defer t.mu.Unlock()
-
-	windowDuration := time.Duration(t.config.WindowSeconds) * time.Second
-	cutoff := time.Now().Add(-windowDuration)
-
-	activeRequests := 0
-	for _, reqTime := range t.requestLog {
-		if reqTime.After(cutoff) {
-			activeRequests++
-		}
-	}
-
-	stats := map[string]interface{}{
-		"client":          t.name,
-		"max_requests":    t.config.MaxRequests,
-		"window_seconds":  t.config.WindowSeconds,
-		"active_requests": activeRequests,
-		"available_slots": int(math.Max(0, float64(t.config.MaxRequests-activeRequests))),
-		"last_request":    t.lastRequest,
-
-		// Status information
-		"is_blocked":       t.status.IsBlocked,
-		"is_slow_traffic":  t.status.IsSlowTraffic,
-		"adaptation_level": t.status.AdaptationLevel,
-
-		// Response time monitoring
-		"avg_response_time_ms":      t.status.AvgResponseTime.Milliseconds(),
-		"baseline_response_time_ms": t.status.BaselineResponseTime.Milliseconds(),
-		"response_samples":          len(t.responseTimes),
-
-		// Adaptive delays
-		"base_delay_range_ms": fmt.Sprintf("%d-%d", t.config.DelayMinMs, t.config.DelayMaxMs),
-		"adaptive_delay_ms":   t.adaptiveDelayMs,
-		"adaptive_enabled":    t.config.AdaptiveEnabled,
-	}
-
-	// Add timing information
-	if !t.blockedUntil.IsZero() && time.Now().Before(t.blockedUntil) {
-		stats["blocked_until"] = t.blockedUntil
-		stats["blocked_for_seconds"] = time.Until(t.blockedUntil).Seconds()
-	}
-
-	if !t.status.ThrottleEndsAt.IsZero() {
-		stats["throttle_ends_at"] = t.status.ThrottleEndsAt
-	}
-
-	if !t.status.LastAdaptationTime.IsZero() {
-		stats["last_adaptation"] = t.status.LastAdaptationTime
-		stats["seconds_since_adaptation"] = time.Since(t.status.LastAdaptationTime).Seconds()
-	}
-
-	return stats
-}
-
-// ResetAdaptation resets the adaptive throttling to normal levels
-func (t *Throttler) ResetAdaptation() {
-	t.mu.Lock()
-	defer t.mu.Unlock()
-
-	t.status.AdaptationLevel = 0
-	t.status.IsSlowTraffic = false
-	t.adaptiveDelayMs = 0
-	t.responseTimes = make([]time.Duration, 0, t.maxResponseTimes)
-
-	zap.L().Info("Throttler: adaptation reset to normal",
-		zap.String("client", t.name))
 }
 
 // parseRetryAfter parses the Retry-After header from HTTP response

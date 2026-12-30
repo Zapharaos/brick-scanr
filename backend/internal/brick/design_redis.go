@@ -69,5 +69,5 @@ func RedisSetDesign(ctx context.Context, design Design, tag language.Tag, update
 		ttl = redis.KeepTTL
 	}
 
-	return redis.Set(ctx, key, brickJSON, ttl, true)
+	return redis.Set(ctx, key, brickJSON, ttl)
 }

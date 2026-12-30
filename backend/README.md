@@ -25,9 +25,9 @@ The backend service provides:
 
 Built with modern Go technologies and best practices:
 
-- **Go 1.25** - High-performance compiled language
+- **Go 1.26** - High-performance compiled language
 - **Chi** - Lightweight HTTP router
-- **Redis** - In-memory caching and distributed locking
+- **Redis** - In-memory caching
 - **Viper** - Configuration management
 - **Zap** - Structured, high-performance logging
 - **Swagger/OpenAPI** - API documentation and client generation
@@ -37,7 +37,6 @@ Built with modern Go technologies and best practices:
 
 - **Adaptive Rate Limiting** - Smart throttling based on API response times
 - **Concurrent Processing** - Efficient goroutine-based request handling
-- **Distributed Locking** - Redsync for coordinated cache updates
 - **Health Monitoring** - Database connection health checks
 - **Swagger Documentation** - Auto-generated API documentation
 
@@ -45,7 +44,7 @@ Built with modern Go technologies and best practices:
 
 ### Prerequisites
 
-- **Go**: 1.25 or higher
+- **Go**: 1.26.12 or higher
 - **Docker**: 20.x or higher (for containerized deployment)
 - **Docker Compose**: 2.x or higher
 - **Make**: For build automation (optional but recommended)

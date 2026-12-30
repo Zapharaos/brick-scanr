@@ -172,7 +172,6 @@ func RedisSetLocale(ctx context.Context, set Locale, tag language.Tag, updateCor
 	if updateCore {
 		// Use transaction to set Core + Locale atomically
 		coreKey := RedisBuildKeyCore(set.ID)
-		lockKey := redis.BuildLockKey(coreKey)
 
 		// Determine TTL
 		var ttl time.Duration
@@ -205,7 +204,7 @@ func RedisSetLocale(ctx context.Context, set Locale, tag language.Tag, updateCor
 		}
 
 		// Execute transaction
-		return redis.Transaction(ctx, lockKey, true, func(pipe goredis.Pipeliner) error {
+		return redis.Transaction(ctx, func(pipe goredis.Pipeliner) error {
 			pipe.Set(ctx, coreKey, coreJSON, ttl)
 			pipe.Set(ctx, localeKey, localeJSON, ttl)
 			return nil
@@ -233,7 +232,7 @@ func RedisSetLocale(ctx context.Context, set Locale, tag language.Tag, updateCor
 		ttl = redis.KeepTTL
 	}
 
-	return redis.Set(ctx, localeKey, setJSON, ttl, true)
+	return redis.Set(ctx, localeKey, setJSON, ttl)
 }
 
 // RedisGetLocaleByBricklinkID retrieves the Set from Redis by its Bricklink ID

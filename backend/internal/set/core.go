@@ -106,13 +106,12 @@ func RedisSetCore(ctx context.Context, set Core, updateTTL bool) error {
 		ttl = redis.KeepTTL
 	}
 
-	return redis.Set(ctx, key, setJSON, ttl, true)
+	return redis.Set(ctx, key, setJSON, ttl)
 }
 
 // RedisSetCoreForBricklinkID stores both the set UUID mapping and the set Core data in Redis by its Bricklink ID
 func RedisSetCoreForBricklinkID(ctx context.Context, set Core, updateTTL bool) error {
 	coreKey := RedisBuildKeyCore(set.ID)
-	lockKey := redis.BuildLockKey(coreKey)
 
 	// Determine TTL
 	var ttl time.Duration
@@ -144,7 +143,7 @@ func RedisSetCoreForBricklinkID(ctx context.Context, set Core, updateTTL bool) e
 	}
 
 	// Execute transaction to set both keys atomically
-	return redis.Transaction(ctx, lockKey, true, func(pipe goredis.Pipeliner) error {
+	return redis.Transaction(ctx, func(pipe goredis.Pipeliner) error {
 		pipe.Set(ctx, bricklinkKey, setIDJSON, ttl)
 		pipe.Set(ctx, coreKey, coreJSON, ttl)
 		return nil

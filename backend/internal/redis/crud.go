@@ -23,43 +23,14 @@ func Get(ctx context.Context, key string) (string, error) {
 	return value, nil
 }
 
-// SetCustom executes a custom Redis operation with optional distributed locking
-// If useLock is true, acquires a distributed lock before executing the custom operation
-// The customOp function should perform the actual Redis operations and return an error if any
-func SetCustom(ctx context.Context, key string, useLock bool, customOp func(context.Context) error) error {
-	if !useLock {
-		// Execute custom operation without lock
-		return customOp(ctx)
-	}
-
-	// Acquire lock for consistent operation
-	lockKey := BuildLockKey(key)
-	mutex, lockErr := AcquireRedisLock(ctx, lockKey)
-	if lockErr != nil {
-		zap.L().Error(
-			"failed to acquire lock for redis key write",
-			zap.String("key", key),
-			zap.Error(lockErr),
-		)
-		return lockErr
-	}
-	defer ReleaseRedisLock(ctx, mutex, lockKey)
-
-	// Execute custom operation with lock held
-	return customOp(ctx)
-}
-
 // Set stores a value in Redis by key with optional GetTTL
-// If useLock is true, acquires a distributed lock to ensure consistency during concurrent operations
-// If ttl is 0, uses redis.KeepTTL to maintain existing GetTTL
-func Set(ctx context.Context, key string, value interface{}, ttl time.Duration, useLock bool) error {
-	return SetCustom(ctx, key, useLock, func(ctx context.Context) error {
-		err := database.DB().Redis().Client.Set(ctx, key, value, ttl).Err()
-		if err != nil {
-			return fmt.Errorf("%w: %v", ErrFailedToSetKey, err)
-		}
-		return nil
-	})
+// Use KeepTTL to maintain the existing TTL
+func Set(ctx context.Context, key string, value interface{}, ttl time.Duration) error {
+	err := database.DB().Redis().Client.Set(ctx, key, value, ttl).Err()
+	if err != nil {
+		return fmt.Errorf("%w: %v", ErrFailedToSetKey, err)
+	}
+	return nil
 }
 
 // Delete deletes a Redis key, logging a warning if it fails
@@ -117,42 +88,10 @@ func MGet(ctx context.Context, keys []string, allowPartial bool) (map[string]str
 	return result, nil
 }
 
-// Transaction executes multiple Redis operations atomically using a pipeline
-// If useLock is true, acquires a distributed lock before executing the transaction
+// Transaction executes multiple Redis writes atomically (MULTI/EXEC)
 // The txFunc receives the pipeline and should add commands to it
-func Transaction(ctx context.Context, lockKey string, useLock bool, txFunc func(goredis.Pipeliner) error) error {
-	if !useLock {
-		// Execute transaction without lock
-		pipe := database.DB().Redis().Client.Pipeline()
-		if err := txFunc(pipe); err != nil {
-			return err
-		}
-		_, err := pipe.Exec(ctx)
-		if err != nil {
-			return fmt.Errorf("failed to execute transaction: %w", err)
-		}
-		return nil
-	}
-
-	// Acquire lock for consistent operation
-	mutex, lockErr := AcquireRedisLock(ctx, lockKey)
-	if lockErr != nil {
-		zap.L().Error(
-			"failed to acquire lock for redis transaction",
-			zap.String("lock_key", lockKey),
-			zap.Error(lockErr),
-		)
-		return lockErr
-	}
-	defer ReleaseRedisLock(ctx, mutex, lockKey)
-
-	// Execute transaction with lock held
-	pipe := database.DB().Redis().Client.Pipeline()
-	if err := txFunc(pipe); err != nil {
-		return err
-	}
-	_, err := pipe.Exec(ctx)
-	if err != nil {
+func Transaction(ctx context.Context, txFunc func(goredis.Pipeliner) error) error {
+	if _, err := database.DB().Redis().Client.TxPipelined(ctx, txFunc); err != nil {
 		return fmt.Errorf("failed to execute transaction: %w", err)
 	}
 	return nil

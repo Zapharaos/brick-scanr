@@ -23,7 +23,6 @@ var (
 // Client handles all Rebrickable API interactions
 type Client struct {
 	httpClient *http.Client
-	useMocks   bool
 	throttler  *throttle.Throttler
 	apiKey     string
 	apiBaseURL string
@@ -31,11 +30,6 @@ type Client struct {
 
 // NewClient creates a new Rebrickable client instance
 func NewClient() *Client {
-	userAgents := viper.GetStringSlice("api_clients.rebrickable.user_agents")
-	if len(userAgents) == 0 {
-		userAgents = throttle.GetUserAgentForClient("rebrickable")
-	}
-
 	config := throttle.Config{
 		DelayMinMs:              viper.GetInt("api_clients.rebrickable.delay_min_ms"),
 		DelayMaxMs:              viper.GetInt("api_clients.rebrickable.delay_max_ms"),
@@ -45,9 +39,6 @@ func NewClient() *Client {
 		InitialBackoffMs:        viper.GetInt("api_clients.rebrickable.retry.initial_backoff_ms"),
 		MaxBackoffMs:            viper.GetInt("api_clients.rebrickable.retry.max_backoff_ms"),
 		BackoffMultiplier:       viper.GetFloat64("api_clients.rebrickable.retry.backoff_multiplier"),
-		UserAgentEnabled:        viper.GetBool("api_clients.rebrickable.user_agent_enabled"),
-		UserAgentRotation:       viper.GetBool("api_clients.rebrickable.user_agent_rotation"),
-		UserAgents:              userAgents,
 		AdaptiveEnabled:         viper.GetBool("api_clients.rebrickable.adaptive.enabled"),
 		BaselineResponseTimeMs:  viper.GetInt("api_clients.rebrickable.adaptive.baseline_response_time_ms"),
 		SlowThresholdMultiplier: viper.GetFloat64("api_clients.rebrickable.adaptive.slow_threshold_multiplier"),
@@ -62,7 +53,6 @@ func NewClient() *Client {
 		httpClient: &http.Client{
 			Timeout: 30 * time.Second,
 		},
-		useMocks:   false,
 		throttler:  throttle.New("rebrickable", config),
 		apiKey:     viper.GetString("api_clients.rebrickable.api_key"),
 		apiBaseURL: strings.TrimRight(apiBaseURL, "/"),

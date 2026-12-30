@@ -20,30 +20,12 @@ redis:
   # Default value: "10"
   pool_size: 10
 
-  # Distributed lock configuration (using Redsync)
-  lock:
-    # Time after which a lock automatically expires to prevent deadlocks (in seconds)
-    # Default value: 5
-    expiry: 5
-
-    # Delay between lock acquisition retry attempts (in milliseconds)
-    # Default value: 100
-    retry_delay: 100
-
-    # Number of times to retry acquiring a lock before giving up
-    # Default value: 30 (30 * 100ms = 3 seconds total wait time)
-    tries: 30
-
   ttls:
 
-    # Time to live for set metadata in seconds (design doesn't change often)
-    # Default value: 2592000 (30 days)
-    set: 2592000
-
-    # Physical storage TTL for set price data in seconds (how long the key survives in Redis)
-    # Keep long so stale-while-revalidate can serve cached data while refreshing in background
+    # Physical storage TTL for set data in seconds (how long the keys survive in Redis)
+    # Must exceed set_price_freshness, so that outdated prices are served while they are refreshed
     # Default value: 5184000 (60 days)
-    set_price: 5184000
+    set: 5184000
 
     # Logical freshness window for set prices in seconds
     # After this delay, the price is considered stale: served immediately from cache, refreshed in background via WebSocket
@@ -51,13 +33,10 @@ redis:
     # Default value: 2592000 (30 days)
     set_price_freshness: 2592000
 
-    # Time to live for brick metadata in seconds (design rarely changes)
-    # Default value: 2592000 (30 days)
-    brick: 2592000
-
-    # Physical storage TTL for brick price data in seconds (how long the key survives in Redis)
+    # Physical storage TTL for brick data in seconds (how long the keys survive in Redis)
+    # Must exceed brick_price_freshness, see above
     # Default value: 5184000 (60 days)
-    brick_price: 5184000
+    brick: 5184000
 
     # Logical freshness window for brick prices in seconds
     # Default value: 2592000 (30 days)
@@ -180,6 +159,18 @@ rate_limit:
     requests: 10
     window: 60
 
+  # Set export endpoint
+  # Default value: 10 requests per 60 seconds
+  set_export:
+    requests: 10
+    window: 60
+
+  # Search endpoint
+  # Default value: 60 requests per 60 seconds
+  search:
+    requests: 60
+    window: 60
+
   # Brick details endpoint
   # Default value: 10 requests per 60 seconds
   brick_details:
@@ -297,15 +288,6 @@ api_clients:
       max_backoff_ms: 30000
       backoff_multiplier: 2.0
 
-    # Enable setting a User-Agent header on outgoing requests at all
-    user_agent_enabled: true
-
-    # Rotate through the user agents list on each request
-    user_agent_rotation: false
-
-    # User agents list (leave empty to use OS-appropriate defaults)
-    user_agents: []
-
     # Adaptive rate limiting (monitors response times and adjusts automatically)
     adaptive:
       enabled: true
@@ -343,18 +325,6 @@ api_clients:
       # Backoff multiplier (exponential backoff)
       # Default value: 2.0
       backoff_multiplier: 2.0
-
-    # Enable setting a User-Agent header on outgoing requests at all
-    # Default value: true
-    user_agent_enabled: true
-
-    # Rotate through the user agents list on each request
-    # If false, a single stable user agent (the first entry) is used
-    # Default value: false
-    user_agent_rotation: false
-
-    # User agents list (leave empty to use OS-appropriate defaults)
-    user_agents: []
 
     # Adaptive rate limiting (monitors response times and adjusts automatically)
     adaptive:
@@ -404,18 +374,6 @@ api_clients:
       # Default value: 2.0
       backoff_multiplier: 2.0
 
-    # Enable setting a User-Agent header on outgoing requests at all
-    # Default value: true
-    user_agent_enabled: true
-
-    # Rotate through the user agents list on each request
-    # If false, a single stable user agent (the first entry) is used
-    # Default value: false
-    user_agent_rotation: false
-
-    # User agents list (leave empty to use OS-appropriate defaults)
-    user_agents: []
-
     # Adaptive rate limiting (monitors response times and adjusts automatically)
     adaptive:
       enabled: true
@@ -454,18 +412,6 @@ api_clients:
       # Backoff multiplier (exponential backoff)
       # Default value: 2.0
       backoff_multiplier: 2.0
-
-    # Enable setting a User-Agent header on outgoing requests at all
-    # Default value: true
-    user_agent_enabled: true
-
-    # Rotate through the user agents list on each request
-    # If false, a single stable user agent (the first entry) is used
-    # Default value: false
-    user_agent_rotation: false
-
-    # User agents list (leave empty to use OS-appropriate defaults)
-    user_agents: []
 
     # Adaptive rate limiting (monitors response times and adjusts automatically)
     adaptive:

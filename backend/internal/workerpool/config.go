@@ -5,19 +5,8 @@ import "time"
 // Config contains configuration for creating a worker pool
 type Config struct {
 	Workers       int           // Number of concurrent workers
-	JobBufferSize int           // Size of job channel buffer (0 = unbuffered)
 	FlushInterval time.Duration // Interval for flushing results
 	BatchSize     int           // Number of items per batch
-}
-
-// NewConfig creates a new pool configuration with the given parameters
-func NewConfig(workers int, batchSize int) Config {
-	return Config{
-		Workers:       workers,
-		BatchSize:     batchSize,
-		JobBufferSize: 0,                      // Default: unbuffered
-		FlushInterval: 500 * time.Millisecond, // Default: 500ms
-	}
 }
 
 // NewConfigOptimal creates a config with optimal values calculated from job count
@@ -26,33 +15,8 @@ func NewConfigOptimal(jobCount, activeWp int) Config {
 	return Config{
 		Workers:       CalculateOptimalWorkers(jobCount, activeWp),
 		BatchSize:     CalculateOptimalBatchSize(jobCount, activeWp),
-		JobBufferSize: 0,
 		FlushInterval: 500 * time.Millisecond,
 	}
-}
-
-// WithWorkers sets the number of workers for the config
-func (c Config) WithWorkers(workers int) Config {
-	c.Workers = workers
-	return c
-}
-
-// WithBatchSize sets the batch size for the config
-func (c Config) WithBatchSize(batchSize int) Config {
-	c.BatchSize = batchSize
-	return c
-}
-
-// WithJobBufferSize sets the job buffer size for the config
-func (c Config) WithJobBufferSize(bufferSize int) Config {
-	c.JobBufferSize = bufferSize
-	return c
-}
-
-// WithFlushInterval sets the flush interval for the config
-func (c Config) WithFlushInterval(interval time.Duration) Config {
-	c.FlushInterval = interval
-	return c
 }
 
 // CalculateOptimalWorkers determines the appropriate number of workers based on job count
@@ -102,14 +66,6 @@ func CalculateOptimalWorkers(jobCount, activeWp int) int {
 	default:
 		return baseWorkers
 	}
-}
-
-// max returns the larger of two integers
-func max(a, b int) int {
-	if a > b {
-		return a
-	}
-	return b
 }
 
 // CalculateOptimalBatchSize determines the appropriate batch size based on job count

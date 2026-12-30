@@ -30,10 +30,11 @@ func (h *Handler) FetchSetComplete(
 		if r := recover(); r != nil {
 			h.logCriticalError(setID, "FetchSetComplete.Panic", fmt.Errorf("panic recovered: %v", r))
 			zap.L().Error("Panic in FetchSetComplete", zap.Any("panic", r), zap.String("set_id", setID.String()))
+			IH().StopInventory(setID, true) // the panic may have happened before fetchInventory
 		}
 		// Give clients time to receive the message before cleanup
 		time.Sleep(3 * time.Second)
-		h.StopRuntimeSet(rs.Key())
+		rs.signalStop()
 	}()
 
 	// Monitor upstream throttling for the duration of the fetch so clients can be
@@ -103,7 +104,7 @@ func (h *Handler) FetchSetIncomplete(
 	defer func() {
 		// Give clients time to receive the message before cleanup
 		time.Sleep(3 * time.Second)
-		h.StopRuntimeSet(rs.Key())
+		rs.signalStop()
 	}()
 
 	// Monitor upstream throttling for the duration of the fetch so clients can be
@@ -138,11 +139,18 @@ func (h *Handler) FetchSetIncomplete(
 			return
 		})
 
+		if rs.ihAccess.Inventory.failed.Load() {
+			err := errors.New("the runtime fetching the inventory failed")
+			handleFatalError(h, rs, set.FetchErrorFetchInventory, DataTypeBricklinkBricks, err, "Failed to fetch inventory from Rebrickable")
+			return
+		}
+
 		// After listening, receive the final inventory data and clear runtime inventory handler
 
 		// Update the set with the latest inventory data
 		set.SortBricksByIndex(inventory)
 		rs.set.SetBricks(inventory)
+		rs.set.SetInventoryStatus(set.FetchStatusCompleted)
 
 		var finalBatch wsruntime.Progress
 		finalBatch.Total = len(inventory)
@@ -159,9 +167,6 @@ func (h *Handler) FetchSetIncomplete(
 
 		// Send final inventory batch to clients
 		h.PushBatchProgress(rs.ID, DataTypeBricklinkBricks, finalBatch)
-
-		// We don't need the inventory handler anymore, reset it to avoid any potential misuse later on
-		rs.ihAccess.Reset()
 	}
 
 	// Fetch prices from Pick-a-Brick (sequential - depends on inventory)
@@ -221,6 +226,9 @@ func (h *Handler) fetchSetDetails(ctx context.Context, rs *RuntimeSet, locale la
 
 // fetchInventory fetches the inventory for a set from Rebrickable using a worker pool
 func (h *Handler) fetchInventory(ctx context.Context, rs *RuntimeSet, tag language.Tag) (bool, error) {
+	// Always release the listeners, whatever the outcome: they would wait forever otherwise
+	failed := true
+	defer func() { IH().StopInventory(rs.Key().SetID, failed) }()
 
 	// Mark inventory as fetching to update clients and avoid any potential concurrent fetches
 	rs.set.SetInventoryStatus(set.FetchStatusFetching)
@@ -233,6 +241,7 @@ func (h *Handler) fetchInventory(ctx context.Context, rs *RuntimeSet, tag langua
 		if errors.Is(err, rebrickable.ErrInventoryNotFound) {
 			rs.set.SetInventoryStatus(set.FetchStatusCompleted)
 			rs.cacheSet(ctx, false)
+			failed = false
 			return false, nil
 		}
 
@@ -246,6 +255,7 @@ func (h *Handler) fetchInventory(ctx context.Context, rs *RuntimeSet, tag langua
 	if inventorySize == 0 {
 		rs.set.SetInventoryStatus(set.FetchStatusCompleted)
 		rs.cacheSet(ctx, false)
+		failed = false
 		return false, nil
 	}
 
@@ -340,15 +350,10 @@ func (h *Handler) fetchInventory(ctx context.Context, rs *RuntimeSet, tag langua
 		return false, err
 	}
 
-	// Mark inventory fetching as complete to free the listeners and clear runtime inventory handler
-	IH().StopInventory(rs.Read().ID)
-
-	// We don't need the inventory handler anymore, reset it to avoid any potential misuse later on
-	rs.ihAccess.Reset()
-
 	// Cache the processed items
 	rs.set.SetInventoryStatus(set.FetchStatusCompleted)
 	rs.cacheSet(ctx, true)
+	failed = false
 
 	zap.L().Debug("Worker pool completed inventory processing",
 		zap.Int("item_count", inventorySize),

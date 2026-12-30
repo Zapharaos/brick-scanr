@@ -228,8 +228,8 @@ func fetchDesignWithDefault(
 
 	switch design.DesignStatus {
 
-	case brick.DesignStatusMinimal:
-		// Design data is minimal (bricks for element IDs are not provided) - retrieve the bricks
+	case brick.DesignStatusMinimal, brick.DesignStatusComplete:
+		// Design data is known - only retrieve the bricks, whose prices may have changed
 
 		bricks, err = design.FetchBricks(ctx, locale)
 		if err != nil {
@@ -247,17 +247,6 @@ func fetchDesignWithDefault(
 			Design: design,
 			Bricks: []brick.Locale{},
 		}, nil
-
-	// Design data is complete - make sure we have the latest data for each element ID and related brick locale
-	//case brick.DesignStatusComplete:
-
-	// For each element ID, we could check its value in the cache.
-	// If present, we can use it instantly
-	// If missing, we can fetch :
-	//		1 : fetch it by element ID and update the cache
-	//		2 : append to missing, and depending on missing length, use option 1 or fetch by design ID if large enough
-
-	// Fallback to default case for now, it will be easier to implement
 
 	default:
 		// Not found in cache - retrieve all design ID data

@@ -110,7 +110,7 @@ func RedisSetSetIDForSlug(ctx context.Context, set Locale, updateTTL bool) error
 		ttl = redis.KeepTTL
 	}
 
-	return redis.Set(ctx, key, setIdJSON, ttl, true)
+	return redis.Set(ctx, key, setIdJSON, ttl)
 }
 
 // RedisGetSetIDBySlug retrieves the set uuid.UUID from Redis by its slug

@@ -225,8 +225,9 @@ func searchBrickByDesignID(w http.ResponseWriter, r *http.Request, designID bric
 	inputDesign.Alternates = design.Alternates
 	inputDesign.ID.DesignID = designID
 
-	// Cache the requested design
-	if cacheErr := brick.RedisSetDesign(r.Context(), design, locale, true); cacheErr != nil {
+	// Cache the requested design, now fully resolved: the next lookups skip this search
+	inputDesign.DesignStatus = brick.DesignStatusComplete
+	if cacheErr := brick.RedisSetDesign(r.Context(), inputDesign.Design, locale, true); cacheErr != nil {
 		zap.L().Error("Failed to cache design in Redis", zap.Error(cacheErr))
 		// Not a critical error, we can still return the data without caching
 	}

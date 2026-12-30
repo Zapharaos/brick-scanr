@@ -70,7 +70,7 @@ func RedisSetLocaleForElement(ctx context.Context, elementID ElementID, brick Lo
 		ttl = redis.KeepTTL
 	}
 
-	return redis.Set(ctx, key, brickJSON, ttl, true)
+	return redis.Set(ctx, key, brickJSON, ttl)
 }
 
 // RedisSetLocale stores a Brick in Redis by its ElementID and tag
@@ -104,5 +104,5 @@ func RedisSetLocale(ctx context.Context, brick Locale, tag language.Tag, updateT
 		ttl = redis.KeepTTL
 	}
 
-	return redis.Set(ctx, key, brickJSON, ttl, true)
+	return redis.Set(ctx, key, brickJSON, ttl)
 }

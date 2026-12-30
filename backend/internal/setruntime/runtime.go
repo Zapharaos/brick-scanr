@@ -58,9 +58,10 @@ type RuntimeSet struct {
 	changeChan chan dataChange
 
 	// Synchronization
-	done  chan struct{}
-	onEnd func(key RuntimeSetKey)
-	wg    *sync.WaitGroup
+	done     chan struct{}
+	stopOnce sync.Once
+	onEnd    func(rs *RuntimeSet)
+	wg       *sync.WaitGroup
 
 	errorLogger *supervisor.AsyncErrorLogger
 }
@@ -100,27 +101,9 @@ func (rs *RuntimeSet) PushChange(change dataChange) {
 	rs.changeChan <- change
 }
 
-// Unregister returns the unregister channel
-func (rs *RuntimeSet) Unregister() chan uuid.UUID {
-	return rs.unregister
-}
-
 // unregisterUUID returns the unregister channel as a send-only channel for use by wsruntime.BaseClient.
 func (rs *RuntimeSet) unregisterUUID() chan<- uuid.UUID {
 	return rs.unregister
-}
-
-// Register returns the register channel
-func (rs *RuntimeSet) Register() chan Client {
-	return rs.register
-}
-
-// HasClient checks if a client is connected
-func (rs *RuntimeSet) HasClient(id uuid.UUID) bool {
-	defer rs.clientMutex.RUnlock()
-	rs.clientMutex.RLock()
-	_, ok := rs.clients[id]
-	return ok
 }
 
 // NewBricksHandler sets the final and missing bricks in the runtime set, replacing any existing bricks
@@ -148,7 +131,12 @@ func (rs *RuntimeSet) stop() {
 	}
 	rs.clientMutex.RUnlock()
 
-	rs.onEnd(rs.Key())
+	rs.onEnd(rs)
+}
+
+// signalStop asks the runtime set to stop. Safe to call several times.
+func (rs *RuntimeSet) signalStop() {
+	rs.stopOnce.Do(func() { close(rs.done) })
 }
 
 // run starts the runtime set
@@ -261,34 +249,6 @@ func (rs *RuntimeSet) runClientExpireChecker() {
 }
 
 // Log functions
-
-// logWarning logs a warning-level error to the async error logger
-func (rs *RuntimeSet) logWarning(scope string, err error) {
-	if rs.errorLogger == nil || err == nil {
-		return
-	}
-
-	rs.errorLogger.LogError(set.Error{
-		Scope:    scope,
-		Message:  err.Error(),
-		Severity: "warning",
-		SetId:    rs.Read().ID,
-	})
-}
-
-// logError logs an error-level error to the async error logger
-func (rs *RuntimeSet) logError(scope string, err error) {
-	if rs.errorLogger == nil || err == nil {
-		return
-	}
-
-	rs.errorLogger.LogError(set.Error{
-		Scope:    scope,
-		Message:  err.Error(),
-		Severity: "error",
-		SetId:    rs.Read().ID,
-	})
-}
 
 // logCritical logs a critical-level error to the async error logger
 func (rs *RuntimeSet) logCritical(scope string, err error) {

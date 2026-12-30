@@ -2,6 +2,7 @@ package setruntime
 
 import (
 	"sync"
+	"sync/atomic"
 
 	"github.com/Zapharaos/brick-scanr-backend/internal/set"
 	"github.com/Zapharaos/brick-scanr-backend/internal/utils"
@@ -73,12 +74,16 @@ func (i *InventoryHolder) Access(setID uuid.UUID) InventoryAccess {
 	}
 }
 
-// StopInventory marks the inventory for the given setID as complete and calls done() on it to signal completion
-// The inventory remains accessible in the map so that listeners who haven't started yet can still access it
-// It will be cleaned up later by CleanupInventory()
-func (i *InventoryHolder) StopInventory(setID uuid.UUID) {
+// StopInventory ends the writing of the inventory for the given setID and releases its listeners.
+// A successful inventory remains accessible in the map so that listeners who haven't started yet can
+// still access it, until CleanupInventory(). A failed one is removed, so the next caller starts afresh.
+func (i *InventoryHolder) StopInventory(setID uuid.UUID, failed bool) {
 	i.mutex.Lock()
 	inv, ok := i.inventories[setID]
+	if ok && failed {
+		inv.failed.Store(true)
+		delete(i.inventories, setID)
+	}
 	i.mutex.Unlock()
 
 	// Call done() to signal completion to all listeners
@@ -135,13 +140,6 @@ type InventoryAccess struct {
 	Inventory *Inventory
 }
 
-// Reset resets the InventoryAccess to its zero values
-func (i InventoryAccess) Reset() {
-	i.Success = false
-	i.IsWriter = false
-	i.Inventory = nil
-}
-
 // IsValid checks if the access was successful and the inventory is not nil
 func (i InventoryAccess) IsValid() bool {
 	return i.Success && i.Inventory != nil
@@ -157,6 +155,7 @@ type Inventory struct {
 	inventory map[uuid.UUID]set.Brick
 	total     int
 	status    set.FetchStatus
+	failed    atomic.Bool // true when the writer could not fetch the inventory
 
 	// Writer management
 	writer sync.Mutex
