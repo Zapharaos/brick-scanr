@@ -29,6 +29,7 @@
     }
   },
   "actions": {
+    "back": "Tilbage",
     "export": "Eksport",
     "retry": "Prøv igen",
     "reverse-order": "Vend rækkefølgen",
@@ -39,6 +40,12 @@
     "author": "Matthieu Freitag"
   },
   "brick": {
+    "available-only": "Kun tilgængelige",
+    "filter": {
+      "all": "Alle",
+      "available": "Tilgængelige",
+      "missing": "Ikke fundet"
+    },
     "alternatives": {
       "basic": "Alternativer:",
       "matching-designs": "Vi har fundet følgende designs, der matcher det ønskede design:",
@@ -86,13 +93,6 @@
         "set-failed": "Indlæsning af sæt mislykkedes. Prøv igen senere.",
         "set-not-found": "Sæt ikke fundet."
       },
-      "filter": {
-        "all": "Alle",
-        "bricks-only": "Kun mursten",
-        "label": "Filtrer efter:",
-        "placeholder": "Filtrer efter type",
-        "sets-only": "Kun sæt"
-      },
       "loading": {
         "bricks": "Indlæser mursten...",
         "default": "Indlæser...",
@@ -102,6 +102,7 @@
       "no-results": "Ingen resultater for din søgning.",
       "no-results-hint": "Tjek stavemåden, eller prøv et sæt- eller elementnummer.",
       "placeholder": "Søg efter et LEGO®-sæt eller en mursten",
+      "priced-only": "Kun med pris",
       "results-found": {
         "one": "{{count}} resultat",
         "other": "{{count}} resultater"
@@ -114,6 +115,13 @@
         "price-high-low": "Pris: høj til lav",
         "price-low-high": "Pris: lav til høj",
         "status": "Status"
+      },
+      "type": {
+        "all": "Alt",
+        "bricks": "Klodser",
+        "label": "Søg efter",
+        "search-all": "Søg i alt",
+        "sets": "Sæt"
       }
     }
   },

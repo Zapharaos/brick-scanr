@@ -29,6 +29,7 @@
     }
   },
   "actions": {
+    "back": "Zurück",
     "export": "Exportieren",
     "retry": "Erneut versuchen",
     "reverse-order": "Reihenfolge umkehren",
@@ -39,6 +40,12 @@
     "author": "Matthieu Freitag"
   },
   "brick": {
+    "available-only": "Nur verfügbare",
+    "filter": {
+      "all": "Alle",
+      "available": "Verfügbar",
+      "missing": "Nicht gefunden"
+    },
     "alternatives": {
       "basic": "Alternativen:",
       "matching-designs": "Wir haben die folgenden Designs gefunden, die dem angeforderten Design entsprechen:",
@@ -86,13 +93,6 @@
         "set-failed": "Laden des Sets fehlgeschlagen. Bitte versuchen Sie es später erneut.",
         "set-not-found": "Set nicht gefunden."
       },
-      "filter": {
-        "all": "Alle",
-        "bricks-only": "Nur Steine",
-        "label": "Filtern nach:",
-        "placeholder": "Nach Typ filtern",
-        "sets-only": "Nur Sets"
-      },
       "loading": {
         "bricks": "Lade Steine...",
         "default": "Lädt...",
@@ -102,6 +102,7 @@
       "no-results": "Keine Ergebnisse für Ihre Suche gefunden.",
       "no-results-hint": "Prüfe die Schreibweise oder versuche es mit einer Set- oder Elementnummer.",
       "placeholder": "Suche nach einem LEGO®-Set oder Stein",
+      "priced-only": "Nur mit Preis",
       "results-found": {
         "one": "{{count}} Ergebnis",
         "other": "{{count}} Ergebnisse"
@@ -114,6 +115,13 @@
         "price-high-low": "Preis: Hoch nach Niedrig",
         "price-low-high": "Preis: Niedrig nach Hoch",
         "status": "Status"
+      },
+      "type": {
+        "all": "Alles",
+        "bricks": "Steine",
+        "label": "Suchbereich",
+        "search-all": "Überall suchen",
+        "sets": "Sets"
       }
     }
   },

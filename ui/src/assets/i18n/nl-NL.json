@@ -29,6 +29,7 @@
     }
   },
   "actions": {
+    "back": "Terug",
     "export": "Exporteren",
     "retry": "Opnieuw proberen",
     "reverse-order": "Volgorde omkeren",
@@ -39,6 +40,12 @@
     "author": "Matthieu Freitag"
   },
   "brick": {
+    "available-only": "Alleen beschikbaar",
+    "filter": {
+      "all": "Alle",
+      "available": "Beschikbaar",
+      "missing": "Niet gevonden"
+    },
     "alternatives": {
       "basic": "Alternatieven:",
       "matching-designs": "We hebben de volgende ontwerpen gevonden die overeenkomen met het gevraagde ontwerp:",
@@ -86,13 +93,6 @@
         "set-failed": "Het laden van het set is mislukt. Probeer het later opnieuw.",
         "set-not-found": "Set niet gevonden."
       },
-      "filter": {
-        "all": "Alles",
-        "bricks-only": "Alleen stenen",
-        "label": "Filteren op:",
-        "placeholder": "Filter op type",
-        "sets-only": "Alleen sets"
-      },
       "loading": {
         "bricks": "Laden van stenen...",
         "default": "Laden...",
@@ -102,6 +102,7 @@
       "no-results": "Geen resultaten gevonden voor uw zoekopdracht.",
       "no-results-hint": "Controleer de spelling of probeer een set- of elementnummer.",
       "placeholder": "Zoek naar een LEGO®-set of steen",
+      "priced-only": "Alleen met prijs",
       "results-found": {
         "one": "{{count}} resultaat",
         "other": "{{count}} resultaten"
@@ -114,6 +115,13 @@
         "price-high-low": "Prijs: Hoog naar Laag",
         "price-low-high": "Prijs: Laag naar Hoog",
         "status": "Status"
+      },
+      "type": {
+        "all": "Alles",
+        "bricks": "Stenen",
+        "label": "Zoeken naar",
+        "search-all": "Overal zoeken",
+        "sets": "Sets"
       }
     }
   },

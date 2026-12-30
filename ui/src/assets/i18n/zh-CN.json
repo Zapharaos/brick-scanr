@@ -29,6 +29,7 @@
     }
   },
   "actions": {
+    "back": "返回",
     "export": "导出",
     "retry": "重试",
     "reverse-order": "反转顺序",
@@ -39,6 +40,12 @@
     "author": "Matthieu Freitag"
   },
   "brick": {
+    "available-only": "仅显示有货",
+    "filter": {
+      "all": "全部",
+      "available": "有货",
+      "missing": "未找到"
+    },
     "alternatives": {
       "basic": "替代:",
       "matching-designs": "我们找到了以下与所请求设计匹配的设计：",
@@ -86,13 +93,6 @@
         "set-failed": "加载套装失败。请稍后再试。",
         "set-not-found": "未找到套装。"
       },
-      "filter": {
-        "all": "全部",
-        "bricks-only": "仅零件",
-        "label": "筛选：",
-        "placeholder": "按类型筛选",
-        "sets-only": "仅套装"
-      },
       "loading": {
         "bricks": "正在加载零件...",
         "default": "加载中...",
@@ -102,6 +102,7 @@
       "no-results": "未找到匹配搜索的结果。",
       "no-results-hint": "请检查拼写，或尝试输入套装编号或元件编号。",
       "placeholder": "搜索 LEGO® 套装或零件",
+      "priced-only": "仅显示有价格",
       "results-found": {
         "one": "找到 {{count}} 个结果",
         "other": "找到 {{count}} 个结果"
@@ -114,6 +115,13 @@
         "price-high-low": "价格：高到低",
         "price-low-high": "价格：低到高",
         "status": "状态"
+      },
+      "type": {
+        "all": "全部",
+        "bricks": "零件",
+        "label": "搜索类型",
+        "search-all": "搜索全部",
+        "sets": "套装"
       }
     }
   },

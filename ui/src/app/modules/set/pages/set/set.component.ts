@@ -10,7 +10,7 @@ import {Tooltip} from "primeng/tooltip";
 import {TableModule} from "primeng/table";
 import {Tag} from "primeng/tag";
 import {TranslatePipe, TranslateService} from "@ngx-translate/core";
-import {BrickUtils} from "@shared/utils/brick";
+import {BrickFilter, BrickUtils} from "@shared/utils/brick";
 import {PriceUtils} from '@shared/utils/price';
 import {SetDetailsResponse, SetExternal, SetBrick, SetService, UtilsPrice} from '@core/api';
 import {NotificationUtilsService} from '@shared/services/notification-utils.service';
@@ -28,12 +28,16 @@ import {AnalyticsService} from '@core/services/analytics.service';
 import {SeoService} from '@core/services/seo.service';
 import {HttpResponse} from '@angular/common/http';
 import {downloadBlob, getFilenameFromContentDisposition} from '@shared/utils/file';
+import {FormsModule} from '@angular/forms';
+import {SelectButton} from 'primeng/selectbutton';
 import {TableSortComponent} from '@shared/components/table-sort/table-sort.component';
 import {ScrollToTopComponent} from '@shared/components/scroll-to-top/scroll-to-top.component';
 
 @Component({
   selector: 'app-set',
   imports: [
+    FormsModule,
+    SelectButton,
     Button,
     IconField,
     InputIcon,
@@ -92,8 +96,10 @@ export class SetComponent implements OnInit, OnDestroy {
   // Cap the displayed countdown to guard against a skewed client clock (5 min)
   private static readonly THROTTLE_COUNTDOWN_CAP = 5 * 60;
 
-  filteredBricks?: SetBrick[];
+  filteredBricks: SetBrick[] = [];
   globalFilterValue: string = '';
+  brickFilter: BrickFilter = 'all';
+  protected readonly brickFilters: BrickFilter[] = ['all', 'available', 'missing'];
 
   constructor(
     private notificationUtilsService: NotificationUtilsService,
@@ -145,7 +151,7 @@ export class SetComponent implements OnInit, OnDestroy {
   /** Drops the set on display and its live session. */
   private clearData(): void {
     this.set = undefined;
-    this.filteredBricks = undefined;
+    this.filteredBricks = [];
     if (this.ws) {
       this.wsSetService.disconnect(this.ws);
       this.ws = '';
@@ -185,12 +191,14 @@ export class SetComponent implements OnInit, OnDestroy {
         // Set details fetching completed
         if (res.completed) {
           this.set = res.set
+          this.applyFilter();
           this.updateTitle();
           return;
         }
 
         // Reset any previous usage of the set
         this.set = res.set
+        this.applyFilter();
         this.updateTitle();
 
         // Set details still processing
@@ -211,14 +219,7 @@ export class SetComponent implements OnInit, OnDestroy {
         this.setSubscription = this.wsSetService.getSet$(this.ws).subscribe(updatedSet => {
           this.set = updatedSet;
           this.updateTitle();
-          // Re-apply filter when data updates
-          if (this.globalFilterValue && this.globalFilterValue.trim() !== '') {
-            this.filteredBricks = updatedSet?.bricks?.filter(brick =>
-              BrickUtils.customFilter(brick, this.globalFilterValue, (key: string) => this.translateService.instant(key))
-            );
-          } else {
-            this.filteredBricks = updatedSet?.bricks;
-          }
+          this.applyFilter();
         });
       },
       error: error => {
@@ -295,29 +296,18 @@ export class SetComponent implements OnInit, OnDestroy {
   }
 
   onGlobalFilter(event: Event): void {
-    const value = (event.target as HTMLInputElement).value;
-    this.globalFilterValue = value;
+    this.globalFilterValue = (event.target as HTMLInputElement).value;
+    this.applyFilter();
+  }
 
-    if (!this.set?.bricks) {
-      this.filteredBricks = undefined;
-      return;
-    }
-
-    if (!value || value.trim() === '') {
-      this.filteredBricks = this.set.bricks;
-      return;
-    }
-
-    this.filteredBricks = this.set.bricks.filter(brick =>
-      BrickUtils.customFilter(brick, value, (key: string) => this.translateService.instant(key))
-    );
+  /** Kept in a field: the table resets when it is given a new array. */
+  applyFilter(): void {
+    this.filteredBricks = BrickUtils.filterList(this.set?.bricks ?? [], this.globalFilterValue, this.brickFilter,
+      (key: string) => this.translateService.instant(key));
   }
 
   getBricks(): SetBrick[] {
-    if (this.globalFilterValue && this.filteredBricks) {
-      return this.filteredBricks;
-    }
-    return this.set?.bricks ?? [];
+    return this.filteredBricks;
   }
 
   // Throttling banner helpers

@@ -1,4 +1,7 @@
 import {SetBrick, UtilsStatus} from '@core/api';
+import {PriceUtils} from './price';
+
+export type BrickFilter = 'all' | 'available' | 'missing';
 
 export class BrickUtils {
   /**
@@ -141,6 +144,14 @@ export class BrickUtils {
     }
 
     return ids;
+  }
+
+  /** Bricks matching the search text and, on demand, only those on sale now or only those not found (no price, as in `missing_parts`). */
+  static filterList<T extends SetBrick>(bricks: T[], filterValue: string, filter: BrickFilter, translateFn: (key: string) => string): T[] {
+    return bricks.filter(brick =>
+      (filter !== 'available' || brick.status === UtilsStatus.StatusAvailable)
+      && (filter !== 'missing' || !PriceUtils.hasPrice(brick.price))
+      && this.customFilter(brick, filterValue, translateFn));
   }
 
   /**

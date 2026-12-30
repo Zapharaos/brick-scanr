@@ -15,6 +15,26 @@
   }
 }
 
+.back {
+  background: color-mix(in srgb, var(--p-primary-color), transparent 55%);
+  transition: background-color 0.15s;
+
+  &:hover {
+    background: var(--p-primary-color);
+    color: #1a1a1a;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--text-primary-color);
+    outline-offset: 2px;
+  }
+}
+
+:host-context(.dark) .back:not(:hover) {
+  background: color-mix(in srgb, var(--p-primary-color), transparent 80%);
+  color: var(--p-primary-color);
+}
+
 .search-loader {
   --p-progressspinner-color-one: black;
   --p-progressspinner-color-two: black;
@@ -22,4 +42,114 @@
   --p-progressspinner-color-four: black;
   display: flex;
   align-items: center;
+}
+
+// Search type: three bricks on a baseplate, the chosen one is yellow and snaps in place
+.types {
+  --stud: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 7' preserveAspectRatio='none'%3E%3Cpath d='M4 7V2a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v5z'/%3E%3C/svg%3E");
+  --rest: #ece6d4;
+  --rest-text: #5f5843;
+  --plate: #cfc6ab;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  width: fit-content;
+  margin: 1.5rem auto 0;
+  padding: 0 24px 8px;
+
+  // Baseplate, then its studs: they show beside the bricks and under a lifted one
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    background: var(--plate);
+  }
+
+  &::before {
+    inset: auto 0 0;
+    height: 8px;
+    border-radius: 3px;
+  }
+
+  &::after {
+    inset: auto 2px 8px;
+    height: 7px;
+    mask: var(--stud) 0 0 / 22px 100% round;
+  }
+}
+
+:host-context(.dark) .types {
+  --rest: #35332d;
+  --rest-text: #c9c3b2;
+  --plate: #4b4840;
+}
+
+.type {
+  position: relative;
+  z-index: 1;
+  padding-top: 7px;
+  cursor: pointer;
+}
+
+.brick {
+  position: relative;
+  display: block;
+  min-width: 88px;
+  padding: 9px 16px;
+  border-radius: 3px 3px 0 0;
+  background: var(--rest);
+  color: var(--rest-text);
+  font-weight: 600;
+  text-align: center;
+  box-shadow: inset 0 -3px 0 rgb(0 0 0 / 12%);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.15s, color 0.15s;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -7px 0 auto;
+    height: 7.5px;
+    background: inherit;
+    mask: var(--stud) 0 0 / 22px 100% round;
+  }
+}
+
+@media (hover: hover) {
+  .type:hover input:not(:checked) + .brick {
+    transform: translateY(-8px);
+  }
+}
+
+input:checked + .brick {
+  background: var(--p-primary-color);
+  color: #1a1a1a;
+  font-weight: 800;
+}
+
+// Only after a choice: no movement when the page opens
+.types.chosen input:checked + .brick {
+  animation: snap 0.26s cubic-bezier(0.3, 0, 0.6, 1);
+}
+
+input:focus-visible + .brick {
+  outline: 2px solid var(--text-primary-color);
+  outline-offset: 2px;
+}
+
+@keyframes snap {
+  from { transform: translateY(-10px); }
+  60% { transform: none; }
+  75% { transform: translateY(-1.5px); }
+  to { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brick {
+    transition: none;
+  }
+
+  .types.chosen input:checked + .brick {
+    animation: none;
+  }
 }

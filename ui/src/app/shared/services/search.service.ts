@@ -25,10 +25,18 @@ export enum SEARCH_STATUS {
   MULTIPLE = 'multiple',
 }
 
+/** What to search for; undefined means everything. Also the `type` parameter of the page address. */
+export type SearchType = 'set' | 'brick';
+
+export function parseSearchType(value: unknown): SearchType | undefined {
+  return value === 'set' || value === 'brick' ? value : undefined;
+}
+
 export interface SearchResult {
   status: SEARCH_STATUS;
   results: any[];
   query: string;
+  type?: SearchType;
 }
 
 // Add dataview layout enum and storage helpers
@@ -38,7 +46,6 @@ export enum DataviewLayoutOptions {
 }
 
 const DATAVIEW_LAYOUT_STORAGE_KEY = 'dataview.layout';
-const DATAVIEW_FILTER_STORAGE_KEY = 'dataview.filter';
 const DATAVIEW_SORT_STORAGE_KEY = 'dataview.sort';
 const SEARCH_RESULT_CACHE_KEY = 'search.last_result';
 
@@ -50,7 +57,7 @@ export class SearchService {
   public searchResults$ = this.searchSubject.asObservable();
 
   /** Progress of the running WebSocket search, null otherwise. Lives here because the search bar that started it is destroyed on navigation. */
-  readonly wsProgress = signal<{ query: string; done: number; total: number } | null>(null);
+  readonly wsProgress = signal<{ query: string; type?: SearchType; done: number; total: number } | null>(null);
 
   /** Active search WebSocket (at most one at a time) */
   private activeSearchWs?: WebSocketSubject<any>;
@@ -84,19 +91,23 @@ export class SearchService {
    * and the caller should open the WebSocket via connectSearchWebSocket().
    *
    * @param query The search query string
+   * @param type  What to search for, everything by default
    * @returns Observable with loading state and results (or websocketId for WS mode)
    */
-  search(query: string): Observable<{ loading: boolean; results?: any[]; status?: SEARCH_STATUS; websocketId?: string }> {
+  search(query: string, type?: SearchType): Observable<{ loading: boolean; results?: any[]; status?: SEARCH_STATUS; websocketId?: string }> {
     const trimmed = query?.trim();
 
     if (!trimmed) {
       return of({ loading: false, results: [], status: SEARCH_STATUS.DEFAULT });
     }
 
+    // Results of the previous search must not mix with the new ones
+    this.disconnectSearchWebSocket();
+
     return new Observable(observer => {
       observer.next({ loading: true });
 
-      this.brickService.search(trimmed).pipe(
+      this.brickService.search(trimmed, type).pipe(
         finalize(() => {
           observer.complete();
         })
@@ -104,7 +115,7 @@ export class SearchService {
         next: (response: any) => {
           // Legacy fallback: if response is already an array, treat it as sync items
           if (Array.isArray(response)) {
-            this._handleSyncItems(response, trimmed, observer);
+            this._handleSyncItems(response, trimmed, type, observer);
             return;
           }
 
@@ -113,7 +124,7 @@ export class SearchService {
             observer.next({ loading: true, websocketId: response.websocket_id });
           } else {
             // Sync mode - items contained in response.items
-            this._handleSyncItems(response?.items ?? [], trimmed, observer);
+            this._handleSyncItems(response?.items ?? [], trimmed, type, observer);
           }
         },
         error: (error: any) => {
@@ -124,7 +135,7 @@ export class SearchService {
     });
   }
 
-  private _handleSyncItems(items: any[], query: string, observer: any): void {
+  private _handleSyncItems(items: any[], query: string, type: SearchType | undefined, observer: any): void {
     let status: SEARCH_STATUS;
 
     if (!items || items.length === 0) {
@@ -135,7 +146,7 @@ export class SearchService {
       status = SEARCH_STATUS.MULTIPLE;
     }
 
-    const searchResult: SearchResult = { status, results: items || [], query };
+    const searchResult: SearchResult = { status, results: items || [], query, type };
     this.searchSubject.next(searchResult);
     this.cacheSearchResult(searchResult);
     this.trackSearch(status, items?.length ?? 0, query);
@@ -207,12 +218,14 @@ export class SearchService {
    *
    * @param websocketId  ID returned by the HTTP search endpoint
    * @param query        Original search query string
+   * @param type         What was searched for
    * @param autoNavigate Whether to call handleSearchNavigation on results
    * @param callbacks    Hooks so the originating component can update its own UI state
    */
   runSearchWebSocket(
     websocketId: string,
     query: string,
+    type: SearchType | undefined,
     autoNavigate: boolean,
     callbacks: {
       onLoadingDone: () => void;
@@ -225,6 +238,9 @@ export class SearchService {
     const accumulated: any[] = [];
     let expectedTotal = 0;
     let navigatedEarly = false;
+    // The user may have opened another page since: results must not pull them back
+    const startUrl = this.router.url;
+    const canNavigate = () => autoNavigate && this.router.url === startUrl;
 
     this.activeWsSubscription = this.connectSearchWebSocket(websocketId).subscribe({
       next: packet => {
@@ -232,7 +248,7 @@ export class SearchService {
           case SearchruntimePacketType.PacketTypeInit: {
             const initPacket = packet as SearchruntimePacketInit;
             expectedTotal = initPacket.total ?? 0;
-            this.wsProgress.set({ query, done: 0, total: expectedTotal });
+            this.wsProgress.set({ query, type, done: 0, total: expectedTotal });
 
             if (expectedTotal !== 1) {
               navigatedEarly = true;
@@ -240,9 +256,9 @@ export class SearchService {
                 ? SEARCH_STATUS.NO_RESULTS
                 : SEARCH_STATUS.MULTIPLE;
               // Not cached: a reload during the stream would restore an empty list.
-              this.searchSubject.next({ status, results: [], query });
-              if (autoNavigate) {
-                this.handleSearchNavigation(status, [], query);
+              this.searchSubject.next({ status, results: [], query, type });
+              if (canNavigate()) {
+                this.handleSearchNavigation(status, [], query, type);
               }
             }
             break;
@@ -256,27 +272,27 @@ export class SearchService {
             }));
             accumulated.push(...mapped);
 
-            this.wsProgress.set({ query, done: batchPacket.done ?? 0, total: batchPacket.total ?? 0 });
+            this.wsProgress.set({ query, type, done: batchPacket.done ?? 0, total: batchPacket.total ?? 0 });
 
             if (expectedTotal === 1 && accumulated.length >= 1) {
-              if (autoNavigate) {
-                this.handleSearchNavigation(SEARCH_STATUS.SINGLE, accumulated, query);
+              if (canNavigate()) {
+                this.handleSearchNavigation(SEARCH_STATUS.SINGLE, accumulated, query, type);
               }
-              this.emitSearchResult({ status: SEARCH_STATUS.SINGLE, results: accumulated, query });
+              this.emitSearchResult({ status: SEARCH_STATUS.SINGLE, results: accumulated, query, type });
             } else {
-              this.emitPartialResults(accumulated, query);
+              this.emitPartialResults(accumulated, query, type);
             }
             break;
           }
 
           case SearchruntimePacketType.PacketTypeComplete: {
             if (!navigatedEarly) {
-              this._finaliseWsResults(accumulated, query, autoNavigate);
+              this._finaliseWsResults(accumulated, query, type, canNavigate());
             } else {
               const finalStatus = accumulated.length === 0
                 ? SEARCH_STATUS.NO_RESULTS
                 : SEARCH_STATUS.MULTIPLE;
-              this.emitSearchResult({ status: finalStatus, results: accumulated, query });
+              this.emitSearchResult({ status: finalStatus, results: accumulated, query, type });
               this.trackSearch(finalStatus, accumulated.length, query);
             }
             this.wsProgress.set(null);
@@ -317,7 +333,7 @@ export class SearchService {
     }
   }
 
-  private _finaliseWsResults(items: any[], query: string, autoNavigate: boolean): void {
+  private _finaliseWsResults(items: any[], query: string, type: SearchType | undefined, autoNavigate: boolean): void {
     let status: SEARCH_STATUS;
     if (!items || items.length === 0) {
       status = SEARCH_STATUS.NO_RESULTS;
@@ -326,10 +342,10 @@ export class SearchService {
     } else {
       status = SEARCH_STATUS.MULTIPLE;
     }
-    this.emitSearchResult({ status, results: items, query });
+    this.emitSearchResult({ status, results: items, query, type });
     this.trackSearch(status, items?.length ?? 0, query);
     if (autoNavigate) {
-      this.handleSearchNavigation(status, items, query);
+      this.handleSearchNavigation(status, items, query, type);
     }
   }
 
@@ -346,14 +362,15 @@ export class SearchService {
 
   /**
    * Restore the last completed search result from sessionStorage.
-   * Returns null when no cached result exists or the query doesn't match.
+   * Returns null when no cached result exists or the query or type doesn't match.
    */
-  getCachedSearchResult(query: string): SearchResult | null {
+  getCachedSearchResult(query: string, type?: SearchType): SearchResult | null {
     try {
       const raw = sessionStorage.getItem(SEARCH_RESULT_CACHE_KEY);
       if (!raw) return null;
       const cached: SearchResult & { locale?: string } = JSON.parse(raw);
       if (cached.locale === this.localeService.getXLocale()
+        && cached.type === type
         && cached.query?.trim().toLowerCase() === query?.trim().toLowerCase()) {
         return cached;
       }
@@ -377,13 +394,13 @@ export class SearchService {
   /**
    * Emit partial/progressive results during WS streaming so UI updates in real time.
    */
-  emitPartialResults(items: any[], query: string): void {
+  emitPartialResults(items: any[], query: string, type?: SearchType): void {
     const status = items.length === 0
       ? SEARCH_STATUS.NO_RESULTS
       : items.length === 1
         ? SEARCH_STATUS.SINGLE
         : SEARCH_STATUS.MULTIPLE;
-    this.searchSubject.next({ status, results: items, query });
+    this.searchSubject.next({ status, results: items, query, type });
   }
 
   /**
@@ -401,7 +418,7 @@ export class SearchService {
    * - Multiple results: Navigate to home page with results
    * - No results: Stay on current page
    */
-  handleSearchNavigation(status: SEARCH_STATUS, results: HandlersSearchResponseItem[], query: string): void {
+  handleSearchNavigation(status: SEARCH_STATUS, results: HandlersSearchResponseItem[], query: string, type?: SearchType): void {
     const locale = this.localeService.getUrlPath();
 
     switch (status) {
@@ -444,7 +461,9 @@ export class SearchService {
       case SEARCH_STATUS.NO_RESULTS:
         this.router.navigate([locale], {
           state: { searchResults: results, searchQuery: query, searchStatus: status },
-          queryParams: { q: query }
+          queryParams: { q: query, type },
+          // Changing only the type is not a step to go back through
+          replaceUrl: this.router.parseUrl(this.router.url).queryParams['q'] === query
         });
         break;
 
@@ -474,33 +493,6 @@ export class SearchService {
   saveLayout(layout: DataviewLayoutOptions): void {
     try {
       localStorage.setItem(DATAVIEW_LAYOUT_STORAGE_KEY, layout);
-    } catch (e) {
-      // ignore storage errors
-    }
-  }
-
-  /**
-   * Get saved filter value from localStorage. Defaults to 'all' when not present/invalid.
-   */
-  getSavedFilter(): string | number {
-    try {
-      const v = localStorage.getItem(DATAVIEW_FILTER_STORAGE_KEY);
-      if (v !== null) {
-        const n = Number(v);
-        return isNaN(n) ? v : n;
-      }
-    } catch (e) {
-      // ignore storage errors and fall back to default
-    }
-    return 'all';
-  }
-
-  /**
-   * Persist filter selection to localStorage
-   */
-  saveFilter(filter: string | number): void {
-    try {
-      localStorage.setItem(DATAVIEW_FILTER_STORAGE_KEY, String(filter));
     } catch (e) {
       // ignore storage errors
     }

@@ -5,10 +5,12 @@ import {InputText} from "primeng/inputtext";
 import {ProgressSpinner} from "primeng/progressspinner";
 import {TranslatePipe} from "@ngx-translate/core";
 import {NotificationUtilsService} from '@shared/services/notification-utils.service';
+import {Location} from '@angular/common';
 import {ActivatedRoute, Router} from '@angular/router';
 import {Subscription} from 'rxjs';
-import {SearchService} from '@shared/services/search.service';
+import {parseSearchType, SearchService, SearchType} from '@shared/services/search.service';
 import {LocaleService} from '@core/services/locale.service';
+import {AnalyticsService} from '@core/services/analytics.service';
 
 @Component({
   selector: 'app-searchbar',
@@ -26,15 +28,27 @@ import {LocaleService} from '@core/services/locale.service';
 export class SearchbarComponent implements OnInit, OnDestroy {
   @Input() placeholder: string = 'home.search.placeholder';
   @Input() autoNavigate: boolean = true;
+  /** Lets the user choose between everything, sets and bricks. */
+  @Input() showTypes: boolean = false;
+  /** Shows a button to the previous page. */
+  @Input() showBack: boolean = false;
   @Output() searchStart = new EventEmitter<string>();
   @Output() loadingChange = new EventEmitter<boolean>();
 
   input: string = "";
+  type?: SearchType;
+  protected chosen = false;
+  protected readonly typeOptions = [
+    {value: 'all', label: 'home.search.type.all'},
+    {value: 'set', label: 'home.search.type.sets'},
+    {value: 'brick', label: 'home.search.type.bricks'},
+  ];
   loading: boolean = false;
   private loadingTimer?: ReturnType<typeof setTimeout>;
   private searchSubscription?: Subscription;
   /** Set to true after the first WS error to prevent infinite retry loops */
   private wsRetried: boolean = false;
+  private destroyed = false;
 
   constructor(
     private toastService: NotificationUtilsService,
@@ -42,6 +56,8 @@ export class SearchbarComponent implements OnInit, OnDestroy {
     private route: ActivatedRoute,
     private router: Router,
     private localeService: LocaleService,
+    private analytics: AnalyticsService,
+    private location: Location,
   ) { }
 
   ngOnInit() {
@@ -49,16 +65,46 @@ export class SearchbarComponent implements OnInit, OnDestroy {
     this.route.queryParams.subscribe(params => {
       const q = params['q'];
       this.input = q || '';
+      this.type = parseSearchType(params['type']);
+      if (!q) {
+        this.cancelSearch();
+      }
     });
   }
 
   ngOnDestroy() {
-    this.clearLoadingTimer();
-    if (this.searchSubscription) {
-      this.searchSubscription.unsubscribe();
-    }
+    this.destroyed = true;
+    this.cancelSearch();
     // Do NOT disconnect/cancel the WS here - the service owns it and must keep it
     // alive across navigation so that batch packets are not lost.
+  }
+
+  /** Previous page of this site; the home page when there is none (shared link, new tab). */
+  goBack(): void {
+    // The Navigation API only counts this site's pages and survives a reload; older browsers use the router's counter
+    const canGoBack = (window as {navigation?: {canGoBack: boolean}}).navigation?.canGoBack
+      ?? history.state?.navigationId > 1;
+    if (canGoBack) {
+      this.location.back();
+    } else {
+      this.router.navigate([this.localeService.getUrlPath()]);
+    }
+  }
+
+  private cancelSearch(): void {
+    this.clearLoadingTimer();
+    this.loading = false;
+    this.searchSubscription?.unsubscribe();
+  }
+
+  onTypeChange(value: string): void {
+    this.type = parseSearchType(value);
+    this.chosen = true;
+    this.analytics.track('filter-change', { filter: value });
+    // Results already on display: refresh them. Otherwise wait for the user to search.
+    if (this.route.snapshot.queryParams['q'] && this.input.trim()) {
+      this.onSearch();
+    }
   }
 
   onSearch(optInput?: string): void {
@@ -89,11 +135,12 @@ export class SearchbarComponent implements OnInit, OnDestroy {
     }
     this.wsRetried = false;
 
-    this.searchSubscription = this.searchService.search(trimmed).subscribe({
+    const type = this.type;
+    this.searchSubscription = this.searchService.search(trimmed, type).subscribe({
       next: ({ loading, results, status, websocketId }) => {
         if (websocketId) {
           // Hand off the full WS lifecycle to the service singleton so it survives navigation.
-          this._openSearchWebSocket(websocketId, trimmed);
+          this._openSearchWebSocket(websocketId, trimmed, type);
           return;
         }
 
@@ -105,7 +152,7 @@ export class SearchbarComponent implements OnInit, OnDestroy {
 
         // Handle navigation if enabled and we have a status
         if (this.autoNavigate && status && results) {
-          this.searchService.handleSearchNavigation(status, results, trimmed);
+          this.searchService.handleSearchNavigation(status, results, trimmed, type);
         }
       },
       error: error => {
@@ -117,16 +164,20 @@ export class SearchbarComponent implements OnInit, OnDestroy {
     });
   }
 
-  private _openSearchWebSocket(websocketId: string, query: string): void {
+  private _openSearchWebSocket(websocketId: string, query: string, type?: SearchType): void {
     // Delegate entirely to the service - it holds the subscription so navigation
     // of this component cannot tear down the WebSocket stream prematurely.
-    this.searchService.runSearchWebSocket(websocketId, query, this.autoNavigate, {
+    this.searchService.runSearchWebSocket(websocketId, query, type, this.autoNavigate, {
       onLoadingDone: () => {
         this.clearLoadingTimer();
         this.loading = false;
         this.loadingChange.emit(false);
       },
       onError: err => {
+        // Neither on the page the search started from nor on its results: the user moved on
+        if (this.destroyed && this.router.parseUrl(this.router.url).queryParams['q'] !== query) {
+          return;
+        }
         if (!this.wsRetried) {
           this.wsRetried = true;
           console.warn('[Search WS] Connection failed - retrying search for:', query);

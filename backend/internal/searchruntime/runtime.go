@@ -25,6 +25,7 @@ const (
 
 // Runtime manages a single search WebSocket session
 type Runtime struct {
+	key string // key of the handler's byKey map
 	ID     uuid.UUID    // unique ID used as the websocket session identifier
 	Query  string       // original search query
 	Locale language.Tag // requested locale
