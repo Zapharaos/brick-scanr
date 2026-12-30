@@ -134,6 +134,14 @@
       }
     }
   },
+  "marketplace": {
+    "approximate": "由英镑换算的近似金额",
+    "average": "平均价",
+    "lots": "在售数量",
+    "minimum": "最低价",
+    "title": "交易平台价格",
+    "unavailable": "交易平台价格不可用"
+  },
   "privacy": {
     "agreement": {
       "notice": "本《隐私声明》适用于 BrickScanr（“我们”、“我们的”），说明当您使用我们的服务（“服务”）时，我们如何以及为何可能访问、收集、存储、使用和/或共享（“处理”）您的个人信息，包括在以下情况下：",
@@ -182,6 +190,7 @@
     },
     "third-party": {
       "bricklink": "BrickLink",
+      "brickowl": "Brick Owl（交易平台价格）和欧洲中央银行（汇率）。数据由我们的服务器下载，您的浏览器不会连接这两者。",
       "disclaimer": "部分图像可能由你的浏览器直接从这些第三方的服务器加载，第三方会在正常的图像请求过程中收到你的 IP 地址。BrickScanr 无法控制这些第三方如何处理数据。建议用户查阅其隐私政策。",
       "intro": "BrickScanr 显示从第三方服务检索的数据，包括：",
       "lego": "LEGO®",
@@ -320,7 +329,7 @@
         "title": "BrickScanr 内容"
       },
       "third-party": {
-        "description": "BrickScanr 不对来自 LEGO®、BrickLink®、Rebrickable® 或任何其他外部来源的第三方数据、商标、产品名称、图像或其他材料主张所有权。",
+        "description": "BrickScanr 不对来自 LEGO®、BrickLink®、Rebrickable®、Brick Owl 或任何其他外部来源的第三方数据、商标、产品名称、图像或其他材料主张所有权。",
         "title": "第三方内容"
       },
       "title": "3. 知识产权"
@@ -347,6 +356,11 @@
         "title": "BrickLink®",
         "usage": "BrickLink® 是第三方服务并为注册商标。BrickScanr 根据 BrickLink API 的使用条款使用 BrickLink 数据。"
       },
+      "brickowl": {
+        "affiliation": "BrickScanr 未与 Brick Owl 建立关联，亦未得到其认可或赞助。用户在与来自 Brick Owl 的数据交互或依赖时，需遵守 Brick Owl 的适用条款。",
+        "title": "Brick Owl",
+        "usage": "Brick Owl是第三方交易平台，也是其各自所有者的商标。服务中显示的交易平台价格来自Brick Owl上的店铺，通过其API获取。这些是每日更新的平均价和最低价，并非出售要约。如果不以英镑显示，则为按欧洲中央银行公布的欧元参考汇率换算的近似金额。"
+      },
       "lego": {
         "rights": "所有与 LEGO 相关的名称、产品引用和数据均为各自所有者的专有财产。通过 BrickScanr 使用这些数据不授予用户任何额外权利。",
         "title": "LEGO®",
@@ -362,7 +376,7 @@
   },
   "legal": {
     "title": "法律声明",
-    "last-updated": "最后更新：2026年7月13日",
+    "last-updated": "最后更新：2026年12月30日",
     "editor": {
       "title": "网站发布者",
       "description": "BrickScanr 是由居住在法国的个人 Matthieu Freitag 发布的个人非商业项目。作为并非以专业身份行事的个人，根据2004年6月21日法国第2004-575号法律（LCEN）第6-III条，发布者的邮寄地址不在此公布；该地址已提供给下方的托管服务商。你可以通过以下方式联系发布者："
@@ -377,7 +391,7 @@
     },
     "ip": {
       "title": "知识产权与内容",
-      "description": "BrickScanr 的名称、标志和界面设计归发布者所有。BrickScanr 是一款展示从第三方（LEGO®、BrickLink、Rebrickable）获取的数据的信息工具；这些名称、商标和数据归其各自所有者所有，BrickScanr 与它们既无隶属关系也未获其认可。所示价格和库存仅供参考，不作保证。"
+      "description": "BrickScanr 的名称、标志和界面设计归发布者所有。BrickScanr 是一款展示从第三方（LEGO®、BrickLink、Rebrickable、Brick Owl）获取的数据的信息工具；这些名称、商标和数据归其各自所有者所有，BrickScanr 与它们既无隶属关系也未获其认可。所示价格和库存仅供参考，不作保证。"
     },
     "contact": {
       "title": "联系方式",

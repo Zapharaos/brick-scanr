@@ -16,7 +16,7 @@ Search, browse and analyze LEGO® sets and bricks: inventories, prices and avail
 Requires Docker, Node.js and pnpm.
 
 ```bash
-cp .env.example .env   # then set the Redis password and the Rebrickable API key
+cp .env.example .env   # then set the Redis password and the API keys
 docker compose up -d   # API on http://localhost:3000, with Redis
 
 cd ui

@@ -134,6 +134,14 @@
       }
     }
   },
+  "marketplace": {
+    "approximate": "Bedragen bij benadering, omgerekend vanuit GBP",
+    "average": "Gemiddelde",
+    "lots": "Partijen",
+    "minimum": "Minimum",
+    "title": "Marktplaatsprijzen",
+    "unavailable": "Marktplaatsprijzen niet beschikbaar"
+  },
   "privacy": {
     "agreement": {
       "notice": "Deze privacyverklaring voor BrickScanr (\"wij\", \"ons\" of \"onze\") beschrijft hoe en waarom we uw persoonlijke informatie kunnen verwerken wanneer u onze diensten gebruikt (\"Diensten\"), inclusief wanneer u:",
@@ -182,6 +190,7 @@
     },
     "third-party": {
       "bricklink": "BrickLink",
+      "brickowl": "Brick Owl (marktplaatsprijzen) en de Europese Centrale Bank (wisselkoersen). Hun gegevens worden door onze server gedownload: je browser maakt met geen van beide contact.",
       "disclaimer": "Sommige afbeeldingen kunnen door je browser rechtstreeks van de servers van deze derden worden geladen, die daarbij je IP-adres ontvangen als onderdeel van het normale afbeeldingsverzoek. BrickScanr beheert niet hoe deze derden gegevens verwerken. Gebruikers worden aangemoedigd om hun privacyverklaringen te raadplegen.",
       "intro": "BrickScanr toont gegevens die zijn opgehaald bij externe diensten, waaronder:",
       "lego": "LEGO®",
@@ -320,7 +329,7 @@
         "title": "BrickScanr-inhoud"
       },
       "third-party": {
-        "description": "BrickScanr claimt geen eigendom over gegevens van derden, handelsmerken, productnamen, afbeeldingen of ander materiaal afkomstig van LEGO®, BrickLink®, Rebrickable® of andere externe bronnen.",
+        "description": "BrickScanr claimt geen eigendom over gegevens van derden, handelsmerken, productnamen, afbeeldingen of ander materiaal afkomstig van LEGO®, BrickLink®, Rebrickable®, Brick Owl of andere externe bronnen.",
         "title": "Inhoud van derden"
       },
       "title": "3. INTELLECTUELE EIGENDOM"
@@ -347,6 +356,11 @@
         "title": "BrickLink®",
         "usage": "BrickLink® is een derde partij service en handelsmerk. BrickScanr gebruikt BrickLink-gegevens in overeenstemming met de BrickLink API gebruiksvoorwaarden."
       },
+      "brickowl": {
+        "affiliation": "BrickScanr is niet gelieerd aan, goedgekeurd door of gesponsord door Brick Owl. Gebruikers zijn onderworpen aan de voorwaarden van Brick Owl bij gebruik van gegevens afkomstig van Brick Owl.",
+        "title": "Brick Owl",
+        "usage": "Brick Owl is een marktplaats van derden en een merk van de respectieve eigenaar. De marktplaatsprijzen op de Diensten zijn afkomstig van de winkels van Brick Owl, via de API. Het zijn dagelijks bijgewerkte gemiddelden en minima, geen koopaanbiedingen. Wanneer ze niet in Britse ponden worden getoond, zijn het bedragen bij benadering, omgerekend met de eurokoersen die de Europese Centrale Bank publiceert."
+      },
       "lego": {
         "rights": "Alle LEGO-gerelateerde namen, productvermeldingen en gegevens blijven eigendom van de respectieve eigenaren. Het gebruik van deze gegevens via BrickScanr verleent geen extra rechten.",
         "title": "LEGO®",
@@ -362,7 +376,7 @@
   },
   "legal": {
     "title": "Juridische kennisgeving",
-    "last-updated": "Laatst bijgewerkt op 13 juli 2026",
+    "last-updated": "Laatst bijgewerkt op 30 december 2026",
     "editor": {
       "title": "Uitgever van de site",
       "description": "BrickScanr is een persoonlijk, niet-commercieel project uitgegeven door Matthieu Freitag, een particulier gevestigd in Frankrijk. Als particulier die niet beroepsmatig handelt, wordt het postadres van de uitgever hier niet gepubliceerd, conform artikel 6-III van de Franse wet nr. 2004-575 van 21 juni 2004 (LCEN); het is verstrekt aan de onderstaande hostingprovider. Je kunt de uitgever bereiken op"
@@ -377,7 +391,7 @@
     },
     "ip": {
       "title": "Intellectueel eigendom & inhoud",
-      "description": "De naam, het logo en het interfaceontwerp van BrickScanr behoren toe aan de uitgever. BrickScanr is een informatietool die gegevens van derden (LEGO®, BrickLink, Rebrickable) weergeeft; die namen, merken en gegevens behoren toe aan hun respectieve eigenaren, en BrickScanr is niet aan hen gelieerd of door hen goedgekeurd. Getoonde prijzen en beschikbaarheid zijn indicatief en zonder garantie."
+      "description": "De naam, het logo en het interfaceontwerp van BrickScanr behoren toe aan de uitgever. BrickScanr is een informatietool die gegevens van derden (LEGO®, BrickLink, Rebrickable, Brick Owl) weergeeft; die namen, merken en gegevens behoren toe aan hun respectieve eigenaren, en BrickScanr is niet aan hen gelieerd of door hen goedgekeurd. Getoonde prijzen en beschikbaarheid zijn indicatief en zonder garantie."
     },
     "contact": {
       "title": "Contact",

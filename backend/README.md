@@ -28,6 +28,7 @@ Built with modern Go technologies and best practices:
 - **Go 1.26** - High-performance compiled language
 - **Chi** - Lightweight HTTP router
 - **Redis** - In-memory caching
+- **SQLite** - Marketplace prices and their daily history
 - **Viper** - Configuration management
 - **Zap** - Structured, high-performance logging
 - **Swagger/OpenAPI** - API documentation and client generation
@@ -142,6 +143,23 @@ make build
 
 ---
 
+### Marketplace prices
+
+With a [Brick Owl](https://www.brickowl.com/api_docs) API key (`BRICK_SCANR_API_CLIENTS_BRICKOWL_API_KEY`), the API downloads the prices of all sets and parts once a day (UTC), the Brick Owl IDs once a week, and the exchange rates of the European Central Bank once a day. A failed download keeps the previous data, and is tried again 1 hour then 4 hours later at the earliest, 3 times a day at most, even after a restart. Without a key, nothing is downloaded and no marketplace price is shown.
+
+Prices are kept in GBP in an SQLite database, `data/marketplace.db` (`marketplace.database_path`), on the `marketplace-data` volume with Docker Compose. It also records one average price per item and per day, **which cannot be downloaded again**: any other deployment must mount a durable volume on `/root/data`, and the database should be backed up.
+
+The database uses a write-ahead log: copying the file alone, while the API runs, can miss data or be corrupted. This command makes a consistent copy in the current folder, without stopping the API:
+
+```bash
+docker run --rm -v brickscanr-dev_marketplace-data:/data -v "$PWD:/backup" alpine \
+  sh -c "apk add -q sqlite && sqlite3 /data/marketplace.db '.backup /backup/marketplace-backup.db'"
+```
+
+To restore it, stop the API, replace `marketplace.db` in the volume and delete `marketplace.db-wal` and `marketplace.db-shm`.
+
+---
+
 ### Swagger Generation
 
 Generate the swagger file (reused by frontend):
@@ -209,6 +227,8 @@ Copyright (c) 2026 Matthieu FREITAG
 - [Swagger/OpenAPI](https://swagger.io/docs/)
 
 ## ⚠️ Disclaimer
+
+Marketplace prices come from [Brick Owl](https://www.brickowl.com), which is not affiliated with this application and must be credited with a link wherever they are shown.
 
 LEGO® is a trademark of the LEGO Group, which does not sponsor, authorize, or endorse this application.
 

@@ -180,6 +180,10 @@
 
           }
 
+          @if (brickLocaleSpecific && brick?.id?.element_id; as elementId) {
+            <app-marketplace-prices type="part" [id]="elementId"/>
+          }
+
           <app-collection-actions [brick]="brick"/>
         </div>
       </div>

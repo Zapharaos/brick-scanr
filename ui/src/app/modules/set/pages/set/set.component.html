@@ -143,6 +143,10 @@
             }
           </div>
 
+          @if (getSet()?.bricklink_number || getSet()?.number; as number) {
+            <app-marketplace-prices type="set" [id]="number"/>
+          }
+
           <app-collection-actions [set]="getSet()"/>
 
           <!-- Loading status : keeps its height so that nothing moves when loading ends -->

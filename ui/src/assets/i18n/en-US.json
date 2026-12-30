@@ -134,6 +134,14 @@
       }
     }
   },
+  "marketplace": {
+    "approximate": "Approximate, converted from GBP",
+    "average": "Average",
+    "lots": "Lots",
+    "minimum": "Minimum",
+    "title": "Marketplace prices",
+    "unavailable": "Marketplace prices unavailable"
+  },
   "privacy": {
     "agreement": {
       "notice": "This Privacy Notice for BrickScanr (\"we,\" \"us,\" or \"our\"), describes how and why we might access, collect, store, use, and/or share (\"process\") your personal information when you use our services (\"Services\"), including when you:",
@@ -182,6 +190,7 @@
     },
     "third-party": {
       "bricklink": "BrickLink",
+      "brickowl": "Brick Owl (marketplace prices) and the European Central Bank (exchange rates). They are downloaded by our server: your browser contacts neither of them.",
       "disclaimer": "Some images may be loaded by your browser directly from these third parties' servers, which then receive your IP address as part of the normal image request. BrickScanr does not control how these third parties process data. Users are encouraged to consult their respective privacy policies.",
       "intro": "BrickScanr displays data retrieved from third-party services, including:",
       "lego": "LEGO®",
@@ -320,12 +329,12 @@
         "title": "BrickScanr Content"
       },
       "third-party": {
-        "description": "BrickScanr does not claim ownership over third-party data, trademarks, product names, images, or other materials originating from LEGO®, BrickLink®, Rebrickable®, or any other external source. All such rights remain with their respective owners.",
+        "description": "BrickScanr does not claim ownership over third-party data, trademarks, product names, images, or other materials originating from LEGO®, BrickLink®, Rebrickable®, Brick Owl, or any other external source. All such rights remain with their respective owners.",
         "title": "Third-Party Content"
       },
       "title": "3. INTELLECTUAL PROPERTY"
     },
-    "last-updated": "Last updated July 13, 2026",
+    "last-updated": "Last updated December 30, 2026",
     "law": {
       "consumer": "If you are a consumer residing in the European Union, you may also benefit from mandatory consumer protection provisions applicable in your country of residence.",
       "disputes": "Any disputes arising in connection with these Terms shall fall under the jurisdiction of the competent French courts.",
@@ -357,7 +366,7 @@
       "title": "9. PRIVACY"
     },
     "services": {
-      "data-source": "BrickScanr does not create, own, or control the underlying data displayed on the Services. All set information, inventories, part details, images, and pricing data originate from third-party sources, including but not limited to BrickLink, LEGO®, and Rebrickable.",
+      "data-source": "BrickScanr does not create, own, or control the underlying data displayed on the Services. All set information, inventories, part details, images, and pricing data originate from third-party sources, including but not limited to BrickLink, LEGO®, Rebrickable, and Brick Owl.",
       "description": "BrickScanr is a personal, non-commercial website that provides tools to search LEGO® sets, display aggregated information, and compare certain prices.",
       "purpose": "The Services are provided for informational purposes only.",
       "title": "1. OUR SERVICES"
@@ -384,6 +393,11 @@
         "title": "BrickLink®",
         "usage": "BrickLink® is a third-party service and trademark of its respective owner. BrickScanr uses BrickLink data in accordance with the BrickLink API Terms of Use."
       },
+      "brickowl": {
+        "affiliation": "BrickScanr is not affiliated with, endorsed by, or sponsored by Brick Owl. Users remain subject to Brick Owl's applicable terms when interacting with or relying on data originating from Brick Owl.",
+        "title": "Brick Owl",
+        "usage": "Brick Owl is a third-party marketplace and trademark of its respective owner. The marketplace prices displayed on the Services come from the stores of Brick Owl through its API. They are averages and minimums updated daily, not offers to buy. When they are not shown in pounds sterling, they are approximate amounts converted with the euro reference rates published by the European Central Bank."
+      },
       "lego": {
         "rights": "All LEGO-related names, product references, and data remain the exclusive property of their respective owners. Use of such data through BrickScanr does not grant users any rights beyond those permitted by LEGO's own terms of use.",
         "title": "LEGO®",
@@ -399,7 +413,7 @@
   },
   "legal": {
     "title": "Legal Notice",
-    "last-updated": "Last updated July 13, 2026",
+    "last-updated": "Last updated December 30, 2026",
     "editor": {
       "title": "Site publisher",
       "description": "BrickScanr is a personal, non-commercial project published by Matthieu Freitag, an individual based in France. As an individual not acting in a professional capacity, the publisher's postal address is not published here, in line with Article 6-III of French law No. 2004-575 of 21 June 2004 (LCEN); it has been provided to the hosting provider below. You can reach the publisher at"
@@ -414,7 +428,7 @@
     },
     "ip": {
       "title": "Intellectual property & content",
-      "description": "The BrickScanr name, logo and interface design belong to the publisher. BrickScanr is an information tool that displays data retrieved from third parties (LEGO®, BrickLink, Rebrickable); those names, trademarks and data belong to their respective owners, and BrickScanr is neither affiliated with nor endorsed by them. Prices and availability shown are indicative and provided without warranty."
+      "description": "The BrickScanr name, logo and interface design belong to the publisher. BrickScanr is an information tool that displays data retrieved from third parties (LEGO®, BrickLink, Rebrickable, Brick Owl); those names, trademarks and data belong to their respective owners, and BrickScanr is neither affiliated with nor endorsed by them. Prices and availability shown are indicative and provided without warranty."
     },
     "contact": {
       "title": "Contact",

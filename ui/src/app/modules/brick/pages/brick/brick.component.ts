@@ -29,6 +29,7 @@ import {IconField} from 'primeng/iconfield';
 import {InputIcon} from 'primeng/inputicon';
 import {InputText} from 'primeng/inputtext';
 import {ProgressBar} from 'primeng/progressbar';
+import {MarketplacePricesComponent} from '@shared/components/marketplace-prices/marketplace-prices.component';
 import {CollectionActionsComponent} from '@shared/components/collection-actions/collection-actions.component';
 import {ScrollToTopComponent} from '@shared/components/scroll-to-top/scroll-to-top.component';
 import {Checkbox} from 'primeng/checkbox';
@@ -57,6 +58,7 @@ import {ThemeUtils} from '@shared/utils/theme';
     RouterLink,
     TableSortComponent,
     CollectionActionsComponent,
+    MarketplacePricesComponent,
   ],
   templateUrl: './brick.component.html',
   styleUrl: './brick.component.scss'
