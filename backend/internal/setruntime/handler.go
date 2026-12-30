@@ -68,7 +68,7 @@ func (h *Handler) RunSet(s set.External, locale language.Tag, opType OperationTy
 	rs := NewRuntimeSet(key, RuntimeOptionsFromConfig(), s, ihAccess, h.wg, h.ErrorLogger)
 
 	// Set the runtime set end callback
-	rs.onEnd = h.onRuntimeSetEnd
+	rs.onEnd = h.RemoveRuntimeSet
 
 	// Start the set
 	rs.Start()
@@ -117,13 +117,14 @@ func (h *Handler) FindRuntimeSetBySetId(setId uuid.UUID) []*RuntimeSet {
 	return sets
 }
 
-// RemoveRuntimeSet removes a runtime set from the handler
-func (h *Handler) RemoveRuntimeSet(key RuntimeSetKey) {
+// RemoveRuntimeSet removes a runtime set from the handler. A newer runtime set registered
+// under the same key (retry after a failure) is left untouched.
+func (h *Handler) RemoveRuntimeSet(rs *RuntimeSet) {
 	h.mutex.Lock()
 	defer h.mutex.Unlock()
 
-	keyStr := key.String()
-	if rs, ok := h.setsByKey[keyStr]; ok {
+	keyStr := rs.Key().String()
+	if h.setsByKey[keyStr] == rs {
 		setID := rs.Read().ID
 		delete(h.sets, rs.ID)
 		delete(h.setsByKey, keyStr)
@@ -183,37 +184,13 @@ func (h *Handler) PushThrottleStatus(rsId uuid.UUID, state throttle.State, resum
 	}
 }
 
-// StopRuntimeSet stops a specific running runtime set cleanly
-func (h *Handler) StopRuntimeSet(key RuntimeSetKey) bool {
-	h.mutex.RLock()
-	rs, exists := h.setsByKey[key.String()]
-	h.mutex.RUnlock()
-
-	if !exists {
-		return false
-	}
-
-	select {
-	case rs.done <- struct{}{}:
-		return true
-	default:
-		// Channel is full or closed, runtime set might already be stopping
-		return false
-	}
-}
-
 // forceStopRuntimeSetLocked forcefully stops a runtime set (must be called with mutex locked)
 func (h *Handler) forceStopRuntimeSetLocked(rs *RuntimeSet) {
 	// Remove from maps immediately
 	delete(h.sets, rs.ID)
 	delete(h.setsByKey, rs.Key().String())
 
-	// Try to signal the runtime to stop
-	select {
-	case rs.done <- struct{}{}:
-	default:
-		// Channel is full or closed, runtime set might already be stopping
-	}
+	rs.signalStop()
 
 	zap.L().Info("Forcefully stopped runtime set",
 		zap.String("runtime_id", rs.ID.String()),
@@ -226,20 +203,12 @@ func (h *Handler) Shutdown() {
 	h.mutex.Lock()
 
 	for _, s := range h.sets {
-		select {
-		case s.done <- struct{}{}:
-		default:
-		}
+		s.signalStop()
 	}
 
 	h.mutex.Unlock()
 
 	h.wg.Wait()
-}
-
-// onRuntimeSetEnd is called when a runtime set ends
-func (h *Handler) onRuntimeSetEnd(key RuntimeSetKey) {
-	h.RemoveRuntimeSet(key)
 }
 
 // logWarning logs a warning-level error to the async error logger

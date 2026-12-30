@@ -58,9 +58,10 @@ type RuntimeSet struct {
 	changeChan chan dataChange
 
 	// Synchronization
-	done  chan struct{}
-	onEnd func(key RuntimeSetKey)
-	wg    *sync.WaitGroup
+	done     chan struct{}
+	stopOnce sync.Once
+	onEnd    func(rs *RuntimeSet)
+	wg       *sync.WaitGroup
 
 	errorLogger *supervisor.AsyncErrorLogger
 }
@@ -148,7 +149,12 @@ func (rs *RuntimeSet) stop() {
 	}
 	rs.clientMutex.RUnlock()
 
-	rs.onEnd(rs.Key())
+	rs.onEnd(rs)
+}
+
+// signalStop asks the runtime set to stop. Safe to call several times.
+func (rs *RuntimeSet) signalStop() {
+	rs.stopOnce.Do(func() { close(rs.done) })
 }
 
 // run starts the runtime set

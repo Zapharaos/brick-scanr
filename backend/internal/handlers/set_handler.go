@@ -163,6 +163,9 @@ func (h *Handler) handleFetchSetComplete(w http.ResponseWriter, r *http.Request,
 	cacheLocaleWithCore, _, err := set.RedisGetLocale(r.Context(), setId, locale, true)
 	if err != nil {
 		// TTL most likely expired - cannot proceed
+		if ihAccess.IsWriter {
+			setruntime.IH().StopInventory(setId, true)
+		}
 		render.NotFound(w, r, err)
 		return
 	}
