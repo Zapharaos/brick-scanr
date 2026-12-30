@@ -1,0 +1,154 @@
+<section class="w-full flex flex-col gap-2">
+  <h2 class="font-bold">{{ 'collection.value.title' | translate }}</h2>
+  <p class="max-w-prose">{{ 'collection.value.estimate' | translate }}</p>
+  <table class="w-full sm:w-fit">
+    <caption class="sr-only">{{ 'collection.value.title' | translate }}</caption>
+    <thead>
+      <tr class="text-light align-bottom">
+        <td class="pr-4"></td>
+        <th scope="col" class="pr-4 text-right font-normal">{{ 'compare.total' | translate }}</th>
+        <th scope="col" class="text-right font-normal">{{ 'collection.value.left-out' | translate }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (total of totals(); track total.label) {
+        <tr>
+          <th scope="row" class="pr-4 text-left font-normal">{{ 'collection.value.' + total.label | translate }}</th>
+          <td class="pr-4 text-right font-bold tabular-nums whitespace-nowrap">{{ formatAmount(total.amount, total.approximate, total.label === 'difference' ? 'exceptZero' : undefined) ?? ('brick.status.unknown' | translate) }}</td>
+          <td class="text-right tabular-nums">{{ total.missing }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+  @if (fewerReferences()) {
+    <p class="max-w-prose">{{ 'collection.value.averages-note' | translate }}</p>
+  }
+  @if (reasons().length > 0) {
+    <div class="max-w-prose">
+      <p>{{ 'collection.value.difference-note' | translate }}</p>
+      <ul>
+        @for (reason of reasons(); track reason.label) {
+          <li>{{ reason.label | translate:{ count: reason.count } }}</li>
+        }
+      </ul>
+    </div>
+  }
+
+  <h3 class="font-bold pt-2">{{ 'collection.value.chart' | translate }}</h3>
+  @if (chart(); as chart) {
+    @if (chart.points.length > 0) {
+      <div class="w-full max-w-3xl flex flex-col gap-2">
+        <ul class="flex flex-wrap gap-x-5">
+          <li class="flex items-center gap-2">
+            <svg class="w-8 h-3" viewBox="0 0 32 12" aria-hidden="true"><g class="stroke-[color:var(--text-primary-color)]"><path d="M0,6H32" stroke-width="3"/><path d="M16,6h.001" stroke-width="8" stroke-linecap="round"/></g></svg>
+            {{ 'collection.value.value' | translate }}
+          </li>
+          <li class="flex items-center gap-2">
+            <svg class="w-8 h-3" viewBox="0 0 32 12" aria-hidden="true"><g class="stroke-[color:var(--p-text-color)]"><path d="M0,6H32" stroke-width="2" stroke-dasharray="6 4"/><path d="M16,6h.001" stroke-width="8" stroke-linecap="square"/></g></svg>
+            {{ 'collection.value.paid' | translate }}
+          </li>
+        </ul>
+        <div class="flex gap-2 pt-2">
+          <!-- The labels are not in the image, which is stretched to the width of the page -->
+          <div class="grid h-56 text-right tabular-nums text-light" aria-hidden="true">
+            @for (tick of chart.ticks; track tick.y) {
+              <span class="col-start-1 row-start-1 relative -translate-y-1/2 h-0 leading-[0]" [style.top.%]="tick.y">{{ tick.label }}</span>
+            }
+          </div>
+          <div class="flex-1 min-w-0">
+            <svg class="w-full h-56 overflow-visible" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" role="img" [attr.aria-label]="'collection.value.chart-summary' | translate:{
+              from: formatDate(chart.first.date), to: formatDate(chart.last.date),
+              paidFrom: formatAmount(chart.first.paid, chart.converted), paidTo: formatAmount(chart.last.paid, chart.converted),
+              valueFrom: formatAmount(chart.first.value, market().approximate) ?? ('brick.status.unknown' | translate),
+              valueTo: formatAmount(chart.last.value, market().approximate) ?? ('brick.status.unknown' | translate),
+            }">
+              @for (tick of chart.ticks; track tick.y) {
+                <path [attr.d]="'M0,' + tick.y + 'H100'" class="stroke-surface-200 dark:stroke-surface-700" stroke-width="1" vector-effect="non-scaling-stroke"/>
+              }
+              <g class="stroke-[color:var(--p-text-color)]">
+                <path [attr.d]="chart.paid.line" stroke-width="2" stroke-dasharray="6 4" vector-effect="non-scaling-stroke"/>
+                <path [attr.d]="chart.paid.dots" stroke-width="8" stroke-linecap="square" vector-effect="non-scaling-stroke"/>
+              </g>
+              <g class="stroke-[color:var(--text-primary-color)]" stroke-linejoin="round">
+                <path [attr.d]="chart.value.line" stroke-width="3" vector-effect="non-scaling-stroke"/>
+                <path [attr.d]="chart.value.dots" stroke-width="8" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+              </g>
+            </svg>
+            <div class="flex pt-2 text-light tabular-nums" [class]="chart.points.length === 1 ? 'justify-center' : 'justify-between'" aria-hidden="true">
+              <span>{{ formatDate(chart.first.date) }}</span>
+              @if (chart.middle; as middle) {
+                <span class="hidden sm:inline">{{ formatDate(middle.date) }}</span>
+              }
+              @if (chart.points.length > 1) {
+                <span>{{ formatDate(chart.last.date) }}</span>
+              }
+            </div>
+          </div>
+        </div>
+        <details>
+          <summary class="cursor-pointer w-fit">{{ 'collection.value.table' | translate }}</summary>
+          <div class="max-h-72 overflow-auto mt-2" tabindex="0" role="region" [attr.aria-label]="'collection.value.chart' | translate">
+            <table class="w-full sm:w-fit">
+              <thead>
+                <tr class="text-light">
+                  <th scope="col" class="pr-4 text-left font-normal">{{ 'collection.value.date' | translate }}</th>
+                  <th scope="col" class="pr-4 text-right font-normal">{{ 'collection.value.paid' | translate }}</th>
+                  <th scope="col" class="pr-4 text-right font-normal">{{ 'collection.value.value' | translate }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (point of chart.points; track point.date) {
+                  <tr>
+                    <th scope="row" class="pr-4 text-left font-normal">{{ formatDate(point.date) }}</th>
+                    <td class="pr-4 text-right tabular-nums">{{ formatAmount(point.paid, chart.converted) }}</td>
+                    <td class="pr-4 text-right tabular-nums">{{ formatAmount(point.value, market().approximate) ?? ('collection.value.gap' | translate) }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    }
+    <div class="max-w-prose">
+      @if (totals()[1].amount; as value) {
+        <p>{{ 'collection.value.coverage' | translate:{
+          entries: chart.count, all: entries().length,
+          value: formatAmount(chart.covered, market().approximate), total: formatAmount(value, market().approximate),
+        } }}</p>
+      }
+      @if (chart.carried) {
+        <p>{{ 'collection.value.carried' | translate }}</p>
+      }
+      @if (chart.hasGaps) {
+        <p>{{ 'collection.value.gaps-note' | translate }}</p>
+      }
+      @if (chart.leftOut > 0) {
+        <p>{{ 'collection.value.chart-left-out' | translate:{ count: chart.leftOut } }}</p>
+      }
+      @if (chart.later > 0) {
+        <p>{{ 'collection.value.later' | translate:{ count: chart.later } }}</p>
+      }
+      @if (chart.undated > 0) {
+        <p>{{ 'collection.value.undated' | translate:{ count: chart.undated } }}</p>
+      }
+    </div>
+  } @else {
+    <div class="flex flex-wrap items-center gap-3" role="status">
+      @if (history() === 'loading') {
+        <p><i class="pi pi-spinner pi-spin mr-2" aria-hidden="true"></i>{{ 'collection.value.loading' | translate }}</p>
+      } @else {
+        @if (history() !== 'idle') {
+          <p>{{ 'collection.value.no-history' | translate }}</p>
+        }
+        <p-button severity="secondary" [outlined]="true" [label]="'collection.value.load' | translate" (onClick)="loadHistory.emit()"/>
+      }
+    </div>
+  }
+
+  <p class="text-light max-w-prose">
+    <a class="underline" href="https://www.brickowl.com" target="_blank" rel="noopener" (click)="analytics.trackOutbound('https://www.brickowl.com', 'collection')">Brick Owl</a>
+    @if (market().date; as date) {<span> · {{ formatDate(date) }}</span>}
+    @if (market().approximate || converted()) {<span> · ≈ {{ 'collection.value.approximate' | translate }}</span>}
+  </p>
+</section>

@@ -1,5 +1,5 @@
 import {inject, Injectable} from '@angular/core';
-import {catchError, forkJoin, map, Observable, of} from 'rxjs';
+import {catchError, from, map, mergeMap, Observable, of, toArray} from 'rxjs';
 import {BrickowlPrice, BrickowlQuery, MarketplaceService, SetBrick, UtilsPrice, UtilsStatus} from '@core/api';
 import {LocaleService} from '@core/services/locale.service';
 import {BrickFilter, BrickUtils} from '@shared/utils/brick';
@@ -42,6 +42,19 @@ export interface Market {
   date?: string;
   /** By type and ID, see `queryKey`. */
   prices: Map<string, BrickowlPrice>;
+  /** Value of one unit of `currency` in the other known ones. */
+  rates?: Record<string, number>;
+}
+
+/** Recorded average prices of a list of items, one per date: null when there is none. */
+export interface PriceHistory {
+  currency: string;
+  /** YYYY-MM-DD, every day from the first to the last one. */
+  dates: string[];
+  /** By type and ID, see `queryKey`. */
+  prices: Map<string, { new?: (number | null)[]; used?: (number | null)[] }>;
+  /** Dates when the server recorded nothing, by type of item. */
+  missed?: Record<string, string[]>;
 }
 
 export interface OfferFilters {
@@ -57,7 +70,7 @@ const MAX_ITEMS = 1000; // per request
 /** Like the server, which refuses a whole request for a single other ID. */
 const VALID_ID = /^[\x20-\x7e]{1,32}$/;
 
-const queryKey = ({type, id}: BrickowlQuery) => `${type}:${id}`;
+export const queryKey = ({type, id}: BrickowlQuery) => `${type}:${id}`;
 
 /** Items that the server accepts, each one once. */
 export const distinctQueries = (queries: BrickowlQuery[]): BrickowlQuery[] =>
@@ -161,18 +174,10 @@ export class PriceComparisonService {
 
   /** Prices of the items, undefined when the server has none or could not answer. */
   load(queries: BrickowlQuery[]): Observable<Market | undefined> {
-    const items = distinctQueries(queries);
-    if (items.length === 0) {
-      return of(undefined);
-    }
-    const chunks = Array.from({length: Math.ceil(items.length / MAX_ITEMS)},
-      (_, i) => items.slice(i * MAX_ITEMS, (i + 1) * MAX_ITEMS));
-    return forkJoin(chunks.map(chunk => this.api.fetchMarketplacePrices({items: chunk}))).pipe(
-      map(responses => {
-        const available = responses.filter(response => response.available);
+    return this.request(queries, items => this.api.fetchMarketplacePrices({items})).pipe(
+      map(available => {
         const [first] = available;
-        // The rates may change between two answers: their amounts could then not be added
-        if (!first || available.some(({currency}) => currency !== first.currency)) {
+        if (!first) {
           return undefined;
         }
         const known = available.flatMap(({prices}) => prices ?? []).filter(({url}) => url);
@@ -181,15 +186,50 @@ export class PriceComparisonService {
           approximate: !!first.approximate,
           date: known.map(({date}) => date).sort()[0],
           prices: new Map(known.map(price => [queryKey(price), price])),
+          rates: first.rates,
         };
       }),
-      catchError(() => of(undefined)),
+    );
+  }
+
+  /** Recorded prices of the items, undefined when the server has none or could not answer. */
+  loadHistory(queries: BrickowlQuery[]): Observable<PriceHistory | undefined> {
+    return this.request(queries, items => this.api.fetchMarketplaceHistory({items})).pipe(
+      map(available => {
+        const [first] = available;
+        // A new day may be recorded between two answers: their prices would then not be on the same dates
+        return first?.dates?.length && available.every(({dates}) => dates?.length === first.dates!.length && dates[0] === first.dates![0]) ? {
+          currency: first.currency!,
+          dates: first.dates,
+          prices: new Map(available.flatMap(({items}) => items ?? []).map(item => [queryKey(item), item])),
+          missed: first.missed,
+        } : undefined;
+      }),
+    );
+  }
+
+  /** Answers that have prices, by 1000 items at most. Empty when one of them failed. */
+  private request<T extends { available?: boolean; currency?: string }>(
+    queries: BrickowlQuery[], call: (items: BrickowlQuery[]) => Observable<T>): Observable<T[]> {
+    const items = distinctQueries(queries);
+    const chunks = Array.from({length: Math.ceil(items.length / MAX_ITEMS)},
+      (_, i) => items.slice(i * MAX_ITEMS, (i + 1) * MAX_ITEMS));
+    // 2 at a time, as many as the server allows for the histories
+    return from(chunks).pipe(
+      mergeMap(call, 2),
+      toArray(),
+      map(responses => {
+        const available = responses.filter(response => response.available);
+        // The rates may change between two answers: their amounts could then not be added
+        return available.some(({currency}) => currency !== available[0].currency) ? [] : available;
+      }),
+      catchError(() => of([])),
     );
   }
 
   /** Undefined when the amount is unknown. */
-  format({amount, currency, approximate}: Offer): string | undefined {
+  format({amount, currency, approximate}: Offer, signDisplay?: 'exceptZero'): string | undefined {
     return amount === undefined ? undefined
-      : (approximate ? '≈\u00a0' : '') + PriceUtils.formatMarketplacePrice(amount, currency!, this.localeService.getXLocale());
+      : (approximate ? '≈\u00a0' : '') + PriceUtils.formatMarketplacePrice(amount, currency!, this.localeService.getXLocale(), signDisplay);
   }
 }

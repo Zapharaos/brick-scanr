@@ -23,20 +23,30 @@ func TestMarketplacePrices(t *testing.T) {
 	}
 	t.Cleanup(viper.Reset)
 
-	request := func(body string) (int, brickowl.Prices) {
-		req := httptest.NewRequest(http.MethodPost, "/api/v1/marketplace/prices", strings.NewReader(body))
+	post := func(path, body string, result any) int {
+		req := httptest.NewRequest(http.MethodPost, "/api/v1/marketplace/"+path, strings.NewReader(body))
 		req.Header.Set("Accept-Language", "fr-FR")
 		w := httptest.NewRecorder()
 		New(nil, nil).Router.ServeHTTP(w, req)
-		var prices brickowl.Prices
-		_ = json.Unmarshal(w.Body.Bytes(), &prices)
-		return w.Code, prices
+		_ = json.Unmarshal(w.Body.Bytes(), result)
+		return w.Code
+	}
+	request := func(body string) (status int, prices brickowl.Prices) {
+		status = post("prices", body, &prices)
+		return status, prices
+	}
+	requestHistory := func(body string) (status int, history brickowl.History) {
+		status = post("history", body, &history)
+		return status, history
 	}
 	const items = `{"items":[{"type":"part","id":"300121"},{"type":"set","id":"75192-1"},{"type":"part","id":"404"}]}`
 
 	brickowl.Start(context.Background())()
 	if status, prices := request(items); status != http.StatusOK || prices.Available {
 		t.Fatalf("without an API key: %d, %+v", status, prices)
+	}
+	if status, history := requestHistory(items); status != http.StatusOK || history.Available {
+		t.Fatalf("history without an API key: %d, %+v", status, history)
 	}
 
 	fake := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -84,11 +94,18 @@ func TestMarketplacePrices(t *testing.T) {
 	if unknown := prices.Prices[2]; unknown.URL != "" || unknown.AvgNew != nil {
 		t.Errorf("unknown item: %+v", unknown)
 	}
+	if status, history := requestHistory(items); status != http.StatusOK || history.Currency != "EUR" || len(history.Dates) != 1 ||
+		len(history.Items) != 3 || *history.Items[0].New[0] != 0.5 || history.Items[0].Used != nil || history.Items[2].New != nil {
+		t.Errorf("history: %d, %+v", status, history)
+	}
 
 	for _, body := range []string{"", "[]", `{"items":[]}`, `{"items":[{"type":"minifig","id":"1"}]}`, `{"items":[{"type":"set"}]}`,
 		`{"items":[` + strings.Repeat(`{"type":"set","id":"1"},`, 1000) + `{"type":"set","id":"1"}]}`} {
 		if status, _ := request(body); status != http.StatusBadRequest {
 			t.Errorf("%.40s: status %d, want 400", body, status)
+		}
+		if status, _ := requestHistory(body); status != http.StatusBadRequest {
+			t.Errorf("history of %.40s: status %d, want 400", body, status)
 		}
 	}
 }

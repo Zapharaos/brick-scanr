@@ -2,7 +2,9 @@ package brickowl
 
 import (
 	"context"
+	"errors"
 	"fmt"
+	"math"
 	"net/http"
 	"net/http/httptest"
 	"path/filepath"
@@ -253,5 +255,138 @@ func TestPricesAreConvertedAndMatched(t *testing.T) {
 		if _, price := s.one(t, ItemTypeSet, id, "GBP"); price.URL != want {
 			t.Errorf("%s: got %q, want %q", id, price.URL, want)
 		}
+	}
+}
+
+func TestHistoryKeepsTheGaps(t *testing.T) {
+	ctx := context.Background()
+	day1 := time.Date(2025, 1, 1, 6, 0, 0, 0, time.UTC)
+	fake := &fakeBrickOwl{}
+	s := newTestService(t, fake)
+	parts := func(rest string) string { return "21,,,1,1,,,,,1,1\n" + rest }
+	for _, download := range []struct {
+		day    int
+		prices string
+	}{
+		{0, "20-1,,,0.1,0.4,,,,,1,1\n"},
+		{366, "20-1,,,0.1,0.4,,,,,1,1\n"},
+		// nothing is downloaded on day 367
+		{368, ""}, // no price for this item
+		{369, "20-1,,,0.2,,,,,,1,0\n"},
+		{370, "the import of the parts fails\n"},
+	} {
+		fake.prices = map[string]string{"set": testSets, "part": parts(download.prices)}
+		s.refresh(ctx, day1.AddDate(0, 0, download.day))
+	}
+
+	queries := []Query{{ItemTypePart, "300121"}, {ItemTypePart, "4211398"}, {ItemTypePart, "404"}, {ItemTypeSet, "7000-1"}, {ItemTypeSet, "75192"}}
+	history, err := s.History(ctx, queries, "EUR")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !history.Available || history.Currency != "EUR" || !history.Approximate || len(history.Dates) != 5 ||
+		history.Dates[0] != "2026-01-02" || history.Dates[4] != "2026-01-06" {
+		t.Fatalf("%d days from %s: %+v", len(history.Dates), history.Dates[0], history)
+	}
+	last := func(prices []*float64) string {
+		var text []string
+		for _, price := range prices[len(prices)-4:] {
+			if price == nil {
+				text = append(text, "-")
+			} else {
+				text = append(text, fmt.Sprint(*price))
+			}
+		}
+		return strings.Join(text, " ")
+	}
+	if parts, sets := history.Missed[ItemTypePart], history.Missed[ItemTypeSet]; fmt.Sprint(parts) != "[2026-01-03 2026-01-06]" || fmt.Sprint(sets) != "[2026-01-03]" {
+		t.Errorf("missed: %s for the parts, %s for the sets", parts, sets)
+	}
+	for i, item := range history.Items {
+		if item.Query != queries[i] {
+			t.Errorf("item %d: %+v, want %+v", i, item.Query, queries[i])
+		}
+	}
+	for _, item := range history.Items[:2] { // the same item under two IDs
+		if len(item.New) != 5 || last(item.New) != "- - 0.25 -" || last(item.Used) != "- - - -" {
+			t.Errorf("%s: new %s, used %s", item.ID, last(item.New), last(item.Used))
+		}
+	}
+	for _, item := range history.Items[2:4] { // unknown, then ambiguous
+		if item.New != nil || item.Used != nil {
+			t.Errorf("%s has a history: %+v", item.ID, item)
+		}
+	}
+	if set := history.Items[4]; last(set.New) != "- 625 625 625" || set.Used != nil {
+		t.Errorf("%s: new %s, used %v", set.ID, last(set.New), set.Used)
+	}
+}
+
+func TestSaturatedHistoriesDoNotBlockThePrices(t *testing.T) {
+	s := newTestService(t, &fakeBrickOwl{prices: map[string]string{"set": testSets, "part": "20-1,0.05,,0.1,,,,,,9,0\n"}})
+	s.refresh(context.Background(), time.Now())
+	defer func(wait time.Duration) { historyWait = wait }(historyWait)
+	historyWait = 10 * time.Millisecond
+	for range cap(historySlots) {
+		historySlots <- struct{}{}
+	}
+	queries := []Query{{ItemTypePart, "300121"}}
+	if _, err := s.History(context.Background(), queries, "EUR"); !errors.Is(err, ErrBusy) {
+		t.Errorf("saturated: %v, want ErrBusy", err)
+	}
+	if _, price := s.one(t, ItemTypePart, "300121", "EUR"); price.AvgNew == nil {
+		t.Error("no price while the histories are saturated")
+	}
+	for range cap(historySlots) {
+		<-historySlots
+	}
+	if _, err := s.History(context.Background(), queries, "EUR"); err != nil || len(historySlots) != 0 {
+		t.Errorf("after the saturation: %v, %d slots used", err, len(historySlots))
+	}
+}
+
+func TestDatabaseWithoutRecordedDays(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "test.db")
+	old, err := openStore(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := old.db.Exec(`INSERT INTO item VALUES (1, 'set', '1'), (2, 'part', '2');
+		INSERT INTO history VALUES (5, 1, 1, 1), (5, 2, 1, 1), (7, 1, 1, 1); DROP TABLE recorded`); err != nil {
+		t.Fatal(err)
+	}
+	_ = old.db.Close()
+	upgraded, err := openStore(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer upgraded.db.Close() //nolint:errcheck // end of the test
+	days, first, last, err := upgraded.recordedDays(context.Background(), maxHistoryDays)
+	if got := fmt.Sprint(days, first, last, err); got != "map[part:[5] set:[5 7]] 5 7 <nil>" {
+		t.Error(got)
+	}
+}
+
+func TestRatesFollowTheCurrency(t *testing.T) {
+	s := newTestService(t, &fakeBrickOwl{prices: map[string]string{"set": testSets, "part": "20-1,0.05,,0.1,,,,,,9,0\n"}})
+	s.refresh(context.Background(), time.Now())
+	for currency, want := range map[string]string{
+		"EUR": "map[GBP:0.8 USD:1.2]",
+		"GBP": "map[EUR:1.25 USD:1.5]",
+		"KRW": "map[EUR:1.25 USD:1.5]", // unknown: the prices are in GBP
+	} {
+		prices, _ := s.one(t, ItemTypePart, "300121", currency)
+		for other, rate := range prices.Rates {
+			prices.Rates[other] = math.Round(rate*1e6) / 1e6
+		}
+		if got := fmt.Sprint(prices.Rates); got != want {
+			t.Errorf("%s: %s, want %s", currency, got, want)
+		}
+	}
+	if _, err := s.store.db.Exec(`DELETE FROM rate`); err != nil {
+		t.Fatal(err)
+	}
+	if prices, _ := s.one(t, ItemTypePart, "300121", "EUR"); prices.Currency != "GBP" || len(prices.Rates) != 0 {
+		t.Errorf("without rates: %+v", prices)
 	}
 }

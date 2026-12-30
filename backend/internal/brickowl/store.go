@@ -3,6 +3,7 @@ package brickowl
 import (
 	"context"
 	"database/sql"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"os"
@@ -45,6 +46,12 @@ CREATE TABLE IF NOT EXISTS history (
 	avg_used INTEGER CHECK (avg_used > 0),
 	PRIMARY KEY (day, item_id)
 ) WITHOUT ROWID;
+-- days whose prices were imported, by type: tells a missed day from an item without any price
+CREATE TABLE IF NOT EXISTS recorded (
+	day  INTEGER NOT NULL,
+	type TEXT NOT NULL,
+	PRIMARY KEY (day, type)
+) WITHOUT ROWID;
 CREATE TABLE IF NOT EXISTS rate (
 	currency TEXT PRIMARY KEY,
 	per_euro REAL NOT NULL
@@ -55,7 +62,10 @@ CREATE TABLE IF NOT EXISTS download (
 	attempt_day INTEGER NOT NULL,
 	attempts    INTEGER NOT NULL,
 	retry_at    INTEGER NOT NULL
-) WITHOUT ROWID;`
+) WITHOUT ROWID;
+-- for the databases older than this table
+INSERT INTO recorded SELECT DISTINCT day, type FROM history JOIN item ON item.id = item_id
+	WHERE NOT EXISTS (SELECT 1 FROM recorded);`
 
 // store keeps the prices, their history and the state of the downloads in SQLite
 type store struct {
@@ -216,6 +226,9 @@ func (s *store) savePrices(ctx context.Context, d download, itemType ItemType, d
 		if err := checkSize(ctx, tx, d, day, count, int(previous)); err != nil {
 			return err
 		}
+		if _, err := tx.ExecContext(ctx, `INSERT OR IGNORE INTO recorded (day, type) VALUES (?, ?)`, day, itemType); err != nil {
+			return err
+		}
 		return finishDownload(ctx, tx, d.name, day)
 	})
 	return count, err
@@ -270,12 +283,70 @@ func (s *store) saveRates(ctx context.Context, name string, day int64, rates map
 	})
 }
 
-// rate returns the value of one GBP in a currency, and false when it is not known
-func (s *store) rate(ctx context.Context, currency string) (float64, bool, error) {
-	var rate sql.NullFloat64
-	err := s.db.QueryRowContext(ctx, `SELECT CASE WHEN ?1 = 'EUR' THEN 1.0 ELSE (SELECT per_euro FROM rate WHERE currency = ?1) END
-		/ (SELECT per_euro FROM rate WHERE currency = ?2)`, currency, sourceCurrency).Scan(&rate)
-	return rate.Float64, rate.Valid, err
+// rates returns the value of one euro in each known currency
+func (s *store) rates(ctx context.Context) (map[string]float64, error) {
+	rows, err := s.db.QueryContext(ctx, `SELECT currency, per_euro FROM rate`)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close() //nolint:errcheck // rows.Err tells about the failures
+	rates := map[string]float64{"EUR": 1}
+	for rows.Next() {
+		var currency string
+		var rate float64
+		if err := rows.Scan(&currency, &rate); err != nil {
+			return nil, err
+		}
+		rates[currency] = rate
+	}
+	return rates, rows.Err()
+}
+
+// recordedDays returns the days with recorded prices by type, from maxDays before the last one
+func (s *store) recordedDays(ctx context.Context, maxDays int64) (days map[ItemType][]int64, first, last int64, err error) {
+	rows, err := s.db.QueryContext(ctx, `SELECT day, type FROM recorded WHERE day > (SELECT max(day) FROM recorded) - ? ORDER BY day`, maxDays)
+	if err != nil {
+		return nil, 0, 0, err
+	}
+	defer rows.Close() //nolint:errcheck // rows.Err tells about the failures
+	days = map[ItemType][]int64{}
+	for rows.Next() {
+		var itemType ItemType
+		if err := rows.Scan(&last, &itemType); err != nil {
+			return nil, 0, 0, err
+		}
+		if len(days) == 0 {
+			first = last
+		}
+		days[itemType] = append(days[itemType], last)
+	}
+	return days, first, last, rows.Err()
+}
+
+// history gives the recorded averages of the items to handle, between two days included
+func (s *store) history(ctx context.Context, itemIDs []int64, first, last int64, handle func(day, itemID int64, avgNew, avgUsed amount)) error {
+	ids, err := json.Marshal(itemIDs)
+	if err != nil {
+		return err
+	}
+	// CROSS JOIN keeps this order: each price is then found by the primary key
+	rows, err := s.db.QueryContext(ctx, `WITH RECURSIVE days (day) AS (SELECT ?1 UNION ALL SELECT day + 1 FROM days WHERE day < ?2),
+			held (item_id) AS MATERIALIZED (SELECT value FROM json_each(?3))
+		SELECT h.day, h.item_id, h.avg_new, h.avg_used FROM days CROSS JOIN held
+		CROSS JOIN history h ON h.day = days.day AND h.item_id = held.item_id`, first, last, string(ids))
+	if err != nil {
+		return err
+	}
+	defer rows.Close() //nolint:errcheck // rows.Err tells about the failures
+	for rows.Next() {
+		var day, itemID int64
+		var avgNew, avgUsed amount
+		if err := rows.Scan(&day, &itemID, &avgNew, &avgUsed); err != nil {
+			return err
+		}
+		handle(day, itemID, avgNew, avgUsed)
+	}
+	return rows.Err()
 }
 
 // day returns the day of the last successful download, and false before the first one
@@ -303,7 +374,7 @@ func (s *store) price(ctx context.Context, itemType ItemType, id string) (priceR
 func (s *store) priceOf(ctx context.Context, itemType ItemType, id, alias string) (row priceRow, found bool, err error) {
 	p := &row.prices
 	var boids int
-	err = s.db.QueryRowContext(ctx, `SELECT count(DISTINCT i.boid), coalesce(max(i.boid), ''),
+	err = s.db.QueryRowContext(ctx, `SELECT count(DISTINCT i.boid), coalesce(max(i.boid), ''), item.id,
 			min_new, min_used, avg_new, avg_used, avg_6m_new, avg_6m_used, avg_2y_new, avg_2y_used, lots_new, lots_used
 		FROM identifier i
 		LEFT JOIN item ON item.type = i.type AND item.boid = i.boid
@@ -312,7 +383,7 @@ func (s *store) priceOf(ctx context.Context, itemType ItemType, id, alias string
 		-- "1234" is not the first set of this number when the same item is also known as "1234-2"
 		AND NOT (i.type = 'set' AND EXISTS (SELECT 1 FROM identifier v WHERE v.type = i.type AND v.boid = i.boid
 			AND v.value > i.value || '-' AND v.value < i.value || '.' AND v.value <> i.value || '-1'))`, itemType, id, alias).
-		Scan(&boids, &row.boid, &p[0], &p[1], &p[2], &p[3], &p[4], &p[5], &p[6], &p[7], &row.lots[0], &row.lots[1])
+		Scan(&boids, &row.boid, &row.itemID, &p[0], &p[1], &p[2], &p[3], &p[4], &p[5], &p[6], &p[7], &row.lots[0], &row.lots[1])
 	if err != nil || boids > 1 {
 		return priceRow{}, boids > 1, err
 	}

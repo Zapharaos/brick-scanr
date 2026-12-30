@@ -4,6 +4,7 @@ package brickowl
 import (
 	"context"
 	"errors"
+	"maps"
 	"math"
 	"net/url"
 	"slices"
@@ -21,6 +22,19 @@ const (
 
 	refreshInterval = 15 * time.Minute
 	dateFormat      = "2006-01-02"
+
+	// maxHistoryDays keeps the size of an answer reasonable
+	maxHistoryDays = 365
+)
+
+// ErrBusy tells that too many histories are being read
+var ErrBusy = errors.New("too many histories are being read")
+
+var (
+	// historySlots leaves most of the database connections to the prices. Not a middleware: it would
+	// hold a slot until the answer is sent, so that two slow clients would block everyone.
+	historySlots = make(chan struct{}, 2)
+	historyWait  = 5 * time.Second
 )
 
 // Query identifies an item: a set number, or a LEGO element ID for a part
@@ -59,6 +73,31 @@ type Prices struct {
 	// Approximate is true when the prices were converted from GBP
 	Approximate bool    `json:"approximate"`
 	Prices      []Price `json:"prices"`
+	// Rates give the value of one unit of Currency in the other known currencies
+	Rates map[string]float64 `json:"rates,omitempty"`
+}
+
+// ItemHistory holds one average price per date of the response, null when none was recorded.
+// A condition without any recorded price is omitted.
+type ItemHistory struct {
+	Query
+	New  []*float64 `json:"new,omitempty"`
+	Used []*float64 `json:"used,omitempty"`
+}
+
+// History is the answer to a list of queries, in the same order
+type History struct {
+	// Available is false when the marketplace prices are turned off, or not downloaded yet for the requested types
+	Available bool `json:"available"`
+	// Currency of all the prices: GBP when the rate of the requested one is not known
+	Currency string `json:"currency,omitempty"`
+	// Approximate is true when the prices were converted from GBP, all with the current rate
+	Approximate bool `json:"approximate"`
+	// Dates (YYYY-MM-DD) are all the days from the first to the last recorded one, for the last 365 days at most
+	Dates []string `json:"dates"`
+	// Missed are the dates when nothing was recorded for a type. On the others, a null price means that no store sold the item.
+	Missed map[ItemType][]string `json:"missed,omitempty"`
+	Items  []ItemHistory         `json:"items"`
 }
 
 type download struct {
@@ -185,43 +224,86 @@ func (s *Service) refresh(ctx context.Context, now time.Time) {
 	}
 }
 
-// Prices returns the current prices of the items, converted to a currency when its rate is known
-func (s *Service) Prices(ctx context.Context, queries []Query, currency string) (Prices, error) {
-	result := Prices{Available: true, Currency: currency, Approximate: true, Prices: make([]Price, len(queries))}
-	rate, ok, err := s.store.rate(ctx, currency)
-	if err != nil {
-		return Prices{}, err
-	}
-	if !ok || currency == sourceCurrency {
-		rate, result.Currency, result.Approximate = 1, sourceCurrency, false
-	}
+// conversion gives the prices in a currency, or in GBP when its rate is not known
+type conversion struct {
+	currency string
+	rate     float64 // value of one GBP
+	perUnit  map[string]float64
+}
 
+func (s *Service) conversion(ctx context.Context, currency string) (conversion, error) {
+	rates, err := s.store.rates(ctx)
+	if err != nil {
+		return conversion{}, err
+	}
+	source := rates[sourceCurrency]
+	if source == 0 {
+		return conversion{currency: sourceCurrency, rate: 1}, nil
+	}
+	if rates[currency] == 0 {
+		currency = sourceCurrency
+	}
+	c := conversion{currency: currency, rate: rates[currency] / source, perUnit: map[string]float64{}}
+	for other, rate := range rates {
+		if other != currency {
+			c.perUnit[other] = rate / rates[currency]
+		}
+	}
+	return c, nil
+}
+
+func (c conversion) apply(value amount) *float64 {
+	if value == nil {
+		return nil
+	}
+	converted := math.Round(float64(*value)*c.rate) / priceScale
+	return &converted
+}
+
+func formatDay(day int64) string { return time.Unix(day*86400, 0).UTC().Format(dateFormat) }
+
+// priceDates returns the date of the prices by type, without the types that are not downloaded yet
+func (s *Service) priceDates(ctx context.Context) (map[ItemType]string, error) {
 	dates := map[ItemType]string{}
 	for _, itemType := range []ItemType{ItemTypeSet, ItemTypePart} {
 		day, ok, err := s.store.day(ctx, pricesDownload(itemType))
 		if err != nil {
-			return Prices{}, err
+			return nil, err
 		}
 		_, mapped, err := s.store.day(ctx, identifiersDownload(itemType))
 		if err != nil {
-			return Prices{}, err
+			return nil, err
 		}
 		if ok && mapped {
-			dates[itemType] = time.Unix(day*86400, 0).UTC().Format(dateFormat)
+			dates[itemType] = formatDay(day)
 		}
 	}
-	// Prices cannot be found without the IDs. Saying "unknown" for every item would be misleading.
-	if !slices.ContainsFunc(queries, func(query Query) bool { return dates[query.Type] != "" }) {
+	return dates, nil
+}
+
+// anyAvailable is false when nothing is downloaded for the requested types. Prices cannot be found
+// without the IDs: saying "unknown" for every item would be misleading.
+func anyAvailable(queries []Query, dates map[ItemType]string) bool {
+	return slices.ContainsFunc(queries, func(query Query) bool { return dates[query.Type] != "" })
+}
+
+// Prices returns the current prices of the items, converted to a currency when its rate is known
+func (s *Service) Prices(ctx context.Context, queries []Query, currency string) (Prices, error) {
+	conversion, err := s.conversion(ctx, currency)
+	if err != nil {
+		return Prices{}, err
+	}
+	dates, err := s.priceDates(ctx)
+	if err != nil {
+		return Prices{}, err
+	}
+	if !anyAvailable(queries, dates) {
 		return Prices{Prices: []Price{}}, nil
 	}
 
-	convert := func(value amount) *float64 {
-		if value == nil {
-			return nil
-		}
-		converted := math.Round(float64(*value)*rate) / priceScale
-		return &converted
-	}
+	result := Prices{Available: true, Currency: conversion.currency, Approximate: conversion.currency != sourceCurrency,
+		Prices: make([]Price, len(queries)), Rates: conversion.perUnit}
+	convert := conversion.apply
 	for i, query := range queries {
 		row, err := s.store.price(ctx, query.Type, query.ID)
 		if err != nil {
@@ -240,4 +322,74 @@ func (s *Service) Prices(ctx context.Context, queries []Query, currency string) 
 		result.Prices[i] = price
 	}
 	return result, nil
+}
+
+// History returns the average prices recorded for the items, day by day. All are converted with the
+// current rate: the history then shows the changes of the prices, not those of the rates.
+func (s *Service) History(ctx context.Context, queries []Query, currency string) (History, error) {
+	select {
+	case historySlots <- struct{}{}:
+		defer func() { <-historySlots }()
+	case <-time.After(historyWait):
+		return History{}, ErrBusy
+	case <-ctx.Done():
+		return History{}, ctx.Err()
+	}
+
+	conversion, err := s.conversion(ctx, currency)
+	if err != nil {
+		return History{}, err
+	}
+	dates, err := s.priceDates(ctx)
+	if err != nil {
+		return History{}, err
+	}
+	if !anyAvailable(queries, dates) {
+		return History{Dates: []string{}, Items: []ItemHistory{}}, nil
+	}
+
+	recorded, first, last, err := s.store.recordedDays(ctx, maxHistoryDays)
+	if err != nil {
+		return History{}, err
+	}
+	days := int(last - first + 1)
+	result := History{Available: true, Currency: conversion.currency, Approximate: conversion.currency != sourceCurrency,
+		Dates: make([]string, days), Missed: map[ItemType][]string{}, Items: make([]ItemHistory, len(queries))}
+	for i := range result.Dates {
+		day := first + int64(i)
+		result.Dates[i] = formatDay(day)
+		for _, itemType := range []ItemType{ItemTypeSet, ItemTypePart} {
+			if !slices.Contains(recorded[itemType], day) {
+				result.Missed[itemType] = append(result.Missed[itemType], result.Dates[i])
+			}
+		}
+	}
+
+	positions := map[int64][]int{} // the same item can be asked under two IDs
+	for i, query := range queries {
+		result.Items[i].Query = query
+		row, err := s.store.price(ctx, query.Type, query.ID)
+		if err != nil {
+			return History{}, err
+		}
+		if row.itemID.Valid {
+			positions[row.itemID.Int64] = append(positions[row.itemID.Int64], i)
+		}
+	}
+	set := func(prices *[]*float64, day int64, value amount) {
+		if value == nil {
+			return
+		}
+		if *prices == nil {
+			*prices = make([]*float64, days)
+		}
+		(*prices)[day-first] = conversion.apply(value)
+	}
+	err = s.store.history(ctx, slices.Sorted(maps.Keys(positions)), first, last, func(day, itemID int64, avgNew, avgUsed amount) {
+		for _, i := range positions[itemID] {
+			set(&result.Items[i].New, day, avgNew)
+			set(&result.Items[i].Used, day, avgUsed)
+		}
+	})
+	return result, err
 }

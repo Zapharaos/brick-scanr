@@ -1,7 +1,7 @@
 import {TestBed} from '@angular/core/testing';
 import {of, throwError} from 'rxjs';
 import {MarketplaceService, UtilsStatus} from '@core/api';
-import {comparePrices, Comparison, legoOffer, Market, matchesFilters, OfferFilters, PriceComparisonService, totalBySource} from './price-comparison.service';
+import {comparePrices, Comparison, legoOffer, Market, matchesFilters, OfferFilters, PriceComparisonService, PriceHistory, totalBySource} from './price-comparison.service';
 
 describe('Price comparison', () => {
   const market = (currency: string): Market => ({currency, approximate: true, prices: new Map([
@@ -79,6 +79,20 @@ describe('Price comparison', () => {
     const {api, result} = load(items => of({available: true, currency: 'EUR', prices: items.map(item => ({...item, url: 'u', avg_new: 1}))}), [...ids, ...ids]);
     expect(api.fetchMarketplacePrices.calls.allArgs().map(([{items}]) => items.length)).toEqual([1000, 1]);
     expect(result!.prices.size).toBe(1001);
+  });
+
+  it('puts the history of all the items on the same dates', () => {
+    const respond = (dates: (chunk: number) => string[]) => {
+      const api = {fetchMarketplaceHistory: jasmine.createSpy().and.callFake(({items}: any) => of({
+        available: true, currency: 'EUR', dates: dates(items.length), items: items.map((item: any) => ({...item, new: [null, 1]}))}))};
+      TestBed.resetTestingModule().configureTestingModule({providers: [{provide: MarketplaceService, useValue: api}]});
+      let result: PriceHistory | undefined;
+      TestBed.inject(PriceComparisonService).loadHistory(Array.from({length: 1001}, (_, i) => ({type: 'part', id: `${i}`})))
+        .subscribe(history => result = history);
+      return result;
+    };
+    expect(respond(() => ['2026-01-01', '2026-01-02'])!.prices.size).toBe(1001);
+    expect(respond(items => items === 1 ? ['2026-01-02', '2026-01-03'] : ['2026-01-01', '2026-01-02'])).toBeUndefined();
   });
 
   it('leaves out the IDs that the server refuses', () => {

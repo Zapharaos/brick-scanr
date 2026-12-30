@@ -3,6 +3,7 @@ package brickowl
 import (
 	"bufio"
 	"context"
+	"database/sql"
 	"encoding/csv"
 	"encoding/json"
 	"encoding/xml"
@@ -45,6 +46,7 @@ type amount = *int64
 
 // priceRow holds the prices of an item, in the order of priceColumns
 type priceRow struct {
+	itemID sql.NullInt64 // only when read from the store
 	boid   string
 	prices [len(priceColumns)]amount
 	lots   [len(lotColumns)]*int64
