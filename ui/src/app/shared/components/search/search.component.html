@@ -1,4 +1,5 @@
-<div class="flex items-center gap-2 w-full max-w-2xl m-0-auto relative">
+<div class="flex items-center gap-2 w-full max-w-2xl m-0-auto relative"
+     (focusout)="onFocusOut($event)" (keydown.escape)="closeHistory()">
   @if (showBack) {
     <!-- Beside the centered field when there is room, otherwise next to it as an icon -->
     <button type="button" (click)="goBack()" [attr.aria-label]="'actions.back' | translate"
@@ -9,10 +10,12 @@
     </button>
   }
   <div class="flex flex-1 min-w-0 relative">
-    <input pInputText type="text" id="search"
+    <input #field pInputText type="text" id="search" autocomplete="off"
            class="search-input text-ellipsis rounded-full h-16 w-full pl-6 pr-20 py-5 border"
            [(ngModel)]="input"
            (keyup.enter)="onSearch()"
+           (focus)="openHistory()"
+           (click)="openHistory()"
            placeholder="{{placeholder | translate}}"
            [attr.aria-label]="placeholder | translate"
            enterkeyhint="search"
@@ -30,6 +33,35 @@
       }
     </button>
   </div>
+
+  @if (historyOpen && history.entries().length > 0) {
+    <!-- mousedown: keeps the focus in the field, some browsers do not give it to a clicked button -->
+    <div class="history" role="group" aria-labelledby="search-history-title" (mousedown)="$event.preventDefault()">
+      <div class="flex items-center justify-between pl-6 pr-2">
+        <span id="search-history-title" class="text-light">{{ 'home.search.history.title' | translate }}</span>
+        <button type="button" class="history-button px-4 font-bold" (click)="removeFromHistory()">
+          {{ 'home.search.history.clear' | translate }}
+        </button>
+      </div>
+      <ul>
+        @for (entry of history.entries(); track entry.query + '/' + entry.type) {
+          <li class="flex items-center pr-2">
+            <button type="button" class="history-button flex-1 min-w-0 flex items-center gap-3 pl-6 pr-2 text-left" (click)="searchAgain(entry)">
+              <i class="pi pi-history text-light" aria-hidden="true"></i>
+              <span class="truncate">{{ entry.query }}</span>
+              @if (entry.type) {
+                <span class="shrink-0 text-light">{{ typeLabel(entry.type) | translate }}</span>
+              }
+            </button>
+            <button type="button" class="history-button w-11 shrink-0" (click)="removeFromHistory(entry)"
+                    [attr.aria-label]="'home.search.history.remove' | translate:{ query: entry.query }">
+              <i class="pi pi-times text-light" aria-hidden="true"></i>
+            </button>
+          </li>
+        }
+      </ul>
+    </div>
+  }
 </div>
 
 @if (showTypes) {

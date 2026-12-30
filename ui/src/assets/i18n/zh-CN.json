@@ -93,6 +93,11 @@
         "set-failed": "加载套装失败。请稍后再试。",
         "set-not-found": "未找到套装。"
       },
+      "history": {
+        "clear": "全部清除",
+        "remove": "从最近搜索中移除“{{query}}”",
+        "title": "最近搜索"
+      },
       "loading": {
         "bricks": "正在加载零件...",
         "default": "加载中...",
@@ -141,6 +146,7 @@
     },
     "cookies": {
       "description": "BrickScanr 不使用 Cookie--我们的访问量统计工具同样不使用 Cookie。",
+      "local-storage": "您的显示偏好和最近搜索保存在此设备的浏览器中。您可以随时在搜索框中删除最近搜索。",
       "title": "2. 我们是否使用 Cookie？"
     },
     "external-links": {
@@ -165,7 +171,7 @@
       },
       "title": "1. 我们收集哪些信息？"
     },
-    "last-updated": "最后更新：2026年7月13日",
+    "last-updated": "最后更新：2026年12月30日",
     "policy-updates": {
       "description": "我们可能会不时更新本隐私声明。更新后的版本将在本隐私声明顶部以更新的“Revised”日期显示。我们建议您经常查看本隐私声明。",
       "title": "6. 我们会更新本声明吗？"

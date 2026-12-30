@@ -93,6 +93,11 @@
         "set-failed": "Het laden van het set is mislukt. Probeer het later opnieuw.",
         "set-not-found": "Set niet gevonden."
       },
+      "history": {
+        "clear": "Alles wissen",
+        "remove": "{{query}} verwijderen uit recente zoekopdrachten",
+        "title": "Recente zoekopdrachten"
+      },
       "loading": {
         "bricks": "Laden van stenen...",
         "default": "Laden...",
@@ -141,6 +146,7 @@
     },
     "cookies": {
       "description": "BrickScanr gebruikt geen cookies - ook ons bezoekersmetingshulpmiddel is cookievrij.",
+      "local-storage": "Uw weergavevoorkeuren en recente zoekopdrachten worden opgeslagen in uw browser, op dit apparaat. U kunt uw recente zoekopdrachten op elk moment wissen via het zoekveld.",
       "title": "2. GEBRUIKEN WE COOKIES?"
     },
     "external-links": {
@@ -165,7 +171,7 @@
       },
       "title": "1. WELKE INFORMATIE VERZAMELEN WE?"
     },
-    "last-updated": "Laatst bijgewerkt op 13 juli 2026",
+    "last-updated": "Laatst bijgewerkt op 30 december 2026",
     "policy-updates": {
       "description": "We kunnen deze privacyverklaring van tijd tot tijd bijwerken. De bijgewerkte versie wordt aangegeven door een bijgewerkte \"Revised\"-datum bovenaan deze privacyverklaring. We raden u aan deze verklaring regelmatig te lezen.",
       "title": "6. UPDATEN WE DEZE VERKLARING?"
