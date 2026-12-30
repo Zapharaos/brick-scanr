@@ -4,6 +4,16 @@
   display: flex;
   flex-direction: column;
   gap: 3rem;
+  font-size: 1.143rem; // 16px
+  line-height: 1.6;
+}
+
+.docs section {
+  max-width: 60ch; // about 75 real characters: "0" is wide in Nunito Sans
+}
+
+.docs .sub-section + .sub-section {
+  margin-top: 1rem;
 }
 
 .docs section,
@@ -49,7 +59,6 @@ section .wrapper {
 }
 
 .docs div, .docs li {
-  text-align: justify;
   color: var(--docs-color);
 }
 
@@ -77,15 +86,9 @@ section .wrapper {
   color: var(--text-primary-color);
 }
 .docs a:hover {
-  color: var(--p-primary-hover-color);
   text-decoration: underline;
 }
 
 .docs .p-button {
   color: var(--text-primary-color);
 }
-
-.docs .p-button:hover {
-  color: var(--p-primary-hover-color);
-}
-

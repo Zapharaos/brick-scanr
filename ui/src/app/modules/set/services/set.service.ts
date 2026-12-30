@@ -1,13 +1,10 @@
 import {Injectable} from '@angular/core';
 import {WebSocketSubject} from "rxjs/internal/observable/dom/WebSocketSubject";
-import {NotificationUtilsService} from "@shared/services/notification-utils.service";
 import {TranslateService} from "@ngx-translate/core";
-import {Router} from "@angular/router";
 import {environment} from '../../../../environments/environment';
 import {SetState} from '@modules/set/enums/set-state';
-import {BehaviorSubject} from 'rxjs';
+import {BehaviorSubject, Subject} from 'rxjs';
 import {SetUtils} from '@shared/utils/set';
-import {LocaleService} from '@core/services/locale.service';
 import {AnalyticsService} from '@core/services/analytics.service';
 import {
   SetBrick,
@@ -26,8 +23,6 @@ export interface ThrottleStatus {
 interface SetSession {
   wsId: string;
   ws: WebSocketSubject<any>;
-  wsErrorsCount: number;
-  wsLastError?: Date;
   runtimeProgress?: WsruntimeProgress;
   loading: boolean;
   currentState: SetState;
@@ -50,10 +45,10 @@ export class SetService {
   // Map of active WebSocket sessions by websocket ID
   private sessions: Map<string, SetSession> = new Map();
 
-  constructor(private notificationUtilsService: NotificationUtilsService,
-              private translateService: TranslateService,
-              private router: Router,
-              private localeService: LocaleService,
+  /** Sessions that stopped for good, with the translation key of the message to show. */
+  readonly failures$ = new Subject<{ wsId: string; errorKey: string }>();
+
+  constructor(private translateService: TranslateService,
               private analytics: AnalyticsService) {
   }
 
@@ -202,7 +197,6 @@ export class SetService {
     const session: SetSession = {
       wsId,
       ws,
-      wsErrorsCount: 0,
       loading: false,
       currentState: SetState.WAITING_INIT,
       setSubject: new BehaviorSubject<SetExternal | undefined>(undefined),
@@ -255,36 +249,22 @@ export class SetService {
     }
   }
 
-  private home() {
-    this.router.navigate([this.localeService.getUrlPath()]);
+  private fail(wsId: string, errorKey: string): void {
+    this.disconnect(wsId);
+    this.failures$.next({ wsId, errorKey });
   }
 
   // Handle incoming WebSocket packets
 
   private handleReceivedError(wsId: string, error: any) {
-    const session = this.sessions.get(wsId);
-    if (!session) {
+    if (!this.sessions.has(wsId)) {
       return;
     }
 
-    this.setState(wsId, SetState.WAITING_INIT);
-
-    if (session.wsLastError && new Date().getTime() - session.wsLastError.getTime() < 10000) {
-      if (session.wsErrorsCount > 3) {
-        this.analytics.track('ws-error', { reason: 'too-many-errors' });
-        this.notificationUtilsService.showToastErrorWithTranslate('shared.errors.too-many-errors');
-        this.disconnect(wsId);
-        this.home();
-        return;
-      }
-    } else {
-      session.wsErrorsCount = 0;
-      this.notificationUtilsService.showToastErrorWithTranslate('shared.websocket.error.failed', error);
-    }
-
-    session.wsLastError = new Date();
-    session.wsErrorsCount++;
-    this.connect(wsId);
+    // Not reconnected here: the page listens to this session's subjects, so it asks for a new session on retry.
+    console.error('[Set WS] Socket error:', error);
+    this.analytics.track('ws-error', { reason: 'connection-lost' });
+    this.fail(wsId, 'shared.websocket.error.failed');
   }
 
   private handleReceivedMessage(wsId: string, message: any) {
@@ -346,19 +326,13 @@ export class SetService {
     switch (packet.step) {
       case SetFetchErrorStep.FetchErrorFetchInventory:
       case SetFetchErrorStep.FetchErrorFetchPrices:
-        session.loading = false;
-        this.notificationUtilsService.showToastErrorWithTranslate('shared.websocket.error.fetch');
-        this.disconnect(wsId);
-        this.home();
+        this.fail(wsId, 'shared.websocket.error.fetch');
         break;
       case SetFetchErrorStep.FetchErrorInitCache:
       case SetFetchErrorStep.FetchErrorBatchCache:
       case SetFetchErrorStep.FetchErrorFinalCache:
       default:
-        session.loading = false;
-        this.notificationUtilsService.showToastErrorWithTranslate('shared.websocket.error.internal');
-        this.disconnect(wsId);
-        this.home();
+        this.fail(wsId, 'shared.websocket.error.internal');
         break;
     }
   }

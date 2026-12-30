@@ -1,5 +1,5 @@
 import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import {ActivatedRoute, Router} from '@angular/router';
+import {ActivatedRoute, Router, RouterLink} from '@angular/router';
 import {Button} from "primeng/button";
 import {IconField} from "primeng/iconfield";
 import {InputIcon} from "primeng/inputicon";
@@ -25,8 +25,10 @@ import {environment} from '../../../../../environments/environment';
 import {SetUtils} from '@shared/utils/set';
 import {LocaleService} from '@core/services/locale.service';
 import {AnalyticsService} from '@core/services/analytics.service';
+import {SeoService} from '@core/services/seo.service';
 import {HttpResponse} from '@angular/common/http';
 import {downloadBlob, getFilenameFromContentDisposition} from '@shared/utils/file';
+import {TableSortComponent} from '@shared/components/table-sort/table-sort.component';
 import {ScrollToTopComponent} from '@shared/components/scroll-to-top/scroll-to-top.component';
 
 @Component({
@@ -48,6 +50,8 @@ import {ScrollToTopComponent} from '@shared/components/scroll-to-top/scroll-to-t
     NgForOf,
     NgTemplateOutlet,
     ScrollToTopComponent,
+    RouterLink,
+    TableSortComponent,
   ],
   templateUrl: './set.component.html',
   styleUrl: './set.component.scss'
@@ -58,10 +62,22 @@ export class SetComponent implements OnInit, OnDestroy {
   ws: string = '';
   setId: string = '';
   exportLoading: boolean = false;
+  /** Translation key of the message shown instead of the page when loading failed. */
+  errorKey?: string;
+  private failureSubscription?: Subscription;
   private setSubscription?: Subscription;
   private throttleSubscription?: Subscription;
   private etaSubscription?: Subscription;
   protected readonly hideIndexColumn = environment.tableSetHideIndex;
+  protected readonly sortOptions = [
+    {field: 'index', label: 'brick.index'},
+    {field: 'name', label: 'brick.brick'},
+    {field: 'color.name', label: 'brick.color'},
+    {field: 'status', label: 'brick.status.label'},
+    {field: 'quantity', label: 'brick.quantity'},
+    {field: 'price.cent_amount', label: 'brick.price-pickabrick'},
+    {field: 'total_price.cent_amount', label: 'brick.price-total'},
+  ];
 
   // Upstream throttling banner state
   protected throttle: ThrottleStatus = {state: ThrottleState.StateNormal};
@@ -89,9 +105,14 @@ export class SetComponent implements OnInit, OnDestroy {
     private localeService: LocaleService,
     private translateService: TranslateService,
     private analytics: AnalyticsService,
+    private seo: SeoService,
   ) {}
 
   ngOnInit(): void {
+    this.failureSubscription = this.wsSetService.failures$.subscribe(({wsId, errorKey}) => {
+      if (wsId === this.ws) this.errorKey = errorKey;
+    });
+
     // Subscribe to route params to handle navigation to different sets
     this.route.paramMap.subscribe(params => {
       const slug = params.get('slug') || '';
@@ -101,23 +122,7 @@ export class SetComponent implements OnInit, OnDestroy {
 
       // Clear the set data when navigating to a different set
       if (newSetId !== this.setId && idFromState !== this.setId) {
-        this.set = undefined;
-        // Disconnect previous WebSocket session
-        if (this.ws) {
-          this.wsSetService.disconnect(this.ws);
-        }
-        // Unsubscribe from previous set observable
-        if (this.setSubscription) {
-          this.setSubscription.unsubscribe();
-        }
-        if (this.throttleSubscription) {
-          this.throttleSubscription.unsubscribe();
-        }
-        if (this.etaSubscription) {
-          this.etaSubscription.unsubscribe();
-        }
-        this.clearThrottle();
-        this.etaSeconds = undefined;
+        this.clearData();
       }
       this.setId = newSetId;
       if (this.setId) {
@@ -127,21 +132,30 @@ export class SetComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    // Clean up WebSocket connection when component is destroyed
+    this.failureSubscription?.unsubscribe();
+    this.clearData();
+  }
+
+  retry(): void {
+    this.clearData();
+    this.globalFilterValue = ''; // the filter field was removed with the table
+    this.fetchDetails(this.setId);
+  }
+
+  /** Drops the set on display and its live session. */
+  private clearData(): void {
+    this.set = undefined;
+    this.filteredBricks = undefined;
     if (this.ws) {
       this.wsSetService.disconnect(this.ws);
+      this.ws = '';
     }
-    // Unsubscribe from set observable
-    if (this.setSubscription) {
-      this.setSubscription.unsubscribe();
-    }
-    if (this.throttleSubscription) {
-      this.throttleSubscription.unsubscribe();
-    }
-    if (this.etaSubscription) {
-      this.etaSubscription.unsubscribe();
-    }
+    this.setSubscription?.unsubscribe();
+    this.throttleSubscription?.unsubscribe();
+    this.etaSubscription?.unsubscribe();
+    this.throttle = {state: ThrottleState.StateNormal};
     this.clearThrottle();
+    this.etaSeconds = undefined;
   }
 
   getSet(): SetExternal | undefined {
@@ -165,16 +179,19 @@ export class SetComponent implements OnInit, OnDestroy {
   }
 
   fetchDetails(set: string): void {
+    this.errorKey = undefined;
     this.setService.fetchSetDetails(set).subscribe({
       next: (res: SetDetailsResponse)  => {
         // Set details fetching completed
         if (res.completed) {
           this.set = res.set
+          this.updateTitle();
           return;
         }
 
         // Reset any previous usage of the set
         this.set = res.set
+        this.updateTitle();
 
         // Set details still processing
         this.ws = res.websocket_id || '';
@@ -193,6 +210,7 @@ export class SetComponent implements OnInit, OnDestroy {
         // Subscribe to the session-specific set observable for real-time updates
         this.setSubscription = this.wsSetService.getSet$(this.ws).subscribe(updatedSet => {
           this.set = updatedSet;
+          this.updateTitle();
           // Re-apply filter when data updates
           if (this.globalFilterValue && this.globalFilterValue.trim() !== '') {
             this.filteredBricks = updatedSet?.bricks?.filter(brick =>
@@ -210,14 +228,18 @@ export class SetComponent implements OnInit, OnDestroy {
             this.router.navigate([this.localeService.getUrlPath()]);
             break;
           case 429:
-            this.toastService.showToastErrorWithTranslate('shared.errors.too-many-requests');
+            this.errorKey = 'shared.errors.too-many-requests';
             break;
           default:
-            this.toastService.showToastErrorWithTranslate('home.search.errors.set-failed', error);
+            this.errorKey = 'home.search.errors.set-failed';
             break;
         }
       }
     });
+  }
+
+  private updateTitle(): void {
+    this.seo.setEntityName(this.set?.name || this.set?.bricklink_name);
   }
 
   onExportClick(): void {
@@ -268,12 +290,8 @@ export class SetComponent implements OnInit, OnDestroy {
     return PriceUtils.formatPrice(price, this.localeService.getXLocale());
   }
 
-  navigateToElement(elementId: string | null | undefined): void {
-    BrickUtils.navigateToElement(this.router, elementId, this.localeService.getUrlPath());
-  }
-
-  navigateToDesign(designId: string | null | undefined): void {
-    BrickUtils.navigateToDesign(this.router, designId, this.localeService.getUrlPath());
+  get locale(): string {
+    return this.localeService.getUrlPath();
   }
 
   onGlobalFilter(event: Event): void {

@@ -13,7 +13,7 @@
       "desc": "Busca, explora y analiza sets y piezas LEGO® - con precios, disponibilidad, colores e inventarios detallados."
     },
     "terms": {
-      "title": "Términos legales - BrickScanr",
+      "title": "Términos y condiciones - BrickScanr",
       "desc": "Los términos legales que rigen el uso de BrickScanr."
     },
     "privacy": {
@@ -30,6 +30,8 @@
   },
   "actions": {
     "export": "Exportar",
+    "retry": "Reintentar",
+    "reverse-order": "Invertir el orden",
     "search": "Buscar"
   },
   "app": {
@@ -76,8 +78,6 @@
     "legal-notice": "Aviso legal"
   },
   "home": {
-    "headline": "El escáner de piezas está listo.",
-    "description": "Busca cualquier set o pieza LEGO® - precios, disponibilidad, colores e inventarios detallados.",
     "search": {
       "errors": {
         "brick-failed": "No se pudo cargar la pieza. Por favor, inténtelo de nuevo más tarde.",
@@ -100,8 +100,12 @@
         "set": "Cargando detalles del set..."
       },
       "no-results": "No se encontraron resultados para su búsqueda.",
+      "no-results-hint": "Revisa la ortografía o prueba con un número de set o de elemento.",
       "placeholder": "Buscar un set o pieza de LEGO®",
-      "results-found": "{{count}} resultado(s)",
+      "results-found": {
+        "one": "{{count}} resultado",
+        "other": "{{count}} resultados"
+      },
       "sort": {
         "a-z": "A-Z",
         "id": "Identificador",
@@ -232,6 +236,7 @@
       "button": "Volver al inicio",
       "message": "Página no encontrada"
     },
+    "price-unavailable": "Precio no disponible",
     "settings-dialog": {
       "locale": "Idioma",
       "theme": "Tema",

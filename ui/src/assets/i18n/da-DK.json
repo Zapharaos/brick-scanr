@@ -13,7 +13,7 @@
       "desc": "Søg, gennemse og analyser LEGO®-sæt og -klodser - med priser, tilgængelighed, farver og detaljerede lagre."
     },
     "terms": {
-      "title": "Juridiske vilkår - BrickScanr",
+      "title": "Vilkår - BrickScanr",
       "desc": "De juridiske vilkår for brug af BrickScanr."
     },
     "privacy": {
@@ -30,6 +30,8 @@
   },
   "actions": {
     "export": "Eksport",
+    "retry": "Prøv igen",
+    "reverse-order": "Vend rækkefølgen",
     "search": "Søg"
   },
   "app": {
@@ -76,8 +78,6 @@
     "legal-notice": "Juridisk meddelelse"
   },
   "home": {
-    "headline": "Murstensscanneren er klar.",
-    "description": "Søg ethvert LEGO®-sæt eller klods - priser, tilgængelighed, farver og detaljerede lagre.",
     "search": {
       "errors": {
         "brick-failed": "Indlæsning af stenen mislykkedes. Prøv igen senere.",
@@ -100,8 +100,12 @@
         "set": "Indlæser sætoplysninger..."
       },
       "no-results": "Ingen resultater for din søgning.",
+      "no-results-hint": "Tjek stavemåden, eller prøv et sæt- eller elementnummer.",
       "placeholder": "Søg efter et LEGO®-sæt eller en mursten",
-      "results-found": "{{count}} resultat(er)",
+      "results-found": {
+        "one": "{{count}} resultat",
+        "other": "{{count}} resultater"
+      },
       "sort": {
         "a-z": "A-Z",
         "id": "Identifikator",
@@ -232,6 +236,7 @@
       "button": "Tilbage til start",
       "message": "Siden findes ikke"
     },
+    "price-unavailable": "Pris ikke tilgængelig",
     "settings-dialog": {
       "locale": "Sprog",
       "theme": "Tema",

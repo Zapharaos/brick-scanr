@@ -10,7 +10,15 @@
   --text-secondary-color: var(--p-surface-500);
   --text-secondary-hover-color: var(--p-surface-700);
 
-  --text-primary-color: var(--p-primary-700);
+  // primary-700 is only 2.6:1 on the cream background; this shade passes WCAG AA.
+  --text-primary-color: #7D6700;
+  --p-tag-primary-color: var(--p-primary-900);
+
+  // The yellow focus indicators are invisible (1.3:1) on the cream background
+  --p-focus-ring-width: 2px;
+  --p-focus-ring-color: var(--text-primary-color);
+  --p-button-primary-focus-ring-color: var(--text-primary-color);
+  --p-form-field-focus-border-color: var(--text-primary-color);
 
   --p-tooltip-background: #FFFAE7;
   --p-tooltip-color: var(--p-text-color);
@@ -25,6 +33,8 @@
   --text-secondary-hover-color: var(--p-surface-200);
 
   --text-primary-color: var(--p-primary-color);
+  --p-tag-primary-color: var(--p-primary-300);
+
 
   --p-tooltip-background: #181300;
 

@@ -13,7 +13,7 @@
       "desc": "Zoek, blader en analyseer LEGO®-sets en -stenen - met prijzen, beschikbaarheid, kleuren en gedetailleerde voorraden."
     },
     "terms": {
-      "title": "Juridische voorwaarden - BrickScanr",
+      "title": "Voorwaarden - BrickScanr",
       "desc": "De juridische voorwaarden voor het gebruik van BrickScanr."
     },
     "privacy": {
@@ -30,6 +30,8 @@
   },
   "actions": {
     "export": "Exporteren",
+    "retry": "Opnieuw proberen",
+    "reverse-order": "Volgorde omkeren",
     "search": "Zoeken"
   },
   "app": {
@@ -76,8 +78,6 @@
     "legal-notice": "Juridische kennisgeving"
   },
   "home": {
-    "headline": "De steenscanner is klaar.",
-    "description": "Zoek elk LEGO®-set of -steen - prijzen, beschikbaarheid, kleuren en gedetailleerde voorraden.",
     "search": {
       "errors": {
         "brick-failed": "Het laden van de steen is mislukt. Probeer het later opnieuw.",
@@ -100,8 +100,12 @@
         "set": "Laden van setgegevens..."
       },
       "no-results": "Geen resultaten gevonden voor uw zoekopdracht.",
+      "no-results-hint": "Controleer de spelling of probeer een set- of elementnummer.",
       "placeholder": "Zoek naar een LEGO®-set of steen",
-      "results-found": "{{count}} resultaat(en)",
+      "results-found": {
+        "one": "{{count}} resultaat",
+        "other": "{{count}} resultaten"
+      },
       "sort": {
         "a-z": "A-Z",
         "id": "Identificatie",
@@ -232,6 +236,7 @@
       "button": "Terug naar home",
       "message": "Pagina niet gevonden"
     },
+    "price-unavailable": "Prijs niet beschikbaar",
     "settings-dialog": {
       "locale": "Taal",
       "theme": "Thema",

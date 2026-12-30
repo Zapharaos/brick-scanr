@@ -13,7 +13,7 @@
       "desc": "搜索、浏览和分析 LEGO® 套装与积木 - 包含价格、库存、颜色和详细清单。"
     },
     "terms": {
-      "title": "法律条款 - BrickScanr",
+      "title": "条款与条件 - BrickScanr",
       "desc": "管辖 BrickScanr 使用的法律条款。"
     },
     "privacy": {
@@ -30,6 +30,8 @@
   },
   "actions": {
     "export": "导出",
+    "retry": "重试",
+    "reverse-order": "反转顺序",
     "search": "搜索"
   },
   "app": {
@@ -76,8 +78,6 @@
     "legal-notice": "法律声明"
   },
   "home": {
-    "headline": "零件扫描器已准备就绪。",
-    "description": "搜索任意 LEGO® 套装或积木 - 价格、库存、颜色和详细清单。",
     "search": {
       "errors": {
         "brick-failed": "加载零件失败。请稍后再试。",
@@ -100,8 +100,12 @@
         "set": "正在加载套装详情..."
       },
       "no-results": "未找到匹配搜索的结果。",
+      "no-results-hint": "请检查拼写，或尝试输入套装编号或元件编号。",
       "placeholder": "搜索 LEGO® 套装或零件",
-      "results-found": "找到 {{count}} 个结果",
+      "results-found": {
+        "one": "找到 {{count}} 个结果",
+        "other": "找到 {{count}} 个结果"
+      },
       "sort": {
         "a-z": "A-Z",
         "id": "标识符",
@@ -232,6 +236,7 @@
       "button": "返回首页",
       "message": "未找到页面"
     },
+    "price-unavailable": "暂无价格",
     "settings-dialog": {
       "locale": "语言",
       "theme": "主题",

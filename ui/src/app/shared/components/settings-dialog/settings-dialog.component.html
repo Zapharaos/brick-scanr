@@ -9,17 +9,19 @@
   <div class="flex flex-col gap-4 mt-4">
     <!-- Theme Selector -->
     <div class="flex items-center justify-between">
-      <label for="themeSelect" class="font-bold mr-4">
+      <label id="themeLabel" class="font-bold mr-4">
         {{ 'shared.settings-dialog.theme' | translate }}
       </label>
       <p-selectbutton
+        ariaLabelledBy="themeLabel"
         [options]="themeOptions"
         [(ngModel)]="themeMode"
         (onChange)="onThemeChange()"
         optionLabel="label"
         optionValue="value">
         <ng-template let-option pTemplate="item">
-          <i class="pi" [class]="option.icon"></i>
+          <i class="pi" [class]="option.icon" aria-hidden="true"></i>
+          <span class="sr-only">{{ option.label }}</span>
         </ng-template>
       </p-selectbutton>
     </div>
@@ -30,7 +32,7 @@
         {{ 'shared.settings-dialog.locale' | translate }}
       </label>
       <p-select
-        id="localeSelect"
+        inputId="localeSelect"
         [options]="availableLocales"
         [(ngModel)]="selectedLocale"
         (onChange)="changeLocale($event.value)"
@@ -41,7 +43,7 @@
         <ng-template let-locale pTemplate="item">
           <div class="flex items-center gap-2">
             <span>{{ locale.label }}</span>
-            <span class="text-xs text-gray-500">({{ locale.currency }})</span>
+            <span class="text-xs text-light">({{ locale.currency }})</span>
           </div>
         </ng-template>
       </p-select>

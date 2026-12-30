@@ -4,6 +4,8 @@
          [(ngModel)]="input"
          (keyup.enter)="onSearch()"
          placeholder="{{placeholder | translate}}"
+         [attr.aria-label]="placeholder | translate"
+         enterkeyhint="search"
   />
   <button pButton
           [disabled]="loading"
