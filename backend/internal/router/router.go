@@ -27,6 +27,7 @@ func New(setHandler *setruntime.Handler, searchHandler *searchruntime.Handler) *
 
 	// A good base middleware stack
 	r.Use(middleware.RequestID)
+	r.Use(dropClientIPHeaders)
 	r.Use(middleware.RealIP)
 	r.Use(middleware.Recoverer)
 
@@ -69,41 +70,50 @@ func New(setHandler *setruntime.Handler, searchHandler *searchruntime.Handler) *
 		r.Use(mid.LocaleMiddleware)
 
 		// Search endpoints
-		r.Get("/search/{query}", router.handler.Search)
+		r.With(limitByIP("search")).Get("/search/{query}", router.handler.Search)
 		r.Get("/search/ws/{id}", router.handler.SearchWebSocket)
 
 		// Set related endpoints
 		r.Route("/set", func(r chi.Router) {
 
 			// Details
-			r.With(httprate.LimitByIP(
-				viper.GetInt("rate_limit.set_details.requests"),
-				time.Duration(viper.GetInt("rate_limit.set_details.window"))*time.Second,
-			)).Post("/details/{id}", router.handler.FetchSetDetails)
+			r.With(limitByIP("set_details")).Post("/details/{id}", router.handler.FetchSetDetails)
 			r.Get("/details/ws/{id}", router.handler.SetDetailsWebSocket)
 
 			// Export
-			r.Post("/export/{id}", handlers.ExportSet)
+			r.With(limitByIP("set_export")).Post("/export/{id}", handlers.ExportSet)
 		})
 
 		// Brick related endpoints
 		r.Route("/brick", func(r chi.Router) {
 
 			// Details by design ID
-			r.With(httprate.LimitByIP(
-				viper.GetInt("rate_limit.brick_details.requests"),
-				time.Duration(viper.GetInt("rate_limit.brick_details.window"))*time.Second,
-			)).Get("/details/design/{id}", handlers.FetchBrickDetailsByDesign)
+			r.With(limitByIP("brick_details")).Get("/details/design/{id}", handlers.FetchBrickDetailsByDesign)
 
 			// Details by element ID
-			r.With(httprate.LimitByIP(
-				viper.GetInt("rate_limit.brick_details.requests"),
-				time.Duration(viper.GetInt("rate_limit.brick_details.window"))*time.Second,
-			)).Get("/details/element/{id}", handlers.FetchBrickDetailsByElement)
+			r.With(limitByIP("brick_details")).Get("/details/element/{id}", handlers.FetchBrickDetailsByElement)
 		})
 	})
 
 	return router
+}
+
+// limitByIP limits the requests per client, as configured under rate_limit.<name>
+func limitByIP(name string) func(http.Handler) http.Handler {
+	return httprate.LimitByIP(
+		viper.GetInt("rate_limit."+name+".requests"),
+		time.Duration(viper.GetInt("rate_limit."+name+".window"))*time.Second,
+	)
+}
+
+// dropClientIPHeaders removes the headers RealIP prefers over X-Forwarded-For. The reverse
+// proxy (Caddy) only overwrites the latter, so a client could forge the others at will.
+func dropClientIPHeaders(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		r.Header.Del("True-Client-IP")
+		r.Header.Del("X-Real-IP")
+		next.ServeHTTP(w, r)
+	})
 }
 
 // PrintAllRoutes prints all routes to the console
