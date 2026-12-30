@@ -2,6 +2,7 @@ package brickowl
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"math"
 	"net/http"
@@ -269,6 +270,7 @@ func TestHistoryKeepsTheGaps(t *testing.T) {
 		// nothing is downloaded on day 367
 		368: "", // no price for this item
 		369: "20-1,,,0.2,,,,,,1,0\n",
+		370: "the import of the parts fails\n",
 	} {
 		fake.prices = map[string]string{"set": testSets, "part": parts(prices)}
 		s.refresh(ctx, day1.AddDate(0, 0, day))
@@ -279,8 +281,8 @@ func TestHistoryKeepsTheGaps(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !history.Available || history.Currency != "EUR" || !history.Approximate || len(history.Dates) != maxHistoryDays ||
-		history.Dates[0] != "2025-01-06" || history.Dates[364] != "2026-01-05" {
+	if !history.Available || history.Currency != "EUR" || !history.Approximate || len(history.Dates) != 5 ||
+		history.Dates[0] != "2026-01-02" || history.Dates[4] != "2026-01-06" {
 		t.Fatalf("%d days from %s: %+v", len(history.Dates), history.Dates[0], history)
 	}
 	last := func(prices []*float64) string {
@@ -294,13 +296,16 @@ func TestHistoryKeepsTheGaps(t *testing.T) {
 		}
 		return strings.Join(text, " ")
 	}
+	if parts, sets := history.Missed[ItemTypePart], history.Missed[ItemTypeSet]; fmt.Sprint(parts) != "[2026-01-03 2026-01-06]" || fmt.Sprint(sets) != "[2026-01-03]" {
+		t.Errorf("missed: %s for the parts, %s for the sets", parts, sets)
+	}
 	for i, item := range history.Items {
 		if item.Query != queries[i] {
 			t.Errorf("item %d: %+v, want %+v", i, item.Query, queries[i])
 		}
 	}
 	for _, item := range history.Items[:2] { // the same item under two IDs
-		if len(item.New) != maxHistoryDays || last(item.New) != "0.125 - - 0.25" || last(item.Used) != "0.5 - - -" {
+		if len(item.New) != 5 || last(item.New) != "- - 0.25 -" || last(item.Used) != "- - - -" {
 			t.Errorf("%s: new %s, used %s", item.ID, last(item.New), last(item.Used))
 		}
 	}
@@ -309,8 +314,53 @@ func TestHistoryKeepsTheGaps(t *testing.T) {
 			t.Errorf("%s has a history: %+v", item.ID, item)
 		}
 	}
-	if set := history.Items[4]; last(set.New) != "625 - 625 625" || set.Used != nil {
+	if set := history.Items[4]; last(set.New) != "- 625 625 625" || set.Used != nil {
 		t.Errorf("%s: new %s, used %v", set.ID, last(set.New), set.Used)
+	}
+}
+
+func TestSaturatedHistoriesDoNotBlockThePrices(t *testing.T) {
+	s := newTestService(t, &fakeBrickOwl{prices: map[string]string{"set": testSets, "part": "20-1,0.05,,0.1,,,,,,9,0\n"}})
+	s.refresh(context.Background(), time.Now())
+	defer func(wait time.Duration) { historyWait = wait }(historyWait)
+	historyWait = 10 * time.Millisecond
+	for range cap(historySlots) {
+		historySlots <- struct{}{}
+	}
+	queries := []Query{{ItemTypePart, "300121"}}
+	if _, err := s.History(context.Background(), queries, "EUR"); !errors.Is(err, ErrBusy) {
+		t.Errorf("saturated: %v, want ErrBusy", err)
+	}
+	if _, price := s.one(t, ItemTypePart, "300121", "EUR"); price.AvgNew == nil {
+		t.Error("no price while the histories are saturated")
+	}
+	for range cap(historySlots) {
+		<-historySlots
+	}
+	if _, err := s.History(context.Background(), queries, "EUR"); err != nil || len(historySlots) != 0 {
+		t.Errorf("after the saturation: %v, %d slots used", err, len(historySlots))
+	}
+}
+
+func TestDatabaseWithoutRecordedDays(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "test.db")
+	old, err := openStore(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := old.db.Exec(`INSERT INTO item VALUES (1, 'set', '1'), (2, 'part', '2');
+		INSERT INTO history VALUES (5, 1, 1, 1), (5, 2, 1, 1), (7, 1, 1, 1); DROP TABLE recorded`); err != nil {
+		t.Fatal(err)
+	}
+	_ = old.db.Close()
+	upgraded, err := openStore(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer upgraded.db.Close() //nolint:errcheck // end of the test
+	days, first, last, err := upgraded.recordedDays(context.Background(), maxHistoryDays)
+	if got := fmt.Sprint(days, first, last, err); got != "map[part:[5] set:[5 7]] 5 7 <nil>" {
+		t.Error(got)
 	}
 }
 

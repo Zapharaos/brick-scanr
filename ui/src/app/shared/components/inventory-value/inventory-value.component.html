@@ -20,6 +20,9 @@
       }
     </tbody>
   </table>
+  @if (fewerReferences()) {
+    <p class="max-w-prose">{{ 'collection.value.averages-note' | translate }}</p>
+  }
   @if (reasons().length > 0) {
     <div class="max-w-prose">
       <p>{{ 'collection.value.difference-note' | translate }}</p>
@@ -108,18 +111,39 @@
       </div>
     }
     <div class="max-w-prose">
+      @if (totals()[1].amount; as value) {
+        <p>{{ 'collection.value.coverage' | translate:{
+          entries: chart.count, all: entries().length,
+          value: formatAmount(chart.covered, market().approximate), total: formatAmount(value, market().approximate),
+        } }}</p>
+      }
+      @if (chart.carried) {
+        <p>{{ 'collection.value.carried' | translate }}</p>
+      }
       @if (chart.hasGaps) {
         <p>{{ 'collection.value.gaps-note' | translate }}</p>
       }
       @if (chart.leftOut > 0) {
         <p>{{ 'collection.value.chart-left-out' | translate:{ count: chart.leftOut } }}</p>
       }
+      @if (chart.later > 0) {
+        <p>{{ 'collection.value.later' | translate:{ count: chart.later } }}</p>
+      }
       @if (chart.undated > 0) {
         <p>{{ 'collection.value.undated' | translate:{ count: chart.undated } }}</p>
       }
     </div>
   } @else {
-    <p>{{ 'collection.value.no-history' | translate }}</p>
+    <div class="flex flex-wrap items-center gap-3" role="status">
+      @if (history() === 'loading') {
+        <p><i class="pi pi-spinner pi-spin mr-2" aria-hidden="true"></i>{{ 'collection.value.loading' | translate }}</p>
+      } @else {
+        @if (history() !== 'idle') {
+          <p>{{ 'collection.value.no-history' | translate }}</p>
+        }
+        <p-button severity="secondary" [outlined]="true" [label]="'collection.value.load' | translate" (onClick)="loadHistory.emit()"/>
+      }
+    </div>
   }
 
   <p class="text-light max-w-prose">

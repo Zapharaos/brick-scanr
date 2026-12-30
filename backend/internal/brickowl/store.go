@@ -46,6 +46,12 @@ CREATE TABLE IF NOT EXISTS history (
 	avg_used INTEGER CHECK (avg_used > 0),
 	PRIMARY KEY (day, item_id)
 ) WITHOUT ROWID;
+-- days whose prices were imported, by type: tells a missed day from an item without any price
+CREATE TABLE IF NOT EXISTS recorded (
+	day  INTEGER NOT NULL,
+	type TEXT NOT NULL,
+	PRIMARY KEY (day, type)
+) WITHOUT ROWID;
 CREATE TABLE IF NOT EXISTS rate (
 	currency TEXT PRIMARY KEY,
 	per_euro REAL NOT NULL
@@ -56,7 +62,10 @@ CREATE TABLE IF NOT EXISTS download (
 	attempt_day INTEGER NOT NULL,
 	attempts    INTEGER NOT NULL,
 	retry_at    INTEGER NOT NULL
-) WITHOUT ROWID;`
+) WITHOUT ROWID;
+-- for the databases older than this table
+INSERT INTO recorded SELECT DISTINCT day, type FROM history JOIN item ON item.id = item_id
+	WHERE NOT EXISTS (SELECT 1 FROM recorded);`
 
 // store keeps the prices, their history and the state of the downloads in SQLite
 type store struct {
@@ -217,6 +226,9 @@ func (s *store) savePrices(ctx context.Context, d download, itemType ItemType, d
 		if err := checkSize(ctx, tx, d, day, count, int(previous)); err != nil {
 			return err
 		}
+		if _, err := tx.ExecContext(ctx, `INSERT OR IGNORE INTO recorded (day, type) VALUES (?, ?)`, day, itemType); err != nil {
+			return err
+		}
 		return finishDownload(ctx, tx, d.name, day)
 	})
 	return count, err
@@ -290,16 +302,25 @@ func (s *store) rates(ctx context.Context) (map[string]float64, error) {
 	return rates, rows.Err()
 }
 
-// historyDays returns the first and last recorded days, the first one being at most maxDays old.
-// The last day is before the first one when nothing is recorded.
-func (s *store) historyDays(ctx context.Context, maxDays int64) (first, last int64, err error) {
-	var start, end sql.NullInt64
-	// Two queries, as SQLite only uses the index for a single min or max
-	err = s.db.QueryRowContext(ctx, `SELECT (SELECT min(day) FROM history), (SELECT max(day) FROM history)`).Scan(&start, &end)
-	if err != nil || !end.Valid {
-		return 0, -1, err
+// recordedDays returns the days with recorded prices by type, from maxDays before the last one
+func (s *store) recordedDays(ctx context.Context, maxDays int64) (days map[ItemType][]int64, first, last int64, err error) {
+	rows, err := s.db.QueryContext(ctx, `SELECT day, type FROM recorded WHERE day > (SELECT max(day) FROM recorded) - ? ORDER BY day`, maxDays)
+	if err != nil {
+		return nil, 0, 0, err
 	}
-	return max(start.Int64, end.Int64-maxDays+1), end.Int64, nil
+	defer rows.Close() //nolint:errcheck // rows.Err tells about the failures
+	days = map[ItemType][]int64{}
+	for rows.Next() {
+		var itemType ItemType
+		if err := rows.Scan(&last, &itemType); err != nil {
+			return nil, 0, 0, err
+		}
+		if len(days) == 0 {
+			first = last
+		}
+		days[itemType] = append(days[itemType], last)
+	}
+	return days, first, last, rows.Err()
 }
 
 // history gives the recorded averages of the items to handle, between two days included

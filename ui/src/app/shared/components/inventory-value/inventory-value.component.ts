@@ -1,21 +1,25 @@
-import {Component, computed, inject, input} from '@angular/core';
+import {Component, computed, inject, input, output} from '@angular/core';
 import {TranslatePipe} from '@ngx-translate/core';
+import {Button} from 'primeng/button';
 import {AnalyticsService} from '@core/services/analytics.service';
 import {LocaleService} from '@core/services/locale.service';
 import {Market, PriceComparisonService, PriceHistory} from '@shared/services/price-comparison.service';
 import {axisTicks, EntryValue, totalOf, valueChart} from '@shared/utils/inventory-value';
 
+export type HistoryState = PriceHistory | 'idle' | 'loading' | 'failed';
+
 /** Estimated value of the inventory, compared with what was paid, now and over time. */
 @Component({
   selector: 'app-inventory-value',
-  imports: [TranslatePipe],
+  imports: [Button, TranslatePipe],
   templateUrl: './inventory-value.component.html',
 })
 export class InventoryValueComponent {
   readonly entries = input.required<EntryValue[]>();
   readonly market = input.required<Market>();
-  /** Undefined when it could not be loaded. */
-  readonly history = input<PriceHistory>();
+  readonly history = input.required<HistoryState>();
+  /** The user asks for the history. */
+  readonly loadHistory = output<void>();
 
   protected readonly prices = inject(PriceComparisonService);
   protected readonly analytics = inject(AnalyticsService);
@@ -34,6 +38,11 @@ export class InventoryValueComponent {
       {label: 'average-2y', ...average2y, approximate},
     ];
   });
+  /** The averages of the last months can be known for fewer entries than the current one. */
+  protected readonly fewerReferences = computed(() => {
+    const [, {missing}, , ...references] = this.totals();
+    return references.some(reference => reference.missing > missing);
+  });
   /** Why entries are left out of the totals, by translation key. */
   protected readonly reasons = computed(() => [
     {label: 'collection.unpriced', count: this.count(({item}) => !item.price)},
@@ -45,9 +54,9 @@ export class InventoryValueComponent {
   protected readonly chart = computed(() => {
     const history = this.history();
     // The rates may be lost between the two answers: amounts in two currencies cannot be compared
-    if (!history || history.currency !== this.market().currency) return undefined;
+    if (typeof history === 'string' || history.currency !== this.market().currency) return undefined;
 
-    const {points, entries, leftOut} = valueChart(this.entries(), history);
+    const {points, entries, leftOut, later, carried} = valueChart(this.entries(), history);
     const ticks = axisTicks(points.flatMap(({paid, value}) => value === undefined ? [paid] : [paid, value]));
     const [low, high] = [ticks[0], ticks[ticks.length - 1]];
     const y = (amount: number) => 100 - (amount - low) / (high - low) * 100;
@@ -61,7 +70,9 @@ export class InventoryValueComponent {
     const values = points.map(({value}) => value);
     const paid = points.map(point => point.paid);
     return {
-      points, leftOut,
+      points, leftOut, later, carried,
+      count: entries.length,
+      covered: totalOf(entries, 'value').amount ?? 0,
       undated: entries.filter(({item}) => !item.date).length,
       converted: entries.some(({converted}) => converted),
       hasGaps: values.includes(undefined),

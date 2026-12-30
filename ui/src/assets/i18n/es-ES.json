@@ -177,7 +177,7 @@
     },
     "cookies": {
       "description": "BrickScanr no utiliza cookies - incluida nuestra herramienta de medición de audiencia, que funciona sin cookies.",
-      "local-storage": "Sus preferencias de visualización y sus búsquedas recientes se guardan en su navegador, en este dispositivo. Puede borrar sus búsquedas recientes desde el campo de búsqueda en cualquier momento. Su colección (inventario, lista de deseos y datos de compra) también se guarda allí y no se envía a nuestros servidores, con una excepción: cuando solicita el valor y la comparación de precios de su colección, los números de sus sets y piezas se envían para obtener sus precios actuales y pasados, sin ningún otro dato, y no se almacenan ni se registran. Puede eliminar sus entradas o exportarlas desde la página de la colección.",
+      "local-storage": "Sus preferencias de visualización y sus búsquedas recientes se guardan en su navegador, en este dispositivo. Puede borrar sus búsquedas recientes desde el campo de búsqueda en cualquier momento. Su colección (inventario, lista de deseos y datos de compra) también se guarda allí y no se envía a nuestros servidores, con una excepción: cuando solicita el valor y la comparación de precios de su colección, los números de sus sets y piezas se envían para obtener sus precios actuales y, para el inventario, sus precios pasados, sin ningún otro dato, y no se almacenan ni se registran. Puede eliminar sus entradas o exportarlas desde la página de la colección.",
       "title": "2. ¿UTILIZAMOS COOKIES?"
     },
     "external-links": {
@@ -453,7 +453,7 @@
       "difference": "Diferencia",
       "average-6m": "Valor según la media de 6 meses",
       "average-2y": "Valor según la media de 2 años",
-      "difference-note": "La diferencia solo cuenta las entradas que tienen tanto un precio pagado como un valor actual.",
+      "difference-note": "La diferencia solo cuenta las entradas que tienen tanto un precio pagado como un valor actual. Una misma entrada puede contarse en varias de estas líneas:",
       "no-rate": "Entradas pagadas en una moneda sin tipo de cambio conocido: {{count}}",
       "no-condition": "Entradas sin estado (nuevo o usado), cuyo valor se desconoce: {{count}}",
       "no-market-price": "Entradas sin precio de mercado: {{count}}",
@@ -463,10 +463,16 @@
       "table": "Mostrar los importes por día",
       "date": "Fecha",
       "gap": "No registrado",
-      "gaps-note": "Donde se interrumpe la línea del valor, al menos un precio no se registró ese día.",
-      "chart-left-out": "Entradas excluidas del gráfico: {{count}}. Una entrada necesita un precio pagado, un estado y un precio registrado al menos el 80 % de los días desde su compra. Las menos frecuentes se excluyen primero, para limitar las interrupciones.",
+      "gaps-note": "Donde se interrumpe la línea del valor, los precios de ese día no se registraron, o un artículo no tenía ningún precio reciente.",
+      "chart-left-out": "Otras entradas excluidas del gráfico: {{count}}. Una entrada necesita un precio pagado, un estado y un precio al menos el 80 % de los días registrados desde su compra. Si hay más de un 20 % de días interrumpidos en total, también se excluyen las entradas a las que les faltan más precios.",
       "undated": "Entradas sin fecha de compra, contadas desde el primer día del gráfico: {{count}}",
       "no-history": "El historial de precios no está disponible.",
+      "averages-note": "Las medias de 6 meses y 2 años no se conocen para todas las entradas: estos valores pueden abarcar menos entradas que el valor actual.",
+      "coverage": "El gráfico abarca {{entries}} de {{all}} entradas, y {{value}} de {{total}} del valor actual.",
+      "carried": "Cuando un artículo no tenía ofertas un día, se usa su último precio conocido de los 30 días anteriores.",
+      "later": "Entradas compradas después del último día registrado, que aún no están en el gráfico: {{count}}",
+      "load": "Cargar el gráfico",
+      "loading": "Cargando el historial de precios…",
       "approximate": "Aproximado: convertido al tipo de cambio actual, incluidos los importes pasados"
     },
     "empty": {

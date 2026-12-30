@@ -28,5 +28,9 @@ export interface BrickowlHistory {
      */
     dates?: Array<string>;
     items?: Array<BrickowlItemHistory>;
+    /**
+     * Missed are the dates when nothing was recorded for a type. On the others, a null price means that no store sold the item.
+     */
+    missed?: { [key: string]: Array<string>; };
 }
 

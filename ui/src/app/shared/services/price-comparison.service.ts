@@ -1,5 +1,5 @@
 import {inject, Injectable} from '@angular/core';
-import {catchError, defaultIfEmpty, forkJoin, map, Observable, of} from 'rxjs';
+import {catchError, from, map, mergeMap, Observable, of, toArray} from 'rxjs';
 import {BrickowlPrice, BrickowlQuery, MarketplaceService, SetBrick, UtilsPrice, UtilsStatus} from '@core/api';
 import {LocaleService} from '@core/services/locale.service';
 import {BrickFilter, BrickUtils} from '@shared/utils/brick';
@@ -53,6 +53,8 @@ export interface PriceHistory {
   dates: string[];
   /** By type and ID, see `queryKey`. */
   prices: Map<string, { new?: (number | null)[]; used?: (number | null)[] }>;
+  /** Dates when the server recorded nothing, by type of item. */
+  missed?: Record<string, string[]>;
 }
 
 export interface OfferFilters {
@@ -200,6 +202,7 @@ export class PriceComparisonService {
           currency: first.currency!,
           dates: first.dates,
           prices: new Map(available.flatMap(({items}) => items ?? []).map(item => [queryKey(item), item])),
+          missed: first.missed,
         } : undefined;
       }),
     );
@@ -211,14 +214,16 @@ export class PriceComparisonService {
     const items = distinctQueries(queries);
     const chunks = Array.from({length: Math.ceil(items.length / MAX_ITEMS)},
       (_, i) => items.slice(i * MAX_ITEMS, (i + 1) * MAX_ITEMS));
-    return forkJoin(chunks.map(call)).pipe(
+    // 2 at a time, as many as the server allows for the histories
+    return from(chunks).pipe(
+      mergeMap(call, 2),
+      toArray(),
       map(responses => {
         const available = responses.filter(response => response.available);
         // The rates may change between two answers: their amounts could then not be added
         return available.some(({currency}) => currency !== available[0].currency) ? [] : available;
       }),
       catchError(() => of([])),
-      defaultIfEmpty([]), // no item
     );
   }
 

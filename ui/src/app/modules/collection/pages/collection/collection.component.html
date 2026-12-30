@@ -60,7 +60,7 @@
 
       @if (market(); as market) {
         @if (current() === 'inventory') {
-          <app-inventory-value [entries]="entryValues()" [market]="market" [history]="history()"/>
+          <app-inventory-value [entries]="entryValues()" [market]="market" [history]="history()" (loadHistory)="loadHistory()"/>
         }
         <app-comparison-totals [totals]="sourceTotals()" [market]="market" legoLabel="LEGO.com" page="collection"/>
       }

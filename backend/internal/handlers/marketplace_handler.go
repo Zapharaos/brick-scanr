@@ -83,6 +83,7 @@ func FetchMarketplacePrices(w http.ResponseWriter, r *http.Request) {
 //	@Security		Bearer
 //	@Success		200	{object}	brickowl.History		"Prices by day, in the order of the request"
 //	@Failure		400	{object}	render.ErrorResponse	"Bad Request"
+//	@Failure		503	{object}	render.ErrorResponse	"Too many histories are being read"
 //	@Router			/api/v1/marketplace/history [post]
 func FetchMarketplaceHistory(w http.ResponseWriter, r *http.Request) {
 	items, ok := readMarketplaceItems(w, r)
@@ -96,6 +97,10 @@ func FetchMarketplaceHistory(w http.ResponseWriter, r *http.Request) {
 	}
 	unit, _ := currency.FromTag(GetLanguageFromContext(r))
 	history, err := service.History(r.Context(), items, unit.String())
+	if errors.Is(err, brickowl.ErrBusy) {
+		render.Unavailable(w, r, err)
+		return
+	}
 	if err != nil {
 		render.Error(w, r, err, "Failed to read the marketplace history")
 		return

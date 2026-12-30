@@ -14,18 +14,18 @@ import {Menu} from 'primeng/menu';
 import {Select} from 'primeng/select';
 import {SelectButton} from 'primeng/selectbutton';
 import {MenuItem, PrimeTemplate} from 'primeng/api';
-import {filter, forkJoin, map, Subscription, switchMap, take, timeout} from 'rxjs';
+import {filter, map, Subscription, switchMap, take, timeout} from 'rxjs';
 import {BrickService, UtilsPrice} from '@core/api';
 import {AnalyticsService} from '@core/services/analytics.service';
 import {LocaleService} from '@core/services/locale.service';
 import {ComparisonTotalsComponent} from '@shared/components/comparison-totals/comparison-totals.component';
 import {CollectionDialogComponent} from '@shared/components/collection-dialog/collection-dialog.component';
-import {InventoryValueComponent} from '@shared/components/inventory-value/inventory-value.component';
+import {HistoryState, InventoryValueComponent} from '@shared/components/inventory-value/inventory-value.component';
 import {ItemImageComponent} from '@shared/components/item-image/item-image.component';
 import {BasicLayoutComponent} from '@shared/layouts/basic-layout/basic-layout.component';
 import {CollectionItem, CollectionList, CollectionService, findSetSlug, parseBackup, totalPaid} from '@shared/services/collection.service';
 import {NotificationUtilsService} from '@shared/services/notification-utils.service';
-import {comparePrices, Comparison, distinctQueries, legoOffer, Market, PRICE_SOURCES, PriceHistory, PriceComparisonService, totalBySource} from '@shared/services/price-comparison.service';
+import {comparePrices, Comparison, distinctQueries, legoOffer, Market, PRICE_SOURCES, PriceComparisonService, queryKey, totalBySource} from '@shared/services/price-comparison.service';
 import {parseSearchType} from '@shared/services/search.service';
 import {BrickUtils} from '@shared/utils/brick';
 import {downloadBlob} from '@shared/utils/file';
@@ -95,7 +95,15 @@ export class CollectionComponent implements OnInit {
   protected readonly comparing = signal(false);
   /** Only asked for on demand: the numbers of the items are then sent to the server. */
   protected readonly market = signal<Market | undefined>(undefined);
-  protected readonly history = signal<PriceHistory | undefined>(undefined);
+  private readonly loadedHistory = signal<HistoryState>('idle');
+  private readonly inventoryQueries = computed(() => distinctQueries(this.all().filter(({list}) => list === 'inventory').flatMap(itemQueries)));
+  /** To load again once an item without its history joins the inventory. */
+  protected readonly history = computed((): HistoryState => {
+    const history = this.loadedHistory();
+    return typeof history !== 'string' && this.inventoryQueries().some(query => !history.prices.has(queryKey(query))) ? 'idle' : history;
+  });
+  private marketRequest?: Subscription;
+  private historyRequest?: Subscription;
   protected readonly comparisons = computed(() => {
     const market = this.market();
     return new Map(market && this.listed().map((item): [number, Comparison] => {
@@ -128,18 +136,37 @@ export class CollectionComponent implements OnInit {
 
   protected toggleComparison(): void {
     if (this.market()) {
-      this.market.set(undefined);
+      this.clearMarket();
       return;
     }
+    const withHistory = this.current() === 'inventory';
+    this.marketRequest?.unsubscribe();
     this.comparing.set(true);
-    forkJoin({market: this.prices.load(this.queries()), history: this.prices.loadHistory(this.queries())}).pipe(
-      takeUntilDestroyed(this.destroyRef),
-    ).subscribe(({market, history}) => {
+    this.marketRequest = this.prices.load(this.queries()).pipe(takeUntilDestroyed(this.destroyRef)).subscribe(market => {
       this.comparing.set(false);
       this.market.set(market);
-      this.history.set(history);
-      if (!market) this.toast.showToastErrorWithTranslate('marketplace.unavailable');
+      if (!market) {
+        this.toast.showToastErrorWithTranslate('marketplace.unavailable');
+      } else if (withHistory) {
+        this.loadHistory();
+      }
     });
+  }
+
+  /** Much slower than the prices, which do not wait for it. */
+  protected loadHistory(): void {
+    this.historyRequest?.unsubscribe();
+    this.loadedHistory.set('loading');
+    this.historyRequest = this.prices.loadHistory(this.inventoryQueries()).pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(history => this.loadedHistory.set(history ?? 'failed'));
+  }
+
+  private clearMarket(): void {
+    this.marketRequest?.unsubscribe();
+    this.historyRequest?.unsubscribe();
+    this.comparing.set(false);
+    this.market.set(undefined);
+    this.loadedHistory.set('idle');
   }
 
   protected onSearch(search: string): void {
@@ -204,7 +231,7 @@ export class CollectionComponent implements OnInit {
       return;
     }
 
-    this.market.set(undefined); // it does not have the prices of the new items
+    this.clearMarket(); // it does not have the prices of the new items
     const replace = () => this.collection.replaceAll(items).then(
       () => this.toast.showToastSuccessWithTranslate('collection.import.done'),
       () => this.showError());

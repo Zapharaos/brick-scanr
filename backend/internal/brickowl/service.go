@@ -27,6 +27,16 @@ const (
 	maxHistoryDays = 365
 )
 
+// ErrBusy tells that too many histories are being read
+var ErrBusy = errors.New("too many histories are being read")
+
+var (
+	// historySlots leaves most of the database connections to the prices. Not a middleware: it would
+	// hold a slot until the answer is sent, so that two slow clients would block everyone.
+	historySlots = make(chan struct{}, 2)
+	historyWait  = 5 * time.Second
+)
+
 // Query identifies an item: a set number, or a LEGO element ID for a part
 type Query struct {
 	Type ItemType `json:"type"`
@@ -84,8 +94,10 @@ type History struct {
 	// Approximate is true when the prices were converted from GBP, all with the current rate
 	Approximate bool `json:"approximate"`
 	// Dates (YYYY-MM-DD) are all the days from the first to the last recorded one, for the last 365 days at most
-	Dates []string      `json:"dates"`
-	Items []ItemHistory `json:"items"`
+	Dates []string `json:"dates"`
+	// Missed are the dates when nothing was recorded for a type. On the others, a null price means that no store sold the item.
+	Missed map[ItemType][]string `json:"missed,omitempty"`
+	Items  []ItemHistory         `json:"items"`
 }
 
 type download struct {
@@ -315,6 +327,15 @@ func (s *Service) Prices(ctx context.Context, queries []Query, currency string) 
 // History returns the average prices recorded for the items, day by day. All are converted with the
 // current rate: the history then shows the changes of the prices, not those of the rates.
 func (s *Service) History(ctx context.Context, queries []Query, currency string) (History, error) {
+	select {
+	case historySlots <- struct{}{}:
+		defer func() { <-historySlots }()
+	case <-time.After(historyWait):
+		return History{}, ErrBusy
+	case <-ctx.Done():
+		return History{}, ctx.Err()
+	}
+
 	conversion, err := s.conversion(ctx, currency)
 	if err != nil {
 		return History{}, err
@@ -327,15 +348,21 @@ func (s *Service) History(ctx context.Context, queries []Query, currency string)
 		return History{Dates: []string{}, Items: []ItemHistory{}}, nil
 	}
 
-	first, last, err := s.store.historyDays(ctx, maxHistoryDays)
+	recorded, first, last, err := s.store.recordedDays(ctx, maxHistoryDays)
 	if err != nil {
 		return History{}, err
 	}
 	days := int(last - first + 1)
 	result := History{Available: true, Currency: conversion.currency, Approximate: conversion.currency != sourceCurrency,
-		Dates: make([]string, days), Items: make([]ItemHistory, len(queries))}
+		Dates: make([]string, days), Missed: map[ItemType][]string{}, Items: make([]ItemHistory, len(queries))}
 	for i := range result.Dates {
-		result.Dates[i] = formatDay(first + int64(i))
+		day := first + int64(i)
+		result.Dates[i] = formatDay(day)
+		for _, itemType := range []ItemType{ItemTypeSet, ItemTypePart} {
+			if !slices.Contains(recorded[itemType], day) {
+				result.Missed[itemType] = append(result.Missed[itemType], result.Dates[i])
+			}
+		}
 	}
 
 	positions := map[int64][]int{} // the same item can be asked under two IDs

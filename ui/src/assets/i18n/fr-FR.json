@@ -176,7 +176,7 @@
     },
     "cookies": {
       "description": "BrickScanr n’utilise pas de cookies - y compris notre outil de mesure d’audience, qui fonctionne sans cookie.",
-      "local-storage": "Vos préférences d’affichage et vos recherches récentes sont enregistrées dans votre navigateur, sur cet appareil. Vous pouvez effacer vos recherches récentes à tout moment depuis le champ de recherche. Votre collection (inventaire, wishlist et détails d’achat) y est également enregistrée et n’est pas envoyée à nos serveurs, à une exception près : lorsque vous demandez la valeur et la comparaison des prix de votre collection, les numéros de ses sets et de ses briques sont envoyés pour obtenir leurs prix actuels et passés, sans aucun autre détail, et ne sont ni conservés ni journalisés. Vous pouvez supprimer ses entrées ou les exporter depuis la page de la collection.",
+      "local-storage": "Vos préférences d’affichage et vos recherches récentes sont enregistrées dans votre navigateur, sur cet appareil. Vous pouvez effacer vos recherches récentes à tout moment depuis le champ de recherche. Votre collection (inventaire, wishlist et détails d’achat) y est également enregistrée et n’est pas envoyée à nos serveurs, à une exception près : lorsque vous demandez la valeur et la comparaison des prix de votre collection, les numéros de ses sets et de ses briques sont envoyés pour obtenir leurs prix actuels et, pour l’inventaire, leurs prix passés, sans aucun autre détail, et ne sont ni conservés ni journalisés. Vous pouvez supprimer ses entrées ou les exporter depuis la page de la collection.",
       "title": "2. UTILISONS-NOUS DES COOKIES ?"
     },
     "external-links": {
@@ -489,7 +489,7 @@
       "difference": "Différence",
       "average-6m": "Valeur à la moyenne sur 6 mois",
       "average-2y": "Valeur à la moyenne sur 2 ans",
-      "difference-note": "La différence ne compte que les entrées ayant à la fois un prix payé et une valeur actuelle.",
+      "difference-note": "La différence ne compte que les entrées ayant à la fois un prix payé et une valeur actuelle. Une même entrée peut être comptée dans plusieurs de ces lignes :",
       "no-rate": "Entrées payées dans une devise sans taux de change connu : {{count}}",
       "no-condition": "Entrées sans état (neuf ou occasion), dont la valeur est inconnue : {{count}}",
       "no-market-price": "Entrées sans prix de marché : {{count}}",
@@ -499,10 +499,16 @@
       "table": "Afficher les montants par jour",
       "date": "Date",
       "gap": "Non enregistré",
-      "gaps-note": "Là où la ligne de la valeur s’interrompt, au moins un prix n’a pas été enregistré ce jour-là.",
-      "chart-left-out": "Entrées exclues du graphique : {{count}}. Une entrée doit avoir un prix payé, un état et un prix enregistré au moins 80 % des jours depuis son achat. Les plus rares sont exclues en premier, pour limiter les interruptions.",
+      "gaps-note": "Là où la ligne de la valeur s’interrompt, les prix de ce jour n’ont pas été enregistrés, ou un article n’avait aucun prix récent.",
+      "chart-left-out": "Autres entrées exclues du graphique : {{count}}. Une entrée doit avoir un prix payé, un état et un prix au moins 80 % des jours enregistrés depuis son achat. Au-delà de 20 % de jours interrompus au total, les entrées auxquelles il manque le plus de prix sont aussi exclues.",
       "undated": "Entrées sans date d’achat, comptées dès le premier jour du graphique : {{count}}",
       "no-history": "L’historique des prix est indisponible.",
+      "averages-note": "Les moyennes sur 6 mois et 2 ans ne sont pas connues pour toutes les entrées : ces valeurs peuvent couvrir moins d’entrées que la valeur actuelle.",
+      "coverage": "Le graphique couvre {{entries}} entrées sur {{all}}, et {{value}} sur {{total}} de valeur actuelle.",
+      "carried": "Quand un article n’avait aucune offre un jour donné, son dernier prix connu des 30 jours précédents est utilisé.",
+      "later": "Entrées achetées après le dernier jour enregistré, pas encore sur le graphique : {{count}}",
+      "load": "Charger le graphique",
+      "loading": "Chargement de l’historique des prix…",
       "approximate": "Approximatif : converti au taux de change actuel, y compris les montants passés"
     },
     "empty": {

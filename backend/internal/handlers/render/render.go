@@ -55,6 +55,11 @@ func writeJSON(w http.ResponseWriter, status int, data interface{}) {
 	}
 }
 
+// Unavailable returns an HTTP status 503 with a specific error message
+func Unavailable(w http.ResponseWriter, r *http.Request, err error) {
+	writeJSON(w, http.StatusServiceUnavailable, ErrorResponse{Title: "Service Unavailable", Message: err.Error()})
+}
+
 // NotFound returns an HTTP status 404 with a specific error message
 func NotFound(w http.ResponseWriter, r *http.Request, err error) {
 	resp := ErrorResponse{Title: "Not Found"}
