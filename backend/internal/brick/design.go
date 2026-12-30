@@ -231,7 +231,7 @@ func (d *Design) FetchBricks(ctx context.Context, locale language.Tag) ([]Locale
 
 	// Update the design with the element IDs and mark it as complete
 	d.ElementIDs = elementIDs
-	if d.DesignStatus == DesignStatusMinimal {
+	if d.DesignStatus == DesignStatusMinimal || d.DesignStatus == DesignStatusComplete {
 		d.DesignStatus = DesignStatusComplete
 	} else {
 		d.DesignStatus = DesignStatusBricks
