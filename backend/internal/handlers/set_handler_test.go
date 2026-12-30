@@ -28,8 +28,6 @@ func useTestRedis(t *testing.T) {
 	port, _ := strconv.Atoi(mr.Port())
 	viper.Set("redis.host", mr.Host())
 	viper.Set("redis.port", port)
-	viper.Set("redis.lock.expiry", 5)
-	viper.Set("redis.lock.tries", 5)
 	viper.Set("redis.ttls.set", 3600)
 	viper.Set("redis.ttls.brick", 3600)
 	viper.Set("redis.ttls.set_price_freshness", 3600)

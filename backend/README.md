@@ -27,7 +27,7 @@ Built with modern Go technologies and best practices:
 
 - **Go 1.25** - High-performance compiled language
 - **Chi** - Lightweight HTTP router
-- **Redis** - In-memory caching and distributed locking
+- **Redis** - In-memory caching
 - **Viper** - Configuration management
 - **Zap** - Structured, high-performance logging
 - **Swagger/OpenAPI** - API documentation and client generation
@@ -37,7 +37,6 @@ Built with modern Go technologies and best practices:
 
 - **Adaptive Rate Limiting** - Smart throttling based on API response times
 - **Concurrent Processing** - Efficient goroutine-based request handling
-- **Distributed Locking** - Redsync for coordinated cache updates
 - **Health Monitoring** - Database connection health checks
 - **Swagger Documentation** - Auto-generated API documentation
 
