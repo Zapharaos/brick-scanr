@@ -264,16 +264,19 @@ func TestHistoryKeepsTheGaps(t *testing.T) {
 	fake := &fakeBrickOwl{}
 	s := newTestService(t, fake)
 	parts := func(rest string) string { return "21,,,1,1,,,,,1,1\n" + rest }
-	for day, prices := range map[int]string{
-		0:   "20-1,,,0.1,0.4,,,,,1,1\n",
-		366: "20-1,,,0.1,0.4,,,,,1,1\n",
+	for _, download := range []struct {
+		day    int
+		prices string
+	}{
+		{0, "20-1,,,0.1,0.4,,,,,1,1\n"},
+		{366, "20-1,,,0.1,0.4,,,,,1,1\n"},
 		// nothing is downloaded on day 367
-		368: "", // no price for this item
-		369: "20-1,,,0.2,,,,,,1,0\n",
-		370: "the import of the parts fails\n",
+		{368, ""}, // no price for this item
+		{369, "20-1,,,0.2,,,,,,1,0\n"},
+		{370, "the import of the parts fails\n"},
 	} {
-		fake.prices = map[string]string{"set": testSets, "part": parts(prices)}
-		s.refresh(ctx, day1.AddDate(0, 0, day))
+		fake.prices = map[string]string{"set": testSets, "part": parts(download.prices)}
+		s.refresh(ctx, day1.AddDate(0, 0, download.day))
 	}
 
 	queries := []Query{{ItemTypePart, "300121"}, {ItemTypePart, "4211398"}, {ItemTypePart, "404"}, {ItemTypeSet, "7000-1"}, {ItemTypeSet, "75192"}}
