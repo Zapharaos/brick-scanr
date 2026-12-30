@@ -33,6 +33,7 @@ import {FormsModule} from '@angular/forms';
 import {Select} from 'primeng/select';
 import {SelectButton} from 'primeng/selectbutton';
 import {TableSortComponent} from '@shared/components/table-sort/table-sort.component';
+import {MarketplacePricesComponent} from '@shared/components/marketplace-prices/marketplace-prices.component';
 import {CollectionActionsComponent} from '@shared/components/collection-actions/collection-actions.component';
 import {ScrollToTopComponent} from '@shared/components/scroll-to-top/scroll-to-top.component';
 
@@ -61,6 +62,7 @@ import {ScrollToTopComponent} from '@shared/components/scroll-to-top/scroll-to-t
     RouterLink,
     TableSortComponent,
     CollectionActionsComponent,
+    MarketplacePricesComponent,
   ],
   templateUrl: './set.component.html',
   styleUrl: './set.component.scss'

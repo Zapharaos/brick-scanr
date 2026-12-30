@@ -134,6 +134,14 @@
       }
     }
   },
+  "marketplace": {
+    "approximate": "영국 파운드에서 환산한 대략적인 금액",
+    "average": "평균",
+    "lots": "판매 건수",
+    "minimum": "최저가",
+    "title": "마켓플레이스 가격",
+    "unavailable": "마켓플레이스 가격을 사용할 수 없습니다"
+  },
   "privacy": {
     "agreement": {
       "notice": "BrickScanr(\"우리\", \"저희\" 또는 \"당사\")에 대한 본 개인정보 처리방침은 서비스(\"서비스\")를 사용할 때 귀하의 개인 정보를 어떻게 그리고 왜 처리하는지에 대해 설명합니다. 포함하여 귀하가:",
@@ -182,6 +190,7 @@
     },
     "third-party": {
       "bricklink": "BrickLink",
+      "brickowl": "Brick Owl(마켓플레이스 가격) 및 유럽중앙은행(환율). 데이터는 당사 서버가 다운로드하며, 사용자의 브라우저는 이들에 접속하지 않습니다.",
       "disclaimer": "일부 이미지는 브라우저가 이러한 제3자의 서버에서 직접 불러올 수 있으며, 이 경우 일반적인 이미지 요청의 일부로 귀하의 IP 주소가 해당 제3자에게 전송됩니다. BrickScanr은 이러한 제3자가 데이터를 어떻게 처리하는지 통제하지 않습니다. 사용자는 해당 사이트의 개인정보 처리방침을 확인하시기 바랍니다.",
       "intro": "BrickScanr은 다음을 포함하여 제3자 서비스에서 검색한 데이터를 표시합니다:",
       "lego": "LEGO®",
@@ -320,7 +329,7 @@
         "title": "BrickScanr 콘텐츠"
       },
       "third-party": {
-        "description": "BrickScanr은 LEGO®, BrickLink®, Rebrickable® 또는 기타 외부 출처에서 제공되는 타사 데이터, 상표, 제품 이름, 이미지 또는 기타 자료에 대한 소유권을 주장하지 않습니다.",
+        "description": "BrickScanr은 LEGO®, BrickLink®, Rebrickable®, Brick Owl 또는 기타 외부 출처에서 제공되는 타사 데이터, 상표, 제품 이름, 이미지 또는 기타 자료에 대한 소유권을 주장하지 않습니다.",
         "title": "타사 콘텐츠"
       },
       "title": "3. 지적 재산권"
@@ -347,6 +356,11 @@
         "title": "BrickLink®",
         "usage": "BrickLink®은 제3자 서비스이자 상표입니다. BrickScanr은 BrickLink API 사용 약관에 따라 BrickLink 데이터를 사용합니다."
       },
+      "brickowl": {
+        "affiliation": "BrickScanr은 Brick Owl과 제휴하지 않으며, 승인되거나 후원되지 않았습니다. 사용자는 Brick Owl에서 제공되는 데이터 사용 시 Brick Owl의 적용 약관을 준수해야 합니다.",
+        "title": "Brick Owl",
+        "usage": "Brick Owl은 제3자 마켓플레이스이며 해당 소유자의 상표입니다. 서비스에 표시되는 마켓플레이스 가격은 Brick Owl의 API를 통해 해당 상점들에서 가져온 것입니다. 매일 업데이트되는 평균가와 최저가이며 판매 제안이 아닙니다. 영국 파운드로 표시되지 않는 경우 유럽중앙은행이 발표하는 유로 기준 환율로 환산한 대략적인 금액입니다."
+      },
       "lego": {
         "rights": "모든 LEGO 관련 이름, 제품 참조 및 데이터는 각 권리 보유자의 독점 재산입니다. BrickScanr을 통한 이러한 데이터의 사용은 추가 권한을 부여하지 않습니다.",
         "title": "LEGO®",
@@ -362,7 +376,7 @@
   },
   "legal": {
     "title": "운영자 정보",
-    "last-updated": "최종 업데이트: 2026년 7월 13일",
+    "last-updated": "최종 업데이트: 2026년 12월 30일",
     "editor": {
       "title": "사이트 발행인",
       "description": "BrickScanr는 프랑스에 거주하는 개인 Matthieu Freitag가 발행하는 개인적·비영리 프로젝트입니다. 직업적으로 활동하지 않는 개인이므로, 발행인의 우편 주소는 2004년 6월 21일 프랑스 법률 제2004-575호(LCEN) 제6-III조에 따라 여기에 게시하지 않으며, 아래 호스팅 제공업체에는 제공되었습니다. 발행인 연락처:"
@@ -377,7 +391,7 @@
     },
     "ip": {
       "title": "지식재산 및 콘텐츠",
-      "description": "BrickScanr의 명칭, 로고, 인터페이스 디자인은 발행인에게 귀속됩니다. BrickScanr는 제3자(LEGO®, BrickLink, Rebrickable)에서 가져온 데이터를 표시하는 정보 도구이며, 해당 명칭·상표·데이터는 각 소유자에게 귀속되고 BrickScanr는 이들과 제휴하거나 보증 관계에 있지 않습니다. 표시된 가격과 재고는 참고용이며 보증되지 않습니다."
+      "description": "BrickScanr의 명칭, 로고, 인터페이스 디자인은 발행인에게 귀속됩니다. BrickScanr는 제3자(LEGO®, BrickLink, Rebrickable, Brick Owl)에서 가져온 데이터를 표시하는 정보 도구이며, 해당 명칭·상표·데이터는 각 소유자에게 귀속되고 BrickScanr는 이들과 제휴하거나 보증 관계에 있지 않습니다. 표시된 가격과 재고는 참고용이며 보증되지 않습니다."
     },
     "contact": {
       "title": "문의",

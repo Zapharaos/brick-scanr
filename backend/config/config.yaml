@@ -177,6 +177,20 @@ rate_limit:
     requests: 10
     window: 30
 
+  # Marketplace prices endpoint
+  # Default value: 60 requests per 60 seconds
+  marketplace_prices:
+    requests: 60
+    window: 60
+
+# Marketplace prices (Brick Owl), turned off without an API key: see api_clients.brickowl
+marketplace:
+
+  # SQLite database of the current prices and of their daily history.
+  # The history cannot be downloaded again: keep it on a durable volume, and back it up (see README.md)
+  # Default value: "data/marketplace.db"
+  database_path: "data/marketplace.db"
+
 # Websockets
 websocket:
 
@@ -293,6 +307,26 @@ api_clients:
       enabled: true
       baseline_response_time_ms: 300
       slow_threshold_multiplier: 3.0
+
+  # Brick Owl API client configuration, see: https://www.brickowl.com/api_docs
+  # Source of the marketplace prices, in a few files downloaded once a day
+  brickowl:
+
+    # Base URL for the Brick Owl API
+    # Default value: "https://api.brickowl.com/v1"
+    api_base_url: "https://api.brickowl.com/v1"
+
+    # API key. Leave EMPTY in the repo. Provide it at runtime via the environment
+    # variable BRICK_SCANR_API_CLIENTS_BRICKOWL_API_KEY (it is a secret).
+    # Without it, nothing is downloaded and no marketplace price is shown.
+    api_key: ""
+
+  # Exchange rates of the European Central Bank, to convert the Brick Owl prices (GBP)
+  ecb:
+
+    # URL of the daily reference rates
+    # Default value: "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml"
+    rates_url: "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml"
 
   # Pick-a-Brick API client configuration
   pickabrick:

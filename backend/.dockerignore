@@ -5,6 +5,7 @@
 bin
 docs
 logs
+data
 tmp
 *.md
 Dockerfile
