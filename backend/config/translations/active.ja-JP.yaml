@@ -1,6 +1,14 @@
 set:
   export:
     sheet: "セット"
+    totals: "合計（数量 × 単価）"
+    missing: "価格のない行"
+
+    notice:
+      shipping: "送料とストアの最低注文金額は含まれていません。"
+      not-comparable: "合計は比較できません。一部の販売元で価格のない行があります。"
+      approximate: "≈ 英ポンドから換算したおおよその金額"
+      other-currency: "Brick Owlの価格は比較に含まれていません。別の通貨で表示されており、為替レートが不明です。"
 
     columns:
       index: "インデックス"
@@ -11,6 +19,10 @@ set:
       quantity: "数量"
       price-unit: "単価"
       price-total: "合計金額"
+      new-average: "新品、平均"
+      used-average: "中古、平均"
+      cheapest: "最安の販売元"
+      price-date: "価格の日付"
       url: "Lego.com"
 
 status:

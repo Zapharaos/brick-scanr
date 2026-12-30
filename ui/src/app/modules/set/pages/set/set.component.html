@@ -163,6 +163,10 @@
       </div>
     }
 
+    @if (market && !errorKey) {
+      <app-comparison-totals class="w-full" [totals]="totals" [market]="market" legoLabel="Pick-a-Brick" page="set"/>
+    }
+
     @if (!errorKey) {
       <div class="table-wrapper parts-table">
         <p-table #dt
@@ -170,7 +174,7 @@
                  [value]="getBricks()"
                  [rowHover]="true"
                  sortMode="multiple" [multiSortMeta]="[{field: 'index', order: 1}]"
-                 [tableStyle]="{ 'min-width': '50rem' }" [scrollable]="true">
+                 [tableStyle]="{ 'min-width': market ? '72rem' : '50rem' }" [scrollable]="true">
           <ng-template pTemplate="caption">
             <div class="flex flex-wrap justify-between items-center gap-x-2 gap-y-3 sm:gap-x-5 pb-4">
 
@@ -200,6 +204,28 @@
               <!-- Export button -->
               <p-button styleClass="max-sm:!w-11 max-sm:[&>.p-button-label]:hidden" icon="pi pi-download" label="{{'actions.export'|translate}}" [ariaLabel]="'actions.export' | translate" (click)="onExportClick()" [disabled]="!getSet() || exportLoading || (isLoading() && getStateLabel() !== '')"/>
             </div>
+
+            @if (market) {
+              <!-- Labels are translated here, no item template: p-select also reads them out to screen readers -->
+              <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 pb-4">
+                <p-select class="sm:w-52" [class.filter-active]="source !== 'all'" [options]="[
+                            { value: 'all', label: 'compare.all-sources' | translate },
+                            { value: 'lego', label: 'Pick-a-Brick' },
+                            { value: 'brickowl', label: 'Brick Owl' },
+                          ]" optionValue="value" optionLabel="label"
+                          [ariaLabel]="'compare.source' | translate" [(ngModel)]="source" (ngModelChange)="applyFilter()"/>
+                <p-select class="sm:w-52" [class.filter-active]="condition !== 'all' && source !== 'lego'" [options]="[
+                            { value: 'all', label: 'compare.all-conditions' | translate },
+                            { value: 'new', label: 'collection.condition.new' | translate },
+                            { value: 'used', label: 'collection.condition.used' | translate },
+                          ]" optionValue="value" optionLabel="label" [disabled]="source === 'lego'"
+                          [ariaLabel]="'collection.condition.label' | translate" [(ngModel)]="condition" (ngModelChange)="applyFilter()"/>
+                <p-inputnumber [(ngModel)]="min" (ngModelChange)="applyFilter()" [disabled]="brickFilter === 'missing'" [min]="0" [maxFractionDigits]="4" [locale]="xLocale" [fluid]="true" class="sm:w-44"
+                               [placeholder]="'compare.min' | translate:{ currency }" [ariaLabel]="'compare.min' | translate:{ currency }"/>
+                <p-inputnumber [(ngModel)]="max" (ngModelChange)="applyFilter()" [disabled]="brickFilter === 'missing'" [min]="0" [maxFractionDigits]="4" [locale]="xLocale" [fluid]="true" class="sm:w-44"
+                               [placeholder]="'compare.max' | translate:{ currency }" [ariaLabel]="'compare.max' | translate:{ currency }"/>
+              </div>
+            }
 
             <app-table-sort [table]="dt" [options]="sortOptions" [showLabel]="false">
               <!-- Translated labels, no template: p-select also reads them out to screen readers -->
@@ -243,7 +269,7 @@
                   <p-sortIcon field="color.name"></p-sortIcon>
                 </div>
               </th>
-              <th pSortableColumn="name">
+              <th pSortableColumn="name" [class.min-w-52]="market">
                 <div class="flex items-center gap-2 flex-nowrap text-nowrap">
                   {{'brick.brick' | translate}}
                   <p-sortIcon field="name"></p-sortIcon>
@@ -257,16 +283,27 @@
               </th>
               <th pSortableColumn="price.cent_amount">
                 <div class="flex sm:justify-end items-center gap-2 flex-nowrap text-nowrap">
-                  {{'brick.price-pickabrick' | translate}}
+                  {{ market ? 'Pick-a-Brick' : ('brick.price-pickabrick' | translate) }}
                   <p-sortIcon field="price.cent_amount"></p-sortIcon>
                 </div>
               </th>
-              <th pSortableColumn="total_price.cent_amount">
-                <div class="flex sm:justify-end items-center gap-2 flex-nowrap text-nowrap">
-                  {{'brick.price-total' | translate}}
+              <th pSortableColumn="total_price.cent_amount" [class.min-w-36]="market">
+                <div class="flex sm:justify-end items-center gap-2 flex-nowrap text-right" [class.text-nowrap]="!market">
+                  {{'brick.price-total' | translate}}{{ market ? ' (Pick-a-Brick)' : '' }}
                   <p-sortIcon field="total_price.cent_amount"></p-sortIcon>
                 </div>
               </th>
+              @if (market) {
+                @for (condition of conditions; track condition) {
+                  <th [pSortableColumn]="'comparison.offers.' + condition + '.amount'" class="min-w-32">
+                    <div class="flex justify-end items-center gap-2 text-right">
+                      {{ 'compare.' + condition | translate }}
+                      <p-sortIcon [field]="'comparison.offers.' + condition + '.amount'"></p-sortIcon>
+                    </div>
+                  </th>
+                }
+                <th class="min-w-32">{{ 'compare.cheapest' | translate }}</th>
+              }
               <th>
                 {{'brick.lego-com' | translate}}
               </th>
@@ -288,7 +325,7 @@
             </tr>
           </ng-template>
           <ng-template pTemplate="body" #row let-item>
-            <tr class="part-row">
+            <tr class="part-row" [class.compared]="market">
 
               <!-- Column : Index (hidden when in production) -->
               @if (!hideIndexColumn) {
@@ -365,6 +402,22 @@
                 }
               </td>
 
+              <!-- Columns : Brick Owl prices, linked as it requires, and cheapest source -->
+              @if (item.comparison; as comparison) {
+                @for (condition of conditions; track condition) {
+                  <td [class]="'cell-number cell-' + condition" [attr.data-label]="'compare.' + condition | translate">
+                    @if (prices.format(comparison.offers[condition]); as price) {
+                      <a class="clickable-id" [href]="comparison.url" target="_blank" rel="noopener" (click)="analytics.trackOutbound(comparison.url, 'set')">{{ price }}</a>
+                    } @else {
+                      {{ 'brick.status.unknown' | translate }}
+                    }
+                  </td>
+                }
+                <td class="cell-cheapest" [attr.data-label]="'compare.cheapest' | translate">
+                  {{ comparison.cheapest === 'lego' ? 'Pick-a-Brick' : ((comparison.cheapest ? 'compare.' + comparison.cheapest : 'brick.status.unknown') | translate) }}
+                </td>
+              }
+
               <!-- Column : Lego (URL) -->
               <td class="cell-link">
                 @if (item.pickabrick_url) {
@@ -376,7 +429,7 @@
           </ng-template>
           <ng-template #emptymessage>
             <tr>
-              <td colspan="8" class="text-center">{{ (globalFilterValue || brickFilter !== 'all' ? 'home.search.no-results' : 'set.empty-inventory') | translate }}</td>
+              <td [attr.colspan]="market ? 11 : 8" class="text-center">{{ (getSet()?.bricks?.length ? 'home.search.no-results' : 'set.empty-inventory') | translate }}</td>
             </tr>
           </ng-template>
         </p-table>

@@ -3,6 +3,7 @@ import {ActivatedRoute, Router, RouterLink} from '@angular/router';
 import {Button} from "primeng/button";
 import {IconField} from "primeng/iconfield";
 import {InputIcon} from "primeng/inputicon";
+import {InputNumber} from "primeng/inputnumber";
 import {InputText} from "primeng/inputtext";
 import {PrimeTemplate} from "primeng/api";
 import {ProgressBar} from "primeng/progressbar";
@@ -12,17 +13,18 @@ import {Tag} from "primeng/tag";
 import {TranslatePipe, TranslateService} from "@ngx-translate/core";
 import {BrickFilter, BrickUtils} from "@shared/utils/brick";
 import {PriceUtils} from '@shared/utils/price';
-import {SetDetailsResponse, SetExternal, SetBrick, SetService, UtilsPrice} from '@core/api';
+import {SetDetailsResponse, SetExternal, SetBrick, SetFetchStatus, SetService, UtilsPrice} from '@core/api';
 import {NotificationUtilsService} from '@shared/services/notification-utils.service';
 import {SetService as WsSetService, ThrottleStatus} from '@modules/set/services/set.service';
 import {ThrottleState} from '@core/api';
 import {BasicLayoutComponent} from '@shared/layouts/basic-layout/basic-layout.component';
 import {SearchbarComponent} from '@shared/components/search/search.component';
-import {finalize, map, Subscription} from 'rxjs';
+import {filter, finalize, map, Observable, of, Subscription, switchMap, take} from 'rxjs';
 import {Skeleton} from 'primeng/skeleton';
 import {NgForOf, NgTemplateOutlet} from '@angular/common';
 import {environment} from '../../../../../environments/environment';
 import {SetUtils} from '@shared/utils/set';
+import {SetState} from '@modules/set/enums/set-state';
 import {MARKETPLACES} from '@core/config/marketplaces.config';
 import {LocaleService} from '@core/services/locale.service';
 import {AnalyticsService} from '@core/services/analytics.service';
@@ -34,8 +36,22 @@ import {Select} from 'primeng/select';
 import {SelectButton} from 'primeng/selectbutton';
 import {TableSortComponent} from '@shared/components/table-sort/table-sort.component';
 import {MarketplacePricesComponent} from '@shared/components/marketplace-prices/marketplace-prices.component';
+import {ComparisonTotalsComponent} from '@shared/components/comparison-totals/comparison-totals.component';
+import {
+  comparePrices, Comparison, legoOffer, Market, matchesFilters, OfferFilters, partQueries, PriceComparisonService, SourceTotal, totalBySource,
+} from '@shared/services/price-comparison.service';
 import {CollectionActionsComponent} from '@shared/components/collection-actions/collection-actions.component';
 import {ScrollToTopComponent} from '@shared/components/scroll-to-top/scroll-to-top.component';
+
+const SORT_OPTIONS = [
+  {field: 'index', label: 'brick.index'},
+  {field: 'name', label: 'brick.brick'},
+  {field: 'color.name', label: 'brick.color'},
+  {field: 'status', label: 'brick.status.label'},
+  {field: 'quantity', label: 'brick.quantity'},
+  {field: 'price.cent_amount', label: 'brick.price-pickabrick'},
+  {field: 'total_price.cent_amount', label: 'brick.price-total'},
+];
 
 @Component({
   selector: 'app-set',
@@ -46,6 +62,7 @@ import {ScrollToTopComponent} from '@shared/components/scroll-to-top/scroll-to-t
     Button,
     IconField,
     InputIcon,
+    InputNumber,
     InputText,
     PrimeTemplate,
     ProgressBar,
@@ -63,6 +80,7 @@ import {ScrollToTopComponent} from '@shared/components/scroll-to-top/scroll-to-t
     TableSortComponent,
     CollectionActionsComponent,
     MarketplacePricesComponent,
+    ComparisonTotalsComponent,
   ],
   templateUrl: './set.component.html',
   styleUrl: './set.component.scss'
@@ -76,19 +94,13 @@ export class SetComponent implements OnInit, OnDestroy {
   /** Translation key of the message shown instead of the page when loading failed. */
   errorKey?: string;
   private failureSubscription?: Subscription;
+  private detailsSubscription?: Subscription;
   private setSubscription?: Subscription;
   private throttleSubscription?: Subscription;
   private etaSubscription?: Subscription;
+  private marketSubscription?: Subscription;
   protected readonly hideIndexColumn = environment.tableSetHideIndex;
-  protected readonly sortOptions = [
-    {field: 'index', label: 'brick.index'},
-    {field: 'name', label: 'brick.brick'},
-    {field: 'color.name', label: 'brick.color'},
-    {field: 'status', label: 'brick.status.label'},
-    {field: 'quantity', label: 'brick.quantity'},
-    {field: 'price.cent_amount', label: 'brick.price-pickabrick'},
-    {field: 'total_price.cent_amount', label: 'brick.price-total'},
-  ];
+  protected sortOptions = SORT_OPTIONS;
 
   // Upstream throttling banner state
   protected throttle: ThrottleStatus = {state: ThrottleState.StateNormal};
@@ -103,9 +115,19 @@ export class SetComponent implements OnInit, OnDestroy {
   // Cap the displayed countdown to guard against a skewed client clock (5 min)
   private static readonly THROTTLE_COUNTDOWN_CAP = 5 * 60;
 
-  filteredBricks: SetBrick[] = [];
+  /** Marketplace prices of the parts, once their list is complete; undefined when there are none. */
+  protected market?: Market;
+  private lines: (SetBrick & { comparison: Comparison })[] = [];
+  protected totals: SourceTotal[] = [];
+  protected source: OfferFilters['source'] = 'all';
+  protected condition: OfferFilters['condition'] = 'all';
+  protected min: number | null = null;
+  protected max: number | null = null;
+
+  filteredBricks: (SetBrick & { comparison?: Comparison })[] = [];
   globalFilterValue: string = '';
   brickFilter: BrickFilter = 'all';
+  protected readonly conditions = ['new', 'used'] as const;
   protected readonly brickFilters: BrickFilter[] = ['all', 'available', 'missing'];
 
   constructor(
@@ -117,8 +139,9 @@ export class SetComponent implements OnInit, OnDestroy {
     private route: ActivatedRoute,
     private localeService: LocaleService,
     private translateService: TranslateService,
-    private analytics: AnalyticsService,
+    protected analytics: AnalyticsService,
     private seo: SeoService,
+    protected prices: PriceComparisonService,
   ) {}
 
   ngOnInit(): void {
@@ -163,12 +186,44 @@ export class SetComponent implements OnInit, OnDestroy {
       this.wsSetService.disconnect(this.ws);
       this.ws = '';
     }
+    this.detailsSubscription?.unsubscribe();
     this.setSubscription?.unsubscribe();
     this.throttleSubscription?.unsubscribe();
     this.etaSubscription?.unsubscribe();
+    this.clearMarket();
     this.throttle = {state: ThrottleState.StateNormal};
     this.clearThrottle();
     this.etaSeconds = undefined;
+  }
+
+  private clearMarket(): void {
+    this.marketSubscription?.unsubscribe();
+    this.market = undefined;
+    this.lines = [];
+    this.totals = [];
+    this.sortOptions = SORT_OPTIONS;
+  }
+
+  /** Compares the prices of the parts, once their list is complete. */
+  private loadMarket(complete: Observable<unknown> = of(true)): void {
+    this.marketSubscription?.unsubscribe();
+    this.marketSubscription = complete.pipe(
+      switchMap(() => this.prices.load((this.set?.bricks ?? []).flatMap(partQueries))),
+    ).subscribe(market => {
+      if (!market) return;
+      const currency = this.localeService.getCurrency();
+      this.market = market;
+      this.lines = (this.set?.bricks ?? []).map(brick => ({
+        ...brick,
+        comparison: comparePrices(legoOffer(brick.price, brick.status), partQueries(brick), market, currency),
+      }));
+      this.totals = totalBySource(this.lines, currency);
+      this.sortOptions = [...SORT_OPTIONS,
+        {field: 'comparison.offers.new.amount', label: 'compare.new'},
+        {field: 'comparison.offers.used.amount', label: 'compare.used'},
+      ];
+      this.applyFilter();
+    });
   }
 
   getSet(): SetExternal | undefined {
@@ -193,13 +248,16 @@ export class SetComponent implements OnInit, OnDestroy {
 
   fetchDetails(set: string): void {
     this.errorKey = undefined;
-    this.setService.fetchSetDetails(set).subscribe({
+    this.clearMarket();
+    this.detailsSubscription?.unsubscribe(); // a late answer for the previous set must not come back
+    this.detailsSubscription = this.setService.fetchSetDetails(set).subscribe({
       next: (res: SetDetailsResponse)  => {
         // Set details fetching completed
         if (res.completed) {
           this.set = res.set
           this.applyFilter();
           this.updateTitle();
+          this.loadMarket();
           return;
         }
 
@@ -228,6 +286,10 @@ export class SetComponent implements OnInit, OnDestroy {
           this.updateTitle();
           this.applyFilter();
         });
+
+        // The state is also completed when the server stops before the end: the parts would be compared on a partial list
+        this.loadMarket(this.wsSetService.getState$(this.ws).pipe(
+          filter(state => state === SetState.COMPLETED && this.set?.fetch_status === SetFetchStatus.FetchStatusCompleted), take(1)));
       },
       error: error => {
         switch (error.status) {
@@ -307,6 +369,14 @@ export class SetComponent implements OnInit, OnDestroy {
     return PriceUtils.formatPrice(price, this.localeService.getXLocale());
   }
 
+  get currency(): string {
+    return this.localeService.getCurrency();
+  }
+
+  get xLocale(): string {
+    return this.localeService.getXLocale();
+  }
+
   get locale(): string {
     return this.localeService.getUrlPath();
   }
@@ -318,11 +388,20 @@ export class SetComponent implements OnInit, OnDestroy {
 
   /** Kept in a field: the table resets when it is given a new array. */
   applyFilter(): void {
-    this.filteredBricks = BrickUtils.filterList(this.set?.bricks ?? [], this.globalFilterValue, this.brickFilter,
-      (key: string) => this.translateService.instant(key));
+    const translate = (key: string) => this.translateService.instant(key);
+    if (!this.market) {
+      this.filteredBricks = BrickUtils.filterList(this.set?.bricks ?? [], this.globalFilterValue, this.brickFilter, translate);
+      return;
+    }
+    const filters: OfferFilters = {
+      availability: this.brickFilter, source: this.source, min: this.min, max: this.max,
+      condition: this.source === 'lego' ? 'all' : this.condition, // everything is new there
+    };
+    const lines = this.lines.filter(({comparison}) => matchesFilters(comparison, filters, this.currency));
+    this.filteredBricks = BrickUtils.filterList(lines, this.globalFilterValue, 'all', translate);
   }
 
-  getBricks(): SetBrick[] {
+  getBricks(): (SetBrick & { comparison?: Comparison })[] {
     return this.filteredBricks;
   }
 

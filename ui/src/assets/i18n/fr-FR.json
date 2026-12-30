@@ -82,6 +82,25 @@
       "unknown": "Inconnu"
     }
   },
+  "compare": {
+    "title": "Comparaison des prix",
+    "source": "Source",
+    "all-sources": "Toutes les sources",
+    "all-conditions": "Neuf et occasion",
+    "new": "Brick Owl, neuf (moyenne)",
+    "used": "Brick Owl, occasion (moyenne)",
+    "cheapest": "Source la moins chère",
+    "total": "Total",
+    "missing": "Lignes sans prix",
+    "other-currency-lines": "Lignes dans une autre devise",
+    "min": "Prix min. ({{currency}})",
+    "max": "Prix max. ({{currency}})",
+    "not-comparable": "Ces totaux ne sont pas comparables : ils n’incluent pas toutes les lignes.",
+    "other-currency": "Les prix Brick Owl sont exclus de la comparaison : ils sont en {{market}}, et leur taux de change vers {{currency}} est inconnu.",
+    "shipping": "Les frais de port et les minimums de commande des boutiques ne sont pas inclus.",
+    "show": "Comparer les prix",
+    "hide": "Masquer la comparaison"
+  },
   "footer": {
     "copyright": "© {{year}} BrickScanr par ",
     "privacy-policy": "Politique de confidentialité",
@@ -157,7 +176,7 @@
     },
     "cookies": {
       "description": "BrickScanr n’utilise pas de cookies - y compris notre outil de mesure d’audience, qui fonctionne sans cookie.",
-      "local-storage": "Vos préférences d’affichage et vos recherches récentes sont enregistrées dans votre navigateur, sur cet appareil. Vous pouvez effacer vos recherches récentes à tout moment depuis le champ de recherche. Votre collection (inventaire, wishlist et détails d’achat) y est également enregistrée et n’est pas envoyée à nos serveurs. Vous pouvez supprimer ses entrées ou les exporter depuis la page de la collection.",
+      "local-storage": "Vos préférences d’affichage et vos recherches récentes sont enregistrées dans votre navigateur, sur cet appareil. Vous pouvez effacer vos recherches récentes à tout moment depuis le champ de recherche. Votre collection (inventaire, wishlist et détails d’achat) y est également enregistrée et n’est pas envoyée à nos serveurs, à une exception près : lorsque vous comparez les prix de votre collection, les numéros de ses sets et de ses briques sont envoyés sans aucun autre détail, et ne sont ni conservés ni journalisés. Vous pouvez supprimer ses entrées ou les exporter depuis la page de la collection.",
       "title": "2. UTILISONS-NOUS DES COOKIES ?"
     },
     "external-links": {

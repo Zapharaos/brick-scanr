@@ -1,0 +1,41 @@
+<section class="w-full flex flex-col gap-2">
+  <table class="w-full sm:w-fit">
+    <caption class="text-left font-bold pb-1">{{ 'compare.title' | translate }}</caption>
+    <thead>
+      <tr class="text-light align-bottom">
+        <th scope="col" class="pr-4 text-left font-normal">{{ 'compare.source' | translate }}</th>
+        <th scope="col" class="pr-4 text-right font-normal">{{ 'compare.total' | translate }}</th>
+        <th scope="col" class="text-right font-normal">{{ 'compare.missing' | translate }}</th>
+        @if (hasOtherCurrency()) {
+          <th scope="col" class="pl-4 text-right font-normal">{{ 'compare.other-currency-lines' | translate }}</th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (total of totals(); track total.source) {
+        <tr>
+          <th scope="row" class="pr-4 text-left font-normal">{{ total.source === 'lego' ? legoLabel() : ('compare.' + total.source | translate) }}</th>
+          <td class="pr-4 text-right font-bold tabular-nums whitespace-nowrap">{{ prices.format(total) ?? ('brick.status.unknown' | translate) }}</td>
+          <td class="text-right tabular-nums">{{ total.missing }}</td>
+          @if (hasOtherCurrency()) {
+            <td class="pl-4 text-right tabular-nums">{{ total.otherCurrency }}</td>
+          }
+        </tr>
+      }
+    </tbody>
+  </table>
+  <div class="max-w-prose">
+    @if (incomplete()) {
+      <p class="font-bold">{{ 'compare.not-comparable' | translate }}</p>
+    }
+    @if (market().currency !== localeService.getCurrency()) {
+      <p class="font-bold">{{ 'compare.other-currency' | translate:{ currency: localeService.getCurrency(), market: market().currency } }}</p>
+    }
+    <p>{{ 'compare.shipping' | translate }}</p>
+    <p class="text-light">
+      <a class="underline" href="https://www.brickowl.com" target="_blank" rel="noopener" (click)="analytics.trackOutbound('https://www.brickowl.com', page())">Brick Owl</a>
+      @if (date()) {<span> · {{ date() }}</span>}
+      @if (market().approximate) {<span> · ≈ {{ 'marketplace.approximate' | translate }}</span>}
+    </p>
+  </div>
+</section>

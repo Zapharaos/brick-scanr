@@ -1,6 +1,7 @@
 package handlers
 
 import (
+	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -9,6 +10,7 @@ import (
 	"github.com/Zapharaos/brick-scanr-backend/internal/brickowl"
 	"github.com/Zapharaos/brick-scanr-backend/internal/handlers/render"
 	"golang.org/x/text/currency"
+	"golang.org/x/text/language"
 )
 
 const (
@@ -53,16 +55,20 @@ func FetchMarketplacePrices(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 
-	service := brickowl.S()
-	if service == nil {
-		render.JSON(w, r, brickowl.Prices{Prices: []brickowl.Price{}})
-		return
-	}
-	unit, _ := currency.FromTag(GetLanguageFromContext(r))
-	prices, err := service.Prices(r.Context(), request.Items, unit.String())
+	prices, err := marketplacePrices(r.Context(), request.Items, GetLanguageFromContext(r))
 	if err != nil {
 		render.Error(w, r, err, "Failed to read the marketplace prices")
 		return
 	}
 	render.JSON(w, r, prices)
+}
+
+// marketplacePrices returns the prices in the currency of the locale, unavailable when they are turned off
+func marketplacePrices(ctx context.Context, items []brickowl.Query, tag language.Tag) (brickowl.Prices, error) {
+	service := brickowl.S()
+	if service == nil {
+		return brickowl.Prices{Prices: []brickowl.Price{}}, nil
+	}
+	unit, _ := currency.FromTag(tag)
+	return service.Prices(ctx, items, unit.String())
 }

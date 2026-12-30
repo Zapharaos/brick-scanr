@@ -1,5 +1,6 @@
 import {Injectable, signal} from '@angular/core';
 import {BrickLocale, HandlersSearchResponseItem, SetExternal, UtilsPrice} from '@core/api';
+import {PriceUtils} from '@shared/utils/price';
 
 export type CollectionList = 'inventory' | 'wishlist';
 
@@ -23,7 +24,16 @@ export interface CollectionItem {
   /** YYYY-MM-DD */
   date?: string;
   condition?: 'new' | 'used';
+  /** LEGO.com price of one unit, updated when the page of the item is open: asking for it here takes one request per item. */
+  lego_price?: UtilsPrice;
+  /** YYYY-MM-DD, day the server got the price. */
+  lego_date?: string;
 }
+
+const legoPrice = (price?: UtilsPrice): Pick<CollectionItem, 'lego_price' | 'lego_date'> => PriceUtils.hasPrice(price) && price!.fetchedAt ? {
+  lego_price: {cent_amount: price!.cent_amount, currency_code: price!.currency_code},
+  lego_date: new Date(price!.fetchedAt).toISOString().slice(0, 10),
+} : {};
 
 export function itemFromSet(set: SetExternal): CollectionItem | undefined {
   const number = set.number || set.bricklink_number;
@@ -31,6 +41,7 @@ export function itemFromSet(set: SetExternal): CollectionItem | undefined {
     list: 'inventory', kind: 'set', quantity: 1, number,
     name: set.name || set.bricklink_name || number,
     image_url: set.image_url || undefined, fallback_image_url: set.fallback_image_url || undefined,
+    ...legoPrice(set.price),
   } : undefined;
 }
 
@@ -49,6 +60,7 @@ export function itemFromBrick(brick: BrickLocale): CollectionItem | undefined {
     color: brick.color?.name || undefined,
     name: brick.name || (element_id ?? design_id)!,
     image_url: brick.image_url || undefined, fallback_image_url: brick.fallback_image_url || undefined,
+    ...legoPrice(brick.price),
   } : undefined;
 }
 
@@ -92,16 +104,22 @@ function parseItem(raw: any): CollectionItem {
   check(raw.kind === 'set' ? !!raw.number : raw.kind === 'brick' && !!(raw.element_id || raw.design_id));
   check(typeof raw.name === 'string');
   check(Number.isSafeInteger(raw.quantity) && raw.quantity > 0);
-  check(raw.price === undefined || (Number.isSafeInteger(raw.price?.cent_amount) && raw.price.cent_amount >= 0
-    && /^[A-Z]{3}$/.test(raw.price.currency_code)));
-  check(raw.date === undefined || (/^\d{4}-\d{2}-\d{2}$/.test(raw.date) && !isNaN(Date.parse(raw.date))));
+  const price = (value: any): UtilsPrice | undefined => {
+    check(value === undefined || (Number.isSafeInteger(value?.cent_amount) && value.cent_amount >= 0
+      && /^[A-Z]{3}$/.test(value.currency_code)));
+    return value && {cent_amount: value.cent_amount, currency_code: value.currency_code};
+  };
+  const date = (value: any): string | undefined => {
+    check(value === undefined || (/^\d{4}-\d{2}-\d{2}$/.test(value) && !isNaN(Date.parse(value))));
+    return value;
+  };
   check(raw.condition === undefined || raw.condition === 'new' || raw.condition === 'used');
 
   return {
-    list: raw.list, kind: raw.kind, name: raw.name, quantity: raw.quantity, date: raw.date, condition: raw.condition,
+    list: raw.list, kind: raw.kind, name: raw.name, quantity: raw.quantity, date: date(raw.date), condition: raw.condition,
     number: text(raw.number), element_id: text(raw.element_id), design_id: text(raw.design_id), color: text(raw.color),
     image_url: image(raw.image_url), fallback_image_url: image(raw.fallback_image_url),
-    price: raw.price && {cent_amount: raw.price.cent_amount, currency_code: raw.price.currency_code},
+    price: price(raw.price), lego_price: price(raw.lego_price), lego_date: date(raw.lego_date),
   };
 }
 
@@ -138,6 +156,19 @@ export class CollectionService {
     this._items.update(items => [{...item, id: id as number}, ...items]);
     // Without it, the browser may delete the data when it runs out of space
     navigator.storage?.persist?.().catch(() => undefined);
+  }
+
+  /** Updates the LEGO.com price of the saved copies of the item, and nothing else: another tab may have changed the rest. */
+  async refreshLegoPrice(item: CollectionItem): Promise<void> {
+    const {lego_price, lego_date} = item;
+    if (!lego_date) return;
+    await this.write(store => {
+      const saved: IDBRequest<CollectionItem[]> = store.getAll();
+      saved.onsuccess = () => saved.result
+        .filter(other => isSameItem(other, item) && (other.lego_date ?? '') <= lego_date)
+        .forEach(other => store.put({...other, lego_price, lego_date}));
+    });
+    await this.load();
   }
 
   async remove(item: CollectionItem): Promise<void> {

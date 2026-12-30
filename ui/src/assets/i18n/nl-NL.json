@@ -82,6 +82,25 @@
       "unknown": "Onbekend"
     }
   },
+  "compare": {
+    "title": "Prijsvergelijking",
+    "source": "Bron",
+    "all-sources": "Alle bronnen",
+    "all-conditions": "Nieuw en gebruikt",
+    "new": "Brick Owl, nieuw (gemiddelde)",
+    "used": "Brick Owl, gebruikt (gemiddelde)",
+    "cheapest": "Goedkoopste bron",
+    "total": "Totaal",
+    "missing": "Regels zonder prijs",
+    "other-currency-lines": "Regels in een andere valuta",
+    "min": "Min. prijs ({{currency}})",
+    "max": "Max. prijs ({{currency}})",
+    "not-comparable": "Deze totalen zijn niet vergelijkbaar: ze bevatten niet alle regels.",
+    "other-currency": "De prijzen van Brick Owl tellen niet mee in de vergelijking: ze zijn in {{market}} en hun wisselkoers naar {{currency}} is onbekend.",
+    "shipping": "Verzendkosten en minimale bestelbedragen van winkels zijn niet inbegrepen.",
+    "show": "Prijzen vergelijken",
+    "hide": "Vergelijking verbergen"
+  },
   "footer": {
     "copyright": "© {{year}} BrickScanr door ",
     "privacy-policy": "Privacybeleid",
@@ -158,7 +177,7 @@
     },
     "cookies": {
       "description": "BrickScanr gebruikt geen cookies - ook ons bezoekersmetingshulpmiddel is cookievrij.",
-      "local-storage": "Uw weergavevoorkeuren en recente zoekopdrachten worden opgeslagen in uw browser, op dit apparaat. U kunt uw recente zoekopdrachten op elk moment wissen via het zoekveld. Uw collectie (inventaris, verlanglijst en aankoopgegevens) wordt daar ook opgeslagen en wordt niet naar onze servers verzonden. U kunt de items verwijderen of exporteren via de collectiepagina.",
+      "local-storage": "Uw weergavevoorkeuren en recente zoekopdrachten worden opgeslagen in uw browser, op dit apparaat. U kunt uw recente zoekopdrachten op elk moment wissen via het zoekveld. Uw collectie (inventaris, verlanglijst en aankoopgegevens) wordt daar ook opgeslagen en wordt niet naar onze servers verzonden, met één uitzondering: wanneer u de prijzen van uw collectie vergelijkt, worden de nummers van de sets en stenen zonder andere gegevens verzonden, en niet opgeslagen of gelogd. U kunt de items verwijderen of exporteren via de collectiepagina.",
       "title": "2. GEBRUIKEN WE COOKIES?"
     },
     "external-links": {
