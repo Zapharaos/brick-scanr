@@ -26,8 +26,8 @@ export interface ThrottleStatus {
 interface SetSession {
   wsId: string;
   ws: WebSocketSubject<any>;
+  /** Consecutive connection failures, reset as soon as the server answers */
   wsErrorsCount: number;
-  wsLastError?: Date;
   runtimeProgress?: WsruntimeProgress;
   loading: boolean;
   currentState: SetState;
@@ -39,6 +39,9 @@ interface SetSession {
   etaSubject: BehaviorSubject<number | undefined>;
   bricksMap: Map<string, SetBrick>;
 }
+
+const MAX_WS_ERRORS = 3;
+const WS_RETRY_DELAY_MS = 1000;
 
 const NORMAL_THROTTLE: ThrottleStatus = { state: ThrottleState.StateNormal };
 
@@ -195,13 +198,10 @@ export class SetService {
       this.disconnect(wsId);
     }
 
-    const url = `${environment.wsUrl}/api/v1/set/details/ws/${wsId}`;
-    const ws = new WebSocketSubject<any>(url);
-
     // Create new session
     const session: SetSession = {
       wsId,
-      ws,
+      ws: this.createSocket(wsId),
       wsErrorsCount: 0,
       loading: false,
       currentState: SetState.WAITING_INIT,
@@ -214,8 +214,15 @@ export class SetService {
     };
 
     this.sessions.set(wsId, session);
+    this.listen(wsId, session);
+  }
 
-    ws.subscribe({
+  private createSocket(wsId: string): WebSocketSubject<any> {
+    return new WebSocketSubject<any>(`${environment.wsUrl}/api/v1/set/details/ws/${wsId}`);
+  }
+
+  private listen(wsId: string, session: SetSession): void {
+    session.ws.subscribe({
       next: message => this.handleReceivedMessage(wsId, message),
       error: error => this.handleReceivedError(wsId, error),
       complete: () => {
@@ -269,22 +276,25 @@ export class SetService {
 
     this.setState(wsId, SetState.WAITING_INIT);
 
-    if (session.wsLastError && new Date().getTime() - session.wsLastError.getTime() < 10000) {
-      if (session.wsErrorsCount > 3) {
-        this.analytics.track('ws-error', { reason: 'too-many-errors' });
-        this.notificationUtilsService.showToastErrorWithTranslate('shared.errors.too-many-errors');
-        this.disconnect(wsId);
-        this.home();
-        return;
-      }
-    } else {
-      session.wsErrorsCount = 0;
+    if (session.wsErrorsCount >= MAX_WS_ERRORS) {
+      this.analytics.track('ws-error', { reason: 'too-many-errors' });
+      this.notificationUtilsService.showToastErrorWithTranslate('shared.errors.too-many-errors');
+      this.disconnect(wsId);
+      this.home();
+      return;
+    }
+    if (session.wsErrorsCount === 0) {
       this.notificationUtilsService.showToastErrorWithTranslate('shared.websocket.error.failed', error);
     }
 
-    session.wsLastError = new Date();
+    // Reopen the socket within the same session: the page is subscribed to its subjects
+    const delay = WS_RETRY_DELAY_MS * 2 ** session.wsErrorsCount;
     session.wsErrorsCount++;
-    this.connect(wsId);
+    setTimeout(() => {
+      if (this.sessions.get(wsId) !== session) return; // disconnected in the meantime
+      session.ws = this.createSocket(wsId);
+      this.listen(wsId, session);
+    }, delay);
   }
 
   private handleReceivedMessage(wsId: string, message: any) {
@@ -314,6 +324,8 @@ export class SetService {
   private handlePacketInit(wsId: string, initPacket: SetruntimePacketInit) {
     const session = this.sessions.get(wsId);
     if (!session) return;
+
+    session.wsErrorsCount = 0;
 
     // set the session
     session.set = initPacket.set;
