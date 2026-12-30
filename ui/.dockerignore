@@ -1,0 +1,12 @@
+.angular
+.claude
+.git
+.github
+.idea
+.env*
+coverage
+dist
+docs
+node_modules
+*.md
+Dockerfile

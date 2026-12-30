@@ -1,7 +1,7 @@
-![GitHub License](https://img.shields.io/github/license/Zapharaos/brick-scout-ui)
+![GitHub License](https://img.shields.io/github/license/Zapharaos/brick-scanr)
 ![Angular](https://img.shields.io/badge/Angular-21-DD0031?logo=angular&logoColor=white)
 
-**Backend:** [brick-scanr-backend](https://github.com/Zapharaos/brick-scanr-backend)
+**Backend:** [backend](../backend)
 
 # BrickScanr
 
@@ -38,8 +38,8 @@ Built with modern web technologies:
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/Zapharaos/brick-scout-ui.git
-cd brick-scout-ui
+git clone https://github.com/Zapharaos/brick-scanr.git
+cd brick-scanr/ui
 ```
 
 2. Install dependencies:
@@ -129,7 +129,9 @@ export const environment = {
 
 ### Deployment
 
-After building, deploy the contents of the `dist/brick-scanr-ui/` directory to your web server or hosting platform (e.g., Nginx, Apache, AWS S3, Netlify, Vercel).
+The [Dockerfile](Dockerfile) builds the prerendered site and serves it with nginx on port 80.
+
+Without Docker, after building, deploy the contents of the `dist/brick-scanr-ui/` directory to your web server or hosting platform (e.g., Nginx, Apache, AWS S3, Netlify, Vercel).
 
 For single-page application routing, ensure your server redirects all requests to `index.html`.
 
@@ -191,7 +193,7 @@ Contributions are welcome! Please follow these guidelines:
 
 ## 📄 License
 
-This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the **MIT License** - see the [LICENSE](../LICENSE) file for details.
 
 Copyright (c) 2026 Matthieu FREITAG
 
