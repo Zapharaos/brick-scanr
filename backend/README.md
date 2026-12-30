@@ -25,7 +25,7 @@ The backend service provides:
 
 Built with modern Go technologies and best practices:
 
-- **Go 1.25** - High-performance compiled language
+- **Go 1.26** - High-performance compiled language
 - **Chi** - Lightweight HTTP router
 - **Redis** - In-memory caching
 - **Viper** - Configuration management
@@ -44,7 +44,7 @@ Built with modern Go technologies and best practices:
 
 ### Prerequisites
 
-- **Go**: 1.25 or higher
+- **Go**: 1.26.12 or higher
 - **Docker**: 20.x or higher (for containerized deployment)
 - **Docker Compose**: 2.x or higher
 - **Make**: For build automation (optional but recommended)
