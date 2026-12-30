@@ -24,8 +24,9 @@ func exportSourceLabels(localizer interface{}) [sourceCount]string {
 	}
 }
 
-// exportGetTableColumns returns the columns for the export table, with translated labels
-func exportGetTableColumns(localizer interface{}) spit.Columns {
+// exportGetTableColumns returns the columns for the export table, with translated labels.
+// The sources are only told apart when the prices are compared.
+func exportGetTableColumns(localizer interface{}, compared bool) spit.Columns {
 	var columns spit.Columns
 
 	// Basic columns
@@ -38,11 +39,12 @@ func exportGetTableColumns(localizer interface{}) spit.Columns {
 	labelQuantity := lingo.MustTranslate(localizer, lingo.NewMessage("set.export.columns.quantity"))
 	labelUnitPrice := lingo.MustTranslate(localizer, lingo.NewMessage("set.export.columns.price-unit"))
 	labelTotalPrice := lingo.MustTranslate(localizer, lingo.NewMessage("set.export.columns.price-total"))
-	labelCheapest := lingo.MustTranslate(localizer, lingo.NewMessage("set.export.columns.cheapest"))
-	labelDate := lingo.MustTranslate(localizer, lingo.NewMessage("set.export.columns.price-date"))
 	labelURL := lingo.MustTranslate(localizer, lingo.NewMessage("set.export.columns.url"))
 
-	sources := exportSourceLabels(localizer)
+	if compared {
+		labelUnitPrice = pickabrickName + " - " + labelUnitPrice
+		labelTotalPrice = pickabrickName + " - " + labelTotalPrice
+	}
 
 	columns = append(columns,
 		spit.NewColumn("index", labelIndex),
@@ -52,18 +54,24 @@ func exportGetTableColumns(localizer interface{}) spit.Columns {
 		spit.NewColumn("element", labelElement),
 		spit.NewColumn("design", labelDesign),
 		spit.NewColumn("quantity", labelQuantity),
-		spit.NewColumn("unit-price", pickabrickName+" - "+labelUnitPrice),
-		spit.NewColumn("total-price", pickabrickName+" - "+labelTotalPrice),
-		spit.NewColumn("pickabrick-date", pickabrickName+" - "+labelDate),
+		spit.NewColumn("unit-price", labelUnitPrice),
+		spit.NewColumn("total-price", labelTotalPrice),
 		spit.NewColumn("url", labelURL),
+	)
+	if !compared {
+		return columns
+	}
+
+	labelDate := lingo.MustTranslate(localizer, lingo.NewMessage("set.export.columns.price-date"))
+	sources := exportSourceLabels(localizer)
+	return append(columns,
+		spit.NewColumn("pickabrick-date", pickabrickName+" - "+labelDate),
 		spit.NewColumn("brickowl-new", sources[sourceNew]),
 		spit.NewColumn("brickowl-used", sources[sourceUsed]),
 		spit.NewColumn("brickowl-date", brickowlName+" - "+labelDate),
 		spit.NewColumn("brickowl-url", brickowlName),
-		spit.NewColumn("cheapest", labelCheapest),
+		spit.NewColumn("cheapest", lingo.MustTranslate(localizer, lingo.NewMessage("set.export.columns.cheapest"))),
 	)
-
-	return columns
 }
 
 // ExportBuildTable builds a spit table from a set and the marketplace prices of its parts, if any
@@ -126,8 +134,13 @@ func ExportBuildTable(set Locale, localizer interface{}, tag language.Tag, marke
 		data = append(data, rowData)
 	}
 
+	columns := exportGetTableColumns(localizer, market.Available)
+	if !market.Available {
+		return &spit.Table{Data: data, Columns: columns}
+	}
+
 	// Totals of the sources, then the notices they need
-	totals := totalBySource(set.Bricks, comparisons)
+	totals := totalBySource(set.Bricks, comparisons, tag)
 	total := "-"
 	if t := totals[sourcePickabrick]; t.amount != nil {
 		total = utils.FormatAmount(*t.amount, t.currency, tag)
@@ -152,22 +165,17 @@ func ExportBuildTable(set Locale, localizer interface{}, tag language.Tag, marke
 	if totals[sourcePickabrick].missing+totals[sourceNew].missing+totals[sourceUsed].missing > 0 {
 		notices = append(notices, "set.export.notice.not-comparable")
 	}
-	if market.Available {
-		if market.Approximate {
-			notices = append(notices, "set.export.notice.approximate")
-		}
-		if unit, _ := currency.FromTag(tag); unit.String() != market.Currency {
-			notices = append(notices, "set.export.notice.other-currency")
-		}
+	if market.Approximate {
+		notices = append(notices, "set.export.notice.approximate")
+	}
+	if unit, _ := currency.FromTag(tag); unit.String() != market.Currency {
+		notices = append(notices, "set.export.notice.other-currency")
 	}
 	for _, notice := range notices {
 		data = append(data, spit.Data{"index": lingo.MustTranslate(localizer, lingo.NewMessage(notice))})
 	}
-	if market.Available {
-		data = append(data, spit.Data{"index": brickowlName + ": " + brickowlURL})
-	}
+	data = append(data, spit.Data{"index": brickowlName + ": " + brickowlURL})
 
-	columns := exportGetTableColumns(localizer)
 	return &spit.Table{
 		Data:    data,
 		Columns: columns,

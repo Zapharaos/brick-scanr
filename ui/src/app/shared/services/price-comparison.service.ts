@@ -15,6 +15,7 @@ export interface Offer {
   currency?: string;
   /** Converted from another currency. */
   approximate?: boolean;
+  /** Undefined when it is not known. */
   inStock?: boolean;
 }
 
@@ -27,8 +28,10 @@ export interface Comparison {
 
 export interface SourceTotal extends Offer {
   source: PriceSource;
-  /** Lines that the total does not include. */
+  /** Lines without a price. */
   missing: number;
+  /** Lines left out of the total because their price is in another currency. */
+  otherCurrency: number;
 }
 
 /** Brick Owl prices of a list of items. */
@@ -51,7 +54,14 @@ export interface OfferFilters {
 
 const MAX_ITEMS = 1000; // per request
 
+/** Like the server, which refuses a whole request for a single other ID. */
+const VALID_ID = /^[\x20-\x7e]{1,32}$/;
+
 const queryKey = ({type, id}: BrickowlQuery) => `${type}:${id}`;
+
+/** Items that the server accepts, each one once. */
+export const distinctQueries = (queries: BrickowlQuery[]): BrickowlQuery[] =>
+  [...new Map(queries.filter(({id}) => VALID_ID.test(id ?? '')).map(query => [queryKey(query), query])).values()];
 
 /** Elements of a part, the main one first. */
 export function partQueries(brick: SetBrick): BrickowlQuery[] {
@@ -59,40 +69,41 @@ export function partQueries(brick: SetBrick): BrickowlQuery[] {
 }
 
 export function legoOffer(price?: UtilsPrice, status?: UtilsStatus): Offer {
-  return PriceUtils.hasPrice(price)
-    ? {amount: price!.cent_amount! / 100, currency: price!.currency_code, inStock: status === UtilsStatus.StatusAvailable}
-    : {inStock: status === UtilsStatus.StatusAvailable};
+  const inStock = status === UtilsStatus.StatusAvailable ? true : status === UtilsStatus.StatusOutOfStock ? false : undefined;
+  return PriceUtils.hasPrice(price) ? {amount: price!.cent_amount! / 100, currency: price!.currency_code, inStock} : {inStock};
 }
 
 /**
- * Compares the prices of an item in the given currency: the others are kept, but never win.
+ * Compares the prices of an item in the given currency: the others are kept, but never win, like those known to be out of stock.
  * The export compares them in the same way: see comparison.go
  */
 export function comparePrices(lego: Offer, queries: BrickowlQuery[], market: Market, currency: string): Comparison {
   const known = queries.map(query => market.prices.get(queryKey(query))).filter(price => price !== undefined);
   const price = known.find(({avg_new, avg_used}) => avg_new !== undefined || avg_used !== undefined) ?? known[0];
   const offer = (amount?: number, lots?: number): Offer =>
-    ({amount, currency: market.currency, approximate: market.approximate, inStock: (lots ?? 0) > 0});
+    ({amount, currency: market.currency, approximate: market.approximate, inStock: lots === undefined ? undefined : lots > 0});
   const offers = {lego, new: offer(price?.avg_new, price?.lots_new), used: offer(price?.avg_used, price?.lots_used)};
 
   let cheapest: PriceSource | undefined;
   for (const source of PRICE_SOURCES) {
-    const {amount, currency: offered} = offers[source];
-    if (amount !== undefined && offered === currency && (!cheapest || amount < offers[cheapest].amount!)) {
+    const {amount, currency: offered, inStock} = offers[source];
+    if (amount !== undefined && inStock !== false && offered === currency && (!cheapest || amount < offers[cheapest].amount!)) {
       cheapest = source;
     }
   }
   return {offers, cheapest, url: price?.url};
 }
 
-/** Quantity x unit price of all the lines for each source, always in a single currency. */
-export function totalBySource(lines: { quantity?: number; comparison: Comparison }[]): SourceTotal[] {
+/** Quantity x unit price of all the lines for each source, in the given currency only. */
+export function totalBySource(lines: { quantity?: number; comparison: Comparison }[], currency: string): SourceTotal[] {
   return PRICE_SOURCES.map(source => {
-    const total: SourceTotal = {source, missing: 0};
+    const total: SourceTotal = {source, missing: 0, otherCurrency: 0};
     for (const {quantity, comparison} of lines) {
-      const {amount, currency, approximate} = comparison.offers[source];
-      if (amount === undefined || (total.amount !== undefined && currency !== total.currency)) {
+      const {amount, currency: offered, approximate} = comparison.offers[source];
+      if (amount === undefined) {
         total.missing++;
+      } else if (offered !== currency) {
+        total.otherCurrency++;
       } else {
         Object.assign(total, {amount: (total.amount ?? 0) + amount * (quantity ?? 0), currency, approximate});
       }
@@ -104,9 +115,15 @@ export function totalBySource(lines: { quantity?: number; comparison: Comparison
   });
 }
 
+/** Amount as the pages show it, see `PriceUtils.formatMarketplacePrice`. */
+function displayed(amount: number): number {
+  const precise = Math.round(amount * 10_000);
+  return amount < 0.1 ? precise / 10_000 : Math.round(precise / 100) / 100;
+}
+
 /**
  * Source and condition choose the prices to look at. A line matches when one of them is in the price range and,
- * for `available`, in stock. `missing` keeps the lines without any of these prices.
+ * for `available`, in stock. `missing` keeps the lines without any of these prices, whatever the price range.
  */
 export function matchesFilters({offers}: Comparison, filters: OfferFilters, currency: string): boolean {
   const {availability, source, condition, min, max} = filters;
@@ -124,7 +141,7 @@ export function matchesFilters({offers}: Comparison, filters: OfferFilters, curr
   }
   return chosen.some(offer => (availability !== 'available' || offer.inStock)
     && (offer.amount !== undefined || (availability === 'available' && !ranged))
-    && (!ranged || (offer.currency === currency && offer.amount! >= (min ?? 0) && offer.amount! <= (max ?? Infinity))));
+    && (!ranged || (offer.currency === currency && displayed(offer.amount!) >= (min ?? 0) && displayed(offer.amount!) <= (max ?? Infinity))));
 }
 
 @Injectable({
@@ -144,7 +161,7 @@ export class PriceComparisonService {
 
   /** Prices of the items, undefined when the server has none or could not answer. */
   load(queries: BrickowlQuery[]): Observable<Market | undefined> {
-    const items = [...new Map(queries.map(query => [queryKey(query), query])).values()];
+    const items = distinctQueries(queries);
     if (items.length === 0) {
       return of(undefined);
     }

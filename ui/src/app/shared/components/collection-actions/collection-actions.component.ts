@@ -1,4 +1,4 @@
-import {Component, computed, inject, input, OnInit} from '@angular/core';
+import {Component, computed, effect, inject, input, OnInit} from '@angular/core';
 import {TranslatePipe} from '@ngx-translate/core';
 import {Button} from 'primeng/button';
 import {BrickLocale, SetExternal} from '@core/api';
@@ -23,11 +23,18 @@ export class CollectionActionsComponent implements OnInit {
     const set = this.set();
     const brick = this.brick();
     return set ? itemFromSet(set) : brick && itemFromBrick(brick);
-  });
+  }, {equal: (a, b) => JSON.stringify(a) === JSON.stringify(b)}); // the set changes with each batch of parts
   private readonly saved = computed(() => this.collection.items().filter(other => isSameItem(other, this.item()!)));
   protected readonly owned = computed(() => this.saved()
     .reduce((total, {list, quantity}) => list === 'inventory' ? total + quantity : total, 0));
   protected readonly wished = computed(() => this.saved().find(({list}) => list === 'wishlist'));
+
+  constructor() {
+    effect(() => {
+      const item = this.item();
+      if (item) this.collection.refreshLegoPrice(item).catch(() => undefined); // the older price stays, with its date
+    });
+  }
 
   ngOnInit(): void {
     this.collection.load().catch(() => undefined); // told when the user adds the item

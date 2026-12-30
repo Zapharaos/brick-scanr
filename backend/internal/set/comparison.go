@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"github.com/Zapharaos/brick-scanr-backend/internal/brickowl"
+	"github.com/Zapharaos/brick-scanr-backend/internal/utils"
 	"golang.org/x/text/currency"
 	"golang.org/x/text/language"
 )
@@ -25,6 +26,8 @@ const noSource = -1
 type offer struct {
 	amount   *float64
 	currency string
+	// soldOut is true when it is known that nobody sells it: its price is kept, but never wins
+	soldOut bool
 }
 
 // comparison holds the prices of a part. The set page compares them in the same way: see price-comparison.service.ts
@@ -35,10 +38,11 @@ type comparison struct {
 	date, url string
 }
 
-// sourceTotal is the price of all the parts at a source, and the number of lines it does not include
+// sourceTotal is the price of all the parts at a source, and the number of lines it does not include:
+// those without a price, and those whose price is in another currency
 type sourceTotal struct {
 	offer
-	missing int
+	missing, otherCurrency int
 }
 
 // elementIDs lists the known elements of a part, the main one first
@@ -87,7 +91,7 @@ func comparePrices(bricks []Brick, market brickowl.Prices, tag language.Tag) []c
 		c := comparison{cheapest: noSource}
 		if b.Price.CentAmount > 0 && !b.Price.IsNotFound() {
 			amount := float64(b.Price.CentAmount) / 100
-			c.offers[sourcePickabrick] = offer{&amount, b.Price.CurrencyCode}
+			c.offers[sourcePickabrick] = offer{&amount, b.Price.CurrencyCode, b.Status == utils.StatusOutOfStock}
 		}
 		for _, id := range elementIDs(b) {
 			price, ok := known[id]
@@ -95,14 +99,14 @@ func comparePrices(bricks []Brick, market brickowl.Prices, tag language.Tag) []c
 				continue
 			}
 			c.date, c.url = price.Date, price.URL
-			c.offers[sourceNew] = offer{price.AvgNew, market.Currency}
-			c.offers[sourceUsed] = offer{price.AvgUsed, market.Currency}
+			c.offers[sourceNew] = offer{price.AvgNew, market.Currency, price.LotsNew != nil && *price.LotsNew == 0}
+			c.offers[sourceUsed] = offer{price.AvgUsed, market.Currency, price.LotsUsed != nil && *price.LotsUsed == 0}
 			if price.AvgNew != nil || price.AvgUsed != nil {
 				break
 			}
 		}
 		for source, o := range c.offers {
-			if o.amount != nil && o.currency == unit.String() &&
+			if o.amount != nil && !o.soldOut && o.currency == unit.String() &&
 				(c.cheapest == noSource || *o.amount < *c.offers[c.cheapest].amount) {
 				c.cheapest = source
 			}
@@ -112,18 +116,23 @@ func comparePrices(bricks []Brick, market brickowl.Prices, tag language.Tag) []c
 	return result
 }
 
-// totalBySource adds up quantity x unit price for each source, always in a single currency
-func totalBySource(bricks []Brick, comparisons []comparison) (totals [sourceCount]sourceTotal) {
+// totalBySource adds up quantity x unit price for each source, in the currency of the locale only
+func totalBySource(bricks []Brick, comparisons []comparison, tag language.Tag) (totals [sourceCount]sourceTotal) {
+	unit, _ := currency.FromTag(tag)
 	for source := range totals {
 		total := &totals[source]
 		for i, c := range comparisons {
 			o := c.offers[source]
-			if o.amount == nil || (total.amount != nil && o.currency != total.currency) {
+			if o.amount == nil {
 				total.missing++
 				continue
 			}
+			if o.currency != unit.String() {
+				total.otherCurrency++
+				continue
+			}
 			if total.amount == nil {
-				total.offer = offer{new(float64), o.currency}
+				total.offer = offer{amount: new(float64), currency: o.currency}
 			}
 			*total.amount += *o.amount * float64(bricks[i].Quantity)
 		}

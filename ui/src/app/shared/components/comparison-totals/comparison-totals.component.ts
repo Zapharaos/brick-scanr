@@ -21,7 +21,8 @@ export class ComparisonTotalsComponent {
   protected readonly localeService = inject(LocaleService);
   protected readonly analytics = inject(AnalyticsService);
 
-  protected readonly incomplete = computed(() => this.totals().some(({missing}) => missing > 0));
+  protected readonly hasOtherCurrency = computed(() => this.totals().some(({otherCurrency}) => otherCurrency > 0));
+  protected readonly incomplete = computed(() => this.hasOtherCurrency() || this.totals().some(({missing}) => missing > 0));
   protected readonly date = computed(() => {
     const date = this.market().date;
     return date && this.localeService.formatDate(new Date(date), {year: 'numeric', month: 'numeric', day: 'numeric', timeZone: 'UTC'});

@@ -45,7 +45,7 @@ export class SetService extends BaseService {
 
     /**
      * Export set
-     * Exports set
+     * Exports the parts of a set with their prices per source: Pick-a-Brick, and Brick Owl when its prices are available
      * @endpoint post /api/v1/set/export/{id}
      * @param id SetID or slug
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.

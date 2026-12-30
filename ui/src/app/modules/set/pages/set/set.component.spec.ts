@@ -50,9 +50,30 @@ describe('SetComponent', () => {
     set.next({bricks: [brick, {...brick, id: {element_id: '2'}}]});
     expect(prices.load).not.toHaveBeenCalled();
 
+    state.next(SetState.COMPLETED); // closed by a server restart
+    expect(prices.load).not.toHaveBeenCalled();
+
+    set.next({fetch_status: 2, bricks: [brick, {...brick, id: {element_id: '2'}}]});
     state.next(SetState.COMPLETED);
     expect(prices.load).toHaveBeenCalledOnceWith([{type: 'part', id: '1'}, {type: 'part', id: '2'}]);
     expect(component.getBricks().map(({comparison}) => comparison?.cheapest)).toEqual(['used', undefined]);
+  });
+
+  it('ignores the late answers for the previous set', () => {
+    const {api, prices, component} = setup();
+    const [previous, previousPrices, late] = [new Subject<any>(), new Subject<any>(), new Subject<any>()];
+    api.fetchSetDetails.and.returnValues(previous, of({completed: true, set: {name: 'Shown', bricks: []}}), late, of({completed: true, set: {name: 'Last', bricks: []}}));
+    prices.load.and.returnValues(previousPrices, of(undefined));
+    component.fetchDetails('1');
+    component.fetchDetails('2');
+    previous.next({completed: true, set: {name: 'Previous'}});
+    expect(component.set?.name).toBe('Shown');
+    expect(prices.load).toHaveBeenCalledTimes(1);
+
+    component.fetchDetails('3');
+    expect(previousPrices.observed).toBeFalse();
+    component.ngOnDestroy();
+    expect(late.observed).toBeFalse();
   });
 
   it('links to the leboncoin search in the French region only, whatever the language', () => {

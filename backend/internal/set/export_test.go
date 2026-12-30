@@ -27,6 +27,11 @@ func testBrick(quantity, cents int, currency string, ids ...string) Brick {
 	return b
 }
 
+func withLots(price brickowl.Price, lots int64) brickowl.Price {
+	price.LotsNew = &lots
+	return price
+}
+
 func testMarket(currency string) brickowl.Prices {
 	price := func(id string, avgNew, avgUsed *float64) brickowl.Price {
 		return brickowl.Price{Query: brickowl.Query{Type: brickowl.ItemTypePart, ID: id}, AvgNew: avgNew, AvgUsed: avgUsed,
@@ -36,6 +41,8 @@ func testMarket(currency string) brickowl.Prices {
 		price("1", value(0.0123), value(0.5)),
 		price("2", nil, nil),
 		price("3", nil, value(2)),
+		withLots(price("5", value(0.5), nil), 2),
+		withLots(price("6", value(0.2), nil), 0),
 		{Query: brickowl.Query{Type: brickowl.ItemTypePart, ID: "4"}},
 	}}
 }
@@ -45,16 +52,23 @@ var testBricks = []Brick{
 	testBrick(2, 0, "", "2", "3"), // only known under its second element
 	testBrick(3, 100, "EUR", "4"),
 	testBrick(4, 0, "", ""), // no price anywhere
+	outOfStock(testBrick(1, 10, "EUR", "5")),
+	testBrick(1, 100, "EUR", "6"), // no lot left on Brick Owl
+}
+
+func outOfStock(b Brick) Brick {
+	b.Status = utils.StatusOutOfStock
+	return b
 }
 
 func TestCompareSources(t *testing.T) {
-	if queries := MarketplaceQueries(append(testBricks, testBricks...)); len(queries) != 4 {
+	if queries := MarketplaceQueries(append(testBricks, testBricks...)); len(queries) != 6 {
 		t.Errorf("queries: %+v", queries)
 	}
 
 	for currency, want := range map[string][]int{
-		"EUR": {sourceNew, sourceUsed, sourcePickabrick, noSource},
-		"GBP": {sourcePickabrick, noSource, sourcePickabrick, noSource}, // no rate: never compared with euros
+		"EUR": {sourceNew, sourceUsed, sourcePickabrick, noSource, sourceNew, sourcePickabrick},
+		"GBP": {sourcePickabrick, noSource, sourcePickabrick, noSource, noSource, sourcePickabrick}, // no rate: never compared with euros
 	} {
 		comparisons := comparePrices(testBricks, testMarket(currency), language.MustParse("fr-FR"))
 		for i, c := range comparisons {
@@ -62,21 +76,27 @@ func TestCompareSources(t *testing.T) {
 				t.Errorf("%s, line %d: cheapest source %d, want %d", currency, i, c.cheapest, want[i])
 			}
 		}
-		for source, total := range totalBySource(testBricks, comparisons) {
-			wantAmount := []float64{4, 0.123, 9}[source]
-			wantMissing := []int{2, 3, 2}[source]
-			wantCurrency := []string{"EUR", currency, currency}[source]
-			if math.Abs(*total.amount-wantAmount) > 1e-9 || total.missing != wantMissing || total.currency != wantCurrency {
-				t.Errorf("%s, source %d: %v %s, %d missing", currency, source, *total.amount, total.currency, total.missing)
+		for source, total := range totalBySource(testBricks, comparisons, language.MustParse("fr-FR")) {
+			// The totals keep the prices that cannot be bought now, but only those in the currency of the locale
+			wantAmount, wantOther := []float64{5.1, 0.823, 9}[source], 0
+			if currency == "GBP" && source != sourcePickabrick {
+				wantAmount, wantOther = 0, []int{0, 3, 2}[source]
+			}
+			amount := 0.0
+			if total.amount != nil {
+				amount = *total.amount
+			}
+			if math.Abs(amount-wantAmount) > 1e-9 || total.missing != []int{2, 3, 4}[source] || total.otherCurrency != wantOther {
+				t.Errorf("%s, source %d: %v, %d missing, %d in another currency", currency, source, amount, total.missing, total.otherCurrency)
 			}
 		}
 	}
 
 	// Amounts in two currencies are never added
 	mixed := []Brick{testBrick(1, 100, "EUR", "8"), testBrick(1, 100, "USD", "9")}
-	total := totalBySource(mixed, comparePrices(mixed, brickowl.Prices{}, language.MustParse("fr-FR")))[sourcePickabrick]
-	if *total.amount != 1 || total.currency != "EUR" || total.missing != 1 {
-		t.Errorf("mixed currencies: %v %s, %d missing", *total.amount, total.currency, total.missing)
+	total := totalBySource(mixed, comparePrices(mixed, brickowl.Prices{}, language.MustParse("fr-FR")), language.MustParse("fr-FR"))[sourcePickabrick]
+	if *total.amount != 1 || total.currency != "EUR" || total.missing != 0 || total.otherCurrency != 1 {
+		t.Errorf("mixed currencies: %v %s, %d missing, %d in another currency", *total.amount, total.currency, total.missing, total.otherCurrency)
 	}
 }
 
@@ -139,12 +159,17 @@ func TestExportColumns(t *testing.T) {
 	check(table.Data[3], map[string]interface{}{"total-price": "$ 1.00", "brickowl-new": "≈ $ 0.12", "brickowl-used": "≈ $ 9.00"})
 	check(table.Data[4], map[string]interface{}{"total-price": 1, "brickowl-new": 1, "brickowl-used": 0})
 
-	// Without marketplace prices: same columns, unknown and not 0
+	// Without marketplace prices: as before the comparison
 	table = ExportBuildTable(Locale{Core: Core{Bricks: bricks}}, localizer, tag, brickowl.Prices{})
-	if len(table.Columns) != len(labels) {
-		t.Errorf("%d columns, want %d", len(table.Columns), len(labels))
+	labels = nil
+	for _, column := range table.Columns {
+		labels = append(labels, column.Label)
 	}
-	check(table.Data[0], map[string]interface{}{"unit-price": "$ 0.10", "brickowl-new": "-", "brickowl-used": "-", "brickowl-date": "", "cheapest": "Pick-a-Brick"})
-	check(table.Data[1], map[string]interface{}{"cheapest": "-"})
-	check(table.Data[3], map[string]interface{}{"total-price": "$ 1.00", "brickowl-new": "-", "brickowl-used": "-"})
+	if want := []string{"Index", "Status", "Color", "Name", "Element", "Design", "Quantity", "Unit price", "Total price", "Lego.com"}; !slices.Equal(labels, want) {
+		t.Errorf("columns: got %q, want %q", labels, want)
+	}
+	if len(table.Data) != len(bricks) {
+		t.Errorf("%d rows, want %d", len(table.Data), len(bricks))
+	}
+	check(table.Data[0], map[string]interface{}{"unit-price": "$ 0.10", "total-price": "$ 1.00"})
 }

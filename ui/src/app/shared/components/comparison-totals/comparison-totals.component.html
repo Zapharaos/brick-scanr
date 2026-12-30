@@ -6,6 +6,9 @@
         <th scope="col" class="pr-4 text-left font-normal">{{ 'compare.source' | translate }}</th>
         <th scope="col" class="pr-4 text-right font-normal">{{ 'compare.total' | translate }}</th>
         <th scope="col" class="text-right font-normal">{{ 'compare.missing' | translate }}</th>
+        @if (hasOtherCurrency()) {
+          <th scope="col" class="pl-4 text-right font-normal">{{ 'compare.other-currency-lines' | translate }}</th>
+        }
       </tr>
     </thead>
     <tbody>
@@ -14,6 +17,9 @@
           <th scope="row" class="pr-4 text-left font-normal">{{ total.source === 'lego' ? legoLabel() : ('compare.' + total.source | translate) }}</th>
           <td class="pr-4 text-right font-bold tabular-nums whitespace-nowrap">{{ prices.format(total) ?? ('brick.status.unknown' | translate) }}</td>
           <td class="text-right tabular-nums">{{ total.missing }}</td>
+          @if (hasOtherCurrency()) {
+            <td class="pl-4 text-right tabular-nums">{{ total.otherCurrency }}</td>
+          }
         </tr>
       }
     </tbody>

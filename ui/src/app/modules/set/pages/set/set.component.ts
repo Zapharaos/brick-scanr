@@ -13,7 +13,7 @@ import {Tag} from "primeng/tag";
 import {TranslatePipe, TranslateService} from "@ngx-translate/core";
 import {BrickFilter, BrickUtils} from "@shared/utils/brick";
 import {PriceUtils} from '@shared/utils/price';
-import {SetDetailsResponse, SetExternal, SetBrick, SetService, UtilsPrice} from '@core/api';
+import {SetDetailsResponse, SetExternal, SetBrick, SetFetchStatus, SetService, UtilsPrice} from '@core/api';
 import {NotificationUtilsService} from '@shared/services/notification-utils.service';
 import {SetService as WsSetService, ThrottleStatus} from '@modules/set/services/set.service';
 import {ThrottleState} from '@core/api';
@@ -94,6 +94,7 @@ export class SetComponent implements OnInit, OnDestroy {
   /** Translation key of the message shown instead of the page when loading failed. */
   errorKey?: string;
   private failureSubscription?: Subscription;
+  private detailsSubscription?: Subscription;
   private setSubscription?: Subscription;
   private throttleSubscription?: Subscription;
   private etaSubscription?: Subscription;
@@ -185,6 +186,7 @@ export class SetComponent implements OnInit, OnDestroy {
       this.wsSetService.disconnect(this.ws);
       this.ws = '';
     }
+    this.detailsSubscription?.unsubscribe();
     this.setSubscription?.unsubscribe();
     this.throttleSubscription?.unsubscribe();
     this.etaSubscription?.unsubscribe();
@@ -204,6 +206,7 @@ export class SetComponent implements OnInit, OnDestroy {
 
   /** Compares the prices of the parts, once their list is complete. */
   private loadMarket(complete: Observable<unknown> = of(true)): void {
+    this.marketSubscription?.unsubscribe();
     this.marketSubscription = complete.pipe(
       switchMap(() => this.prices.load((this.set?.bricks ?? []).flatMap(partQueries))),
     ).subscribe(market => {
@@ -214,7 +217,7 @@ export class SetComponent implements OnInit, OnDestroy {
         ...brick,
         comparison: comparePrices(legoOffer(brick.price, brick.status), partQueries(brick), market, currency),
       }));
-      this.totals = totalBySource(this.lines);
+      this.totals = totalBySource(this.lines, currency);
       this.sortOptions = [...SORT_OPTIONS,
         {field: 'comparison.offers.new.amount', label: 'compare.new'},
         {field: 'comparison.offers.used.amount', label: 'compare.used'},
@@ -246,7 +249,8 @@ export class SetComponent implements OnInit, OnDestroy {
   fetchDetails(set: string): void {
     this.errorKey = undefined;
     this.clearMarket();
-    this.setService.fetchSetDetails(set).subscribe({
+    this.detailsSubscription?.unsubscribe(); // a late answer for the previous set must not come back
+    this.detailsSubscription = this.setService.fetchSetDetails(set).subscribe({
       next: (res: SetDetailsResponse)  => {
         // Set details fetching completed
         if (res.completed) {
@@ -283,7 +287,9 @@ export class SetComponent implements OnInit, OnDestroy {
           this.applyFilter();
         });
 
-        this.loadMarket(this.wsSetService.getState$(this.ws).pipe(filter(state => state === SetState.COMPLETED), take(1)));
+        // The state is also completed when the server stops before the end: the parts would be compared on a partial list
+        this.loadMarket(this.wsSetService.getState$(this.ws).pipe(
+          filter(state => state === SetState.COMPLETED && this.set?.fetch_status === SetFetchStatus.FetchStatusCompleted), take(1)));
       },
       error: error => {
         switch (error.status) {

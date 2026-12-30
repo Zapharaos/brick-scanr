@@ -24,15 +24,15 @@ export interface CollectionItem {
   /** YYYY-MM-DD */
   date?: string;
   condition?: 'new' | 'used';
-  /** LEGO.com price of one unit, seen when the item was added: asking for it again takes one request per item. */
+  /** LEGO.com price of one unit, updated when the page of the item is open: asking for it here takes one request per item. */
   lego_price?: UtilsPrice;
-  /** YYYY-MM-DD */
+  /** YYYY-MM-DD, day the server got the price. */
   lego_date?: string;
 }
 
-const legoPrice = (price?: UtilsPrice): Pick<CollectionItem, 'lego_price' | 'lego_date'> => PriceUtils.hasPrice(price) ? {
+const legoPrice = (price?: UtilsPrice): Pick<CollectionItem, 'lego_price' | 'lego_date'> => PriceUtils.hasPrice(price) && price!.fetchedAt ? {
   lego_price: {cent_amount: price!.cent_amount, currency_code: price!.currency_code},
-  lego_date: new Date().toISOString().slice(0, 10),
+  lego_date: new Date(price!.fetchedAt).toISOString().slice(0, 10),
 } : {};
 
 export function itemFromSet(set: SetExternal): CollectionItem | undefined {
@@ -156,6 +156,19 @@ export class CollectionService {
     this._items.update(items => [{...item, id: id as number}, ...items]);
     // Without it, the browser may delete the data when it runs out of space
     navigator.storage?.persist?.().catch(() => undefined);
+  }
+
+  /** Updates the LEGO.com price of the saved copies of the item, and nothing else: another tab may have changed the rest. */
+  async refreshLegoPrice(item: CollectionItem): Promise<void> {
+    const {lego_price, lego_date} = item;
+    if (!lego_date) return;
+    await this.write(store => {
+      const saved: IDBRequest<CollectionItem[]> = store.getAll();
+      saved.onsuccess = () => saved.result
+        .filter(other => isSameItem(other, item) && (other.lego_date ?? '') <= lego_date)
+        .forEach(other => store.put({...other, lego_price, lego_date}));
+    });
+    await this.load();
   }
 
   async remove(item: CollectionItem): Promise<void> {

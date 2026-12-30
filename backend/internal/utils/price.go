@@ -15,7 +15,7 @@ import (
 type Price struct {
 	CentAmount   int    `json:"cent_amount"`
 	CurrencyCode string `json:"currency_code"`
-	FetchedAt    int64
+	FetchedAt    int64  `json:"fetchedAt"` // older cached prices are under FetchedAt, which is read too
 	NotFound     bool
 	ItemID       string
 }

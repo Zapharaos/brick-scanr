@@ -1,4 +1,4 @@
-import {CollectionItem, CollectionService, findSetSlug, isSameItem, parseBackup, totalPaid} from './collection.service';
+import {CollectionItem, CollectionService, findSetSlug, isSameItem, itemFromSet, parseBackup, totalPaid} from './collection.service';
 
 describe('CollectionService', () => {
   const falcon: CollectionItem = {
@@ -63,6 +63,24 @@ describe('CollectionService', () => {
     await expectAsync(service.replaceAll([brick, {...brick, name: (() => 1) as any}])).toBeRejected();
     await service.load();
     expect(content()).toEqual([falcon]);
+  });
+
+  it('dates the LEGO.com price from the server, and refreshes nothing else', async () => {
+    const seen = (day: string, cent_amount: number, number = '75192') =>
+      itemFromSet({number, price: {cent_amount, currency_code: 'EUR', fetchedAt: Date.parse(day + 'T10:00Z')}})!;
+    expect(seen('2026-12-25', 100).lego_date).toBe('2026-12-25');
+    expect(itemFromSet({number: '1', price: {cent_amount: 100, currency_code: 'EUR'}})!.lego_price).toBeUndefined(); // unknown date
+
+    const wished: CollectionItem = {list: 'wishlist', kind: 'set', number: '75192', name: 'Falcon', quantity: 1};
+    await service.save(falcon);
+    await service.save(wished);
+    await service.save(brick);
+    await service.refreshLegoPrice(seen('2026-12-23', 1)); // older than the saved one
+    expect(content()[2]).toEqual(falcon);
+    await service.refreshLegoPrice(seen('2026-12-26', 79999));
+    await service.refreshLegoPrice(seen('2026-12-26', 5, '10294')); // not in the collection
+    const price = {lego_price: {cent_amount: 79999, currency_code: 'EUR'}, lego_date: '2026-12-26'};
+    expect(content()).toEqual([brick, {...wished, ...price}, {...falcon, ...price}]);
   });
 
   it('adds up what was paid, per currency', () => {
