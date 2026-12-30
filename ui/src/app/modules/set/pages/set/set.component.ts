@@ -23,6 +23,7 @@ import {Skeleton} from 'primeng/skeleton';
 import {NgForOf, NgTemplateOutlet} from '@angular/common';
 import {environment} from '../../../../../environments/environment';
 import {SetUtils} from '@shared/utils/set';
+import {MARKETPLACES} from '@core/config/marketplaces.config';
 import {LocaleService} from '@core/services/locale.service';
 import {AnalyticsService} from '@core/services/analytics.service';
 import {SeoService} from '@core/services/seo.service';
@@ -289,6 +290,15 @@ export class SetComponent implements OnInit, OnDestroy {
       this.analytics.trackOutbound(url, 'set');
       window.open(url, '_blank', 'noopener');
     }
+  }
+
+  getMarketplaceLinks(): { name: string; url: string }[] {
+    // Sellers write 75192, not the 75192-1 variant
+    const number = this.set?.number?.replace(/-\d+$/, '');
+    if (!number) return [];
+    const {region} = this.localeService.getCurrentLocaleConfig();
+    return MARKETPLACES.filter(m => m.region === region)
+      .map(m => ({name: m.name, url: m.searchUrl + encodeURIComponent(`LEGO ${number}`)}));
   }
 
   formatPrice(price?: UtilsPrice): string {
