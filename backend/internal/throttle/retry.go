@@ -68,7 +68,7 @@ func (t *Throttler) DoWithRetry(ctx context.Context, client *http.Client, req *h
 			if resp.StatusCode == 429 {
 				// 429 means our throttling barriers were insufficient
 				// This is caught here and properly handled with block detection
-				retryAfter := parseRetryAfter(resp)
+				retryAfter := ParseRetryAfter(resp)
 				t.markAsBlocked(retryAfter)
 
 				lastErr = fmt.Errorf("API returned status 429 (rate limited)")

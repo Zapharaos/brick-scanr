@@ -92,6 +92,9 @@ func New(setHandler *setruntime.Handler, searchHandler *searchruntime.Handler) *
 			// Details by element ID
 			r.With(limitByIP("brick_details")).Get("/details/element/{id}", handlers.FetchBrickDetailsByElement)
 		})
+
+		// Marketplace prices of sets and bricks
+		r.With(limitByIP("marketplace_prices")).Post("/marketplace/prices", handlers.FetchMarketplacePrices)
 	})
 
 	return router

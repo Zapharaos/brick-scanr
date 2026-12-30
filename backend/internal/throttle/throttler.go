@@ -182,9 +182,9 @@ func (t *Throttler) GetStatus() Status {
 	return t.status
 }
 
-// parseRetryAfter parses the Retry-After header from HTTP response
+// ParseRetryAfter parses the Retry-After header from HTTP response
 // Returns 0 if header is not present or cannot be parsed
-func parseRetryAfter(resp *http.Response) time.Duration {
+func ParseRetryAfter(resp *http.Response) time.Duration {
 	retryAfter := resp.Header.Get("Retry-After")
 	if retryAfter == "" {
 		return 0

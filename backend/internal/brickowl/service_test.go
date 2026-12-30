@@ -1,0 +1,216 @@
+package brickowl
+
+import (
+	"context"
+	"fmt"
+	"net/http"
+	"net/http/httptest"
+	"path/filepath"
+	"strings"
+	"testing"
+	"time"
+)
+
+const csvHeader = "boid,current_min_new,current_min_used,current_average_new,current_average_used," +
+	"6months_average_new,6months_average_used,2year_average_new,2year_average_used,current_total_lots_new,current_total_lots_used\n"
+
+const testSets = "10,400,300,500,,,,,,3,2\n11,1,1,1,1,1,1,1,1,1,1\n12,1,1,1,1,1,1,1,1,1,1\n13,1,1,1,1,1,1,1,1,1,1\n15,1,1,1,1,1,1,1,1,1,1\n"
+
+func TestParsePricesByColumnName(t *testing.T) {
+	// Reordered columns, one we do not know, empty, zero and invalid values
+	const file = "\ufeffcurrent_average_used,added_later,boid,current_total_lots_new,current_total_lots_used,current_min_new,current_min_used," +
+		"current_average_new,6months_average_new,6months_average_used,2year_average_new,2year_average_used\r\n" +
+		"0.2,x,357756-38,12,0,0.0341,,0.05,NaN,-1,Inf,abc\r\n" +
+		",x,2,,,0,0.00001,,,,,\r\n"
+	var rows []priceRow
+	if err := parsePrices(strings.NewReader(file), func(row priceRow) error {
+		rows = append(rows, row)
+		return nil
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if len(rows) != 2 || rows[0].boid != "357756-38" {
+		t.Fatalf("rows: %+v", rows)
+	}
+	want := map[int]int64{0: 341, 2: 500, 3: 2000} // new min, new and used averages
+	for i, value := range rows[0].prices {
+		if w, known := want[i]; known != (value != nil) || known && *value != w {
+			t.Errorf("%s: got %v, want %d", priceColumns[i], value, w)
+		}
+	}
+	if lots := rows[0].lots; *lots[0] != 12 || *lots[1] != 0 {
+		t.Errorf("lots: %d new, %d used", *lots[0], *lots[1])
+	}
+	if rows[1].prices != ([len(priceColumns)]amount{}) || rows[1].lots[0] != nil {
+		t.Errorf("empty and zero prices must be unknown: %+v", rows[1])
+	}
+
+	for name, file := range map[string]string{
+		"missing column": "boid,current_min_new\n1,2\n",
+		"cut line":       csvHeader + "1,1,1,1,1,1,1,1,1,1,1\n2,1,1",
+		"empty":          "",
+	} {
+		if err := parsePrices(strings.NewReader(file), func(priceRow) error { return nil }); err == nil {
+			t.Errorf("%s: no error", name)
+		}
+	}
+}
+
+// fakeBrickOwl serves the files, and counts the requests by path and type
+type fakeBrickOwl struct {
+	prices   map[string]string
+	status   int
+	cut      bool
+	requests map[string]int
+}
+
+func (f *fakeBrickOwl) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+	f.requests[r.URL.Path+r.URL.Query().Get("type")]++
+	if f.status != 0 {
+		w.Header().Set("Retry-After", "7200")
+		w.WriteHeader(f.status)
+		return
+	}
+	switch r.URL.Path {
+	case "/catalog/price_history_bulk":
+		body := csvHeader + f.prices[r.URL.Query().Get("type")]
+		if f.cut {
+			w.Header().Set("Content-Length", fmt.Sprint(len(body)+100))
+		}
+		_, _ = fmt.Fprint(w, body)
+	case "/catalog/id_list":
+		if r.URL.Query().Get("type") == "Set" {
+			_, _ = fmt.Fprint(w, `{"boids":{"10":["75192-1"],"11":["75192-2"],"12":["6000"],"13":["7000-1"],"14":["7000-1"],"15":["8000","8000-2"]}}`)
+		} else {
+			_, _ = fmt.Fprint(w, `{"boids":{"20-1":["300121","4211398"]}}`)
+		}
+	case "/rates":
+		_, _ = fmt.Fprint(w, `<e:Envelope xmlns:e="e" xmlns="ecb"><Cube><Cube time="2026-12-29"><Cube currency="USD" rate="1.2"/><Cube currency="GBP" rate="0.8"/></Cube></Cube></e:Envelope>`)
+	}
+}
+
+func newTestService(t *testing.T, fake *fakeBrickOwl) *Service {
+	t.Helper()
+	fake.requests = map[string]int{}
+	server := httptest.NewServer(fake)
+	t.Cleanup(server.Close)
+	store, err := openStore(filepath.Join(t.TempDir(), "sub", "test.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = store.db.Close() })
+	return &Service{store: store, client: &client{httpClient: server.Client(), apiKey: "test", apiBaseURL: server.URL, ratesURL: server.URL + "/rates"}}
+}
+
+func (s *Service) one(t *testing.T, itemType ItemType, id, currency string) (Prices, Price) {
+	t.Helper()
+	prices, err := s.Prices(context.Background(), []Query{{Type: itemType, ID: id}}, currency)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return prices, prices.Prices[0]
+}
+
+func (s *Service) historyDays(t *testing.T) (days int) {
+	t.Helper()
+	if err := s.store.db.QueryRow(`SELECT count(DISTINCT day) FROM history`).Scan(&days); err != nil {
+		t.Fatal(err)
+	}
+	return days
+}
+
+func TestFailedDownloadKeepsPreviousData(t *testing.T) {
+	ctx := context.Background()
+	day1 := time.Date(2026, 1, 1, 6, 0, 0, 0, time.UTC)
+	good := map[string]string{"set": testSets, "part": "20-1,0.05,,0.1,,,,,,9,0\n"}
+	fake := &fakeBrickOwl{prices: good}
+	s := newTestService(t, fake)
+	s.refresh(ctx, day1)
+
+	if _, price := s.one(t, ItemTypeSet, "75192-1", "GBP"); *price.AvgNew != 500 || price.AvgUsed != nil || price.Date != "2026-01-01" {
+		t.Fatalf("first download: %+v", price)
+	}
+
+	// The same day is not downloaded again
+	s.refresh(ctx, day1.Add(10*time.Hour))
+	if n := fake.requests["/catalog/price_history_bulkset"]; n != 1 || s.historyDays(t) != 1 {
+		t.Errorf("%d requests and %d days for the same day", n, s.historyDays(t))
+	}
+
+	// Every failure of the next days keeps the prices of the first one
+	for i, breakIt := range []func(){
+		func() { fake.status = http.StatusInternalServerError },
+		func() { fake.status, fake.cut = 0, true },
+		func() {
+			fake.cut, fake.prices = false, map[string]string{"set": "10,1,1,1,1,1,1,1,1,1,1\n11,1", "part": "bad"}
+		},
+		func() { fake.prices = map[string]string{"set": "10,1,1,1,1,1,1,1,1,1,1\n"} }, // cut between two lines
+	} {
+		breakIt()
+		s.refresh(ctx, day1.AddDate(0, 0, i+1))
+		if _, price := s.one(t, ItemTypeSet, "75192-1", "GBP"); *price.AvgNew != 500 || price.Date != "2026-01-01" || s.historyDays(t) != 1 {
+			t.Errorf("failure %d: %+v, %d days", i, price, s.historyDays(t))
+		}
+	}
+
+	// The missed days stay a gap
+	fake.prices = good
+	s.refresh(ctx, day1.AddDate(0, 0, 5))
+	if _, price := s.one(t, ItemTypeSet, "75192-1", "GBP"); price.Date != "2026-01-06" || s.historyDays(t) != 2 {
+		t.Errorf("after the failures: %+v, %d days", price, s.historyDays(t))
+	}
+}
+
+func TestDownloadAttemptsAreLimited(t *testing.T) {
+	fake := &fakeBrickOwl{status: http.StatusTooManyRequests}
+	s := newTestService(t, fake)
+	day := time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC)
+	s.refresh(context.Background(), day)
+	s.refresh(context.Background(), day.Add(90*time.Minute))
+	if n := fake.requests["/catalog/price_history_bulkset"]; n != 1 {
+		t.Errorf("%d requests before the end of Retry-After", n)
+	}
+	for hour := range 24 {
+		s.refresh(context.Background(), day.Add(time.Duration(hour)*time.Hour))
+	}
+	if n := fake.requests["/catalog/price_history_bulkset"] + fake.requests["/catalog/price_history_bulkpart"]; n != 6 {
+		t.Errorf("%d requests in a day, want the 6 allowed", n)
+	}
+}
+
+func TestPricesAreConvertedAndMatched(t *testing.T) {
+	s := newTestService(t, &fakeBrickOwl{prices: map[string]string{"set": testSets, "part": "20-1,0.05,,0.1,,,,,,9,0\n"}})
+	s.refresh(context.Background(), time.Now())
+
+	for currency, want := range map[string]struct {
+		code   string
+		approx bool
+		value  float64
+	}{
+		"GBP": {"GBP", false, 0.1},
+		"EUR": {"EUR", true, 0.125},
+		"USD": {"USD", true, 0.15},
+		"KRW": {"GBP", false, 0.1}, // no rate
+	} {
+		prices, price := s.one(t, ItemTypePart, "300121", currency)
+		if prices.Currency != want.code || prices.Approximate != want.approx || *price.AvgNew != want.value || price.MinUsed != nil {
+			t.Errorf("%s: %+v, average %v", currency, prices, *price.AvgNew)
+		}
+	}
+
+	for id, boid := range map[string]string{
+		"75192-1": "10", "75192": "10", "75192-2": "11", // exact, then the first set of the number
+		"6000-1": "12", "6000-2": "", // listed without a suffix
+		"7000-1": "",             // shared by two items
+		"8000-1": "", "8000": "", // the item is the second set of this number
+		"nope": "",
+	} {
+		want := ""
+		if boid != "" {
+			want = "https://www.brickowl.com/boid/" + boid
+		}
+		if _, price := s.one(t, ItemTypeSet, id, "GBP"); price.URL != want {
+			t.Errorf("%s: got %q, want %q", id, price.URL, want)
+		}
+	}
+}
