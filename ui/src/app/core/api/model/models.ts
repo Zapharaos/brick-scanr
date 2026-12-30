@@ -3,6 +3,8 @@ export * from './brickDesignStatus';
 export * from './brickDesignWithBricks';
 export * from './brickID';
 export * from './brickLocale';
+export * from './brickowlHistory';
+export * from './brickowlItemHistory';
 export * from './brickowlItemType';
 export * from './brickowlPrice';
 export * from './brickowlPrices';

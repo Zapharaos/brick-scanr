@@ -3,6 +3,7 @@ package brickowl
 import (
 	"context"
 	"database/sql"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"os"
@@ -270,12 +271,61 @@ func (s *store) saveRates(ctx context.Context, name string, day int64, rates map
 	})
 }
 
-// rate returns the value of one GBP in a currency, and false when it is not known
-func (s *store) rate(ctx context.Context, currency string) (float64, bool, error) {
-	var rate sql.NullFloat64
-	err := s.db.QueryRowContext(ctx, `SELECT CASE WHEN ?1 = 'EUR' THEN 1.0 ELSE (SELECT per_euro FROM rate WHERE currency = ?1) END
-		/ (SELECT per_euro FROM rate WHERE currency = ?2)`, currency, sourceCurrency).Scan(&rate)
-	return rate.Float64, rate.Valid, err
+// rates returns the value of one euro in each known currency
+func (s *store) rates(ctx context.Context) (map[string]float64, error) {
+	rows, err := s.db.QueryContext(ctx, `SELECT currency, per_euro FROM rate`)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close() //nolint:errcheck // rows.Err tells about the failures
+	rates := map[string]float64{"EUR": 1}
+	for rows.Next() {
+		var currency string
+		var rate float64
+		if err := rows.Scan(&currency, &rate); err != nil {
+			return nil, err
+		}
+		rates[currency] = rate
+	}
+	return rates, rows.Err()
+}
+
+// historyDays returns the first and last recorded days, the first one being at most maxDays old.
+// The last day is before the first one when nothing is recorded.
+func (s *store) historyDays(ctx context.Context, maxDays int64) (first, last int64, err error) {
+	var start, end sql.NullInt64
+	// Two queries, as SQLite only uses the index for a single min or max
+	err = s.db.QueryRowContext(ctx, `SELECT (SELECT min(day) FROM history), (SELECT max(day) FROM history)`).Scan(&start, &end)
+	if err != nil || !end.Valid {
+		return 0, -1, err
+	}
+	return max(start.Int64, end.Int64-maxDays+1), end.Int64, nil
+}
+
+// history gives the recorded averages of the items to handle, between two days included
+func (s *store) history(ctx context.Context, itemIDs []int64, first, last int64, handle func(day, itemID int64, avgNew, avgUsed amount)) error {
+	ids, err := json.Marshal(itemIDs)
+	if err != nil {
+		return err
+	}
+	// CROSS JOIN keeps this order: each price is then found by the primary key
+	rows, err := s.db.QueryContext(ctx, `WITH RECURSIVE days (day) AS (SELECT ?1 UNION ALL SELECT day + 1 FROM days WHERE day < ?2),
+			held (item_id) AS MATERIALIZED (SELECT value FROM json_each(?3))
+		SELECT h.day, h.item_id, h.avg_new, h.avg_used FROM days CROSS JOIN held
+		CROSS JOIN history h ON h.day = days.day AND h.item_id = held.item_id`, first, last, string(ids))
+	if err != nil {
+		return err
+	}
+	defer rows.Close() //nolint:errcheck // rows.Err tells about the failures
+	for rows.Next() {
+		var day, itemID int64
+		var avgNew, avgUsed amount
+		if err := rows.Scan(&day, &itemID, &avgNew, &avgUsed); err != nil {
+			return err
+		}
+		handle(day, itemID, avgNew, avgUsed)
+	}
+	return rows.Err()
 }
 
 // day returns the day of the last successful download, and false before the first one
@@ -303,7 +353,7 @@ func (s *store) price(ctx context.Context, itemType ItemType, id string) (priceR
 func (s *store) priceOf(ctx context.Context, itemType ItemType, id, alias string) (row priceRow, found bool, err error) {
 	p := &row.prices
 	var boids int
-	err = s.db.QueryRowContext(ctx, `SELECT count(DISTINCT i.boid), coalesce(max(i.boid), ''),
+	err = s.db.QueryRowContext(ctx, `SELECT count(DISTINCT i.boid), coalesce(max(i.boid), ''), item.id,
 			min_new, min_used, avg_new, avg_used, avg_6m_new, avg_6m_used, avg_2y_new, avg_2y_used, lots_new, lots_used
 		FROM identifier i
 		LEFT JOIN item ON item.type = i.type AND item.boid = i.boid
@@ -312,7 +362,7 @@ func (s *store) priceOf(ctx context.Context, itemType ItemType, id, alias string
 		-- "1234" is not the first set of this number when the same item is also known as "1234-2"
 		AND NOT (i.type = 'set' AND EXISTS (SELECT 1 FROM identifier v WHERE v.type = i.type AND v.boid = i.boid
 			AND v.value > i.value || '-' AND v.value < i.value || '.' AND v.value <> i.value || '-1'))`, itemType, id, alias).
-		Scan(&boids, &row.boid, &p[0], &p[1], &p[2], &p[3], &p[4], &p[5], &p[6], &p[7], &row.lots[0], &row.lots[1])
+		Scan(&boids, &row.boid, &row.itemID, &p[0], &p[1], &p[2], &p[3], &p[4], &p[5], &p[6], &p[7], &row.lots[0], &row.lots[1])
 	if err != nil || boids > 1 {
 		return priceRow{}, boids > 1, err
 	}

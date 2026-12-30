@@ -176,7 +176,7 @@
     },
     "cookies": {
       "description": "BrickScanr n’utilise pas de cookies - y compris notre outil de mesure d’audience, qui fonctionne sans cookie.",
-      "local-storage": "Vos préférences d’affichage et vos recherches récentes sont enregistrées dans votre navigateur, sur cet appareil. Vous pouvez effacer vos recherches récentes à tout moment depuis le champ de recherche. Votre collection (inventaire, wishlist et détails d’achat) y est également enregistrée et n’est pas envoyée à nos serveurs, à une exception près : lorsque vous comparez les prix de votre collection, les numéros de ses sets et de ses briques sont envoyés sans aucun autre détail, et ne sont ni conservés ni journalisés. Vous pouvez supprimer ses entrées ou les exporter depuis la page de la collection.",
+      "local-storage": "Vos préférences d’affichage et vos recherches récentes sont enregistrées dans votre navigateur, sur cet appareil. Vous pouvez effacer vos recherches récentes à tout moment depuis le champ de recherche. Votre collection (inventaire, wishlist et détails d’achat) y est également enregistrée et n’est pas envoyée à nos serveurs, à une exception près : lorsque vous demandez la valeur et la comparaison des prix de votre collection, les numéros de ses sets et de ses briques sont envoyés pour obtenir leurs prix actuels et passés, sans aucun autre détail, et ne sont ni conservés ni journalisés. Vous pouvez supprimer ses entrées ou les exporter depuis la page de la collection.",
       "title": "2. UTILISONS-NOUS DES COOKIES ?"
     },
     "external-links": {
@@ -478,6 +478,33 @@
     "cancel": "Annuler",
     "total-paid": "Total payé :",
     "unpriced": "Entrées sans prix : {{count}}",
+    "value": {
+      "title": "Valeur estimée",
+      "show": "Valeur et comparaison des prix",
+      "hide": "Masquer la valeur et la comparaison",
+      "estimate": "Cette estimation utilise les prix moyens demandés par les boutiques Brick Owl pour l’état de chaque entrée. Ce n’est pas un prix de vente.",
+      "left-out": "Entrées exclues",
+      "paid": "Payé",
+      "current": "Valeur actuelle",
+      "difference": "Différence",
+      "average-6m": "Valeur à la moyenne sur 6 mois",
+      "average-2y": "Valeur à la moyenne sur 2 ans",
+      "difference-note": "La différence ne compte que les entrées ayant à la fois un prix payé et une valeur actuelle.",
+      "no-rate": "Entrées payées dans une devise sans taux de change connu : {{count}}",
+      "no-condition": "Entrées sans état (neuf ou occasion), dont la valeur est inconnue : {{count}}",
+      "no-market-price": "Entrées sans prix de marché : {{count}}",
+      "chart": "Payé et valeur au fil du temps",
+      "chart-summary": "Du {{from}} au {{to}}. Payé : {{paidFrom}} au début, {{paidTo}} à la fin. Valeur : {{valueFrom}} au début, {{valueTo}} à la fin.",
+      "value": "Valeur",
+      "table": "Afficher les montants par jour",
+      "date": "Date",
+      "gap": "Non enregistré",
+      "gaps-note": "Là où la ligne de la valeur s’interrompt, au moins un prix n’a pas été enregistré ce jour-là.",
+      "chart-left-out": "Entrées exclues du graphique : {{count}}. Une entrée doit avoir un prix payé, un état et un prix enregistré au moins 80 % des jours depuis son achat. Les plus rares sont exclues en premier, pour limiter les interruptions.",
+      "undated": "Entrées sans date d’achat, comptées dès le premier jour du graphique : {{count}}",
+      "no-history": "L’historique des prix est indisponible.",
+      "approximate": "Approximatif : converti au taux de change actuel, y compris les montants passés"
+    },
     "empty": {
       "inventory": "Votre inventaire est vide. Ajoutez un set ou une brique depuis sa page.",
       "wishlist": "Votre wishlist est vide. Ajoutez un set ou une brique depuis sa page.",

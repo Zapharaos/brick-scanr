@@ -177,7 +177,7 @@
     },
     "cookies": {
       "description": "BrickScanr bruger ikke cookies - heller ikke vores besøgsmålingsværktøj, som er cookiefrit.",
-      "local-storage": "Dine visningsindstillinger og seneste søgninger gemmes i din browser på denne enhed. Du kan slette dine seneste søgninger fra søgefeltet når som helst. Din samling (beholdning, ønskeliste og købsoplysninger) gemmes også dér og sendes ikke til vores servere, med én undtagelse: når du sammenligner priserne i din samling, sendes numrene på dens sæt og klodser uden andre oplysninger, og de hverken gemmes eller logges. Du kan slette eller eksportere posterne fra samlingssiden.",
+      "local-storage": "Dine visningsindstillinger og seneste søgninger gemmes i din browser på denne enhed. Du kan slette dine seneste søgninger fra søgefeltet når som helst. Din samling (beholdning, ønskeliste og købsoplysninger) gemmes også dér og sendes ikke til vores servere, med én undtagelse: når du beder om værdien og prissammenligningen af din samling, sendes numrene på dens sæt og klodser for at hente deres nuværende og tidligere priser, uden andre oplysninger, og de hverken gemmes eller logges. Du kan slette eller eksportere posterne fra samlingssiden.",
       "title": "2. BRUGER VI COOKIES?"
     },
     "external-links": {
@@ -442,6 +442,33 @@
     "cancel": "Annuller",
     "total-paid": "Betalt i alt:",
     "unpriced": "Poster uden pris: {{count}}",
+    "value": {
+      "title": "Anslået værdi",
+      "show": "Værdi og prissammenligning",
+      "hide": "Skjul værdien og sammenligningen",
+      "estimate": "Dette skøn bygger på Brick Owl-butikkernes gennemsnitlige udbudspriser for hver posts stand. Det er ikke en salgspris.",
+      "left-out": "Poster, der ikke er medregnet",
+      "paid": "Betalt",
+      "current": "Aktuel værdi",
+      "difference": "Forskel",
+      "average-6m": "Værdi efter gennemsnittet over 6 måneder",
+      "average-2y": "Værdi efter gennemsnittet over 2 år",
+      "difference-note": "Forskellen medregner kun poster med både en betalt pris og en aktuel værdi.",
+      "no-rate": "Poster betalt i en valuta uden kendt kurs: {{count}}",
+      "no-condition": "Poster uden stand (ny eller brugt), hvis værdi er ukendt: {{count}}",
+      "no-market-price": "Poster uden markedspris: {{count}}",
+      "chart": "Betalt og værdi over tid",
+      "chart-summary": "Fra {{from}} til {{to}}. Betalt: {{paidFrom}} først, {{paidTo}} til sidst. Værdi: {{valueFrom}} først, {{valueTo}} til sidst.",
+      "value": "Værdi",
+      "table": "Vis beløbene pr. dag",
+      "date": "Dato",
+      "gap": "Ikke registreret",
+      "gaps-note": "Hvor værdilinjen er afbrudt, blev mindst én pris ikke registreret den dag.",
+      "chart-left-out": "Poster, der ikke er med i diagrammet: {{count}}. En post skal have en betalt pris, en stand og en registreret pris på mindst 80 % af dagene siden købet. De sjældneste udelades først for at begrænse hullerne.",
+      "undated": "Poster uden købsdato, medregnet fra diagrammets første dag: {{count}}",
+      "no-history": "Prishistorikken er ikke tilgængelig.",
+      "approximate": "Omtrentligt: omregnet til den aktuelle kurs, også tidligere beløb"
+    },
     "empty": {
       "inventory": "Din beholdning er tom. Tilføj et sæt eller en klods fra dens side.",
       "wishlist": "Din ønskeliste er tom. Tilføj et sæt eller en klods fra dens side.",

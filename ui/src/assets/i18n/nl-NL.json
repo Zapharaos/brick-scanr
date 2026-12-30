@@ -177,7 +177,7 @@
     },
     "cookies": {
       "description": "BrickScanr gebruikt geen cookies - ook ons bezoekersmetingshulpmiddel is cookievrij.",
-      "local-storage": "Uw weergavevoorkeuren en recente zoekopdrachten worden opgeslagen in uw browser, op dit apparaat. U kunt uw recente zoekopdrachten op elk moment wissen via het zoekveld. Uw collectie (inventaris, verlanglijst en aankoopgegevens) wordt daar ook opgeslagen en wordt niet naar onze servers verzonden, met één uitzondering: wanneer u de prijzen van uw collectie vergelijkt, worden de nummers van de sets en stenen zonder andere gegevens verzonden, en niet opgeslagen of gelogd. U kunt de items verwijderen of exporteren via de collectiepagina.",
+      "local-storage": "Uw weergavevoorkeuren en recente zoekopdrachten worden opgeslagen in uw browser, op dit apparaat. U kunt uw recente zoekopdrachten op elk moment wissen via het zoekveld. Uw collectie (inventaris, verlanglijst en aankoopgegevens) wordt daar ook opgeslagen en wordt niet naar onze servers verzonden, met één uitzondering: wanneer u de waarde en de prijsvergelijking van uw collectie opvraagt, worden de nummers van de sets en stenen verzonden om hun huidige en vroegere prijzen op te halen, zonder andere gegevens, en niet opgeslagen of gelogd. U kunt de items verwijderen of exporteren via de collectiepagina.",
       "title": "2. GEBRUIKEN WE COOKIES?"
     },
     "external-links": {
@@ -442,6 +442,33 @@
     "cancel": "Annuleren",
     "total-paid": "Totaal betaald:",
     "unpriced": "Items zonder prijs: {{count}}",
+    "value": {
+      "title": "Geschatte waarde",
+      "show": "Waarde en prijsvergelijking",
+      "hide": "Waarde en vergelijking verbergen",
+      "estimate": "Deze schatting gebruikt de gemiddelde vraagprijzen van de Brick Owl-winkels voor de staat van elk item. Het is geen verkoopprijs.",
+      "left-out": "Niet meegetelde items",
+      "paid": "Betaald",
+      "current": "Huidige waarde",
+      "difference": "Verschil",
+      "average-6m": "Waarde volgens het gemiddelde over 6 maanden",
+      "average-2y": "Waarde volgens het gemiddelde over 2 jaar",
+      "difference-note": "Het verschil telt alleen de items met zowel een betaalde prijs als een huidige waarde.",
+      "no-rate": "Items betaald in een valuta zonder bekende wisselkoers: {{count}}",
+      "no-condition": "Items zonder staat (nieuw of gebruikt), waarvan de waarde onbekend is: {{count}}",
+      "no-market-price": "Items zonder marktprijs: {{count}}",
+      "chart": "Betaald en waarde in de loop van de tijd",
+      "chart-summary": "Van {{from}} tot {{to}}. Betaald: eerst {{paidFrom}}, aan het einde {{paidTo}}. Waarde: eerst {{valueFrom}}, aan het einde {{valueTo}}.",
+      "value": "Waarde",
+      "table": "Bedragen per dag tonen",
+      "date": "Datum",
+      "gap": "Niet vastgelegd",
+      "gaps-note": "Waar de waardelijn onderbroken is, is die dag minstens één prijs niet vastgelegd.",
+      "chart-left-out": "Niet in de grafiek meegetelde items: {{count}}. Een item heeft een betaalde prijs, een staat en op minstens 80% van de dagen sinds de aankoop een vastgelegde prijs nodig. De zeldzaamste vallen als eerste af, om onderbrekingen te beperken.",
+      "undated": "Items zonder aankoopdatum, geteld vanaf de eerste dag van de grafiek: {{count}}",
+      "no-history": "De prijsgeschiedenis is niet beschikbaar.",
+      "approximate": "Bij benadering: omgerekend tegen de huidige wisselkoers, ook bedragen uit het verleden"
+    },
     "empty": {
       "inventory": "Uw inventaris is leeg. Voeg een set of steen toe via de pagina ervan.",
       "wishlist": "Uw verlanglijst is leeg. Voeg een set of steen toe via de pagina ervan.",

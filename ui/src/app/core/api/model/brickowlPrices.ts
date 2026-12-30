@@ -24,5 +24,9 @@ export interface BrickowlPrices {
      */
     currency?: string;
     prices?: Array<BrickowlPrice>;
+    /**
+     * Rates give the value of one unit of Currency in the other known currencies
+     */
+    rates?: { [key: string]: number; };
 }
 

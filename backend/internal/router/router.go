@@ -95,6 +95,10 @@ func New(setHandler *setruntime.Handler, searchHandler *searchruntime.Handler) *
 
 		// Marketplace prices of sets and bricks
 		r.With(limitByIP("marketplace_prices")).Post("/marketplace/prices", handlers.FetchMarketplacePrices)
+
+		// Their history, compressed as it can weigh several MB
+		r.With(limitByIP("marketplace_history"), middleware.Compress(5, "application/json")).
+			Post("/marketplace/history", handlers.FetchMarketplaceHistory)
 	})
 
 	return router

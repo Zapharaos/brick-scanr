@@ -183,6 +183,12 @@ rate_limit:
     requests: 60
     window: 60
 
+  # Marketplace price history endpoint, which reads and sends much more
+  # Default value: 20 requests per 60 seconds
+  marketplace_history:
+    requests: 20
+    window: 60
+
 # Marketplace prices (Brick Owl), turned off without an API key: see api_clients.brickowl
 marketplace:
 

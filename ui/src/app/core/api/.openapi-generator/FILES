@@ -15,6 +15,8 @@ model/brickDesignStatus.ts
 model/brickDesignWithBricks.ts
 model/brickID.ts
 model/brickLocale.ts
+model/brickowlHistory.ts
+model/brickowlItemHistory.ts
 model/brickowlItemType.ts
 model/brickowlPrice.ts
 model/brickowlPrices.ts

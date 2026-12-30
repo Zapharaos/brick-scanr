@@ -54,11 +54,14 @@
         }
         @if (comparable()) {
           <p-button class="w-full sm:w-auto" styleClass="w-full" severity="secondary" [outlined]="true" icon="pi pi-chart-bar" [loading]="comparing()"
-                    [label]="(market() ? 'compare.hide' : 'compare.show') | translate" (onClick)="toggleComparison()"/>
+                    [label]="((current() === 'inventory' ? 'collection.value.' : 'compare.') + (market() ? 'hide' : 'show')) | translate" (onClick)="toggleComparison()"/>
         }
       </div>
 
       @if (market(); as market) {
+        @if (current() === 'inventory') {
+          <app-inventory-value [entries]="entryValues()" [market]="market" [history]="history()"/>
+        }
         <app-comparison-totals [totals]="sourceTotals()" [market]="market" legoLabel="LEGO.com" page="collection"/>
       }
     }
@@ -102,6 +105,13 @@
                       <span>{{ 'collection.condition.' + item.condition | translate }}</span>
                     }
                   </p>
+                  @if (values().get(item.id); as entry) {
+                    <p class="mt-1 flex flex-wrap gap-x-5">
+                      <span>{{ 'collection.value.paid' | translate }}: {{ formatValue(entry.paid, entry.converted) }}</span>
+                      <span>{{ 'collection.value.current' | translate }}: {{ formatValue(entry.value, market()!.approximate) }}</span>
+                      <span>{{ 'collection.value.difference' | translate }}: {{ formatValue(entry.difference, market()!.approximate || entry.converted, 'exceptZero') }}</span>
+                    </p>
+                  }
                   @if (comparisons().get(item.id); as comparison) {
                     <ul class="mt-1 sm:flex sm:flex-wrap sm:items-baseline sm:gap-x-5" [attr.aria-label]="'compare.title' | translate">
                       @for (source of sources; track source) {
