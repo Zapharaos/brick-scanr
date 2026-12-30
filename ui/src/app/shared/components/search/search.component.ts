@@ -1,4 +1,4 @@
-import {Component, Input, Output, EventEmitter, OnInit, OnDestroy} from '@angular/core';
+import {Component, ElementRef, Input, Output, EventEmitter, OnInit, OnDestroy, ViewChild, inject} from '@angular/core';
 import {ButtonDirective, ButtonIcon} from "primeng/button";
 import {FormsModule} from "@angular/forms";
 import {InputText} from "primeng/inputtext";
@@ -9,6 +9,7 @@ import {Location} from '@angular/common';
 import {ActivatedRoute, Router} from '@angular/router';
 import {Subscription} from 'rxjs';
 import {parseSearchType, SearchService, SearchType} from '@shared/services/search.service';
+import {SearchHistoryEntry, SearchHistoryService} from '@shared/services/search-history.service';
 import {LocaleService} from '@core/services/locale.service';
 import {AnalyticsService} from '@core/services/analytics.service';
 
@@ -34,6 +35,10 @@ export class SearchbarComponent implements OnInit, OnDestroy {
   @Input() showBack: boolean = false;
   @Output() searchStart = new EventEmitter<string>();
   @Output() loadingChange = new EventEmitter<boolean>();
+
+  @ViewChild('field') private field!: ElementRef<HTMLInputElement>;
+  protected readonly history = inject(SearchHistoryService);
+  protected historyOpen = false;
 
   input: string = "";
   type?: SearchType;
@@ -107,7 +112,46 @@ export class SearchbarComponent implements OnInit, OnDestroy {
     }
   }
 
+  protected openHistory(): void {
+    this.history.refresh();
+    this.historyOpen = true;
+  }
+
+  protected onFocusOut(event: FocusEvent): void {
+    if (!(event.currentTarget as HTMLElement).contains(event.relatedTarget as Node | null)) {
+      this.historyOpen = false;
+    }
+  }
+
+  protected closeHistory(): void {
+    if (this.historyOpen) {
+      this.field.nativeElement.focus(); // before closing: focusing the field opens the history
+      this.historyOpen = false;
+    }
+  }
+
+  protected searchAgain(entry: SearchHistoryEntry): void {
+    this.input = entry.query;
+    this.type = entry.type;
+    this.closeHistory();
+    this.onSearch();
+  }
+
+  protected removeFromHistory(entry?: SearchHistoryEntry): void {
+    this.field.nativeElement.focus(); // the button is about to disappear
+    if (entry) {
+      this.history.remove(entry);
+    } else {
+      this.history.clear();
+    }
+  }
+
+  protected typeLabel(type?: SearchType): string {
+    return this.typeOptions.find(option => option.value === type)?.label ?? '';
+  }
+
   onSearch(optInput?: string): void {
+    this.historyOpen = false;
     const searchValue = optInput ?? this.input;
     const trimmed = searchValue?.trim();
 

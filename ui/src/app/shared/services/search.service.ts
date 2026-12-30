@@ -16,6 +16,7 @@ import {
   SetExternal,
 } from '@core/api';
 import { WebSocketSubject } from 'rxjs/internal/observable/dom/WebSocketSubject';
+import { SearchHistoryService } from '@shared/services/search-history.service';
 import { environment } from '../../../environments/environment';
 
 export enum SEARCH_STATUS {
@@ -69,6 +70,7 @@ export class SearchService {
     private router: Router,
     private localeService: LocaleService,
     private analytics: AnalyticsService,
+    private history: SearchHistoryService,
   ) { }
 
   /** Tronque la requête pour le tracking (évite les chaînes anormalement longues). */
@@ -350,9 +352,11 @@ export class SearchService {
   }
 
   /**
-   * Persist a completed search result to sessionStorage so it can be restored on page reload.
+   * Persist a completed search result to sessionStorage so it can be restored on page reload,
+   * and add the search to the history.
    */
   cacheSearchResult(result: SearchResult): void {
+    this.history.add(result.query, result.type);
     try {
       sessionStorage.setItem(SEARCH_RESULT_CACHE_KEY, JSON.stringify({...result, locale: this.localeService.getXLocale()}));
     } catch (e) {

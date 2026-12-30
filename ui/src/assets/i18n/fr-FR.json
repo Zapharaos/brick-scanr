@@ -93,6 +93,11 @@
         "set-failed": "Échec du chargement du set. Veuillez réessayer plus tard.",
         "set-not-found": "Set introuvable."
       },
+      "history": {
+        "clear": "Tout effacer",
+        "remove": "Retirer {{query}} des recherches récentes",
+        "title": "Recherches récentes"
+      },
       "loading": {
         "bricks": "Chargement des briques...",
         "default": "Chargement...",
@@ -140,6 +145,7 @@
     },
     "cookies": {
       "description": "BrickScanr n’utilise pas de cookies - y compris notre outil de mesure d’audience, qui fonctionne sans cookie.",
+      "local-storage": "Vos préférences d’affichage et vos recherches récentes sont enregistrées dans votre navigateur, sur cet appareil. Vous pouvez effacer vos recherches récentes à tout moment depuis le champ de recherche.",
       "title": "2. UTILISONS-NOUS DES COOKIES ?"
     },
     "external-links": {
@@ -164,7 +170,7 @@
       },
       "title": "1. QUELLES INFORMATIONS COLLECTONS-NOUS ?"
     },
-    "last-updated": "Dernière mise à jour le 13 juillet 2026",
+    "last-updated": "Dernière mise à jour le 30 décembre 2026",
     "policy-updates": {
       "description": "Nous pouvons mettre à jour cet Avis de confidentialité de temps en temps. La version mise à jour sera indiquée par une date « Révisé » mise à jour en haut de cet Avis de confidentialité. Nous vous encourageons à consulter fréquemment cet Avis de confidentialité pour être informé de la manière dont nous protégeons vos informations.",
       "title": "6. METTONS-NOUS À JOUR CET AVIS ?"
