@@ -1,7 +1,6 @@
 package router
 
 import (
-	"fmt"
 	"net/http"
 	"time"
 
@@ -114,16 +113,4 @@ func dropClientIPHeaders(next http.Handler) http.Handler {
 		r.Header.Del("X-Real-IP")
 		next.ServeHTTP(w, r)
 	})
-}
-
-// PrintAllRoutes prints all routes to the console
-func (router *Router) PrintAllRoutes() {
-	walkFunc := func(method string, route string, handler http.Handler, middlewares ...func(http.Handler) http.Handler) error {
-		fmt.Printf("%s %s\n", method, route)
-		return nil
-	}
-
-	if err := chi.Walk(router.Router, walkFunc); err != nil {
-		fmt.Printf("Logging err: %s\n", err.Error())
-	}
 }

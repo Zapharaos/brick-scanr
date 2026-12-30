@@ -22,25 +22,3 @@ func InitDate() {
 		zap.L().Warn("No timezone provided")
 	}
 }
-
-func GetNowTZ() time.Time {
-	if timeLocation == nil {
-		return time.Now()
-	}
-	return time.Now().In(timeLocation)
-}
-
-func GetTZ() *time.Location {
-	if timeLocation == nil {
-		return time.UTC
-	}
-	return timeLocation
-}
-
-// ConvertToServerTZ converts a time from UTC to the server's timezone
-func ConvertToServerTZ(t time.Time) time.Time {
-	if timeLocation == nil {
-		return t
-	}
-	return t.In(timeLocation)
-}

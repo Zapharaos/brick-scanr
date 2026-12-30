@@ -15,10 +15,6 @@ type ErrorResponse struct {
 	Message string `json:"message"`
 }
 
-type CountResponse struct {
-	Count int64 `json:"count"`
-}
-
 type BooleanResponse struct {
 	Value bool `json:"value"`
 }
@@ -46,11 +42,6 @@ func BadRequest(w http.ResponseWriter, r *http.Request, err error) {
 	writeJSON(w, http.StatusBadRequest, resp)
 }
 
-// NotImplemented returns an HTTP status 501
-func NotImplemented(w http.ResponseWriter, r *http.Request) {
-	writeJSON(w, http.StatusNotImplemented, map[string]interface{}{"message": "Not Implemented"})
-}
-
 // JSON returns an HTTP status 200 with the JSON encoding of data
 func JSON(w http.ResponseWriter, r *http.Request, data interface{}) {
 	writeJSON(w, http.StatusOK, data)
@@ -76,11 +67,6 @@ func NotFound(w http.ResponseWriter, r *http.Request, err error) {
 
 func Accepted(w http.ResponseWriter, r *http.Request, data interface{}) {
 	writeJSON(w, http.StatusAccepted, data)
-}
-
-// Count returns an HTTP status 200 with a JSON object containing the count (CountResponse)
-func Count(w http.ResponseWriter, r *http.Request, count int64) {
-	JSON(w, r, CountResponse{Count: count})
 }
 
 // StreamFile handle files streamed response with allows the download of a file in chunks

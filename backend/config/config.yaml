@@ -288,15 +288,6 @@ api_clients:
       max_backoff_ms: 30000
       backoff_multiplier: 2.0
 
-    # Enable setting a User-Agent header on outgoing requests at all
-    user_agent_enabled: true
-
-    # Rotate through the user agents list on each request
-    user_agent_rotation: false
-
-    # User agents list (leave empty to use OS-appropriate defaults)
-    user_agents: []
-
     # Adaptive rate limiting (monitors response times and adjusts automatically)
     adaptive:
       enabled: true
@@ -334,18 +325,6 @@ api_clients:
       # Backoff multiplier (exponential backoff)
       # Default value: 2.0
       backoff_multiplier: 2.0
-
-    # Enable setting a User-Agent header on outgoing requests at all
-    # Default value: true
-    user_agent_enabled: true
-
-    # Rotate through the user agents list on each request
-    # If false, a single stable user agent (the first entry) is used
-    # Default value: false
-    user_agent_rotation: false
-
-    # User agents list (leave empty to use OS-appropriate defaults)
-    user_agents: []
 
     # Adaptive rate limiting (monitors response times and adjusts automatically)
     adaptive:
@@ -395,18 +374,6 @@ api_clients:
       # Default value: 2.0
       backoff_multiplier: 2.0
 
-    # Enable setting a User-Agent header on outgoing requests at all
-    # Default value: true
-    user_agent_enabled: true
-
-    # Rotate through the user agents list on each request
-    # If false, a single stable user agent (the first entry) is used
-    # Default value: false
-    user_agent_rotation: false
-
-    # User agents list (leave empty to use OS-appropriate defaults)
-    user_agents: []
-
     # Adaptive rate limiting (monitors response times and adjusts automatically)
     adaptive:
       enabled: true
@@ -445,18 +412,6 @@ api_clients:
       # Backoff multiplier (exponential backoff)
       # Default value: 2.0
       backoff_multiplier: 2.0
-
-    # Enable setting a User-Agent header on outgoing requests at all
-    # Default value: true
-    user_agent_enabled: true
-
-    # Rotate through the user agents list on each request
-    # If false, a single stable user agent (the first entry) is used
-    # Default value: false
-    user_agent_rotation: false
-
-    # User agents list (leave empty to use OS-appropriate defaults)
-    user_agents: []
 
     # Adaptive rate limiting (monitors response times and adjusts automatically)
     adaptive:

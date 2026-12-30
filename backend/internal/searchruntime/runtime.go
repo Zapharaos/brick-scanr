@@ -1,7 +1,6 @@
 package searchruntime
 
 import (
-	"fmt"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -87,16 +86,6 @@ func NewRuntime(query string, locale language.Tag, totalResults int, wg *sync.Wa
 // Start begins the runtime event loop
 func (rt *Runtime) Start() {
 	go rt.run()
-}
-
-// Register returns the register channel for new clients
-func (rt *Runtime) Register() chan Client {
-	return rt.register
-}
-
-// Unregister returns the unregister channel for disconnected clients
-func (rt *Runtime) Unregister() chan uuid.UUID {
-	return rt.unregister
 }
 
 // unregisterUUID returns the unregister channel as send-only, for use by wsruntime.BaseClient.
@@ -275,9 +264,4 @@ func (bc *batchChange) toPacket() *PacketBatch {
 // IsReusable reports whether a new identical search can join this runtime
 func (rt *Runtime) IsReusable() bool {
 	return RuntimeStatus(rt.status.Load()) != RuntimeStatusFailed
-}
-
-// String returns a human-readable key for the runtime
-func (rt *Runtime) String() string {
-	return fmt.Sprintf("%s_%s", rt.Query, rt.Locale)
 }

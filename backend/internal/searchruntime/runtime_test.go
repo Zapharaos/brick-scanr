@@ -37,7 +37,7 @@ func batch(done int, items ...string) batchChange {
 func connect(t *testing.T, rt *Runtime) int {
 	t.Helper()
 	c := newFakeClient()
-	rt.Register() <- c
+	rt.register <- c
 	items := 0
 	for {
 		select {
