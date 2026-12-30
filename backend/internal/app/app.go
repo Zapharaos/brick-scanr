@@ -1,10 +1,7 @@
 package app
 
 import (
-	"time"
-
 	"github.com/Zapharaos/brick-scanr-backend/internal/bricklink"
-	"github.com/Zapharaos/brick-scanr-backend/internal/database"
 	"github.com/Zapharaos/brick-scanr-backend/internal/lego"
 	"github.com/Zapharaos/brick-scanr-backend/internal/pickabrick"
 	"github.com/Zapharaos/brick-scanr-backend/internal/rebrickable"
@@ -37,11 +34,6 @@ func Init(version, buildDate string) {
 
 	// Initialize API clients
 	utils.RunInitWithTime(initApiClients, "Initializing API clients")
-
-	// Start databases health monitoring
-	database.StartHealthMonitoring("Redis", 30*time.Second, database.DB().Redis(), func() {
-		utils.RunInitWithTime(InitRedis, "Health checkup - Initializing Redis")
-	})
 }
 
 // initApiClients initializes all API clients

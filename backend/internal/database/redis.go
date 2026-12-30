@@ -35,7 +35,8 @@ type LockConfig struct {
 	Tries      int
 }
 
-// NewRedisDB creates a new Redis client.
+// NewRedisDB creates a new Redis client. It is usable even when Redis is unreachable: the
+// client (re)connects by itself as soon as Redis is back.
 func NewRedisDB() RedisDB {
 	zap.L().Info("Connecting to Redis...")
 
@@ -55,11 +56,9 @@ func NewRedisDB() RedisDB {
 
 	_, err := client.Ping(ctx).Result()
 	if err != nil {
-		zap.L().Error("Failed to connect to Redis", zap.Error(err))
-		return RedisDB{
-			Client:  nil,
-			Redsync: nil,
-		}
+		zap.L().Error("Redis is unreachable for now", zap.Error(err))
+	} else {
+		zap.L().Info("Connected to Redis")
 	}
 
 	// Initialize Redsync for distributed locking
@@ -90,8 +89,6 @@ func NewRedisDB() RedisDB {
 		zap.Int("tries", lockConfig.Tries),
 		zap.Duration("max_wait_time", lockConfig.RetryDelay*time.Duration(lockConfig.Tries)),
 	)
-
-	zap.L().Info("Connected to Redis")
 
 	return RedisDB{
 		Client:  client,
