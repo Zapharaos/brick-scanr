@@ -1,0 +1,12 @@
+@if (item(); as item) {
+  <div class="flex flex-wrap items-center gap-3">
+    <p-button icon="pi pi-plus" [label]="'collection.add-inventory' | translate" (onClick)="dialog.open(item)"/>
+    <p-button class="button-outlined" styleClass="max-sm:!w-11 max-sm:[&>.p-button-label]:hidden" [outlined]="true" [icon]="wished() ? 'pi pi-heart-fill' : 'pi pi-heart'"
+              [label]="(wished() ? 'collection.remove-wishlist' : 'collection.add-wishlist') | translate"
+              [ariaLabel]="(wished() ? 'collection.remove-wishlist' : 'collection.add-wishlist') | translate" (onClick)="toggleWishlist()"/>
+    @if (owned() > 0) {
+      <span class="text-light max-sm:w-full">{{ 'collection.owned' | translate:{ count: owned() } }}</span>
+    }
+  </div>
+}
+<app-collection-dialog #dialog/>

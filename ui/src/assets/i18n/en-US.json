@@ -26,6 +26,10 @@
     "legal": {
       "title": "Legal Notice - BrickScanr",
       "desc": "Publisher, hosting and legal information for BrickScanr."
+    },
+    "collection": {
+      "title": "My collection - BrickScanr",
+      "desc": "Your LEGO® inventory and wishlist, saved in your browser."
     }
   },
   "actions": {
@@ -146,7 +150,7 @@
     },
     "cookies": {
       "description": "BrickScanr does not use cookies - including our audience-measurement tool, which is cookieless.",
-      "local-storage": "Your display preferences and recent searches are saved in your browser, on this device. You can delete your recent searches from the search field at any time.",
+      "local-storage": "Your display preferences and recent searches are saved in your browser, on this device. You can delete your recent searches from the search field at any time. Your collection (inventory, wishlist and purchase details) is also saved there and is not sent to our servers. You can delete its entries or export them from the collection page.",
       "title": "2. DO WE USE COOKIES?"
     },
     "external-links": {
@@ -416,5 +420,58 @@
       "title": "Contact",
       "description": "For any question about this notice, write to"
     }
+  },
+  "collection": {
+    "title": "My collection",
+    "inventory": "Inventory",
+    "wishlist": "Wishlist",
+    "local-only": "Saved in this browser only. Export it regularly to keep a backup, or to import it on another device.",
+    "add-inventory": "Add to inventory",
+    "add-wishlist": "Add to wishlist",
+    "remove-wishlist": "Remove from wishlist",
+    "owned": "In your inventory: {{count}}",
+    "saved": "Saved in your inventory.",
+    "move": "Move to inventory",
+    "edit": "Edit purchase",
+    "remove": "Remove",
+    "remove-message": "\"{{name}}\" will be removed from your collection.",
+    "price": "Price paid per unit",
+    "date": "Purchase date",
+    "condition": {
+      "label": "Condition",
+      "new": "New",
+      "used": "Used"
+    },
+    "save": "Save",
+    "cancel": "Cancel",
+    "total-paid": "Total paid:",
+    "unpriced": "Entries without a price: {{count}}",
+    "empty": {
+      "inventory": "Your inventory is empty. Add a set or a brick from its page.",
+      "wishlist": "Your wishlist is empty. Add a set or a brick from its page.",
+      "search": "Nothing in this list matches your search."
+    },
+    "import": {
+      "label": "Import",
+      "title": "Replace your collection?",
+      "message": "Entries saved here: {{current}}. They will be replaced by those of the file: {{count}}.",
+      "done": "Collection imported.",
+      "invalid": "This file is not a valid BrickScanr backup. Nothing was changed."
+    },
+    "error": "Your browser could not read or save your collection.",
+    "local-only-short": "Saved in this browser only",
+    "edit-quantity": "Change quantity",
+    "more": "More options"
+  },
+  "modal": {
+    "delete": {
+      "title": "Remove from your collection?",
+      "confirm": "Remove",
+      "cancel": "Cancel"
+    }
+  },
+  "messages": {
+    "yes": "Yes",
+    "no": "No"
   }
 }

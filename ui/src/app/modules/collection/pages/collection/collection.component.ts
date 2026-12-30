@@ -1,0 +1,217 @@
+import {Component, computed, DestroyRef, inject, OnInit, signal} from '@angular/core';
+import {takeUntilDestroyed, toSignal} from '@angular/core/rxjs-interop';
+import {FormsModule} from '@angular/forms';
+import {ActivatedRoute, Router, RouterLink} from '@angular/router';
+import {TranslatePipe, TranslateService} from '@ngx-translate/core';
+import {Button} from 'primeng/button';
+import {ConfirmDialog} from 'primeng/confirmdialog';
+import {DataView} from 'primeng/dataview';
+import {IconField} from 'primeng/iconfield';
+import {InputIcon} from 'primeng/inputicon';
+import {InputNumber} from 'primeng/inputnumber';
+import {InputText} from 'primeng/inputtext';
+import {Menu} from 'primeng/menu';
+import {Select} from 'primeng/select';
+import {SelectButton} from 'primeng/selectbutton';
+import {MenuItem, PrimeTemplate} from 'primeng/api';
+import {map, Subscription, timeout} from 'rxjs';
+import {BrickService, UtilsPrice} from '@core/api';
+import {LocaleService} from '@core/services/locale.service';
+import {CollectionDialogComponent} from '@shared/components/collection-dialog/collection-dialog.component';
+import {ItemImageComponent} from '@shared/components/item-image/item-image.component';
+import {BasicLayoutComponent} from '@shared/layouts/basic-layout/basic-layout.component';
+import {CollectionItem, CollectionList, CollectionService, findSetSlug, parseBackup, totalPaid} from '@shared/services/collection.service';
+import {NotificationUtilsService} from '@shared/services/notification-utils.service';
+import {parseSearchType} from '@shared/services/search.service';
+import {BrickUtils} from '@shared/utils/brick';
+import {downloadBlob} from '@shared/utils/file';
+
+@Component({
+  selector: 'app-collection',
+  imports: [
+    BasicLayoutComponent, Button, CollectionDialogComponent, ConfirmDialog, DataView, FormsModule, IconField, InputIcon,
+    InputNumber, InputText, ItemImageComponent, Menu, PrimeTemplate, RouterLink, Select, SelectButton, TranslatePipe,
+  ],
+  templateUrl: './collection.component.html',
+})
+export class CollectionComponent implements OnInit {
+  private readonly collection = inject(CollectionService);
+  private readonly toast = inject(NotificationUtilsService);
+  private readonly translate = inject(TranslateService);
+  private readonly localeService = inject(LocaleService);
+  private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
+  private readonly api = inject(BrickService);
+  private readonly destroyRef = inject(DestroyRef);
+
+  protected readonly rows = 25;
+  protected readonly lists: CollectionList[] = ['inventory', 'wishlist'];
+  /** List and kind are in the URL, to come back to the same view from an item. */
+  protected readonly current = toSignal(this.route.queryParamMap.pipe(
+    map((params): CollectionList => params.get('list') === 'wishlist' ? 'wishlist' : 'inventory')), {requireSync: true});
+  protected readonly kind = toSignal(this.route.queryParamMap.pipe(
+    map(params => parseSearchType(params.get('type')) ?? 'all')), {requireSync: true});
+  protected readonly loaded = signal(false);
+  protected readonly search = signal('');
+  private readonly page = signal(0);
+  /** Set whose page is being looked up. */
+  protected readonly opening = signal<number | undefined>(undefined);
+  private lookup?: Subscription;
+
+  /** Content of the menu shown on small screens, for the page or for a wish. */
+  protected menuItems: MenuItem[] = [];
+
+  protected readonly all = this.collection.items;
+  private readonly inList = computed(() => this.all().filter(({list}) => list === this.current()));
+  protected readonly isEmpty = computed(() => this.inList().length === 0);
+  protected readonly listed = computed(() => this.inList().filter(({kind}) => this.kind() === 'all' || kind === this.kind()));
+  protected readonly found = computed(() => {
+    const search = this.search().trim().toLowerCase();
+    return this.listed().filter(({name, number, element_id, design_id, color}) =>
+      [name, number, element_id, design_id, color].some(text => text?.toLowerCase().includes(search)));
+  });
+  /** Stays on an existing page when the list gets shorter. */
+  protected readonly first = computed(() =>
+    Math.min(this.page(), Math.max(0, Math.ceil(this.found().length / this.rows) - 1)) * this.rows);
+  protected readonly totals = computed(() => totalPaid(this.listed()));
+  protected readonly unpriced = computed(() => this.listed().filter(({price}) => !price).length);
+
+  ngOnInit(): void {
+    this.collection.load().catch(() => this.showError()).finally(() => this.loaded.set(true));
+  }
+
+  protected show(list: CollectionList, kind: string): void {
+    this.cancelLookup();
+    this.page.set(0);
+    this.router.navigate([], {
+      queryParams: {list: list === 'wishlist' ? list : null, type: kind === 'all' ? null : kind},
+      replaceUrl: true,
+    });
+  }
+
+  protected onSearch(search: string): void {
+    this.page.set(0);
+    this.search.set(search);
+  }
+
+  protected onPage(first: number): void {
+    this.page.set(first / this.rows);
+  }
+
+  protected setQuantity(item: CollectionItem, quantity: number | null): void {
+    if (quantity && quantity !== item.quantity) {
+      this.collection.save({...item, quantity}).catch(() => this.showError());
+    }
+  }
+
+  protected remove(item: CollectionItem): void {
+    this.toast.showDeleteConfirmation(
+      () => this.collection.remove(item).catch(() => this.showError()),
+      undefined,
+      this.translate.instant('collection.remove-message', {name: item.name}),
+    );
+  }
+
+  protected openPageMenu(event: Event, menu: Menu, file: HTMLInputElement): void {
+    this.menuItems = [
+      {label: this.translate.instant('collection.import.label'), icon: 'pi pi-upload', command: () => file.click()},
+      {label: this.translate.instant('actions.export'), icon: 'pi pi-download', disabled: this.all().length === 0, command: () => this.exportFile()},
+    ];
+    menu.toggle(event);
+  }
+
+  protected openWishMenu(event: Event, menu: Menu, item: CollectionItem, dialog: CollectionDialogComponent): void {
+    this.menuItems = [
+      {label: this.translate.instant('collection.edit-quantity'), icon: 'pi pi-pencil', command: () => dialog.open(item, true)},
+      {label: this.translate.instant('collection.remove'), icon: 'pi pi-trash', command: () => this.remove(item)},
+    ];
+    menu.toggle(event);
+  }
+
+  protected async exportFile(): Promise<void> {
+    try {
+      const day = new Date().toISOString().slice(0, 10);
+      downloadBlob(new Blob([await this.collection.backup()], {type: 'application/json'}), `brickscanr-${day}.json`);
+    } catch {
+      this.showError();
+    }
+  }
+
+  protected async importFile(input: HTMLInputElement): Promise<void> {
+    const file = input.files?.[0];
+    input.value = ''; // the same file can be chosen again
+    if (!file) return;
+
+    let items: CollectionItem[];
+    try {
+      items = parseBackup(await file.text());
+      await this.collection.load(); // another tab may have added items since
+    } catch {
+      this.toast.showToastErrorWithTranslate('collection.import.invalid');
+      return;
+    }
+
+    const replace = () => this.collection.replaceAll(items).then(
+      () => this.toast.showToastSuccessWithTranslate('collection.import.done'),
+      () => this.showError());
+    if (this.all().length === 0) {
+      await replace();
+      return;
+    }
+    this.toast.showYesNoConfirmationDialog(
+      this.translate.instant('collection.import.message', {current: this.all().length, count: items.length}),
+      this.translate.instant('collection.import.title'),
+      replace,
+    );
+  }
+
+  protected brickLink(item: CollectionItem): string[] {
+    return BrickUtils.link(this.localeService.getUrlPath(), item.element_id ? 'element' : 'design', (item.element_id ?? item.design_id)!);
+  }
+
+  /** Set pages disappear with the server's cache, a search always finds the set: for new tabs, and when the lookup fails. */
+  protected searchUrl(item: CollectionItem): string {
+    return `/${this.localeService.getUrlPath()}?q=${encodeURIComponent(item.number!)}&type=set`;
+  }
+
+  /** Searches for the set, which also puts it back in the server's cache, then opens its page. */
+  protected openSet(event: MouseEvent, item: CollectionItem): void {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return; // new tab, window or download
+    event.preventDefault();
+    if (this.opening() === item.id) return;
+
+    this.cancelLookup();
+    this.opening.set(item.id);
+    const open = (slug?: string) => {
+      this.opening.set(undefined);
+      if (slug) {
+        this.router.navigate(['/' + this.localeService.getUrlPath(), 'set', slug]);
+      } else {
+        this.router.navigateByUrl(this.searchUrl(item));
+      }
+    };
+    this.lookup = this.api.search(item.number!, 'set').pipe(timeout(10_000), takeUntilDestroyed(this.destroyRef)).subscribe({
+      next: ({items}) => open(findSetSlug(items, item.number!)),
+      error: () => open(),
+    });
+  }
+
+  private cancelLookup(): void {
+    this.lookup?.unsubscribe();
+    this.opening.set(undefined);
+  }
+
+  protected formatPrice(price: UtilsPrice): string {
+    // Not PriceUtils: here 0 is a price, for a gift
+    return new Intl.NumberFormat(this.localeService.getXLocale(), {style: 'currency', currency: price.currency_code, minimumFractionDigits: 2})
+      .format(price.cent_amount! / 100);
+  }
+
+  protected formatDate(date: string): string {
+    return this.localeService.formatDate(new Date(date + 'T00:00'));
+  }
+
+  private showError(): void {
+    this.toast.showToastErrorWithTranslate('collection.error');
+  }
+}

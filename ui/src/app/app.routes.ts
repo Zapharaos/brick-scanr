@@ -20,6 +20,10 @@ export const routes: Routes = [
         loadChildren: () => import('./modules/brick/brick.routes').then(m => m.routes),
       },
       {
+        path: 'collection',
+        loadChildren: () => import('./modules/collection/collection.routes').then(m => m.routes),
+      },
+      {
         path: '',
         loadChildren: () => import('./modules/docs/docs.routes').then(m => m.routes),
       },

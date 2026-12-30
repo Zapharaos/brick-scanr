@@ -138,6 +138,8 @@
             }
           </div>
 
+          <app-collection-actions [set]="getSet()"/>
+
           <!-- Loading status : keeps its height so that nothing moves when loading ends -->
           <div class="flex flex-wrap items-center gap-2 min-h-7">
             @if (isLoading() && getStateLabel() !== '') {
@@ -164,7 +166,7 @@
             <div class="flex flex-wrap justify-between items-center gap-x-2 gap-y-3 sm:gap-x-5 pb-4">
 
               <!-- Search bar -->
-              <div class="flex-1 min-w-40 max-w-80">
+              <div class="flex-1 min-w-40 sm:max-w-80">
                 <p-iconfield iconPosition="left" styleClass="flex h-fit">
                   <p-inputicon>
                     <i class="pi pi-search"></i>
@@ -181,16 +183,24 @@
               </div>
 
               <!-- Availability filter : own row on small screens -->
-              <p-selectbutton class="order-last w-full md:order-none md:w-auto md:mr-auto" [options]="brickFilters" [allowEmpty]="false"
+              <p-selectbutton class="hidden sm:inline-flex order-last w-full md:order-none md:w-auto md:mr-auto" [options]="brickFilters" [allowEmpty]="false"
                               [(ngModel)]="brickFilter" (ngModelChange)="applyFilter()">
                 <ng-template #item let-filter>{{ 'brick.filter.' + filter | translate }}</ng-template>
               </p-selectbutton>
 
               <!-- Export button -->
-              <p-button icon="pi pi-download" label="{{'actions.export'|translate}}" (click)="onExportClick()" [disabled]="!getSet() || exportLoading || (isLoading() && getStateLabel() !== '')"/>
+              <p-button styleClass="max-sm:!w-11 max-sm:[&>.p-button-label]:hidden" icon="pi pi-download" label="{{'actions.export'|translate}}" [ariaLabel]="'actions.export' | translate" (click)="onExportClick()" [disabled]="!getSet() || exportLoading || (isLoading() && getStateLabel() !== '')"/>
             </div>
 
-            <app-table-sort [table]="dt" [options]="sortOptions"/>
+            <app-table-sort [table]="dt" [options]="sortOptions" [showLabel]="false">
+              <!-- Translated labels, no template: p-select also reads them out to screen readers -->
+              <p-select class="shrink-0" [class.filter-active]="brickFilter !== 'all'" [options]="[
+                          { value: 'all', label: 'brick.filter.all' | translate },
+                          { value: 'available', label: 'brick.filter.available' | translate },
+                          { value: 'missing', label: 'brick.filter.missing' | translate },
+                        ]" optionValue="value" optionLabel="label"
+                        [ariaLabel]="'brick.status.label' | translate" [(ngModel)]="brickFilter" (ngModelChange)="applyFilter()"/>
+            </app-table-sort>
 
             <!-- Loading bar -->
             @if (isLoading()) {

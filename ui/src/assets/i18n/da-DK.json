@@ -26,11 +26,15 @@
     "legal": {
       "title": "Juridisk meddelelse - BrickScanr",
       "desc": "Udgiver-, hosting- og juridiske oplysninger om BrickScanr."
+    },
+    "collection": {
+      "title": "Min samling - BrickScanr",
+      "desc": "Din LEGO® beholdning og ønskeliste, gemt i din browser."
     }
   },
   "actions": {
     "back": "Tilbage",
-    "export": "Eksport",
+    "export": "Eksportér",
     "retry": "Prøv igen",
     "reverse-order": "Vend rækkefølgen",
     "search": "Søg"
@@ -146,7 +150,7 @@
     },
     "cookies": {
       "description": "BrickScanr bruger ikke cookies - heller ikke vores besøgsmålingsværktøj, som er cookiefrit.",
-      "local-storage": "Dine visningsindstillinger og seneste søgninger gemmes i din browser på denne enhed. Du kan slette dine seneste søgninger fra søgefeltet når som helst.",
+      "local-storage": "Dine visningsindstillinger og seneste søgninger gemmes i din browser på denne enhed. Du kan slette dine seneste søgninger fra søgefeltet når som helst. Din samling (beholdning, ønskeliste og købsoplysninger) gemmes også dér og sendes ikke til vores servere. Du kan slette eller eksportere posterne fra samlingssiden.",
       "title": "2. BRUGER VI COOKIES?"
     },
     "external-links": {
@@ -379,5 +383,58 @@
       "title": "Kontakt",
       "description": "For spørgsmål om denne meddelelse, skriv til"
     }
+  },
+  "collection": {
+    "title": "Min samling",
+    "inventory": "Beholdning",
+    "wishlist": "Ønskeliste",
+    "local-only": "Gemmes kun i denne browser. Eksportér den jævnligt som sikkerhedskopi, eller for at importere den på en anden enhed.",
+    "add-inventory": "Føj til beholdning",
+    "add-wishlist": "Føj til ønskeliste",
+    "remove-wishlist": "Fjern fra ønskeliste",
+    "owned": "I din beholdning: {{count}}",
+    "saved": "Gemt i din beholdning.",
+    "move": "Flyt til beholdning",
+    "edit": "Rediger køb",
+    "remove": "Fjern",
+    "remove-message": "\"{{name}}\" fjernes fra din samling.",
+    "price": "Betalt pris pr. stk.",
+    "date": "Købsdato",
+    "condition": {
+      "label": "Stand",
+      "new": "Ny",
+      "used": "Brugt"
+    },
+    "save": "Gem",
+    "cancel": "Annuller",
+    "total-paid": "Betalt i alt:",
+    "unpriced": "Poster uden pris: {{count}}",
+    "empty": {
+      "inventory": "Din beholdning er tom. Tilføj et sæt eller en klods fra dens side.",
+      "wishlist": "Din ønskeliste er tom. Tilføj et sæt eller en klods fra dens side.",
+      "search": "Intet på denne liste matcher din søgning."
+    },
+    "import": {
+      "label": "Importér",
+      "title": "Erstat din samling?",
+      "message": "Poster gemt her: {{current}}. De erstattes af posterne i filen: {{count}}.",
+      "done": "Samlingen er importeret.",
+      "invalid": "Denne fil er ikke en gyldig BrickScanr-sikkerhedskopi. Intet blev ændret."
+    },
+    "error": "Din browser kunne ikke læse eller gemme din samling.",
+    "local-only-short": "Gemmes kun i denne browser",
+    "edit-quantity": "Ændr antal",
+    "more": "Flere muligheder"
+  },
+  "modal": {
+    "delete": {
+      "title": "Fjern fra din samling?",
+      "confirm": "Fjern",
+      "cancel": "Annuller"
+    }
+  },
+  "messages": {
+    "yes": "Ja",
+    "no": "Nej"
   }
 }

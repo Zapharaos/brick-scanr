@@ -6,7 +6,7 @@ import {SettingsDialogComponent} from '@shared/components/settings-dialog/settin
 import {NgOptimizedImage} from '@angular/common';
 import {FooterComponent} from '@shared/components/footer/footer.component';
 import {LocaleService} from '@core/services/locale.service';
-import {RouterLink} from '@angular/router';
+import {RouterLink, RouterLinkActive} from '@angular/router';
 
 @Component({
     selector: 'app-basic-layout',
@@ -19,6 +19,7 @@ import {RouterLink} from '@angular/router';
     NgOptimizedImage,
     FooterComponent,
     RouterLink,
+    RouterLinkActive,
   ],
     templateUrl: './basic-layout.component.html',
     styleUrl: './basic-layout.component.scss'

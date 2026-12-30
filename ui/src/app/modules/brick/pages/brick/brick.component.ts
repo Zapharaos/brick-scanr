@@ -29,6 +29,7 @@ import {IconField} from 'primeng/iconfield';
 import {InputIcon} from 'primeng/inputicon';
 import {InputText} from 'primeng/inputtext';
 import {ProgressBar} from 'primeng/progressbar';
+import {CollectionActionsComponent} from '@shared/components/collection-actions/collection-actions.component';
 import {ScrollToTopComponent} from '@shared/components/scroll-to-top/scroll-to-top.component';
 import {Checkbox} from 'primeng/checkbox';
 import {TableSortComponent} from '@shared/components/table-sort/table-sort.component';
@@ -55,6 +56,7 @@ import {ThemeUtils} from '@shared/utils/theme';
     ScrollToTopComponent,
     RouterLink,
     TableSortComponent,
+    CollectionActionsComponent,
   ],
   templateUrl: './brick.component.html',
   styleUrl: './brick.component.scss'

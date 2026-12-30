@@ -26,6 +26,10 @@
     "legal": {
       "title": "Impressum - BrickScanr",
       "desc": "Herausgeber-, Hosting- und Rechtsinformationen zu BrickScanr."
+    },
+    "collection": {
+      "title": "Meine Sammlung - BrickScanr",
+      "desc": "Ihr LEGO® Bestand und Ihre Wunschliste, in Ihrem Browser gespeichert."
     }
   },
   "actions": {
@@ -146,7 +150,7 @@
     },
     "cookies": {
       "description": "BrickScanr verwendet keine Cookies - auch unser Tool zur Reichweitenmessung arbeitet cookiefrei.",
-      "local-storage": "Ihre Anzeigeeinstellungen und letzten Suchen werden in Ihrem Browser auf diesem Gerät gespeichert. Sie können Ihre letzten Suchen jederzeit über das Suchfeld löschen.",
+      "local-storage": "Ihre Anzeigeeinstellungen und letzten Suchen werden in Ihrem Browser auf diesem Gerät gespeichert. Sie können Ihre letzten Suchen jederzeit über das Suchfeld löschen. Ihre Sammlung (Bestand, Wunschliste und Kaufdetails) wird ebenfalls dort gespeichert und nicht an unsere Server gesendet. Sie können ihre Einträge auf der Sammlungsseite löschen oder exportieren.",
       "title": "2. VERWENDEN WIR COOKIES?"
     },
     "external-links": {
@@ -379,5 +383,58 @@
       "title": "Kontakt",
       "description": "Bei Fragen zu diesem Impressum schreibe an"
     }
+  },
+  "collection": {
+    "title": "Meine Sammlung",
+    "inventory": "Bestand",
+    "wishlist": "Wunschliste",
+    "local-only": "Nur in diesem Browser gespeichert. Exportieren Sie sie regelmäßig als Sicherung oder um sie auf einem anderen Gerät zu importieren.",
+    "add-inventory": "Zum Bestand hinzufügen",
+    "add-wishlist": "Zur Wunschliste hinzufügen",
+    "remove-wishlist": "Von der Wunschliste entfernen",
+    "owned": "In Ihrem Bestand: {{count}}",
+    "saved": "In Ihrem Bestand gespeichert.",
+    "move": "In den Bestand verschieben",
+    "edit": "Kauf bearbeiten",
+    "remove": "Entfernen",
+    "remove-message": "„{{name}}“ wird aus Ihrer Sammlung entfernt.",
+    "price": "Bezahlter Stückpreis",
+    "date": "Kaufdatum",
+    "condition": {
+      "label": "Zustand",
+      "new": "Neu",
+      "used": "Gebraucht"
+    },
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "total-paid": "Insgesamt bezahlt:",
+    "unpriced": "Einträge ohne Preis: {{count}}",
+    "empty": {
+      "inventory": "Ihr Bestand ist leer. Fügen Sie ein Set oder einen Stein über die jeweilige Seite hinzu.",
+      "wishlist": "Ihre Wunschliste ist leer. Fügen Sie ein Set oder einen Stein über die jeweilige Seite hinzu.",
+      "search": "Nichts in dieser Liste entspricht Ihrer Suche."
+    },
+    "import": {
+      "label": "Importieren",
+      "title": "Sammlung ersetzen?",
+      "message": "Hier gespeicherte Einträge: {{current}}. Sie werden durch die Einträge der Datei ersetzt: {{count}}.",
+      "done": "Sammlung importiert.",
+      "invalid": "Diese Datei ist keine gültige BrickScanr-Sicherung. Es wurde nichts geändert."
+    },
+    "error": "Ihr Browser konnte Ihre Sammlung nicht lesen oder speichern.",
+    "local-only-short": "Nur in diesem Browser gespeichert",
+    "edit-quantity": "Menge ändern",
+    "more": "Weitere Optionen"
+  },
+  "modal": {
+    "delete": {
+      "title": "Aus Ihrer Sammlung entfernen?",
+      "confirm": "Entfernen",
+      "cancel": "Abbrechen"
+    }
+  },
+  "messages": {
+    "yes": "Ja",
+    "no": "Nein"
   }
 }

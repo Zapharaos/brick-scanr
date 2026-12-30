@@ -6,7 +6,7 @@ import {Button} from 'primeng/button';
 import {Select} from 'primeng/select';
 import {Table} from 'primeng/table';
 
-/** Sort menu for phones, where the table shows blocks and its header is hidden. */
+/** Sort menu for phones, where the table shows blocks and its header is hidden. Its content shows before the menu. */
 @Component({
   selector: 'app-table-sort',
   imports: [FormsModule, TranslatePipe, Button, Select],
@@ -16,6 +16,8 @@ export class TableSortComponent implements OnInit {
   @Input() table!: Table;
   /** `label` is a translation key. */
   @Input() options: { field: string; label: string }[] = [];
+
+  @Input() showLabel = true;
 
   /** Translated here, not in the template: p-select also reads labels out to screen readers. */
   translatedOptions: { field: string; label: string }[] = [];

@@ -1,10 +1,13 @@
 <div class="flex sm:hidden gap-2 pb-4">
+  <ng-content/>
   <p-select [options]="translatedOptions" optionValue="field" optionLabel="label" [(ngModel)]="field" (onChange)="apply()"
             [placeholder]="'home.search.sort.label' | translate" [ariaLabel]="'home.search.sort.label' | translate"
             styleClass="w-full" class="flex-1 min-w-0">
     <ng-template #selectedItem let-option>
-      <span class="text-light">{{ 'home.search.sort.label' | translate }}</span>
-      <span class="font-bold">&ngsp;{{ option.label }}</span>
+      @if (showLabel) {
+        <span class="text-light">{{ 'home.search.sort.label' | translate }}&ngsp;</span>
+      }
+      <span class="font-bold">{{ option.label }}</span>
     </ng-template>
   </p-select>
   <p-button [icon]="order === 1 ? 'pi pi-sort-amount-up-alt' : 'pi pi-sort-amount-down'" severity="secondary" outlined

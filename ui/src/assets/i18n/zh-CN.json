@@ -26,6 +26,10 @@
     "legal": {
       "title": "法律声明 - BrickScanr",
       "desc": "BrickScanr 的发布者、托管和法律信息。"
+    },
+    "collection": {
+      "title": "我的收藏 - BrickScanr",
+      "desc": "您的 LEGO® 库存和愿望清单，保存在您的浏览器中。"
     }
   },
   "actions": {
@@ -146,7 +150,7 @@
     },
     "cookies": {
       "description": "BrickScanr 不使用 Cookie--我们的访问量统计工具同样不使用 Cookie。",
-      "local-storage": "您的显示偏好和最近搜索保存在此设备的浏览器中。您可以随时在搜索框中删除最近搜索。",
+      "local-storage": "您的显示偏好和最近搜索保存在此设备的浏览器中。您可以随时在搜索框中删除最近搜索。您的收藏（库存、愿望清单和购买信息）也保存在那里，不会发送到我们的服务器。您可以在收藏页面删除或导出其中的条目。",
       "title": "2. 我们是否使用 Cookie？"
     },
     "external-links": {
@@ -379,5 +383,58 @@
       "title": "联系方式",
       "description": "有关本声明的任何问题，请写信至"
     }
+  },
+  "collection": {
+    "title": "我的收藏",
+    "inventory": "库存",
+    "wishlist": "愿望清单",
+    "local-only": "仅保存在此浏览器中。请定期导出以作备份，或导入到其他设备。",
+    "add-inventory": "加入库存",
+    "add-wishlist": "加入愿望清单",
+    "remove-wishlist": "从愿望清单中移除",
+    "owned": "您的库存数量：{{count}}",
+    "saved": "已保存到您的库存。",
+    "move": "移至库存",
+    "edit": "编辑购买信息",
+    "remove": "移除",
+    "remove-message": "“{{name}}”将从您的收藏中移除。",
+    "price": "购买单价",
+    "date": "购买日期",
+    "condition": {
+      "label": "状况",
+      "new": "全新",
+      "used": "二手"
+    },
+    "save": "保存",
+    "cancel": "取消",
+    "total-paid": "支付总额：",
+    "unpriced": "未填写价格的条目：{{count}}",
+    "empty": {
+      "inventory": "您的库存为空。请从套装或积木页面添加。",
+      "wishlist": "您的愿望清单为空。请从套装或积木页面添加。",
+      "search": "此列表中没有与搜索匹配的内容。"
+    },
+    "import": {
+      "label": "导入",
+      "title": "替换您的收藏？",
+      "message": "此处保存的条目：{{current}}。它们将被文件中的条目替换：{{count}}。",
+      "done": "收藏已导入。",
+      "invalid": "此文件不是有效的 BrickScanr 备份。未作任何更改。"
+    },
+    "error": "您的浏览器无法读取或保存您的收藏。",
+    "local-only-short": "仅保存在此浏览器中",
+    "edit-quantity": "修改数量",
+    "more": "更多选项"
+  },
+  "modal": {
+    "delete": {
+      "title": "从您的收藏中移除？",
+      "confirm": "移除",
+      "cancel": "取消"
+    }
+  },
+  "messages": {
+    "yes": "是",
+    "no": "否"
   }
 }
