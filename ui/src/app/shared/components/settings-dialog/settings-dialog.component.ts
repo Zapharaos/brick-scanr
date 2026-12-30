@@ -1,5 +1,5 @@
 import {Component, EventEmitter, Input, OnInit, Output, OnChanges, SimpleChanges} from '@angular/core';
-import {TranslateModule, TranslateService} from "@ngx-translate/core";
+import {TranslateModule} from "@ngx-translate/core";
 import {FormsModule} from "@angular/forms";
 import {Select} from "primeng/select";
 import {SelectButton} from "primeng/selectbutton";
@@ -37,8 +37,7 @@ export class SettingsDialogComponent implements OnInit, OnChanges {
   selectedLocale: string = '';
   private pendingLocaleChange: string | null = null;
 
-  constructor(private translateService: TranslateService,
-              private localeService: LocaleService,
+  constructor(private localeService: LocaleService,
               private router: Router,
               private analytics: AnalyticsService) {
   }
@@ -91,24 +90,7 @@ export class SettingsDialogComponent implements OnInit, OnChanges {
 
   private applyLocaleChange(urlPath: string): void {
     this.analytics.track('locale-change', { to: urlPath });
-    // Get current URL and extract the path after the locale
-    const currentUrl = this.router.url;
-    const urlSegments = currentUrl.split('/').filter(segment => segment.length > 0);
-
-    // Remove the first segment (current locale)
-    const pathAfterLocale = urlSegments.slice(1);
-
-    // Build new path
-    let newPath = `/${urlPath}`;
-    if (pathAfterLocale.length > 0) {
-      newPath += `/${pathAfterLocale.join('/')}`;
-    }
-
-    // Navigate to new locale URL
-    this.router.navigateByUrl(newPath).then(() => {
-      // Update translation service to use the new translation file
-      const translationFile = this.localeService.getTranslationFile();
-      this.translateService.use(translationFile);
-    });
+    // Full reload: prices, names and translations all depend on the region
+    window.location.assign(this.router.url.replace(/^\/[^/?#]+/, `/${urlPath}`));
   }
 }

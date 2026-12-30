@@ -13,7 +13,7 @@
       "desc": "Suche, durchsuche und analysiere LEGO®-Sets und -Steine - mit Preisen, Verfügbarkeit, Farben und detaillierten Inventaren."
     },
     "terms": {
-      "title": "Rechtliche Hinweise - BrickScanr",
+      "title": "AGB - BrickScanr",
       "desc": "Die rechtlichen Bedingungen für die Nutzung von BrickScanr."
     },
     "privacy": {
@@ -30,6 +30,8 @@
   },
   "actions": {
     "export": "Exportieren",
+    "retry": "Erneut versuchen",
+    "reverse-order": "Reihenfolge umkehren",
     "search": "Suchen"
   },
   "app": {
@@ -76,8 +78,6 @@
     "legal-notice": "Impressum"
   },
   "home": {
-    "headline": "Der Stein-Scanner ist bereit.",
-    "description": "Suche jedes LEGO®-Set und jeden Stein - Preise, Verfügbarkeit, Farben und detaillierte Inventare.",
     "search": {
       "errors": {
         "brick-failed": "Laden des Steins fehlgeschlagen. Bitte versuchen Sie es später erneut.",
@@ -100,8 +100,12 @@
         "set": "Lade Set-Details..."
       },
       "no-results": "Keine Ergebnisse für Ihre Suche gefunden.",
+      "no-results-hint": "Prüfe die Schreibweise oder versuche es mit einer Set- oder Elementnummer.",
       "placeholder": "Suche nach einem LEGO®-Set oder Stein",
-      "results-found": "{{count}} Ergebnis(se)",
+      "results-found": {
+        "one": "{{count}} Ergebnis",
+        "other": "{{count}} Ergebnisse"
+      },
       "sort": {
         "a-z": "A-Z",
         "id": "Bezeichner",
@@ -232,6 +236,7 @@
       "button": "Zurück zur Startseite",
       "message": "Seite nicht gefunden"
     },
+    "price-unavailable": "Preis nicht verfügbar",
     "settings-dialog": {
       "locale": "Sprache",
       "theme": "Design",

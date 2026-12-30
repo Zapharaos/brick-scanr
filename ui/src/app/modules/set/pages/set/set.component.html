@@ -12,17 +12,22 @@
 
     <app-searchbar/>
 
-    @if (!getSet()) {
-      <div class="flex flex-col w-full justify-start items-start mt-8 mb-2 pl-8 pr-8 sm:pl-0 sm:pr-0
+    @if (errorKey) {
+      <div role="alert" class="flex-1 flex flex-col items-center justify-center gap-4 text-center">
+        <p class="font-bold text-balance">{{ errorKey | translate }}</p>
+        <p-button icon="pi pi-refresh" [label]="'actions.retry' | translate" (onClick)="retry()"/>
+      </div>
+    } @else if (!getSet()) {
+      <div class="flex flex-col w-full justify-start items-start mt-8 mb-2
                   sm:flex-row sm:w-auto sm:justify-between sm:items-center gap-8 md:gap-12 lg:gap-16">
         <div class="self-center">
-          <p-skeleton width="360px" height="270px"/>
+          <p-skeleton width="360px" height="270px" styleClass="max-w-full"/>
         </div>
         <div class="flex flex-col gap-4 md:gap-6 lg:gap-8 max-w-xl">
           <div class="flex flex-col md:flex-row justify-between gap-8 md:gap-24 lg:gap-48">
             <div class="flex flex-col gap-1 md:gap-2">
               <p-skeleton width="5rem" borderRadius="16px" />
-              <p-skeleton width="20rem" height="3rem" borderRadius="16px" />
+              <p-skeleton width="20rem" height="3rem" borderRadius="16px" styleClass="max-w-full" />
               <div class="flex flex-row gap-4">
                 <p-skeleton width="5rem" borderRadius="16px" />
                 <p-skeleton width="5rem" borderRadius="16px" />
@@ -44,7 +49,7 @@
         </div>
       </div>
     } @else {
-      <div class="flex flex-col w-full justify-start items-start mt-8 mb-2 pl-8 pr-8 sm:pl-0 sm:pr-0
+      <div class="flex flex-col w-full justify-start items-start mt-8 mb-2
                   sm:flex-row sm:w-auto sm:justify-between sm:items-center gap-8 md:gap-12 lg:gap-16">
 
         <!-- Image -->
@@ -62,13 +67,13 @@
 
               <!-- ID & Name -->
               <p class="text-light">#{{getSet()?.number}}</p>
-              <p class="text-3xl font-extrabold">
+              <h1 class="text-3xl font-extrabold text-balance">
                 @if (getSet()?.name !== undefined && getSet()?.name !== null && getSet()?.name !== '') {
                   {{getSet()?.name}}
                 } @else {
                   {{getSet()?.bricklink_name}}
                 }
-              </p>
+              </h1>
 
               <!-- URLs -->
               <div class="flex flex-row gap-4">
@@ -87,9 +92,11 @@
 
             <!-- Status & Price -->
             <div class="flex flex-col md:place-items-end gap-2">
-              <p-tag class="w-fit" [severity]="SetUtils.getStatusSeverity(getSet())" value="{{SetUtils.getStatusLabelKey(getSet()) | translate}}" />
+              @if (getSet()?.status) {
+                <p-tag class="w-fit" [severity]="SetUtils.getStatusSeverity(getSet())" value="{{SetUtils.getStatusLabelKey(getSet()) | translate}}" />
+              }
               <p class="text-xl font-bold text-left md:text-right ">
-                {{ formatPrice(getSet()?.price) }}
+                {{ PriceUtils.hasPrice(getSet()?.price) ? formatPrice(getSet()?.price) : ('shared.price-unavailable' | translate) }}
               </p>
             </div>
 
@@ -149,221 +156,227 @@
       </div>
     }
 
-    <div class="table-wrapper">
-      <p-table #dt
-               [loading]="isLoading() || !getSet()" [showLoader]="false"
-               [value]="getBricks()"
-               [rowHover]="true"
-               sortMode="multiple" [multiSortMeta]="[{field: 'index', order: 1}]"
-               [tableStyle]="{ 'min-width': '50rem' }" [scrollable]="true">
-        <ng-template pTemplate="caption">
-          <div class="flex justify-between gap-2 pb-4">
+    @if (!errorKey) {
+      <div class="table-wrapper parts-table">
+        <p-table #dt
+                 [loading]="isLoading() || !getSet()" [showLoader]="false"
+                 [value]="getBricks()"
+                 [rowHover]="true"
+                 sortMode="multiple" [multiSortMeta]="[{field: 'index', order: 1}]"
+                 [tableStyle]="{ 'min-width': '50rem' }" [scrollable]="true">
+          <ng-template pTemplate="caption">
+            <div class="flex justify-between gap-2 pb-4">
 
-            <!-- Search bar -->
-            <p-iconfield iconPosition="left" styleClass="flex h-fit">
-              <p-inputicon>
-                <i class="pi pi-search"></i>
-              </p-inputicon>
-              <input
-                pInputText
-                type="text"
-                (input)="onGlobalFilter($event)"
-                placeholder="{{'brick.search-placeholder.set' | translate}}"
-              />
-            </p-iconfield>
+              <!-- Search bar -->
+              <p-iconfield iconPosition="left" styleClass="flex h-fit">
+                <p-inputicon>
+                  <i class="pi pi-search"></i>
+                </p-inputicon>
+                <input
+                  pInputText
+                  type="text"
+                  (input)="onGlobalFilter($event)"
+                  class="w-full sm:w-80"
+                  placeholder="{{'brick.search-placeholder.set' | translate}}"
+                  [attr.aria-label]="'actions.search' | translate"
+                />
+              </p-iconfield>
 
-            <div class="flex justify-between items-center gap-4">
+              <div class="flex justify-between items-center gap-4">
 
-              <!-- NON MOBILE : Throttling / ETA status pill (next to the loading tag) -->
-              <span class="hidden sm:inline-flex">
-                <ng-container [ngTemplateOutlet]="statusPill"></ng-container>
-              </span>
+                <!-- NON MOBILE : Throttling / ETA status pill (next to the loading tag) -->
+                <span class="hidden sm:inline-flex">
+                  <ng-container [ngTemplateOutlet]="statusPill"></ng-container>
+                </span>
 
-              <!-- NON MOBILE : Loading status tag -->
-              @if (isLoading() && getStateLabel() !== '') {
-                <p-tag class="hidden sm:block" [value]="getStateLabel()" />
-              }
+                <!-- NON MOBILE : Loading status tag -->
+                @if (isLoading() && getStateLabel() !== '') {
+                  <p-tag class="hidden sm:block" [value]="getStateLabel()" />
+                }
 
-              <!-- NON MOBILE : Export : Loading status tag -->
-              @if (exportLoading) {
-                <p-tag class="hidden sm:block" [value]="'set.export.loading' | translate" />
-              }
+                <!-- NON MOBILE : Export : Loading status tag -->
+                @if (exportLoading) {
+                  <p-tag class="hidden sm:block" [value]="'set.export.loading' | translate" />
+                }
 
-              <!-- Export button -->
-              <p-button icon="pi pi-external-link" label="{{'actions.export'|translate}}" (click)="onExportClick()" [disabled]="!getSet() || exportLoading || (isLoading() && getStateLabel() !== '')"/>
+                <!-- Export button -->
+                <p-button icon="pi pi-download" label="{{'actions.export'|translate}}" (click)="onExportClick()" [disabled]="!getSet() || exportLoading || (isLoading() && getStateLabel() !== '')"/>
+              </div>
             </div>
-          </div>
 
-          <!-- Loading bar -->
-          @if (isLoading()) {
-            <div class="loader-container">
-              <p-progressBar mode="indeterminate" [style]="{ height: '6px' }" />
-            </div>
-          }
-        </ng-template>
-        <ng-template pTemplate="header">
-          <tr>
-            @if (!hideIndexColumn) {
-              <th pSortableColumn="index">
+            <app-table-sort [table]="dt" [options]="sortOptions"/>
+
+            <!-- Loading bar -->
+            @if (isLoading()) {
+              <div class="loader-container">
+                <p-progressBar mode="indeterminate" aria-hidden="true" [style]="{ height: '6px' }" />
+              </div>
+            }
+          </ng-template>
+          <ng-template pTemplate="header">
+            <tr>
+              @if (!hideIndexColumn) {
+                <th pSortableColumn="index">
+                  <div class="flex items-center gap-2 flex-nowrap text-nowrap">
+                    {{'brick.index' | translate}}
+                    <p-sortIcon field="index"></p-sortIcon>
+                  </div>
+                </th>
+              }
+              <th pSortableColumn="status">
                 <div class="flex items-center gap-2 flex-nowrap text-nowrap">
-                  {{'brick.index' | translate}}
-                  <p-sortIcon field="index"></p-sortIcon>
+                  {{'brick.status.label' | translate}}
+                  <p-sortIcon field="status"></p-sortIcon>
                 </div>
               </th>
-            }
-            <th pSortableColumn="status">
-              <div class="flex items-center gap-2 flex-nowrap text-nowrap">
-                {{'brick.status.label' | translate}}
-                <p-sortIcon field="status"></p-sortIcon>
-              </div>
-            </th>
-            <th class="min-w-10">
-              {{'brick.image' | translate}}
-            </th>
-            <th pSortableColumn="color.name">
-              <div class="flex items-center gap-2 flex-nowrap text-nowrap">
-                {{'brick.color' | translate}}
-                <p-sortIcon field="color.name"></p-sortIcon>
-              </div>
-            </th>
-            <th pSortableColumn="name">
-              <div class="flex items-center gap-2 flex-nowrap text-nowrap">
-                {{'brick.brick' | translate}}
-                <p-sortIcon field="name"></p-sortIcon>
-              </div>
-            </th>
-            <th pSortableColumn="quantity">
-              <div class="flex items-center gap-2 flex-nowrap text-nowrap">
-                {{'brick.quantity' | translate}}
-                <p-sortIcon field="quantity"></p-sortIcon>
-              </div>
-            </th>
-            <th pSortableColumn="price.cent_amount">
-              <div class="flex items-center gap-2 flex-nowrap text-nowrap">
-                {{'brick.price-pickabrick' | translate}}
-                <p-sortIcon field="price.cent_amount"></p-sortIcon>
-              </div>
-            </th>
-            <th pSortableColumn="total_price.cent_amount">
-              <div class="flex items-center gap-2 flex-nowrap text-nowrap">
-                {{'brick.price-total' | translate}}
-                <p-sortIcon field="total_price.cent_amount"></p-sortIcon>
-              </div>
-            </th>
-            <th>
-              {{'brick.lego-com' | translate}}
-            </th>
-          </tr>
-        </ng-template>
-        <ng-template pTemplate="loadingbody">
-          <tr *ngFor="let _ of [1, 2, 3]">
-            @if (!hideIndexColumn) {
+              <th class="min-w-10">
+                {{'brick.image' | translate}}
+              </th>
+              <th pSortableColumn="color.name">
+                <div class="flex items-center gap-2 flex-nowrap text-nowrap">
+                  {{'brick.color' | translate}}
+                  <p-sortIcon field="color.name"></p-sortIcon>
+                </div>
+              </th>
+              <th pSortableColumn="name">
+                <div class="flex items-center gap-2 flex-nowrap text-nowrap">
+                  {{'brick.brick' | translate}}
+                  <p-sortIcon field="name"></p-sortIcon>
+                </div>
+              </th>
+              <th pSortableColumn="quantity">
+                <div class="flex sm:justify-end items-center gap-2 flex-nowrap text-nowrap">
+                  {{'brick.quantity' | translate}}
+                  <p-sortIcon field="quantity"></p-sortIcon>
+                </div>
+              </th>
+              <th pSortableColumn="price.cent_amount">
+                <div class="flex sm:justify-end items-center gap-2 flex-nowrap text-nowrap">
+                  {{'brick.price-pickabrick' | translate}}
+                  <p-sortIcon field="price.cent_amount"></p-sortIcon>
+                </div>
+              </th>
+              <th pSortableColumn="total_price.cent_amount">
+                <div class="flex sm:justify-end items-center gap-2 flex-nowrap text-nowrap">
+                  {{'brick.price-total' | translate}}
+                  <p-sortIcon field="total_price.cent_amount"></p-sortIcon>
+                </div>
+              </th>
+              <th>
+                {{'brick.lego-com' | translate}}
+              </th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="loadingbody">
+            <tr *ngFor="let _ of [1, 2, 3]">
+              @if (!hideIndexColumn) {
+                <td><p-skeleton width="100%" height="2rem"></p-skeleton></td>
+              }
               <td><p-skeleton width="100%" height="2rem"></p-skeleton></td>
-            }
-            <td><p-skeleton width="100%" height="2rem"></p-skeleton></td>
-            <td><p-skeleton width="100%" height="2rem"></p-skeleton></td>
-            <td><p-skeleton width="100%" height="2rem"></p-skeleton></td>
-            <td><p-skeleton width="100%" height="2rem"></p-skeleton></td>
-            <td><p-skeleton width="100%" height="2rem"></p-skeleton></td>
-            <td><p-skeleton width="100%" height="2rem"></p-skeleton></td>
-            <td><p-skeleton width="100%" height="2rem"></p-skeleton></td>
-            <td><p-skeleton width="100%" height="2rem"></p-skeleton></td>
-          </tr>
-        </ng-template>
-        <ng-template pTemplate="body" #row let-item>
-          <tr>
+              <td><p-skeleton width="100%" height="2rem"></p-skeleton></td>
+              <td><p-skeleton width="100%" height="2rem"></p-skeleton></td>
+              <td><p-skeleton width="100%" height="2rem"></p-skeleton></td>
+              <td><p-skeleton width="100%" height="2rem"></p-skeleton></td>
+              <td><p-skeleton width="100%" height="2rem"></p-skeleton></td>
+              <td><p-skeleton width="100%" height="2rem"></p-skeleton></td>
+              <td><p-skeleton width="100%" height="2rem"></p-skeleton></td>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" #row let-item>
+            <tr class="part-row">
 
-            <!-- Column : Index (hidden when in production) -->
-            @if (!hideIndexColumn) {
-              <td>
-                {{item.index}}
+              <!-- Column : Index (hidden when in production) -->
+              @if (!hideIndexColumn) {
+                <td class="cell-index">
+                  {{item.index}}
+                </td>
+              }
+
+              <!-- Column : Status -->
+              <td class="cell-status">
+                <p-tag [severity]="BrickUtils.getStatusSeverity(item)" value="{{ BrickUtils.getStatusLabel(item) | translate}}"/>
               </td>
-            }
 
-            <!-- Column : Status -->
-            <td>
-              <p-tag [severity]="BrickUtils.getStatusSeverity(item)" value="{{ BrickUtils.getStatusLabel(item) | translate}}"/>
-            </td>
+              <!-- Column : Image -->
+              <td class="cell-image">
+                <div class="relative w-20 h-20 dark:bg-white rounded-border flex items-center justify-center overflow-hidden">
+                  <img loading="lazy" [src]="item.image_url || ''" [alt]="item.name || ''"
+                       (error)="$any($event.target).onerror=null; $any($event.target).src=item.fallback_image_url"
+                       class="w-full h-full object-contain" />
+                </div>
+              </td>
 
-            <!-- Column : Image -->
-            <td>
-              <div class="relative w-20 h-20 flex items-center justify-center overflow-hidden">
-                <img [src]="item.image_url || ''" [alt]="item.name || ''"
-                     (error)="$any($event.target).onerror=null; $any($event.target).src=item.fallback_image_url"
-                     class="w-full h-full object-contain" />
-              </div>
-            </td>
+              <!-- Column : Color -->
+              <td class="cell-color">
+                <div class="flex items-center gap-2">
+                  @if (item.color?.hex) {
+                    <span class="color-indicator" [style.background-color]="item.color.hex"></span>
+                  }
+                  <span>{{ item.color?.name }}</span>
+                </div>
+              </td>
 
-            <!-- Column : Color -->
-            <td>
-              <div class="flex items-center gap-2">
-                @if (item.color?.hex) {
-                  <span class="color-indicator" [style.background-color]="item.color.hex"></span>
-                }
-                <span>{{ item.color?.name }}</span>
-              </div>
-            </td>
-
-            <!-- Column : Brick -->
-            <td>
-              <p class="table-brick-name line-clamp-3">{{ item.name }}</p>
-              <p>
-                {{'brick.element' | translate}}:
-                @if (BrickUtils.isElementIdClickable(item.id.element_id)) {
-                  <span class="clickable-id" (click)="navigateToElement(item.id.element_id)">{{ item.id.element_id }}</span>
-                } @else {
-                  @for (elementId of BrickUtils.getElementIds(item); track elementId; let isLast = $last) {
-                    @if (BrickUtils.isElementIdClickable(elementId)) {
-                      <span class="clickable-id" (click)="navigateToElement(elementId)">{{ elementId }}</span>@if (!isLast) {<span>, </span>}
-                    } @else {
-                      <span>{{ elementId }}</span>@if (!isLast) {<span>, </span>}
+              <!-- Column : Brick -->
+              <td class="cell-name">
+                <p class="table-brick-name line-clamp-3">{{ item.name }}</p>
+                <p>
+                  {{'brick.element' | translate}}:
+                  @if (BrickUtils.isElementIdClickable(item.id.element_id)) {
+                    <a class="clickable-id" [routerLink]="BrickUtils.link(locale, 'element', item.id.element_id)">{{ item.id.element_id }}</a>
+                  } @else {
+                    @for (elementId of BrickUtils.getElementIds(item); track elementId; let isLast = $last) {
+                      @if (BrickUtils.isElementIdClickable(elementId)) {
+                        <a class="clickable-id" [routerLink]="BrickUtils.link(locale, 'element', elementId)">{{ elementId }}</a>@if (!isLast) {<span>, </span>}
+                      } @else {
+                        <span>{{ elementId }}</span>@if (!isLast) {<span>, </span>}
+                      }
                     }
                   }
+                </p>
+                <p>
+                  {{'brick.design' | translate}}:
+                  @if (BrickUtils.isDesignIdClickable(item.id?.design_id)) {
+                    <a class="clickable-id" [routerLink]="BrickUtils.link(locale, 'design', item.id.design_id)">{{ item.id?.design_id }}</a>
+                  } @else {
+                    {{ item.id?.design_id }}
+                  }
+                </p>
+              </td>
+
+              <!-- Column : Quantity -->
+              <td class="cell-quantity cell-number">{{ item.quantity }}</td>
+
+              <!-- Column : Price (unit) -->
+              <td class="cell-unit cell-number">
+                @if (PriceUtils.hasPrice(item.price)) {
+                  {{ formatPrice(item.price) }}
                 }
-              </p>
-              <p>
-                {{'brick.design' | translate}}:
-                @if (BrickUtils.isDesignIdClickable(item.id?.design_id)) {
-                  <span class="clickable-id" (click)="navigateToDesign(item.id?.design_id)">{{ item.id?.design_id }}</span>
-                } @else {
-                  {{ item.id?.design_id }}
+              </td>
+
+              <!-- Column : Price (total) -->
+              <td class="cell-total cell-number">
+                @if (PriceUtils.hasPrice(item.total_price)) {
+                  {{ formatPrice(item.total_price) }}
                 }
-              </p>
-            </td>
+              </td>
 
-            <!-- Column : Quantity -->
-            <td class="text-center">{{ item.quantity }}</td>
-
-            <!-- Column : Price (unit) -->
-            <td class="text-center">
-              @if (PriceUtils.hasPrice(item.price)) {
-                {{ formatPrice(item.price) }}
-              }
-            </td>
-
-            <!-- Column : Price (total) -->
-            <td class="text-center">
-              @if (PriceUtils.hasPrice(item.total_price)) {
-                {{ formatPrice(item.total_price) }}
-              }
-            </td>
-
-            <!-- Column : Price (unit) -->
-            <td>
-              @if (item.pickabrick_url) {
-                <p-button class="link button-outlined" size="large" rounded outlined
-                          icon="pi pi-external-link" (onClick)="openUrl(item.pickabrick_url)"/>
-              }
-            </td>
-          </tr>
-        </ng-template>
-        <ng-template #emptymessage>
-          <tr>
-            <td colspan="8" class="text-center">{{'set.empty-inventory'|translate}}</td>
-          </tr>
-        </ng-template>
-      </p-table>
-    </div>
+              <!-- Column : Lego (URL) -->
+              <td class="cell-link">
+                @if (item.pickabrick_url) {
+                  <p-button class="link button-outlined" size="large" rounded outlined
+                            icon="pi pi-external-link" [ariaLabel]="'brick.lego-com' | translate" (onClick)="openUrl(item.pickabrick_url)"/>
+                }
+              </td>
+            </tr>
+          </ng-template>
+          <ng-template #emptymessage>
+            <tr>
+              <td colspan="8" class="text-center">{{ (globalFilterValue ? 'home.search.no-results' : 'set.empty-inventory') | translate }}</td>
+            </tr>
+          </ng-template>
+        </p-table>
+      </div>
+    }
 
   </div>
 

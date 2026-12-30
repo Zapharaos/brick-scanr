@@ -13,7 +13,7 @@
       "desc": "Search, browse and analyze LEGO® sets and bricks - with pricing, availability, colors and detailed inventories."
     },
     "terms": {
-      "title": "Legal Terms - BrickScanr",
+      "title": "Terms and Conditions - BrickScanr",
       "desc": "The legal terms governing the use of BrickScanr."
     },
     "privacy": {
@@ -30,6 +30,8 @@
   },
   "actions": {
     "export": "Export",
+    "retry": "Try again",
+    "reverse-order": "Reverse order",
     "search": "Search"
   },
   "app": {
@@ -76,8 +78,6 @@
     "legal-notice": "Legal Notice"
   },
   "home": {
-    "headline": "The brick scanner is ready.",
-    "description": "Search any LEGO® set or brick - prices, availability, colors and detailed inventories.",
     "search": {
       "errors": {
         "brick-failed": "Failed to load brick. Please try again later.",
@@ -100,8 +100,12 @@
         "set": "Loading set details..."
       },
       "no-results": "No result found for your search.",
+      "no-results-hint": "Check the spelling, or try a set or element number.",
       "placeholder": "Search for a LEGO® set or brick",
-      "results-found": "{{count}} result(s)",
+      "results-found": {
+        "one": "{{count}} result",
+        "other": "{{count}} results"
+      },
       "sort": {
         "a-z": "A-Z",
         "id": "Identifier",
@@ -232,6 +236,7 @@
       "button": "Back to home",
       "message": "Page not found"
     },
+    "price-unavailable": "Price unavailable",
     "settings-dialog": {
       "locale": "Locale",
       "theme": "Theme",

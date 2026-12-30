@@ -1,13 +1,10 @@
 import {Injectable} from '@angular/core';
 import {WebSocketSubject} from "rxjs/internal/observable/dom/WebSocketSubject";
-import {NotificationUtilsService} from "@shared/services/notification-utils.service";
 import {TranslateService} from "@ngx-translate/core";
-import {Router} from "@angular/router";
 import {environment} from '../../../../environments/environment';
 import {SetState} from '@modules/set/enums/set-state';
-import {BehaviorSubject} from 'rxjs';
+import {BehaviorSubject, Subject} from 'rxjs';
 import {SetUtils} from '@shared/utils/set';
-import {LocaleService} from '@core/services/locale.service';
 import {AnalyticsService} from '@core/services/analytics.service';
 import {
   SetBrick,
@@ -26,8 +23,6 @@ export interface ThrottleStatus {
 interface SetSession {
   wsId: string;
   ws: WebSocketSubject<any>;
-  /** Consecutive connection failures, reset as soon as the server answers */
-  wsErrorsCount: number;
   runtimeProgress?: WsruntimeProgress;
   loading: boolean;
   currentState: SetState;
@@ -40,9 +35,6 @@ interface SetSession {
   bricksMap: Map<string, SetBrick>;
 }
 
-const MAX_WS_ERRORS = 3;
-const WS_RETRY_DELAY_MS = 1000;
-
 const NORMAL_THROTTLE: ThrottleStatus = { state: ThrottleState.StateNormal };
 
 @Injectable({
@@ -53,10 +45,10 @@ export class SetService {
   // Map of active WebSocket sessions by websocket ID
   private sessions: Map<string, SetSession> = new Map();
 
-  constructor(private notificationUtilsService: NotificationUtilsService,
-              private translateService: TranslateService,
-              private router: Router,
-              private localeService: LocaleService,
+  /** Sessions that stopped for good, with the translation key of the message to show. */
+  readonly failures$ = new Subject<{ wsId: string; errorKey: string }>();
+
+  constructor(private translateService: TranslateService,
               private analytics: AnalyticsService) {
   }
 
@@ -198,11 +190,13 @@ export class SetService {
       this.disconnect(wsId);
     }
 
+    const url = `${environment.wsUrl}/api/v1/set/details/ws/${wsId}`;
+    const ws = new WebSocketSubject<any>(url);
+
     // Create new session
     const session: SetSession = {
       wsId,
-      ws: this.createSocket(wsId),
-      wsErrorsCount: 0,
+      ws,
       loading: false,
       currentState: SetState.WAITING_INIT,
       setSubject: new BehaviorSubject<SetExternal | undefined>(undefined),
@@ -214,15 +208,8 @@ export class SetService {
     };
 
     this.sessions.set(wsId, session);
-    this.listen(wsId, session);
-  }
 
-  private createSocket(wsId: string): WebSocketSubject<any> {
-    return new WebSocketSubject<any>(`${environment.wsUrl}/api/v1/set/details/ws/${wsId}`);
-  }
-
-  private listen(wsId: string, session: SetSession): void {
-    session.ws.subscribe({
+    ws.subscribe({
       next: message => this.handleReceivedMessage(wsId, message),
       error: error => this.handleReceivedError(wsId, error),
       complete: () => {
@@ -262,39 +249,22 @@ export class SetService {
     }
   }
 
-  private home() {
-    this.router.navigate([this.localeService.getUrlPath()]);
+  private fail(wsId: string, errorKey: string): void {
+    this.disconnect(wsId);
+    this.failures$.next({ wsId, errorKey });
   }
 
   // Handle incoming WebSocket packets
 
   private handleReceivedError(wsId: string, error: any) {
-    const session = this.sessions.get(wsId);
-    if (!session) {
+    if (!this.sessions.has(wsId)) {
       return;
     }
 
-    this.setState(wsId, SetState.WAITING_INIT);
-
-    if (session.wsErrorsCount >= MAX_WS_ERRORS) {
-      this.analytics.track('ws-error', { reason: 'too-many-errors' });
-      this.notificationUtilsService.showToastErrorWithTranslate('shared.errors.too-many-errors');
-      this.disconnect(wsId);
-      this.home();
-      return;
-    }
-    if (session.wsErrorsCount === 0) {
-      this.notificationUtilsService.showToastErrorWithTranslate('shared.websocket.error.failed', error);
-    }
-
-    // Reopen the socket within the same session: the page is subscribed to its subjects
-    const delay = WS_RETRY_DELAY_MS * 2 ** session.wsErrorsCount;
-    session.wsErrorsCount++;
-    setTimeout(() => {
-      if (this.sessions.get(wsId) !== session) return; // disconnected in the meantime
-      session.ws = this.createSocket(wsId);
-      this.listen(wsId, session);
-    }, delay);
+    // Not reconnected here: the page listens to this session's subjects, so it asks for a new session on retry.
+    console.error('[Set WS] Socket error:', error);
+    this.analytics.track('ws-error', { reason: 'connection-lost' });
+    this.fail(wsId, 'shared.websocket.error.failed');
   }
 
   private handleReceivedMessage(wsId: string, message: any) {
@@ -324,8 +294,6 @@ export class SetService {
   private handlePacketInit(wsId: string, initPacket: SetruntimePacketInit) {
     const session = this.sessions.get(wsId);
     if (!session) return;
-
-    session.wsErrorsCount = 0;
 
     // set the session
     session.set = initPacket.set;
@@ -358,19 +326,13 @@ export class SetService {
     switch (packet.step) {
       case SetFetchErrorStep.FetchErrorFetchInventory:
       case SetFetchErrorStep.FetchErrorFetchPrices:
-        session.loading = false;
-        this.notificationUtilsService.showToastErrorWithTranslate('shared.websocket.error.fetch');
-        this.disconnect(wsId);
-        this.home();
+        this.fail(wsId, 'shared.websocket.error.fetch');
         break;
       case SetFetchErrorStep.FetchErrorInitCache:
       case SetFetchErrorStep.FetchErrorBatchCache:
       case SetFetchErrorStep.FetchErrorFinalCache:
       default:
-        session.loading = false;
-        this.notificationUtilsService.showToastErrorWithTranslate('shared.websocket.error.internal');
-        this.disconnect(wsId);
-        this.home();
+        this.fail(wsId, 'shared.websocket.error.internal');
         break;
     }
   }

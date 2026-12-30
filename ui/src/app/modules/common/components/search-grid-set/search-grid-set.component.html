@@ -1,5 +1,5 @@
 <div class="h-full flex flex-col gap-3">
-  <div class="w-[190px] h-[190px] lg:w-[240px] lg:h-[240px] bg-white rounded-border self-center justify-self-center flex items-center justify-center flex-shrink-0 relative overflow-hidden">
+  <div class="w-full aspect-square bg-white rounded-border flex-shrink-0 relative overflow-hidden">
     <app-item-image [src]="item.image_url" [fallbackSrc]="item.fallback_image_url" [alt]="name" />
   </div>
 
@@ -16,15 +16,21 @@
   </div>
 
   <div class="flex h-full">
-    <p #nameElement class="name line-clamp-2 text-lg sm:text-xl font-extrabold" [pTooltip]="isTruncated ? name : ''" tooltipPosition="top">
+    <p #nameElement class="name line-clamp-2 text-base sm:text-xl font-extrabold" [pTooltip]="isTruncated() ? name : ''" tooltipPosition="top">
       {{name}}
     </p>
   </div>
 
-  <div class="flex flex-row justify-between">
-    <p-tag [severity]="SetUtils.getStatusSeverity(item)" value="{{SetUtils.getStatusLabelKey(item) | translate}}" />
-    <span class="text-md sm:text-lg md:text-xl font-semibold text-surface-900 dark:text-surface-0">
-    {{ formatPrice(item.price) }}
-  </span>
+  <div class="flex flex-row flex-wrap items-center justify-between gap-x-3 gap-y-1">
+    @if (item.status) {
+      <p-tag [severity]="SetUtils.getStatusSeverity(item)" value="{{SetUtils.getStatusLabelKey(item) | translate}}" />
+    }
+    @if (PriceUtils.hasPrice(item.price)) {
+      <span class="text-base sm:text-lg md:text-xl font-semibold text-surface-900 dark:text-surface-0">
+        {{ formatPrice(item.price) }}
+      </span>
+    } @else {
+      <span class="text-light text-sm">{{ 'shared.price-unavailable' | translate }}</span>
+    }
   </div>
 </div>

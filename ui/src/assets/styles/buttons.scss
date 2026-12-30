@@ -5,12 +5,6 @@
   --button-outlined-hover-color: var(--p-primary-950);
   --button-outlined-border-color: transparent; // var(--p-primary-300);
   --button-outlined-hover-border-color: transparent; // var(--p-primary-500);
-
-  --clickable-hover-color: #AB8600;
-
-
-  // Footer
-  --footer-button-link-color: var(--p-primary-700);
 }
 
 :root.dark {
@@ -20,11 +14,6 @@
   --button-outlined-hover-color: var(--p-primary-400);
   --button-outlined-border-color: transparent; // var(--p-primary-950);
   --button-outlined-hover-border-color: transparent; // var(--p-primary-800);
-
-  --clickable-hover-color: #AB8600;
-
-  // Footer
-  --footer-button-link-color: var(--p-primary-color);
 }
 
 .p-button-no-padding .p-button {
@@ -48,25 +37,19 @@ a.link {
   color: var(--text-primary-color);
 }
 a.link:hover {
-  color: var(--p-primary-hover-color);
   text-decoration: underline;
 }
 
 .clickable-id {
-  cursor: pointer;
-  transition: all 0.2s ease;
+  display: inline-block;
+  padding-block: 3px; // 24px touch target
+  color: var(--text-primary-color);
 
   &:hover {
     text-decoration: underline;
-    font-weight: 700;
-    color: var(--clickable-hover-color);
   }
 }
 
-.clickable-id-wrapper {
-  display: inline;
-}
-
 footer .p-button {
-  color: var(--footer-button-link-color);
+  color: var(--text-primary-color);
 }

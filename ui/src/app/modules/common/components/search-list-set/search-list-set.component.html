@@ -3,9 +3,9 @@
     <app-item-image [src]="item.image_url" [fallbackSrc]="item.fallback_image_url" [alt]="name" />
   </div>
 
-  <div class="min-w-md w-full flex flex-col">
+  <div class="min-w-0 w-full flex flex-col">
     <p class="text-light">#{{ item.number }}</p>
-    <p #nameElement class="name line-clamp-2 text-lg sm:text-xl md:text-2xl font-extrabold" [pTooltip]="isTruncated ? name : ''" tooltipPosition="top">
+    <p #nameElement class="name line-clamp-2 text-lg sm:text-xl md:text-2xl font-extrabold" [pTooltip]="isTruncated() ? name : ''" tooltipPosition="top">
       {{name}}
     </p>
 
@@ -24,9 +24,15 @@
   </div>
 
   <div class="flex flex-col md:items-end gap-2 md:gap-4 min-w-fit">
-    <p-tag [severity]="SetUtils.getStatusSeverity(item)" value="{{SetUtils.getStatusLabelKey(item) | translate}}" />
-    <span class="text-right text-md sm:text-lg md:text-xl font-semibold text-surface-900 dark:text-surface-0">
-      {{ formatPrice(item.price) }}
-    </span>
+    @if (item.status) {
+      <p-tag [severity]="SetUtils.getStatusSeverity(item)" value="{{SetUtils.getStatusLabelKey(item) | translate}}" />
+    }
+    @if (PriceUtils.hasPrice(item.price)) {
+      <span class="text-right text-base sm:text-lg md:text-xl font-semibold text-surface-900 dark:text-surface-0">
+        {{ formatPrice(item.price) }}
+      </span>
+    } @else {
+      <span class="text-light text-sm">{{ 'shared.price-unavailable' | translate }}</span>
+    }
   </div>
 </div>

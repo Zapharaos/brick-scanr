@@ -1,5 +1,4 @@
 import {SetBrick, UtilsStatus} from '@core/api';
-import {Router} from '@angular/router';
 
 export class BrickUtils {
   /**
@@ -70,7 +69,7 @@ export class BrickUtils {
       default:
         break;
     }
-    return 'danger';
+    return 'secondary';
   }
 
   /**
@@ -92,32 +91,9 @@ export class BrickUtils {
     return 'brick.status.unknown';
   }
 
-  /**
-   * Navigate to element ID page
-   * @param router The Angular router
-   * @param elementId The element ID to navigate to
-   * @param locale The current locale path
-   */
-  static navigateToElement(router: Router, elementId: string | null | undefined, locale: string): void {
-    if (!elementId || elementId.trim().length === 0) {
-      return;
-    }
-    const trimmedId = elementId.trim();
-    router.navigate([locale, 'brick', 'element', trimmedId]);
-  }
-
-  /**
-   * Navigate to design ID page
-   * @param router The Angular router
-   * @param designId The design ID to navigate to
-   * @param locale The current locale path
-   */
-  static navigateToDesign(router: Router, designId: string | null | undefined, locale: string): void {
-    if (!designId || designId.trim().length === 0) {
-      return;
-    }
-    const trimmedId = designId.trim();
-    router.navigate([locale, 'brick', 'design', trimmedId]);
+  /** Router link to an element or design page. */
+  static link(locale: string, type: 'element' | 'design', id: string): string[] {
+    return ['/' + locale, 'brick', type, id.trim()];
   }
 
   /**

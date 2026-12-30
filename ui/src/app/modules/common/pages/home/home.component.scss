@@ -10,7 +10,6 @@
   }
 }
 
-/* Premium hero: tight headline, soft muted subtitle, subtle entrance. */
 .hero {
   margin-bottom: 0.5rem;
   animation: hero-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -23,7 +22,6 @@
 
 .hero-subtitle {
   color: var(--text-secondary-color);
-  opacity: 0.85;
   font-weight: 400;
 }
 

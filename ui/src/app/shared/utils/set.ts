@@ -9,17 +9,18 @@ export class SetUtils {
    */
   static getStatusSeverity(
     set?: SetExternal
-  ): 'success' | 'warn' | 'danger' {
+  ): 'success' | 'warn' | 'danger' | 'secondary' {
     switch (set?.status) {
       case UtilsStatus.StatusAvailable:
         return 'success';
       case UtilsStatus.StatusBackorder:
       case UtilsStatus.StatusOutOfStock:
         return 'warn';
+      case UtilsStatus.StatusRetired:
+        return 'danger';
       default:
-        break;
+        return 'secondary';
     }
-    return 'danger';
   }
 
   /**

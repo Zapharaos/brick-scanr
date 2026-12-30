@@ -1,0 +1,33 @@
+import {TestBed} from '@angular/core/testing';
+import {Subject} from 'rxjs';
+import {BrickService, SearchruntimePacketType} from '@core/api';
+import {LocaleService} from '@core/services/locale.service';
+import {AnalyticsService} from '@core/services/analytics.service';
+import {SearchService} from './search.service';
+
+describe('SearchService streaming', () => {
+  it('exposes the progress and caches only the finished result', () => {
+    sessionStorage.clear();
+    TestBed.configureTestingModule({
+      providers: [
+        {provide: BrickService, useValue: {}},
+        {provide: LocaleService, useValue: {getXLocale: () => 'en-US', getUrlPath: () => 'en-us'}},
+        {provide: AnalyticsService, useValue: {track: () => undefined}},
+      ],
+    });
+    const service = TestBed.inject(SearchService);
+    const packets = new Subject<any>();
+    spyOn(service, 'connectSearchWebSocket').and.returnValue(packets);
+    service.runSearchWebSocket('id', 'falcon', false, {onLoadingDone: () => undefined, onError: () => undefined});
+
+    packets.next({type: SearchruntimePacketType.PacketTypeInit, total: 2});
+    expect(service.wsProgress()).toEqual({query: 'falcon', done: 0, total: 2});
+    expect(service.getCachedSearchResult('falcon')).toBeNull();
+
+    packets.next({type: SearchruntimePacketType.PacketTypeBatch, done: 2, total: 2, items: [{type: 'set', item: {}}, {type: 'set', item: {}}]});
+    packets.next({type: SearchruntimePacketType.PacketTypeComplete});
+    expect(service.wsProgress()).toBeNull();
+    expect(service.getCachedSearchResult('falcon')?.results.length).toBe(2);
+    sessionStorage.clear();
+  });
+});

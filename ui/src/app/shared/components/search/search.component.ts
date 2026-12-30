@@ -28,8 +28,6 @@ export class SearchbarComponent implements OnInit, OnDestroy {
   @Input() autoNavigate: boolean = true;
   @Output() searchStart = new EventEmitter<string>();
   @Output() loadingChange = new EventEmitter<boolean>();
-  /** Emits progress as { done, total } during WebSocket streaming (done===total means complete) */
-  @Output() wsProgress = new EventEmitter<{ done: number; total: number } | null>();
 
   input: string = "";
   loading: boolean = false;
@@ -83,7 +81,7 @@ export class SearchbarComponent implements OnInit, OnDestroy {
     this.loadingTimer = setTimeout(() => {
       this.loading = true;
       this.loadingChange.emit(true); // Notify parent of loading state
-    }, 1000);
+    }, 300);
 
     // Unsubscribe from previous search if any
     if (this.searchSubscription) {
@@ -123,7 +121,6 @@ export class SearchbarComponent implements OnInit, OnDestroy {
     // Delegate entirely to the service - it holds the subscription so navigation
     // of this component cannot tear down the WebSocket stream prematurely.
     this.searchService.runSearchWebSocket(websocketId, query, this.autoNavigate, {
-      onProgress: p => this.wsProgress.emit(p),
       onLoadingDone: () => {
         this.clearLoadingTimer();
         this.loading = false;

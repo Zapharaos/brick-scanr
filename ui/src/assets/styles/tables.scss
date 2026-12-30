@@ -56,6 +56,92 @@ p-sorticon {
   overflow: visible;
 }
 
+.cell-number {
+  text-align: right !important;
+  font-variant-numeric: tabular-nums;
+}
+
+// Phones: each part becomes a block, so its name and price show without scrolling sideways
+@media (max-width: 639px) {
+  .parts-table {
+    .p-datatable-table {
+      min-width: 0 !important;
+    }
+
+    .p-datatable-table,
+    .p-datatable-tbody {
+      display: block;
+    }
+
+    // app-table-sort replaces the header
+    .p-datatable-thead {
+      display: none;
+    }
+
+    .p-datatable-tbody > tr:not(.part-row) {
+      display: flex;
+
+      > td {
+        flex: 1;
+      }
+
+      > td:nth-child(n + 4) {
+        display: none;
+      }
+    }
+
+    .part-row {
+      display: grid;
+      grid-template-columns: 5rem auto auto 1fr auto;
+      grid-template-areas:
+        "image name name name name"
+        "image color color color status"
+        "image quantity unit total link";
+      gap: 0.25rem 0.5rem;
+      align-items: center;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--p-datatable-body-cell-border-color);
+
+      > td {
+        padding: 0;
+        border: 0;
+        text-align: left !important;
+      }
+    }
+
+    .cell-index { display: none; }
+    .cell-image { grid-area: image; }
+    .cell-name { grid-area: name; }
+    .cell-color { grid-area: color; }
+    .cell-status { grid-area: status; }
+    .cell-quantity { grid-area: quantity; }
+    .cell-unit { grid-area: unit; }
+    .cell-total { grid-area: total; font-weight: 700; }
+    .cell-status, .cell-link { justify-self: end; }
+    .cell-link { grid-area: link; }
+
+    .cell-quantity::after { content: ' ×'; }
+    .cell-total:not(:empty)::before { content: '= '; }
+  }
+
+  // Bricks have two identifiers and a single price instead of a name and totals
+  .parts-table.alternates .part-row {
+    grid-template-columns: 5rem auto 1fr auto;
+    grid-template-areas:
+      "image color color status"
+      "image element design design"
+      "image unit unit link";
+  }
+
+  .cell-element { grid-area: element; }
+  .cell-design { grid-area: design; }
+
+  .cell-element::before,
+  .cell-design::before {
+    content: attr(data-label) ' ';
+  }
+}
+
 :root {
   --p-dataview-header-background: transparent;
   --p-dataview-content-background: transparent;
