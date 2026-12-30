@@ -18,7 +18,7 @@ export interface BrickowlPrice {
     avg_new?: number;
     avg_used?: number;
     /**
-     * Date of the prices (YYYY-MM-DD)
+     * Date of the prices (YYYY-MM-DD): the UTC day of their download, as the file gives none
      */
     date?: string;
     id?: string;

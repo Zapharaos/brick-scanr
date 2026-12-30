@@ -1,6 +1,7 @@
 package brickowl
 
 import (
+	"bufio"
 	"context"
 	"encoding/csv"
 	"encoding/json"
@@ -178,22 +179,28 @@ func (c *client) fetchRates(ctx context.Context) (map[string]float64, error) {
 
 // parsePrices reads the CSV by column name: Brick Owl may add or reorder columns
 func parsePrices(r io.Reader, handle func(priceRow) error) error {
-	reader := csv.NewReader(r)
+	// The BOM must go first: before a quoted name, the CSV reader refuses it
+	buffered := bufio.NewReader(r)
+	if bom, _ := buffered.Peek(3); string(bom) == "\ufeff" {
+		_, _ = buffered.Discard(3)
+	}
+	reader := csv.NewReader(buffered)
 	reader.ReuseRecord = true
 	header, err := reader.Read()
 	if err != nil {
 		return fmt.Errorf("failed to read the CSV header: %w", err)
 	}
-	index := make(map[string]int, len(header))
+	index := make(map[string][]int, len(header))
 	for i, name := range header {
-		index[strings.TrimSpace(strings.TrimPrefix(name, "\ufeff"))] = i
+		name = strings.TrimSpace(name)
+		index[name] = append(index[name], i)
 	}
 	column := func(name string) int {
-		i, ok := index[name]
-		if !ok && err == nil {
-			err = fmt.Errorf("missing CSV column %q", name)
+		if len(index[name]) != 1 {
+			err = fmt.Errorf("CSV column %q found %d times, want 1", name, len(index[name]))
+			return 0
 		}
-		return i
+		return index[name][0]
 	}
 	boid := column("boid")
 	var prices [len(priceColumns)]int

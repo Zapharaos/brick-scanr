@@ -145,7 +145,7 @@ make build
 
 ### Marketplace prices
 
-With a [Brick Owl](https://www.brickowl.com/api_docs) API key (`BRICK_SCANR_API_CLIENTS_BRICKOWL_API_KEY`), the API downloads the prices of all sets and parts once a day (UTC), the Brick Owl IDs once a week, and the exchange rates of the European Central Bank once a day. A failed download keeps the previous data, and is tried again 1 hour then 4 hours later at the earliest, 3 times a day at most, even after a restart. Without a key, nothing is downloaded and no marketplace price is shown.
+With a [Brick Owl](https://www.brickowl.com/api_docs) API key (`BRICK_SCANR_API_CLIENTS_BRICKOWL_API_KEY`), the API downloads the prices of all sets and parts once a day (UTC), the Brick Owl IDs once a week, and the exchange rates of the European Central Bank once a day. A failed download keeps the previous data, and is tried again 1 hour then 10 hours later at the earliest, 3 times a day at most, even after a restart. A file with less than half of the previous rows is refused as incomplete, for up to 3 days in a row. Without a key, nothing is downloaded and no marketplace price is shown.
 
 Prices are kept in GBP in an SQLite database, `data/marketplace.db` (`marketplace.database_path`), on the `marketplace-data` volume with Docker Compose. It also records one average price per item and per day, **which cannot be downloaded again**: any other deployment must mount a durable volume on `/root/data`, and the database should be backed up.
 

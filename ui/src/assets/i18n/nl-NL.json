@@ -139,8 +139,8 @@
     "average": "Gemiddelde",
     "lots": "Partijen",
     "minimum": "Minimum",
-    "title": "Marktplaatsprijzen",
-    "unavailable": "Marktplaatsprijzen niet beschikbaar"
+    "title": "Marketplaceprijzen",
+    "unavailable": "Marketplaceprijzen niet beschikbaar"
   },
   "privacy": {
     "agreement": {
@@ -190,7 +190,7 @@
     },
     "third-party": {
       "bricklink": "BrickLink",
-      "brickowl": "Brick Owl (marktplaatsprijzen) en de Europese Centrale Bank (wisselkoersen). Hun gegevens worden door onze server gedownload: je browser maakt met geen van beide contact.",
+      "brickowl": "Brick Owl (marketplaceprijzen) en de Europese Centrale Bank (wisselkoersen). Hun gegevens worden door onze server gedownload: je browser maakt met geen van beide contact.",
       "disclaimer": "Sommige afbeeldingen kunnen door je browser rechtstreeks van de servers van deze derden worden geladen, die daarbij je IP-adres ontvangen als onderdeel van het normale afbeeldingsverzoek. BrickScanr beheert niet hoe deze derden gegevens verwerken. Gebruikers worden aangemoedigd om hun privacyverklaringen te raadplegen.",
       "intro": "BrickScanr toont gegevens die zijn opgehaald bij externe diensten, waaronder:",
       "lego": "LEGO®",
@@ -359,7 +359,7 @@
       "brickowl": {
         "affiliation": "BrickScanr is niet gelieerd aan, goedgekeurd door of gesponsord door Brick Owl. Gebruikers zijn onderworpen aan de voorwaarden van Brick Owl bij gebruik van gegevens afkomstig van Brick Owl.",
         "title": "Brick Owl",
-        "usage": "Brick Owl is een marktplaats van derden en een merk van de respectieve eigenaar. De marktplaatsprijzen op de Diensten zijn afkomstig van de winkels van Brick Owl, via de API. Het zijn dagelijks bijgewerkte gemiddelden en minima, geen koopaanbiedingen. Wanneer ze niet in Britse ponden worden getoond, zijn het bedragen bij benadering, omgerekend met de eurokoersen die de Europese Centrale Bank publiceert."
+        "usage": "Brick Owl is een marketplace van derden en een merk van de respectieve eigenaar. De marketplaceprijzen op de Diensten zijn afkomstig van de winkels van Brick Owl, via de API. Het zijn dagelijks bijgewerkte gemiddelden en minima, geen koopaanbiedingen. Wanneer ze niet in Britse ponden worden getoond, zijn het bedragen bij benadering, omgerekend met de eurokoersen die de Europese Centrale Bank publiceert."
       },
       "lego": {
         "rights": "Alle LEGO-gerelateerde namen, productvermeldingen en gegevens blijven eigendom van de respectieve eigenaren. Het gebruik van deze gegevens via BrickScanr verleent geen extra rechten.",

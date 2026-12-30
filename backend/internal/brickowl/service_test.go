@@ -18,7 +18,7 @@ const testSets = "10,400,300,500,,,,,,3,2\n11,1,1,1,1,1,1,1,1,1,1\n12,1,1,1,1,1,
 
 func TestParsePricesByColumnName(t *testing.T) {
 	// Reordered columns, one we do not know, empty, zero and invalid values
-	const file = "\ufeffcurrent_average_used,added_later,boid,current_total_lots_new,current_total_lots_used,current_min_new,current_min_used," +
+	const file = "\ufeff\"current_average_used\",added_later,boid,current_total_lots_new,current_total_lots_used,current_min_new,current_min_used," +
 		"current_average_new,6months_average_new,6months_average_used,2year_average_new,2year_average_used\r\n" +
 		"0.2,x,357756-38,12,0,0.0341,,0.05,NaN,-1,Inf,abc\r\n" +
 		",x,2,,,0,0.00001,,,,,\r\n"
@@ -46,9 +46,10 @@ func TestParsePricesByColumnName(t *testing.T) {
 	}
 
 	for name, file := range map[string]string{
-		"missing column": "boid,current_min_new\n1,2\n",
-		"cut line":       csvHeader + "1,1,1,1,1,1,1,1,1,1,1\n2,1,1",
-		"empty":          "",
+		"missing column":    "boid,current_min_new\n1,2\n",
+		"duplicated column": strings.Replace(csvHeader, "current_min_used", "current_min_new,current_min_used", 1),
+		"cut line":          csvHeader + "1,1,1,1,1,1,1,1,1,1,1\n2,1,1",
+		"empty":             "",
 	} {
 		if err := parsePrices(strings.NewReader(file), func(priceRow) error { return nil }); err == nil {
 			t.Errorf("%s: no error", name)
@@ -80,7 +81,8 @@ func (f *fakeBrickOwl) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		_, _ = fmt.Fprint(w, body)
 	case "/catalog/id_list":
 		if r.URL.Query().Get("type") == "Set" {
-			_, _ = fmt.Fprint(w, `{"boids":{"10":["75192-1"],"11":["75192-2"],"12":["6000"],"13":["7000-1"],"14":["7000-1"],"15":["8000","8000-2"]}}`)
+			_, _ = fmt.Fprint(w, `{"boids":{"10":["75192-1"],"11":["75192-2"],"12":["6000"],"13":["7000-1"],"14":["7000-1"],"15":["8000","8000-2"],`+
+				`"16":["7000"],"17":["9000-1","9000"],"18":["9000-1"],"19":["9100-1"],"20":["9100"]}}`)
 		} else {
 			_, _ = fmt.Fprint(w, `{"boids":{"20-1":["300121","4211398"]}}`)
 		}
@@ -139,12 +141,12 @@ func TestFailedDownloadKeepsPreviousData(t *testing.T) {
 
 	// Every failure of the next days keeps the prices of the first one
 	for i, breakIt := range []func(){
+		func() { fake.prices = map[string]string{"set": "10,1,1,1,1,1,1,1,1,1,1\n"} }, // cut between two lines
 		func() { fake.status = http.StatusInternalServerError },
 		func() { fake.status, fake.cut = 0, true },
 		func() {
 			fake.cut, fake.prices = false, map[string]string{"set": "10,1,1,1,1,1,1,1,1,1,1\n11,1", "part": "bad"}
 		},
-		func() { fake.prices = map[string]string{"set": "10,1,1,1,1,1,1,1,1,1,1\n"} }, // cut between two lines
 	} {
 		breakIt()
 		s.refresh(ctx, day1.AddDate(0, 0, i+1))
@@ -161,6 +163,37 @@ func TestFailedDownloadKeepsPreviousData(t *testing.T) {
 	}
 }
 
+func TestLastingDropIsAccepted(t *testing.T) {
+	ctx := context.Background()
+	day1 := time.Date(2026, 1, 1, 6, 0, 0, 0, time.UTC)
+	fake := &fakeBrickOwl{prices: map[string]string{"set": testSets, "part": "20-1,0.05,,0.1,,,,,,9,0\n"}}
+	s := newTestService(t, fake)
+	s.refresh(ctx, day1)
+	fake.prices["set"] = "10,1,1,1,1,1,1,1,1,1,1\n10,9,,,,,,,,,\n" // the first row of an item wins
+	for day, date := range []string{"2026-01-01", "2026-01-01", "2026-01-01", "2026-01-01", "2026-01-05"} {
+		s.refresh(ctx, day1.AddDate(0, 0, day))
+		if _, price := s.one(t, ItemTypeSet, "75192-1", "GBP"); price.Date != date {
+			t.Errorf("day %d: prices of %s, want %s", day, price.Date, date)
+		}
+	}
+	if _, price := s.one(t, ItemTypeSet, "75192-1", "GBP"); *price.MinNew != 1 || *price.AvgNew != 1 {
+		t.Errorf("duplicated row: %+v", price)
+	}
+
+	// Same rule for the IDs, which are refreshed every 7 days
+	ids := download{name: identifiersDownload(ItemTypeSet), everyDays: 7}
+	small := map[string][]string{"10": {"75192-1"}}
+	if err := s.store.saveIdentifiers(ctx, ids, ItemTypeSet, dayOf(day1)+9, small); err == nil {
+		t.Error("a much smaller ID list was accepted")
+	}
+	if err := s.store.saveIdentifiers(ctx, ids, ItemTypeSet, dayOf(day1)+10, small); err != nil {
+		t.Error(err)
+	}
+	if err := s.store.saveIdentifiers(ctx, ids, ItemTypeSet, dayOf(day1)+100, map[string][]string{"10": {" "}}); err == nil {
+		t.Error("an empty ID list was accepted")
+	}
+}
+
 func TestDownloadAttemptsAreLimited(t *testing.T) {
 	fake := &fakeBrickOwl{status: http.StatusTooManyRequests}
 	s := newTestService(t, fake)
@@ -170,8 +203,14 @@ func TestDownloadAttemptsAreLimited(t *testing.T) {
 	if n := fake.requests["/catalog/price_history_bulkset"]; n != 1 {
 		t.Errorf("%d requests before the end of Retry-After", n)
 	}
+	if prices, _ := s.Prices(context.Background(), []Query{{Type: ItemTypeSet, ID: "75192-1"}}, "EUR"); prices.Available {
+		t.Error("prices are available before any download")
+	}
 	for hour := range 24 {
 		s.refresh(context.Background(), day.Add(time.Duration(hour)*time.Hour))
+		if n := fake.requests["/catalog/price_history_bulkset"]; hour == 11 && n != 2 {
+			t.Errorf("%d requests at 11:00, the last one must wait", n)
+		}
 	}
 	if n := fake.requests["/catalog/price_history_bulkset"] + fake.requests["/catalog/price_history_bulkpart"]; n != 6 {
 		t.Errorf("%d requests in a day, want the 6 allowed", n)
@@ -201,7 +240,9 @@ func TestPricesAreConvertedAndMatched(t *testing.T) {
 	for id, boid := range map[string]string{
 		"75192-1": "10", "75192": "10", "75192-2": "11", // exact, then the first set of the number
 		"6000-1": "12", "6000-2": "", // listed without a suffix
-		"7000-1": "",             // shared by two items
+		"7000-1": "", "7000": "", // shared by two items, even if another one is listed without the suffix
+		"9000-1": "", "9000": "",
+		"9100-1": "19", "9100": "", // two items for the bare number
 		"8000-1": "", "8000": "", // the item is the second set of this number
 		"nope": "",
 	} {

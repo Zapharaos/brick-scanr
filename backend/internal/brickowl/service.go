@@ -6,6 +6,7 @@ import (
 	"errors"
 	"math"
 	"net/url"
+	"slices"
 	"time"
 
 	"github.com/spf13/viper"
@@ -34,7 +35,7 @@ type Price struct {
 
 	// URL of the item page, which must be linked wherever its prices are shown
 	URL string `json:"url,omitempty"`
-	// Date of the prices (YYYY-MM-DD)
+	// Date of the prices (YYYY-MM-DD): the UTC day of their download, as the file gives none
 	Date string `json:"date,omitempty"`
 
 	MinNew    *float64 `json:"min_new,omitempty"`
@@ -51,7 +52,7 @@ type Price struct {
 
 // Prices is the answer to a list of queries, in the same order
 type Prices struct {
-	// Available is false when the marketplace prices are turned off
+	// Available is false when the marketplace prices are turned off, or not downloaded yet for the requested types
 	Available bool `json:"available"`
 	// Currency of all the prices: GBP when the rate of the requested one is not known
 	Currency string `json:"currency,omitempty"`
@@ -63,7 +64,7 @@ type Prices struct {
 type download struct {
 	name      string
 	everyDays int64
-	run       func(ctx context.Context, name string, day int64) error
+	run       func(ctx context.Context, d download, day int64) error
 }
 
 // Service downloads the prices every day and serves them
@@ -127,12 +128,14 @@ func Start(ctx context.Context) (stop func()) {
 
 func pricesDownload(itemType ItemType) string { return "prices:" + string(itemType) }
 
+func identifiersDownload(itemType ItemType) string { return "identifiers:" + string(itemType) }
+
 // refresh makes the downloads that are due. Prices come first: a missed day cannot be recovered.
 func (s *Service) refresh(ctx context.Context, now time.Time) {
 	var downloads []download
 	for _, itemType := range []ItemType{ItemTypeSet, ItemTypePart} {
-		downloads = append(downloads, download{pricesDownload(itemType), 1, func(ctx context.Context, name string, day int64) error {
-			count, err := s.store.savePrices(ctx, name, itemType, day, func(handle func(priceRow) error) error {
+		downloads = append(downloads, download{pricesDownload(itemType), 1, func(ctx context.Context, d download, day int64) error {
+			count, err := s.store.savePrices(ctx, d, itemType, day, func(handle func(priceRow) error) error {
 				return s.client.fetchPrices(ctx, itemType, handle)
 			})
 			if err == nil {
@@ -142,27 +145,27 @@ func (s *Service) refresh(ctx context.Context, now time.Time) {
 		}})
 	}
 	for _, itemType := range []ItemType{ItemTypeSet, ItemTypePart} {
-		downloads = append(downloads, download{"identifiers:" + string(itemType), 7, func(ctx context.Context, name string, day int64) error {
+		downloads = append(downloads, download{identifiersDownload(itemType), 7, func(ctx context.Context, d download, day int64) error {
 			boids, err := s.client.fetchIdentifiers(ctx, itemType)
 			if err != nil {
 				return err
 			}
 			zap.L().Info("Brick Owl IDs downloaded", zap.String("type", string(itemType)), zap.Int("items", len(boids)))
-			return s.store.saveIdentifiers(ctx, name, itemType, day, boids)
+			return s.store.saveIdentifiers(ctx, d, itemType, day, boids)
 		}})
 	}
-	downloads = append(downloads, download{"rates", 1, func(ctx context.Context, name string, day int64) error {
+	downloads = append(downloads, download{"rates", 1, func(ctx context.Context, d download, day int64) error {
 		rates, err := s.client.fetchRates(ctx)
 		if err != nil {
 			return err
 		}
-		return s.store.saveRates(ctx, name, day, rates)
+		return s.store.saveRates(ctx, d.name, day, rates)
 	}})
 
 	for _, d := range downloads {
 		due, err := s.store.startDownload(ctx, d, now)
 		if err == nil && due {
-			err = d.run(ctx, d.name, dayOf(now))
+			err = d.run(ctx, d, dayOf(now))
 		}
 		if ctx.Err() != nil {
 			return
@@ -199,9 +202,17 @@ func (s *Service) Prices(ctx context.Context, queries []Query, currency string) 
 		if err != nil {
 			return Prices{}, err
 		}
-		if ok {
+		_, mapped, err := s.store.day(ctx, identifiersDownload(itemType))
+		if err != nil {
+			return Prices{}, err
+		}
+		if ok && mapped {
 			dates[itemType] = time.Unix(day*86400, 0).UTC().Format(dateFormat)
 		}
+	}
+	// Prices cannot be found without the IDs. Saying "unknown" for every item would be misleading.
+	if !slices.ContainsFunc(queries, func(query Query) bool { return dates[query.Type] != "" }) {
+		return Prices{Prices: []Price{}}, nil
 	}
 
 	convert := func(value amount) *float64 {

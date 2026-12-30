@@ -15,7 +15,7 @@ General concepts (dashboard vs collection, first-party, Pangolin, Cloudflare) li
   | `scriptName` | script filename (must match what the server serves) |
   | `websiteId` | the site's UUID from the umami dashboard |
   | `hostUrl` | first-party only: `data-host-url`, where events are posted (empty = post to `host`) |
-- Custom events (search, result-click, set-export, outbound-lego/bricklink/leboncoin, theme/locale
+- Custom events (search, result-click, set-export, outbound-lego/bricklink/brickowl/leboncoin, theme/locale
   change, errors…) are fired via `analytics.track(...)` across the app.
 
 ## Two deployment modes

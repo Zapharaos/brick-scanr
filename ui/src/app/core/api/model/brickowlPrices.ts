@@ -16,7 +16,7 @@ export interface BrickowlPrices {
      */
     approximate?: boolean;
     /**
-     * Available is false when the marketplace prices are turned off
+     * Available is false when the marketplace prices are turned off, or not downloaded yet for the requested types
      */
     available?: boolean;
     /**

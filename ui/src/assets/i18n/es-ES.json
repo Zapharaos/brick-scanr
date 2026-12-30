@@ -139,8 +139,8 @@
     "average": "Media",
     "lots": "Lotes",
     "minimum": "Mínimo",
-    "title": "Precios de mercado",
-    "unavailable": "Precios de mercado no disponibles"
+    "title": "Precios del marketplace",
+    "unavailable": "Precios del marketplace no disponibles"
   },
   "privacy": {
     "agreement": {
@@ -190,7 +190,7 @@
     },
     "third-party": {
       "bricklink": "BrickLink",
-      "brickowl": "Brick Owl (precios de mercado) y el Banco Central Europeo (tipos de cambio). Nuestro servidor descarga sus datos: tu navegador no contacta con ninguno de los dos.",
+      "brickowl": "Brick Owl (precios del marketplace) y el Banco Central Europeo (tipos de cambio). Nuestro servidor descarga sus datos: tu navegador no contacta con ninguno de los dos.",
       "disclaimer": "Algunas imágenes pueden ser cargadas por tu navegador directamente desde los servidores de estos terceros, que reciben entonces tu dirección IP como parte de la solicitud normal de imagen. BrickScanr no controla cómo estos terceros procesan datos. Se aconseja a los usuarios consultar sus políticas de privacidad.",
       "intro": "BrickScanr muestra datos recuperados de servicios de terceros, incluidos:",
       "lego": "LEGO®",
@@ -359,7 +359,7 @@
       "brickowl": {
         "affiliation": "BrickScanr no está afiliado, respaldado ni patrocinado por Brick Owl. Los usuarios están sujetos a los términos aplicables de Brick Owl cuando interactúan con o confían en datos de Brick Owl.",
         "title": "Brick Owl",
-        "usage": "Brick Owl es un mercado en línea de terceros y una marca de su respectivo propietario. Los precios de mercado mostrados en los Servicios proceden de las tiendas de Brick Owl a través de su API. Son medias y mínimos actualizados a diario, no ofertas de venta. Cuando no se muestran en libras esterlinas, son importes aproximados convertidos con los tipos de referencia del euro publicados por el Banco Central Europeo."
+        "usage": "Brick Owl es un marketplace de terceros y una marca de su respectivo propietario. Los precios del marketplace mostrados en los Servicios proceden de las tiendas de Brick Owl a través de su API. Son medias y mínimos actualizados a diario, no ofertas de venta. Cuando no se muestran en libras esterlinas, son importes aproximados convertidos con los tipos de referencia del euro publicados por el Banco Central Europeo."
       },
       "lego": {
         "rights": "Todos los nombres, referencias de productos y datos relacionados con LEGO son propiedad exclusiva de sus respectivos propietarios. El uso de dichos datos a través de BrickScanr no otorga derechos adicionales.",
