@@ -9,9 +9,10 @@ import {
   SetBrick,
   UtilsPrice
 } from '@core/api';
-import {ActivatedRoute, Router} from '@angular/router';
+import {ActivatedRoute, Router, RouterLink} from '@angular/router';
 import {LocaleService} from '@core/services/locale.service';
 import {AnalyticsService} from '@core/services/analytics.service';
+import {SeoService} from '@core/services/seo.service';
 import {PriceUtils} from '@shared/utils/price';
 import {BasicLayoutComponent} from '@shared/layouts/basic-layout/basic-layout.component';
 import {Button} from 'primeng/button';
@@ -29,6 +30,7 @@ import {InputIcon} from 'primeng/inputicon';
 import {InputText} from 'primeng/inputtext';
 import {ProgressBar} from 'primeng/progressbar';
 import {ScrollToTopComponent} from '@shared/components/scroll-to-top/scroll-to-top.component';
+import {TableSortComponent} from '@shared/components/table-sort/table-sort.component';
 import {ThemeUtils} from '@shared/utils/theme';
 
 @Component({
@@ -49,6 +51,8 @@ import {ThemeUtils} from '@shared/utils/theme';
     InputText,
     ProgressBar,
     ScrollToTopComponent,
+    RouterLink,
+    TableSortComponent,
   ],
   templateUrl: './brick.component.html',
   styleUrl: './brick.component.scss'
@@ -60,6 +64,8 @@ export class BrickComponent implements OnInit {
   brick?: BrickLocale;
   brickNumber: string = '';
   loading: boolean = false;
+  /** Translation key of the message shown instead of the page when loading failed. */
+  errorKey?: string;
 
   alternates: any[] = [];
   filteredAlternates: any[] = [];
@@ -75,6 +81,7 @@ export class BrickComponent implements OnInit {
     private localeService: LocaleService,
     private translateService: TranslateService,
     private analytics: AnalyticsService,
+    private seo: SeoService,
   ) {
   }
 
@@ -82,7 +89,6 @@ export class BrickComponent implements OnInit {
     // Subscribe to route params and data to handle navigation to different bricks
     this.route.paramMap.subscribe(params => {
       const newBrickNumber = params.get('number') || '';
-      const type = this.route.snapshot.data['type'];
 
       // Clear the brick data when navigating to a different brick
       if (newBrickNumber !== this.brickNumber) {
@@ -90,19 +96,23 @@ export class BrickComponent implements OnInit {
       }
       this.brickNumber = newBrickNumber;
 
-      if (this.brickNumber) {
-        // Check route data type to determine which endpoint to call
-        if (type === 'design') {
-          this.fetchDetailsDesign(this.brickNumber);
-        } else {
-          // Default to element
-          this.fetchDetailsElement(this.brickNumber);
-        }
-      }
+      this.load();
     });
   }
 
+  load(): void {
+    if (!this.brickNumber) return;
+
+    // Route data type determines which endpoint to call, element by default
+    if (this.route.snapshot.data['type'] === 'design') {
+      this.fetchDetailsDesign(this.brickNumber);
+    } else {
+      this.fetchDetailsElement(this.brickNumber);
+    }
+  }
+
   private clearData(): void {
+    this.errorKey = undefined;
     this.brick = undefined;
     this.alternates = [];
     this.mapDesigns = {};
@@ -114,7 +124,10 @@ export class BrickComponent implements OnInit {
     this.clearData();
 
     this.brickService.fetchBrickDetailsByElement(brick).pipe(
-      finalize(() => this.loading = false)
+      finalize(() => {
+        this.loading = false;
+        this.seo.setEntityName(this.brick?.name);
+      })
     ).subscribe({
       next: (response: HandlersBrickByElementIDResponse) => {
         const map = response.design_index ?? {};
@@ -145,7 +158,10 @@ export class BrickComponent implements OnInit {
     this.clearData();
 
     this.brickService.fetchBrickDetailsByDesign(brick).pipe(
-      finalize(() => this.loading = false)
+      finalize(() => {
+        this.loading = false;
+        this.seo.setEntityName(this.brick?.name);
+      })
     ).subscribe({
       next: (map: {[p: string]: BrickDesignWithBricks}) => {
         this.mapDesigns = map;
@@ -267,10 +283,10 @@ export class BrickComponent implements OnInit {
         this.router.navigate([this.localeService.getUrlPath()]);
         break;
       case 429:
-        this.toastService.showToastErrorWithTranslate('shared.errors.too-many-requests');
+        this.errorKey = 'shared.errors.too-many-requests';
         break;
       default:
-        this.toastService.showToastErrorWithTranslate('home.search.errors.brick-failed', error);
+        this.errorKey = 'home.search.errors.brick-failed';
         break;
     }
   }
@@ -280,12 +296,10 @@ export class BrickComponent implements OnInit {
       .filter(brick => PriceUtils.hasPrice(brick.price))
       .map(brick => brick.price?.cent_amount || 0);
 
-    console.log(prices)
-
     const currencyCode = this.alternates.find(brick => PriceUtils.hasPrice(brick.price))?.price?.currency_code;
 
     if (prices.length === 0) {
-      return '-';
+      return this.translateService.instant('shared.price-unavailable');
     }
 
     const minPrice = Math.min(...prices);
@@ -357,14 +371,12 @@ export class BrickComponent implements OnInit {
     return PriceUtils.formatPrice(price, this.localeService.getXLocale());
   }
 
-  navigateToElement(elementId: string | null | undefined): void {
-    this.analytics.track('brick-alternative-click', { type: 'element', element_id: elementId ?? '' });
-    BrickUtils.navigateToElement(this.router, elementId, this.localeService.getUrlPath());
+  get locale(): string {
+    return this.localeService.getUrlPath();
   }
 
-  navigateToDesign(designId: string | null | undefined): void {
-    this.analytics.track('brick-alternative-click', { type: 'design', design_id: designId ?? '' });
-    BrickUtils.navigateToDesign(this.router, designId, this.localeService.getUrlPath());
+  trackAlternative(type: 'element' | 'design', id: string): void {
+    this.analytics.track('brick-alternative-click', { type, [`${type}_id`]: id });
   }
 
   onGlobalFilter(event: Event): void {
@@ -388,6 +400,13 @@ export class BrickComponent implements OnInit {
     return this.alternates;
   }
 
+  protected readonly sortOptions = [
+    {field: 'color.name', label: 'brick.color'},
+    {field: 'id.element_id', label: 'brick.element'},
+    {field: 'id.design_id', label: 'brick.design'},
+    {field: 'status', label: 'brick.status.label'},
+    {field: 'price.cent_amount', label: 'brick.price-pickabrick'},
+  ];
   protected readonly BrickUtils = BrickUtils;
   protected readonly PriceUtils = PriceUtils;
 }

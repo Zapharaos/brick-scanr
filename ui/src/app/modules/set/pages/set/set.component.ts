@@ -1,5 +1,5 @@
 import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import {ActivatedRoute, Router} from '@angular/router';
+import {ActivatedRoute, Router, RouterLink} from '@angular/router';
 import {Button} from "primeng/button";
 import {IconField} from "primeng/iconfield";
 import {InputIcon} from "primeng/inputicon";
@@ -25,8 +25,10 @@ import {environment} from '../../../../../environments/environment';
 import {SetUtils} from '@shared/utils/set';
 import {LocaleService} from '@core/services/locale.service';
 import {AnalyticsService} from '@core/services/analytics.service';
+import {SeoService} from '@core/services/seo.service';
 import {HttpResponse} from '@angular/common/http';
 import {downloadBlob, getFilenameFromContentDisposition} from '@shared/utils/file';
+import {TableSortComponent} from '@shared/components/table-sort/table-sort.component';
 import {ScrollToTopComponent} from '@shared/components/scroll-to-top/scroll-to-top.component';
 
 @Component({
@@ -48,6 +50,8 @@ import {ScrollToTopComponent} from '@shared/components/scroll-to-top/scroll-to-t
     NgForOf,
     NgTemplateOutlet,
     ScrollToTopComponent,
+    RouterLink,
+    TableSortComponent,
   ],
   templateUrl: './set.component.html',
   styleUrl: './set.component.scss'
@@ -62,6 +66,15 @@ export class SetComponent implements OnInit, OnDestroy {
   private throttleSubscription?: Subscription;
   private etaSubscription?: Subscription;
   protected readonly hideIndexColumn = environment.tableSetHideIndex;
+  protected readonly sortOptions = [
+    {field: 'index', label: 'brick.index'},
+    {field: 'name', label: 'brick.brick'},
+    {field: 'color.name', label: 'brick.color'},
+    {field: 'status', label: 'brick.status.label'},
+    {field: 'quantity', label: 'brick.quantity'},
+    {field: 'price.cent_amount', label: 'brick.price-pickabrick'},
+    {field: 'total_price.cent_amount', label: 'brick.price-total'},
+  ];
 
   // Upstream throttling banner state
   protected throttle: ThrottleStatus = {state: ThrottleState.StateNormal};
@@ -89,6 +102,7 @@ export class SetComponent implements OnInit, OnDestroy {
     private localeService: LocaleService,
     private translateService: TranslateService,
     private analytics: AnalyticsService,
+    private seo: SeoService,
   ) {}
 
   ngOnInit(): void {
@@ -170,11 +184,13 @@ export class SetComponent implements OnInit, OnDestroy {
         // Set details fetching completed
         if (res.completed) {
           this.set = res.set
+          this.updateTitle();
           return;
         }
 
         // Reset any previous usage of the set
         this.set = res.set
+        this.updateTitle();
 
         // Set details still processing
         this.ws = res.websocket_id || '';
@@ -193,6 +209,7 @@ export class SetComponent implements OnInit, OnDestroy {
         // Subscribe to the session-specific set observable for real-time updates
         this.setSubscription = this.wsSetService.getSet$(this.ws).subscribe(updatedSet => {
           this.set = updatedSet;
+          this.updateTitle();
           // Re-apply filter when data updates
           if (this.globalFilterValue && this.globalFilterValue.trim() !== '') {
             this.filteredBricks = updatedSet?.bricks?.filter(brick =>
@@ -218,6 +235,10 @@ export class SetComponent implements OnInit, OnDestroy {
         }
       }
     });
+  }
+
+  private updateTitle(): void {
+    this.seo.setEntityName(this.set?.name || this.set?.bricklink_name);
   }
 
   onExportClick(): void {
@@ -268,12 +289,8 @@ export class SetComponent implements OnInit, OnDestroy {
     return PriceUtils.formatPrice(price, this.localeService.getXLocale());
   }
 
-  navigateToElement(elementId: string | null | undefined): void {
-    BrickUtils.navigateToElement(this.router, elementId, this.localeService.getUrlPath());
-  }
-
-  navigateToDesign(designId: string | null | undefined): void {
-    BrickUtils.navigateToDesign(this.router, designId, this.localeService.getUrlPath());
+  get locale(): string {
+    return this.localeService.getUrlPath();
   }
 
   onGlobalFilter(event: Event): void {

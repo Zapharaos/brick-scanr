@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { Observable, Subject, Subscription, finalize, of } from 'rxjs';
 import { Router } from '@angular/router';
 import { LocaleService } from '@core/services/locale.service';
@@ -48,6 +48,9 @@ const SEARCH_RESULT_CACHE_KEY = 'search.last_result';
 export class SearchService {
   private searchSubject = new Subject<SearchResult>();
   public searchResults$ = this.searchSubject.asObservable();
+
+  /** Progress of the running WebSocket search, null otherwise. Lives here because the search bar that started it is destroyed on navigation. */
+  readonly wsProgress = signal<{ query: string; done: number; total: number } | null>(null);
 
   /** Active search WebSocket (at most one at a time) */
   private activeSearchWs?: WebSocketSubject<any>;
@@ -185,6 +188,7 @@ export class SearchService {
 
   /** Close the active search WebSocket (if any) */
   disconnectSearchWebSocket(): void {
+    this.wsProgress.set(null);
     if (this.activeSearchWs) {
       try {
         this.activeSearchWs.complete();
@@ -211,7 +215,6 @@ export class SearchService {
     query: string,
     autoNavigate: boolean,
     callbacks: {
-      onProgress: (p: { done: number; total: number } | null) => void;
       onLoadingDone: () => void;
       onError: (err: any) => void;
     }
@@ -229,14 +232,15 @@ export class SearchService {
           case SearchruntimePacketType.PacketTypeInit: {
             const initPacket = packet as SearchruntimePacketInit;
             expectedTotal = initPacket.total ?? 0;
-            callbacks.onProgress({ done: 0, total: expectedTotal });
+            this.wsProgress.set({ query, done: 0, total: expectedTotal });
 
             if (expectedTotal !== 1) {
               navigatedEarly = true;
               const status = expectedTotal === 0
                 ? SEARCH_STATUS.NO_RESULTS
                 : SEARCH_STATUS.MULTIPLE;
-              this.emitSearchResult({ status, results: [], query });
+              // Not cached: a reload during the stream would restore an empty list.
+              this.searchSubject.next({ status, results: [], query });
               if (autoNavigate) {
                 this.handleSearchNavigation(status, [], query);
               }
@@ -252,7 +256,7 @@ export class SearchService {
             }));
             accumulated.push(...mapped);
 
-            callbacks.onProgress({ done: batchPacket.done ?? 0, total: batchPacket.total ?? 0 });
+            this.wsProgress.set({ query, done: batchPacket.done ?? 0, total: batchPacket.total ?? 0 });
 
             if (expectedTotal === 1 && accumulated.length >= 1) {
               if (autoNavigate) {
@@ -275,7 +279,7 @@ export class SearchService {
               this.emitSearchResult({ status: finalStatus, results: accumulated, query });
               this.trackSearch(finalStatus, accumulated.length, query);
             }
-            callbacks.onProgress(null);
+            this.wsProgress.set(null);
             callbacks.onLoadingDone();
             break;
           }
@@ -284,7 +288,7 @@ export class SearchService {
             const errPacket = packet as SearchruntimePacketError;
             console.error('[Search WS] error packet:', errPacket.message);
             this.analytics.track('search-error', { query: this.capQuery(query) });
-            callbacks.onProgress(null);
+            this.wsProgress.set(null);
             callbacks.onError(errPacket.message);
             callbacks.onLoadingDone();
             break;
@@ -294,7 +298,7 @@ export class SearchService {
       error: err => {
         console.error('[Search WS] Socket error:', err);
         this.analytics.track('search-error', { query: this.capQuery(query) });
-        callbacks.onProgress(null);
+        this.wsProgress.set(null);
         callbacks.onError(err);
         callbacks.onLoadingDone();
       },
@@ -334,7 +338,7 @@ export class SearchService {
    */
   cacheSearchResult(result: SearchResult): void {
     try {
-      sessionStorage.setItem(SEARCH_RESULT_CACHE_KEY, JSON.stringify(result));
+      sessionStorage.setItem(SEARCH_RESULT_CACHE_KEY, JSON.stringify({...result, locale: this.localeService.getXLocale()}));
     } catch (e) {
       // ignore storage errors
     }
@@ -348,8 +352,9 @@ export class SearchService {
     try {
       const raw = sessionStorage.getItem(SEARCH_RESULT_CACHE_KEY);
       if (!raw) return null;
-      const cached: SearchResult = JSON.parse(raw);
-      if (cached.query?.trim().toLowerCase() === query?.trim().toLowerCase()) {
+      const cached: SearchResult & { locale?: string } = JSON.parse(raw);
+      if (cached.locale === this.localeService.getXLocale()
+        && cached.query?.trim().toLowerCase() === query?.trim().toLowerCase()) {
         return cached;
       }
     } catch (e) {

@@ -3,6 +3,8 @@ package set
 import (
 	"context"
 	"errors"
+	"html"
+	"regexp"
 	"time"
 
 	"github.com/Zapharaos/brick-scanr-backend/internal/bricklink"
@@ -12,6 +14,8 @@ import (
 	"go.uber.org/zap"
 	"golang.org/x/text/language"
 )
+
+var htmlTag = regexp.MustCompile(`<[^>]*>`)
 
 // FetchDetails fetches set details from Bricklink and LEGO, updating the set
 func FetchDetails(ctx context.Context, setID uuid.UUID, set *Locale, locale language.Tag) (bool, error) {
@@ -99,7 +103,8 @@ func FetchLegoProductDetails(ctx context.Context, setID uuid.UUID, set *Locale, 
 			set.ImageURL = legoProduct.BaseImgUrl
 		}
 		set.Status = utils.MapLegoProductStatus(*legoProduct)
-		set.Name = legoProduct.Name
+		// LEGO wraps some names in markup, e.g. "<i>Millennium Falcon</i>™"
+		set.Name = html.UnescapeString(htmlTag.ReplaceAllString(legoProduct.Name, ""))
 		set.Slug = legoProduct.Slug
 		set.BuildLegoURL(locale)
 		set.BuildInstructionsURL(locale)

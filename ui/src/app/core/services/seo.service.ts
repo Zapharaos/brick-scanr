@@ -45,6 +45,9 @@ export class SeoService {
   private readonly doc = inject(DOCUMENT);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
+  /** Name of the set or brick shown on the current page; replaces the generic title. */
+  private entityName?: string;
+
   private readonly baseUrl = environment.siteUrl.replace(/\/$/, '');
 
   /** À appeler une seule fois (depuis AppComponent). S'abonne aux fins de navigation. */
@@ -52,6 +55,7 @@ export class SeoService {
     this.router.events
       .pipe(filter((e) => e instanceof NavigationEnd))
       .subscribe((e) => {
+        this.entityName = undefined;
         const url = (e as NavigationEnd).urlAfterRedirects ?? (e as NavigationEnd).url ?? '/';
         this.apply(this.deepestSeo(), url);
       });
@@ -70,6 +74,13 @@ export class SeoService {
     if (this.router.navigated) {
       this.apply(this.deepestSeo(), this.router.url);
     }
+  }
+
+  /** Sets the tab title to the set or brick on display, until the next navigation. */
+  setEntityName(name?: string): void {
+    if (!name) return;
+    this.entityName = name;
+    this.title.setTitle(`${name} - ${SITE_NAME}`);
   }
 
   /** Remonte la `data.seo` de la route active la plus profonde. */
@@ -164,7 +175,7 @@ export class SeoService {
     const pageTitle = title && title !== titleKey ? title : SITE_NAME;
     const description = desc && desc !== descKey ? desc : '';
 
-    this.title.setTitle(pageTitle);
+    this.title.setTitle(this.entityName ? `${this.entityName} - ${SITE_NAME}` : pageTitle);
     this.meta.updateTag({ name: 'description', content: description });
     this.meta.updateTag({ property: 'og:title', content: pageTitle });
     this.meta.updateTag({ property: 'og:description', content: description });

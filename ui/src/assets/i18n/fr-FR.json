@@ -13,7 +13,7 @@
       "desc": "Recherchez, explorez et analysez les sets et briques LEGO® - prix, disponibilité, couleurs et inventaires détaillés."
     },
     "terms": {
-      "title": "Mentions légales - BrickScanr",
+      "title": "Conditions générales d'utilisation - BrickScanr",
       "desc": "Les conditions légales régissant l'utilisation de BrickScanr."
     },
     "privacy": {
@@ -30,6 +30,8 @@
   },
   "actions": {
     "export": "Export",
+    "retry": "Réessayer",
+    "reverse-order": "Inverser l'ordre",
     "search": "Rechercher"
   },
   "app": {
@@ -76,8 +78,6 @@
     "legal-notice": "Mentions légales"
   },
   "home": {
-    "headline": "Le scanner des briques est prêt.",
-    "description": "Recherchez n'importe quel set ou brique LEGO® - prix, disponibilité, couleurs et inventaires détaillés.",
     "search": {
       "errors": {
         "brick-failed": "Échec du chargement de la brique. Veuillez réessayer plus tard.",
@@ -99,8 +99,12 @@
         "set": "Chargement des détails du set..."
       },
       "no-results": "Aucun résultat pour votre recherche.",
+      "no-results-hint": "Vérifiez l'orthographe ou essayez un numéro de set ou d'élément.",
       "placeholder": "Rechercher un set ou une brique LEGO®",
-      "results-found": "{{count}} résultat(s)",
+      "results-found": {
+        "one": "{{count}} résultat",
+        "other": "{{count}} résultats"
+      },
       "sort": {
         "a-z": "A-Z",
         "id": "Identifiant",
@@ -230,6 +234,7 @@
       "button": "Retour à l'accueil",
       "message": "Page non trouvée"
     },
+    "price-unavailable": "Prix indisponible",
     "settings-dialog": {
       "locale": "Région",
       "theme": "Thème",

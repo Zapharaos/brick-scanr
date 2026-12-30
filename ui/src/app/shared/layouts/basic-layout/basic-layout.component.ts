@@ -6,7 +6,7 @@ import {SettingsDialogComponent} from '@shared/components/settings-dialog/settin
 import {NgOptimizedImage} from '@angular/common';
 import {FooterComponent} from '@shared/components/footer/footer.component';
 import {LocaleService} from '@core/services/locale.service';
-import {Router} from '@angular/router';
+import {RouterLink} from '@angular/router';
 
 @Component({
     selector: 'app-basic-layout',
@@ -18,6 +18,7 @@ import {Router} from '@angular/router';
     SettingsDialogComponent,
     NgOptimizedImage,
     FooterComponent,
+    RouterLink,
   ],
     templateUrl: './basic-layout.component.html',
     styleUrl: './basic-layout.component.scss'
@@ -28,14 +29,10 @@ export class BasicLayoutComponent {
   @Input() actionsTemplate!: TemplateRef<unknown>;
   settingsDialogVisible: boolean = false;
 
-  constructor(
-    private localeService: LocaleService,
-    private router: Router,
-  ) {
-  }
+  constructor(private localeService: LocaleService) {}
 
-  home() {
-    this.router.navigate([`/${this.localeService.getUrlPath()}`]);
+  get homeLink(): string {
+    return `/${this.localeService.getUrlPath()}`;
   }
 
   openSettingsDialog() {

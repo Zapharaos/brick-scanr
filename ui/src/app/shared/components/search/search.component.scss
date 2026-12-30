@@ -7,7 +7,7 @@
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 
   &:focus {
-    border-color: var(--p-button-primary-active-border-color);
+    border-color: var(--p-form-field-focus-border-color);
   }
 
   &:hover:not(:focus) {

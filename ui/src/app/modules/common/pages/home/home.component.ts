@@ -1,8 +1,8 @@
-import {AfterViewInit, Component, ViewChild, signal, OnInit} from '@angular/core';
+import {AfterViewInit, Component, ViewChild, inject, signal, OnInit} from '@angular/core';
 import {BasicLayoutComponent} from '@shared/layouts/basic-layout/basic-layout.component';
 import {FormsModule} from '@angular/forms';
 import {take} from 'rxjs';
-import {ActivatedRoute, Router} from '@angular/router';
+import {ActivatedRoute, Router, RouterLink} from '@angular/router';
 import {TableModule} from 'primeng/table';
 import {SearchbarComponent} from '@shared/components/search/search.component';
 import {SearchService, SEARCH_STATUS, DataviewLayoutOptions} from '@shared/services/search.service';
@@ -15,7 +15,7 @@ import {Skeleton} from 'primeng/skeleton';
 import {TranslatePipe, TranslateService} from '@ngx-translate/core';
 import {LocaleService} from '@core/services/locale.service';
 import {AnalyticsService} from '@core/services/analytics.service';
-import {BrickLocale, HandlersSearchResponseType, SetExternal} from '@core/api';
+import {HandlersSearchResponseType} from '@core/api';
 import {SearchListSetComponent} from '@modules/common/components/search-list-set/search-list-set.component';
 import {SearchListBrickComponent} from '@modules/common/components/search-list-brick/search-list-brick.component';
 import {SearchGridSetComponent} from '@modules/common/components/search-grid-set/search-grid-set.component';
@@ -24,6 +24,7 @@ import {SelectItem} from 'primeng/api';
 import {Select} from 'primeng/select';
 import {ScrollToTopComponent} from '@shared/components/scroll-to-top/scroll-to-top.component';
 import {Tag} from 'primeng/tag';
+import {compareResults} from '@shared/utils/search';
 
 @Component({
   selector: 'app-home',
@@ -47,6 +48,7 @@ import {Tag} from 'primeng/tag';
     SearchGridBrickComponent,
     ScrollToTopComponent,
     Tag,
+    RouterLink,
   ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
@@ -59,9 +61,6 @@ export class HomeComponent implements OnInit, AfterViewInit {
   loading = signal<boolean>(false);
   searchQuery = signal<string>('');
 
-  /** WebSocket search progress: null when not in WS mode, { done, total } while streaming */
-  wsProgress = signal<{ done: number; total: number } | null>(null);
-
   sortOptions!: SelectItem[];
   sortKey: string = 'a-z';
 
@@ -73,6 +72,9 @@ export class HomeComponent implements OnInit, AfterViewInit {
 
   // Computed signal for filtered and sorted results
   filteredResults = signal<any[]>([]);
+
+  /** WebSocket search progress: null when not in WS mode */
+  protected readonly wsProgress = inject(SearchService).wsProgress;
 
   constructor(
     private route: ActivatedRoute,
@@ -121,6 +123,12 @@ export class HomeComponent implements OnInit, AfterViewInit {
     }
   }
 
+  /** Singular or plural, by the rules of the current language (French treats 0 as singular). */
+  resultsFoundKey(count: number): string {
+    const isOne = new Intl.PluralRules(this.localeService.getXLocale()).select(count) === 'one';
+    return `home.search.results-found.${isOne ? 'one' : 'other'}`;
+  }
+
   private applyFilterAndSort(): void {
     let processed = [...this.results()];
 
@@ -140,42 +148,7 @@ export class HomeComponent implements OnInit, AfterViewInit {
 
     // Apply sort
     if (this.sortKey) {
-      processed.sort((a, b) => {
-        switch (this.sortKey) {
-          case 'a-z':
-            // Sort by name alphabetically
-            const nameA = (a.item?.name || a.item?.bricklink_name || '').toLowerCase();
-            const nameB = (b.item?.name || b.item?.bricklink_name || '').toLowerCase();
-            return nameA.localeCompare(nameB);
-
-          case 'status':
-            // Sort by status
-            const statusA = a.item?.status || '';
-            const statusB = b.item?.status || '';
-            return statusB - statusA;
-
-          case 'price_low_high':
-            // Sort by price low to high
-            const priceA = a.item?.price?.cent_amount || 0;
-            const priceB = b.item?.price?.cent_amount || 0;
-            return priceA - priceB;
-
-          case 'price_high_low':
-            // Sort by price high to low
-            const priceHighA = a.item?.price?.cent_amount || 0;
-            const priceHighB = b.item?.price?.cent_amount || 0;
-            return priceHighB - priceHighA;
-
-          case 'id':
-            // Sort by ID (number for sets, element_id for bricks)
-            const idA = a.item?.number || a.item?.element_id || '';
-            const idB = b.item?.number || b.item?.element_id || '';
-            return idA.toString().localeCompare(idB.toString());
-
-          default:
-            return 0;
-        }
-      });
+      processed.sort((a, b) => compareResults(a, b, this.sortKey));
     }
 
     this.filteredResults.set(processed);
@@ -219,7 +192,7 @@ export class HomeComponent implements OnInit, AfterViewInit {
       this.status.set(result.status);
       this.searchQuery.set(result.query);
       // Only clear loading when NOT in an active WS stream -
-      // during streaming the searchbar component owns the loading state via loadingChange.
+      // during streaming the search bar owns the loading state via loadingChange.
       if (!this.wsProgress()) {
         this.loading.set(false);
       }
@@ -292,7 +265,8 @@ export class HomeComponent implements OnInit, AfterViewInit {
     // Read initial query param once and trigger search if present
     this.route.queryParams.pipe(take(1)).subscribe(params => {
       const q = params['q'];
-      if (q && !this.results().length) {
+      // A search started from another page may still be streaming its results here.
+      if (q && !this.results().length && this.wsProgress()?.query !== q) {
         // On page reload the Angular router state is lost. Before triggering a fresh
         // HTTP/WebSocket search (which may fail for an expired WS session), try to
         // restore the last completed result for this query from sessionStorage.
@@ -319,50 +293,32 @@ export class HomeComponent implements OnInit, AfterViewInit {
     this.loading.set(isLoading);
   }
 
-  /**
-   * Called when the searchbar emits WebSocket progress updates.
-   * null means WS mode is not active / has completed.
-   */
-  onWsProgress(progress: { done: number; total: number } | null): void {
-    this.wsProgress.set(progress);
-  }
-
   isWsLoading(): boolean {
     // wsProgress is non-null for the entire duration of a WS stream.
-    // The searchbar sets it to null only when the stream ends (complete/error).
+    // The service sets it to null only when the stream ends (complete/error).
     return this.wsProgress() !== null;
+  }
+
+  /** Loading, with nothing to show yet. */
+  isAwaitingResults(): boolean {
+    return (this.loading() || this.isWsLoading()) && this.results().length === 0;
   }
 
   onClickResult(item: any): void {
     this.analytics.track('result-click', { type: this.resultTypeLabel(item.type) });
-    switch (item.type) {
+  }
+
+  resultLink(result: any): any[] {
+    const locale = '/' + this.localeService.getUrlPath();
+    const item = result.item;
+    switch (result.type) {
       case HandlersSearchResponseType.SearchResponseTypeSet:
-        this.navigateToSet(item.item);
-        break;
+        return [locale, 'set', item.slug || item.bricklink_slug];
       case HandlersSearchResponseType.SearchResponseTypeBrickElement:
-        this.navigateToBrickElement(item.item);
-        break;
-      case HandlersSearchResponseType.SearchResponseTypeBrickDesign:
-        this.navigateToBrickDesign(item.item);
-        break;
+        return [locale, 'brick', 'element', item.id?.element_id];
+      default:
+        return [locale, 'brick', 'design', item.id?.design_id];
     }
-  }
-
-  private navigateToSet(set: SetExternal): void {
-    let slug = set.bricklink_slug;
-    if (set.slug !== undefined && set.slug !== null && set.slug !== '') {
-      slug = set.slug;
-    }
-
-    this.router.navigate([this.localeService.getUrlPath(), 'set', slug]);
-  }
-
-  private navigateToBrickElement(brick: BrickLocale): void {
-    this.router.navigate([this.localeService.getUrlPath(), 'brick', 'element', brick.id?.element_id]);
-  }
-
-  private navigateToBrickDesign(brick: BrickLocale): void {
-    this.router.navigate([this.localeService.getUrlPath(), 'brick', 'design', brick.id?.design_id]);
   }
 
   protected readonly HandlersSearchResponseType = HandlersSearchResponseType;

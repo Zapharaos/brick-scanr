@@ -1,4 +1,4 @@
-import {Component, Input, ViewChild, ElementRef, AfterViewInit} from '@angular/core';
+import {Component, Input, ViewChild, ElementRef, AfterViewInit, signal} from '@angular/core';
 import {LocaleService} from '@core/services/locale.service';
 import {UtilsPrice} from '@core/api';
 import {PriceUtils} from '@shared/utils/price';
@@ -23,7 +23,7 @@ export class SearchGridBrickComponent implements AfterViewInit {
   @Input() item!: any;
   @ViewChild('nameElement') nameElement?: ElementRef<HTMLParagraphElement>;
 
-  isTruncated = false;
+  isTruncated = signal(false);
 
   constructor(
     private localeService: LocaleService
@@ -36,7 +36,7 @@ export class SearchGridBrickComponent implements AfterViewInit {
   checkTruncation() {
     if (this.nameElement?.nativeElement) {
       const element = this.nameElement.nativeElement;
-      this.isTruncated = element.scrollHeight > element.clientHeight;
+      this.isTruncated.set(element.scrollHeight > element.clientHeight);
     }
   }
 
@@ -44,5 +44,6 @@ export class SearchGridBrickComponent implements AfterViewInit {
     return PriceUtils.formatPrice(price, this.localeService.getXLocale());
   }
 
+  protected readonly PriceUtils = PriceUtils;
   protected readonly BrickUtils = BrickUtils;
 }

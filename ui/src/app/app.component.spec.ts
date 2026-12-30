@@ -1,23 +1,24 @@
 import { TestBed } from '@angular/core/testing';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { TranslateService } from '@ngx-translate/core';
+import { AnalyticsService } from '@core/services/analytics.service';
 import { AppComponent } from './app.component';
+import { appConfig } from './app.config';
 
 describe('AppComponent', () => {
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [AppComponent],
-    }).compileComponents();
-  });
-
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
-  });
-
-  it('should render title', () => {
+  it('starts with the page outlet and a language', () => {
+    TestBed.configureTestingModule({
+      providers: [
+        ...appConfig.providers,
+        provideHttpClientTesting(),
+        // The real one injects the tracking script
+        { provide: AnalyticsService, useValue: { init: () => {} } },
+      ],
+    });
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, brick-scanr-ui');
+
+    expect(fixture.nativeElement.querySelector('router-outlet')).toBeTruthy();
+    expect(TestBed.inject(TranslateService).getCurrentLang()).toBeTruthy();
   });
 });

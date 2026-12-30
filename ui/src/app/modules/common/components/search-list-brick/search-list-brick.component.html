@@ -1,9 +1,9 @@
 <div class="flex sm:flex-row items-center px-2 py-4 sm:p-4 md:p-6 gap-4 sm:gap-6 md:gap-8">
-  <div class="w-[80px] h-[80px] sm:w-[120px] sm:h-[120px] flex items-center justify-center flex-shrink-0 relative overflow-hidden">
+  <div class="w-[80px] h-[80px] sm:w-[120px] sm:h-[120px] flex items-center justify-center flex-shrink-0 dark:bg-white rounded-border relative overflow-hidden">
     <app-item-image [src]="item.image_url" [fallbackSrc]="item.fallback_image_url" [alt]="item.name || ''" />
   </div>
 
-  <div class="min-w-md w-full flex flex-col">
+  <div class="min-w-0 w-full flex flex-col">
     <div class="flex flex-row gap-3">
       @if (item.id.element_id) {
         <div class="flex flex-row items-center gap-1 whitespace-nowrap">
@@ -13,14 +13,14 @@
       }
       @if (item.id.design_id) {
         <div class="flex flex-row items-center gap-1 whitespace-nowrap">
-          <i class="light-icon pi pi-sparkles h-[1.25rem] w-[1.25rem] !flex justify-center"></i>
+          <i class="light-icon pi pi-box h-[1.25rem] w-[1.25rem] !flex justify-center"></i>
           <span class="text-light">{{item?.id?.design_id}}</span>
         </div>
       }
     </div>
 
-    <p #nameElement class="name line-clamp-2 text-lg sm:text-xl md:text-2xl font-extrabold" [pTooltip]="isTruncated ? item.name : ''" tooltipPosition="top">
-      {{item.name}}
+    <p #nameElement class="name line-clamp-2 text-lg sm:text-xl md:text-2xl font-extrabold" [pTooltip]="isTruncated() ? item.name : ''" tooltipPosition="top">
+      {{ item.name || ('brick.design' | translate) + ' ' + (item.id.design_id || item.id.element_id) }}
     </p>
 
     @if (item.ids && item.ids.length > 1) {
@@ -33,9 +33,15 @@
   </div>
 
   <div class="flex flex-col md:items-end gap-2 md:gap-4 min-w-fit">
-    <p-tag [severity]="BrickUtils.getStatusSeverity(item)" value="{{BrickUtils.getStatusLabel(item) | translate}}" />
-    <span class="text-right text-md sm:text-lg md:text-xl font-semibold text-surface-900 dark:text-surface-0">
-      {{ formatPrice(item.price) }}
-    </span>
+    @if (item.status) {
+      <p-tag [severity]="BrickUtils.getStatusSeverity(item)" value="{{BrickUtils.getStatusLabel(item) | translate}}" />
+    }
+    @if (PriceUtils.hasPrice(item.price)) {
+      <span class="text-right text-base sm:text-lg md:text-xl font-semibold text-surface-900 dark:text-surface-0">
+        {{ formatPrice(item.price) }}
+      </span>
+    } @else {
+      <span class="text-light text-sm">{{ 'shared.price-unavailable' | translate }}</span>
+    }
   </div>
 </div>

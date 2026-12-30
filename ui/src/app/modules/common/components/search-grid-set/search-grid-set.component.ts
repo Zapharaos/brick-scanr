@@ -1,4 +1,4 @@
-import {AfterViewInit, Component, ElementRef, Input, ViewChild, OnInit} from '@angular/core';
+import {AfterViewInit, Component, ElementRef, Input, ViewChild, OnInit, signal} from '@angular/core';
 import {Tag} from "primeng/tag";
 import {TranslatePipe} from "@ngx-translate/core";
 import {SetUtils} from '@shared/utils/set';
@@ -25,7 +25,7 @@ export class SearchGridSetComponent implements OnInit, AfterViewInit {
   @ViewChild('nameElement') nameElement?: ElementRef<HTMLParagraphElement>;
 
   name: string = '';
-  isTruncated = false;
+  isTruncated = signal(false);
 
   constructor(
     private localeService: LocaleService
@@ -46,7 +46,7 @@ export class SearchGridSetComponent implements OnInit, AfterViewInit {
   checkTruncation() {
     if (this.nameElement?.nativeElement) {
       const element = this.nameElement.nativeElement;
-      this.isTruncated = element.scrollHeight > element.clientHeight;
+      this.isTruncated.set(element.scrollHeight > element.clientHeight);
     }
   }
 
@@ -54,5 +54,6 @@ export class SearchGridSetComponent implements OnInit, AfterViewInit {
     return PriceUtils.formatPrice(price, this.localeService.getXLocale());
   }
 
+  protected readonly PriceUtils = PriceUtils;
   protected readonly SetUtils = SetUtils;
 }
