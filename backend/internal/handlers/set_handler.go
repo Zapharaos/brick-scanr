@@ -2,6 +2,7 @@ package handlers
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"net/http"
 	"time"
@@ -56,49 +57,58 @@ func (h *Handler) FetchSetDetails(w http.ResponseWriter, r *http.Request) {
 		zap.String("remote_addr", r.RemoteAddr),
 	)
 
-	// Look for any form of cached data, either through runtime or cache
-	cacheSet, err := h.srh.GetCacheSet(r.Context(), setId, locale)
-	if err != nil || cacheSet == nil {
-		render.Error(w, r, err, "Failed to check cached set data")
+	response, err := h.resolveSetDetails(r.Context(), setId, locale)
+	if errors.Is(err, errSetNotCached) {
+		render.NotFound(w, r, err)
 		return
+	}
+	if err != nil {
+		render.Error(w, r, err, "Internal error")
+		return
+	}
+	render.Accepted(w, r, response)
+}
+
+// errSetNotCached means the set core data is gone from the cache: the client has to search again
+var errSetNotCached = errors.New("set not found in cache")
+
+// resolveSetDetails returns the cached set, or joins or starts the runtime fetching it
+func (h *Handler) resolveSetDetails(ctx context.Context, setId uuid.UUID, locale language.Tag) (set.DetailsResponse, error) {
+	lock := &h.launchLocks[int(setId[0])%len(h.launchLocks)]
+	lock.Lock()
+	defer lock.Unlock()
+
+	// Look for any form of cached data, either through runtime or cache
+	cacheSet, err := h.srh.GetCacheSet(ctx, setId, locale)
+	if err != nil {
+		return set.DetailsResponse{}, err
 	}
 
 	// Handle based on cache status
 	switch cacheSet.Status {
 	case setruntime.CacheStatusComplete:
 		// Data is fully cached with everything up-to-date, return it immediately without creating a job
-		render.Accepted(w, r, set.DetailsResponse{
-			Completed: true,
-			Set:       cacheSet.Set,
-		})
-		return
+		return set.DetailsResponse{Completed: true, Set: cacheSet.Set}, nil
 
 	case setruntime.CacheStatusFetching:
 		// Data is currently being fetched, return existing websocket ID for client to join
-		render.Accepted(w, r, set.DetailsResponse{
-			Completed:   false,
-			WebsocketID: cacheSet.RuntimeSetID.String(),
-		})
-		return
+		return set.DetailsResponse{WebsocketID: cacheSet.RuntimeSetID.String()}, nil
 
 	case setruntime.CacheStatusIncomplete:
 		// Data is cached but incomplete : missing prices, bricks, currency, etc.
-		h.handleSetFetchIncomplete(w, r, setId, cacheSet, locale)
-		return
+		return h.startFetchIncomplete(setId, cacheSet, locale), nil
 
 	case setruntime.CacheStatusFailed, setruntime.CacheStatusNeedsRefetch, setruntime.CacheStatusMissing:
 		// Need to start a new complete fetch
-		h.handleFetchSetComplete(w, r, setId, cacheSet.InventoryAccess, locale)
-		return
+		return h.startFetchComplete(ctx, setId, cacheSet.InventoryAccess, locale)
 
 	default:
-		render.Error(w, r, fmt.Errorf("unknown cache status"), "Internal error")
-		return
+		return set.DetailsResponse{}, fmt.Errorf("unknown cache status")
 	}
 }
 
-// handleSetFetchIncomplete handles the case where we need to fetch missing elements
-func (h *Handler) handleSetFetchIncomplete(w http.ResponseWriter, r *http.Request, setId uuid.UUID, cache *setruntime.CacheSet, locale language.Tag) {
+// startFetchIncomplete handles the case where we need to fetch missing elements
+func (h *Handler) startFetchIncomplete(setId uuid.UUID, cache *setruntime.CacheSet, locale language.Tag) set.DetailsResponse {
 	// Create the key for this operation
 	key := setruntime.NewRuntimeSetKey(setId, locale, setruntime.OpTypeIncomplete)
 
@@ -110,11 +120,7 @@ func (h *Handler) handleSetFetchIncomplete(w http.ResponseWriter, r *http.Reques
 			// Fall through to create a new one
 		} else {
 			// Runtime set is healthy and matches our needs, return existing websocket
-			render.Accepted(w, r, set.DetailsResponse{
-				Completed:   false,
-				WebsocketID: rs.ID.String(),
-			})
-			return
+			return set.DetailsResponse{WebsocketID: rs.ID.String()}
 		}
 	}
 
@@ -149,25 +155,23 @@ func (h *Handler) handleSetFetchIncomplete(w http.ResponseWriter, r *http.Reques
 
 	// Return stale cached data immediately alongside the WebSocket ID so the client can
 	// display prices right away while the background refresh completes (stale-while-revalidate).
-	render.Accepted(w, r, set.DetailsResponse{
-		Completed:   false,
+	return set.DetailsResponse{
 		WebsocketID: rs.ID.String(),
 		Set:         cache.Set,
-	})
+	}
 }
 
-// handleFetchSetComplete handles the case where we need to perform a complete fetch
-func (h *Handler) handleFetchSetComplete(w http.ResponseWriter, r *http.Request, setId uuid.UUID, ihAccess setruntime.InventoryAccess, locale language.Tag) {
+// startFetchComplete handles the case where we need to perform a complete fetch
+func (h *Handler) startFetchComplete(ctx context.Context, setId uuid.UUID, ihAccess setruntime.InventoryAccess, locale language.Tag) (set.DetailsResponse, error) {
 	// Retrieve BrickLink set info from cache
 	// If there was any set locale data, we would have handled it in the incomplete flow, not here
-	cacheLocaleWithCore, _, err := set.RedisGetLocale(r.Context(), setId, locale, true)
+	cacheLocaleWithCore, _, err := set.RedisGetLocale(ctx, setId, locale, true)
 	if err != nil {
 		// TTL most likely expired - cannot proceed
 		if ihAccess.IsWriter {
 			setruntime.IH().StopInventory(setId, true)
 		}
-		render.NotFound(w, r, err)
-		return
+		return set.DetailsResponse{}, fmt.Errorf("%w: %v", errSetNotCached, err)
 	}
 
 	// Prepare the external set representation for the runtime
@@ -183,8 +187,7 @@ func (h *Handler) handleFetchSetComplete(w http.ResponseWriter, r *http.Request,
 
 	// If we still don't have a valid access or only as a reader, we cannot proceed with the complete fetch
 	if !ihAccess.IsValid() || !ihAccess.IsWriter {
-		render.Error(w, r, fmt.Errorf("unexpected internal error"), "Internal error")
-		return
+		return set.DetailsResponse{}, fmt.Errorf("inventory of set %s is not writable", setId)
 	}
 
 	// Create websocket
@@ -199,10 +202,7 @@ func (h *Handler) handleFetchSetComplete(w http.ResponseWriter, r *http.Request,
 	)
 
 	// Return websocket ID for client to connect
-	render.Accepted(w, r, set.DetailsResponse{
-		Completed:   false,
-		WebsocketID: rs.ID.String(),
-	})
+	return set.DetailsResponse{WebsocketID: rs.ID.String()}, nil
 }
 
 // SetDetailsWebSocket godoc

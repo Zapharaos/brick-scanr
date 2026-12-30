@@ -67,6 +67,9 @@ func (h *Handler) RunSet(s set.External, locale language.Tag, opType OperationTy
 	// Create a new runtime set
 	rs := NewRuntimeSet(key, RuntimeOptionsFromConfig(), s, ihAccess, h.wg, h.ErrorLogger)
 
+	// Visible as fetching right away, so that concurrent callers join it
+	rs.set.SetFetchStatus(set.FetchStatusFetching)
+
 	// Set the runtime set end callback
 	rs.onEnd = h.RemoveRuntimeSet
 
