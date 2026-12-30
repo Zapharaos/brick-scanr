@@ -26,6 +26,10 @@
     "legal": {
       "title": "Aviso legal - BrickScanr",
       "desc": "Editor, alojamiento e información legal de BrickScanr."
+    },
+    "collection": {
+      "title": "Mi colección - BrickScanr",
+      "desc": "Su inventario y su lista de deseos LEGO®, guardados en su navegador."
     }
   },
   "actions": {
@@ -146,7 +150,7 @@
     },
     "cookies": {
       "description": "BrickScanr no utiliza cookies - incluida nuestra herramienta de medición de audiencia, que funciona sin cookies.",
-      "local-storage": "Sus preferencias de visualización y sus búsquedas recientes se guardan en su navegador, en este dispositivo. Puede borrar sus búsquedas recientes desde el campo de búsqueda en cualquier momento.",
+      "local-storage": "Sus preferencias de visualización y sus búsquedas recientes se guardan en su navegador, en este dispositivo. Puede borrar sus búsquedas recientes desde el campo de búsqueda en cualquier momento. Su colección (inventario, lista de deseos y datos de compra) también se guarda allí y no se envía a nuestros servidores. Puede eliminar sus entradas o exportarlas desde la página de la colección.",
       "title": "2. ¿UTILIZAMOS COOKIES?"
     },
     "external-links": {
@@ -379,5 +383,58 @@
       "title": "Contacto",
       "description": "Para cualquier pregunta sobre este aviso, escribe a"
     }
+  },
+  "collection": {
+    "title": "Mi colección",
+    "inventory": "Inventario",
+    "wishlist": "Lista de deseos",
+    "local-only": "Guardada solo en este navegador. Expórtela con regularidad para tener una copia de seguridad o para importarla en otro dispositivo.",
+    "add-inventory": "Añadir al inventario",
+    "add-wishlist": "Añadir a la lista de deseos",
+    "remove-wishlist": "Quitar de la lista de deseos",
+    "owned": "En su inventario: {{count}}",
+    "saved": "Guardado en su inventario.",
+    "move": "Mover al inventario",
+    "edit": "Editar la compra",
+    "remove": "Quitar",
+    "remove-message": "«{{name}}» se quitará de su colección.",
+    "price": "Precio pagado por unidad",
+    "date": "Fecha de compra",
+    "condition": {
+      "label": "Estado",
+      "new": "Nuevo",
+      "used": "Usado"
+    },
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "total-paid": "Total pagado:",
+    "unpriced": "Entradas sin precio: {{count}}",
+    "empty": {
+      "inventory": "Su inventario está vacío. Añada un set o una pieza desde su página.",
+      "wishlist": "Su lista de deseos está vacía. Añada un set o una pieza desde su página.",
+      "search": "Nada en esta lista coincide con su búsqueda."
+    },
+    "import": {
+      "label": "Importar",
+      "title": "¿Reemplazar su colección?",
+      "message": "Entradas guardadas aquí: {{current}}. Se reemplazarán por las del archivo: {{count}}.",
+      "done": "Colección importada.",
+      "invalid": "Este archivo no es una copia de seguridad válida de BrickScanr. No se ha cambiado nada."
+    },
+    "error": "Su navegador no ha podido leer o guardar su colección.",
+    "local-only-short": "Guardada solo en este navegador",
+    "edit-quantity": "Cambiar la cantidad",
+    "more": "Más opciones"
+  },
+  "modal": {
+    "delete": {
+      "title": "¿Quitar de su colección?",
+      "confirm": "Quitar",
+      "cancel": "Cancelar"
+    }
+  },
+  "messages": {
+    "yes": "Sí",
+    "no": "No"
   }
 }

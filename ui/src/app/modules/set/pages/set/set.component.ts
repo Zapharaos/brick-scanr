@@ -29,14 +29,17 @@ import {SeoService} from '@core/services/seo.service';
 import {HttpResponse} from '@angular/common/http';
 import {downloadBlob, getFilenameFromContentDisposition} from '@shared/utils/file';
 import {FormsModule} from '@angular/forms';
+import {Select} from 'primeng/select';
 import {SelectButton} from 'primeng/selectbutton';
 import {TableSortComponent} from '@shared/components/table-sort/table-sort.component';
+import {CollectionActionsComponent} from '@shared/components/collection-actions/collection-actions.component';
 import {ScrollToTopComponent} from '@shared/components/scroll-to-top/scroll-to-top.component';
 
 @Component({
   selector: 'app-set',
   imports: [
     FormsModule,
+    Select,
     SelectButton,
     Button,
     IconField,
@@ -56,6 +59,7 @@ import {ScrollToTopComponent} from '@shared/components/scroll-to-top/scroll-to-t
     ScrollToTopComponent,
     RouterLink,
     TableSortComponent,
+    CollectionActionsComponent,
   ],
   templateUrl: './set.component.html',
   styleUrl: './set.component.scss'

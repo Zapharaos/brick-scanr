@@ -26,6 +26,10 @@
     "legal": {
       "title": "Juridische kennisgeving - BrickScanr",
       "desc": "Uitgever-, hosting- en juridische informatie over BrickScanr."
+    },
+    "collection": {
+      "title": "Mijn collectie - BrickScanr",
+      "desc": "Uw LEGO® inventaris en verlanglijst, opgeslagen in uw browser."
     }
   },
   "actions": {
@@ -146,7 +150,7 @@
     },
     "cookies": {
       "description": "BrickScanr gebruikt geen cookies - ook ons bezoekersmetingshulpmiddel is cookievrij.",
-      "local-storage": "Uw weergavevoorkeuren en recente zoekopdrachten worden opgeslagen in uw browser, op dit apparaat. U kunt uw recente zoekopdrachten op elk moment wissen via het zoekveld.",
+      "local-storage": "Uw weergavevoorkeuren en recente zoekopdrachten worden opgeslagen in uw browser, op dit apparaat. U kunt uw recente zoekopdrachten op elk moment wissen via het zoekveld. Uw collectie (inventaris, verlanglijst en aankoopgegevens) wordt daar ook opgeslagen en wordt niet naar onze servers verzonden. U kunt de items verwijderen of exporteren via de collectiepagina.",
       "title": "2. GEBRUIKEN WE COOKIES?"
     },
     "external-links": {
@@ -379,5 +383,58 @@
       "title": "Contact",
       "description": "Voor vragen over deze kennisgeving, schrijf naar"
     }
+  },
+  "collection": {
+    "title": "Mijn collectie",
+    "inventory": "Inventaris",
+    "wishlist": "Verlanglijst",
+    "local-only": "Alleen opgeslagen in deze browser. Exporteer uw collectie regelmatig als back-up, of om ze op een ander apparaat te importeren.",
+    "add-inventory": "Toevoegen aan inventaris",
+    "add-wishlist": "Toevoegen aan verlanglijst",
+    "remove-wishlist": "Verwijderen van verlanglijst",
+    "owned": "In uw inventaris: {{count}}",
+    "saved": "Opgeslagen in uw inventaris.",
+    "move": "Verplaatsen naar inventaris",
+    "edit": "Aankoop bewerken",
+    "remove": "Verwijderen",
+    "remove-message": "\"{{name}}\" wordt uit uw collectie verwijderd.",
+    "price": "Betaalde prijs per stuk",
+    "date": "Aankoopdatum",
+    "condition": {
+      "label": "Staat",
+      "new": "Nieuw",
+      "used": "Gebruikt"
+    },
+    "save": "Opslaan",
+    "cancel": "Annuleren",
+    "total-paid": "Totaal betaald:",
+    "unpriced": "Items zonder prijs: {{count}}",
+    "empty": {
+      "inventory": "Uw inventaris is leeg. Voeg een set of steen toe via de pagina ervan.",
+      "wishlist": "Uw verlanglijst is leeg. Voeg een set of steen toe via de pagina ervan.",
+      "search": "Niets in deze lijst komt overeen met uw zoekopdracht."
+    },
+    "import": {
+      "label": "Importeren",
+      "title": "Uw collectie vervangen?",
+      "message": "Hier opgeslagen items: {{current}}. Ze worden vervangen door die uit het bestand: {{count}}.",
+      "done": "Collectie geïmporteerd.",
+      "invalid": "Dit bestand is geen geldige BrickScanr-back-up. Er is niets gewijzigd."
+    },
+    "error": "Uw browser kon uw collectie niet lezen of opslaan.",
+    "local-only-short": "Alleen opgeslagen in deze browser",
+    "edit-quantity": "Aantal wijzigen",
+    "more": "Meer opties"
+  },
+  "modal": {
+    "delete": {
+      "title": "Uit uw collectie verwijderen?",
+      "confirm": "Verwijderen",
+      "cancel": "Annuleren"
+    }
+  },
+  "messages": {
+    "yes": "Ja",
+    "no": "Nee"
   }
 }

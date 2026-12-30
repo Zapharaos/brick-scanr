@@ -33,6 +33,37 @@
   border-color: var(--button-outlined-hover-border-color);
 }
 
+// Back, My collection
+.pill {
+  background: color-mix(in srgb, var(--p-primary-color), transparent 55%);
+  transition: background-color 0.15s;
+
+  &:hover,
+  &.active {
+    background: var(--p-primary-color);
+    color: #1a1a1a;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--text-primary-color);
+    outline-offset: 2px;
+  }
+}
+
+.dark .pill:not(:hover, .active) {
+  background: color-mix(in srgb, var(--p-primary-color), transparent 80%);
+  color: var(--p-primary-color);
+}
+
+.p-select.filter-active {
+  border-color: var(--text-primary-color);
+
+  .p-select-label,
+  .p-select-dropdown {
+    color: var(--text-primary-color);
+  }
+}
+
 a.link {
   color: var(--text-primary-color);
 }

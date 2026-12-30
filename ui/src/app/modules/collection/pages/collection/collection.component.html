@@ -1,0 +1,128 @@
+<app-basic-layout>
+  <div class="container mx-auto px-6 py-4 sm:py-8 flex flex-col gap-4 sm:gap-6">
+    <div class="flex flex-col gap-2">
+      <div class="flex items-center justify-between">
+        <h1 class="text-3xl font-extrabold">{{ 'collection.title' | translate }}</h1>
+        <p-button class="sm:hidden -mr-3" severity="secondary" [text]="true" [rounded]="true" icon="pi pi-ellipsis-v" styleClass="!w-11 !h-11"
+                  [disabled]="!loaded()" [ariaLabel]="'collection.more' | translate" (onClick)="openPageMenu($event, menu, file)"/>
+      </div>
+      <p class="text-light sm:hidden">{{ 'collection.local-only-short' | translate }}</p>
+      <p class="text-light max-w-prose hidden sm:block">{{ 'collection.local-only' | translate }}</p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-3">
+      <p-selectbutton class="w-full sm:w-auto [&>*]:flex-1 sm:[&>*]:flex-none" [options]="lists" [allowEmpty]="false" [ngModel]="current()" (ngModelChange)="show($event, kind())">
+        <ng-template pTemplate="item" let-option>{{ 'collection.' + option | translate }}</ng-template>
+      </p-selectbutton>
+      <div class="hidden sm:flex gap-3 ml-auto">
+        <p-button class="button-outlined" [outlined]="true" icon="pi pi-upload" [label]="'collection.import.label' | translate"
+                  [disabled]="!loaded()" (onClick)="file.click()"/>
+        <p-button icon="pi pi-download" [label]="'actions.export' | translate" [disabled]="all().length === 0" (onClick)="exportFile()"/>
+        <input #file type="file" accept=".json,application/json" class="hidden" (change)="importFile(file)"/>
+      </div>
+    </div>
+
+    @if (!isEmpty()) {
+      <div class="flex flex-wrap items-center justify-between gap-x-3 sm:gap-x-6 gap-y-3">
+        <p-iconfield iconPosition="left" class="flex-1 min-w-0 sm:flex-none sm:w-80">
+          <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+          <input pInputText type="text" class="w-full text-ellipsis" [ngModel]="search()" (ngModelChange)="onSearch($event)"
+                 [placeholder]="'brick.search-placeholder.set' | translate" [attr.aria-label]="'actions.search' | translate"/>
+        </p-iconfield>
+        @let kinds = [
+          { value: 'all', label: 'home.search.type.all' | translate },
+          { value: 'set', label: 'home.search.type.sets' | translate },
+          { value: 'brick', label: 'home.search.type.bricks' | translate },
+        ];
+        <p-select class="sm:hidden" [class.filter-active]="kind() !== 'all'" [options]="kinds" optionValue="value" optionLabel="label" [ngModel]="kind()"
+                  [ariaLabel]="'home.search.type.label' | translate" (ngModelChange)="show(current(), $event)"/>
+        <p-selectbutton class="hidden sm:inline-flex mr-auto" [options]="kinds" optionValue="value" optionLabel="label" [allowEmpty]="false" [ngModel]="kind()" (ngModelChange)="show(current(), $event)"/>
+        @if (current() === 'inventory') {
+          <div class="w-full sm:w-auto flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            @if (totals().length > 0) {
+              <p class="font-bold">
+                {{ 'collection.total-paid' | translate }}
+                @for (total of totals(); track total.currency_code; let isFirst = $first) {
+                  <span class="text-xl">{{ isFirst ? '' : ' + ' }}{{ formatPrice(total) }}</span>
+                }
+              </p>
+            }
+            @if (unpriced() > 0) {
+              <p class="text-light">{{ 'collection.unpriced' | translate:{ count: unpriced() } }}</p>
+            }
+          </div>
+        }
+      </div>
+    }
+
+    @if (loaded()) {
+      <p-dataview [value]="found()" [paginator]="found().length > rows" [rows]="rows" [first]="first()" (onPage)="onPage($event.first)">
+        <ng-template #emptymessage>
+          {{ (!isEmpty() ? 'collection.empty.search' : 'collection.empty.' + current()) | translate }}
+        </ng-template>
+        <ng-template #list let-items>
+          <ul>
+            @for (item of items; track item.id) {
+              <li class="flex items-center gap-3 sm:gap-4 py-3 sm:py-4 border-b border-surface-200 dark:border-surface-700">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 relative overflow-hidden rounded-border" [class.dark:bg-white]="item.kind === 'brick'">
+                  <app-item-image [src]="item.image_url" [fallbackSrc]="item.fallback_image_url"/>
+                </div>
+
+                <div class="flex-1 min-w-0">
+                  <p class="text-light">
+                    @if (item.number) { #{{ item.number }} } @else { {{ item.element_id ?? item.design_id }} }
+                    @if (item.color) { · {{ item.color }} }
+                  </p>
+                  @if (item.kind === 'set') {
+                    <a class="text-lg font-bold line-clamp-2 hover:underline" [href]="searchUrl(item)" (click)="openSet($event, item)"
+                       [attr.aria-busy]="opening() === item.id">{{ item.name }}@if (opening() === item.id) {
+                      <i class="pi pi-spinner pi-spin ml-2" aria-hidden="true"></i>
+                    }</a>
+                  } @else {
+                    <a class="text-lg font-bold line-clamp-2 hover:underline" [routerLink]="brickLink(item)">{{ item.name }}</a>
+                  }
+                  <p class="text-light flex flex-wrap gap-x-3">
+                    @if (item.price) {
+                      <span>{{ item.quantity }} × {{ formatPrice(item.price) }}</span>
+                    } @else {
+                      <span class="sm:hidden">× {{ item.quantity }}</span>
+                    }
+                    @if (item.date) {
+                      <span>{{ formatDate(item.date) }}</span>
+                    }
+                    @if (item.condition) {
+                      <span>{{ 'collection.condition.' + item.condition | translate }}</span>
+                    }
+                  </p>
+                </div>
+
+                <div class="flex items-center gap-1 ml-auto">
+                  <p-inputnumber class="hidden sm:inline-flex" [ngModel]="item.quantity" (ngModelChange)="setQuantity(item, $event)" [min]="1" [max]="99999"
+                                 [allowEmpty]="false" [showButtons]="true" inputStyleClass="w-24"
+                                 [ariaLabel]="('brick.quantity' | translate) + ' - ' + item.name"/>
+                  @if (item.list === 'wishlist') {
+                    <p-button severity="secondary" [text]="true" [rounded]="true" icon="pi pi-check" styleClass="!w-11 !h-11 max-sm:!text-[color:var(--text-primary-color)] max-sm:!bg-[color-mix(in_srgb,var(--p-primary-color),transparent_80%)]" (onClick)="dialog.open(item)"
+                              [title]="'collection.move' | translate" [ariaLabel]="('collection.move' | translate) + ' - ' + item.name"/>
+                  } @else {
+                    <p-button severity="secondary" [text]="true" [rounded]="true" icon="pi pi-pencil" styleClass="!w-11 !h-11" (onClick)="dialog.open(item)"
+                              [title]="'collection.edit' | translate" [ariaLabel]="('collection.edit' | translate) + ' - ' + item.name"/>
+                  }
+                  @if (item.list === 'wishlist') {
+                    <p-button class="sm:hidden" severity="secondary" [text]="true" [rounded]="true" icon="pi pi-ellipsis-v" styleClass="!w-11 !h-11"
+                              (onClick)="openWishMenu($event, menu, item, dialog)" [ariaLabel]="('collection.more' | translate) + ' - ' + item.name"/>
+                  }
+                  <p-button class="hidden sm:inline-block" severity="danger" [text]="true" [rounded]="true" icon="pi pi-trash" styleClass="!w-11 !h-11" (onClick)="remove(item)"
+                            [title]="'collection.remove' | translate" [ariaLabel]="('collection.remove' | translate) + ' - ' + item.name"/>
+                </div>
+              </li>
+            }
+          </ul>
+        </ng-template>
+      </p-dataview>
+    }
+  </div>
+</app-basic-layout>
+
+<app-collection-dialog #dialog (removed)="remove($event)"/>
+<p-menu #menu [model]="menuItems" [popup]="true" appendTo="body"/>
+<p-confirmdialog [style]="{ width: '25rem' }"/>

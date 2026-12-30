@@ -3,7 +3,7 @@
   @if (showBack) {
     <!-- Beside the centered field when there is room, otherwise next to it as an icon -->
     <button type="button" (click)="goBack()" [attr.aria-label]="'actions.back' | translate"
-            class="back shrink-0 flex items-center justify-center gap-2 h-16 w-16 rounded-full font-bold
+            class="pill shrink-0 flex items-center justify-center gap-2 h-16 w-16 rounded-full font-bold
                    lg:w-auto lg:px-6 lg:absolute lg:right-full lg:mr-4">
       <i class="pi pi-arrow-left text-xl" aria-hidden="true"></i>
       <span class="hidden lg:inline">{{ 'actions.back' | translate }}</span>
