@@ -29,6 +29,7 @@
     }
   },
   "actions": {
+    "back": "Back",
     "export": "Export",
     "retry": "Try again",
     "reverse-order": "Reverse order",
@@ -40,6 +41,11 @@
   },
   "brick": {
     "available-only": "Available only",
+    "filter": {
+      "all": "All",
+      "available": "Available",
+      "missing": "Not found"
+    },
     "alternatives": {
       "basic": "Alternatives:",
       "matching-designs": "We have found the following designs that match the requested design:",

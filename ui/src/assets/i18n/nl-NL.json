@@ -29,6 +29,7 @@
     }
   },
   "actions": {
+    "back": "Terug",
     "export": "Exporteren",
     "retry": "Opnieuw proberen",
     "reverse-order": "Volgorde omkeren",
@@ -40,6 +41,11 @@
   },
   "brick": {
     "available-only": "Alleen beschikbaar",
+    "filter": {
+      "all": "Alle",
+      "available": "Beschikbaar",
+      "missing": "Niet gevonden"
+    },
     "alternatives": {
       "basic": "Alternatieven:",
       "matching-designs": "We hebben de volgende ontwerpen gevonden die overeenkomen met het gevraagde ontwerp:",

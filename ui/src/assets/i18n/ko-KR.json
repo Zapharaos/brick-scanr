@@ -29,6 +29,7 @@
     }
   },
   "actions": {
+    "back": "뒤로",
     "export": "내보내기",
     "retry": "다시 시도",
     "reverse-order": "순서 반대로",
@@ -40,6 +41,11 @@
   },
   "brick": {
     "available-only": "구매 가능만",
+    "filter": {
+      "all": "전체",
+      "available": "구매 가능",
+      "missing": "찾을 수 없음"
+    },
     "alternatives": {
       "basic": "대체품:",
       "matching-designs": "요청한 디자인과 일치하는 다음 디자인을 찾았습니다:",

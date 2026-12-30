@@ -10,7 +10,7 @@ import {Tooltip} from "primeng/tooltip";
 import {TableModule} from "primeng/table";
 import {Tag} from "primeng/tag";
 import {TranslatePipe, TranslateService} from "@ngx-translate/core";
-import {BrickUtils} from "@shared/utils/brick";
+import {BrickFilter, BrickUtils} from "@shared/utils/brick";
 import {PriceUtils} from '@shared/utils/price';
 import {SetDetailsResponse, SetExternal, SetBrick, SetService, UtilsPrice} from '@core/api';
 import {NotificationUtilsService} from '@shared/services/notification-utils.service';
@@ -29,7 +29,7 @@ import {SeoService} from '@core/services/seo.service';
 import {HttpResponse} from '@angular/common/http';
 import {downloadBlob, getFilenameFromContentDisposition} from '@shared/utils/file';
 import {FormsModule} from '@angular/forms';
-import {Checkbox} from 'primeng/checkbox';
+import {SelectButton} from 'primeng/selectbutton';
 import {TableSortComponent} from '@shared/components/table-sort/table-sort.component';
 import {ScrollToTopComponent} from '@shared/components/scroll-to-top/scroll-to-top.component';
 
@@ -37,7 +37,7 @@ import {ScrollToTopComponent} from '@shared/components/scroll-to-top/scroll-to-t
   selector: 'app-set',
   imports: [
     FormsModule,
-    Checkbox,
+    SelectButton,
     Button,
     IconField,
     InputIcon,
@@ -98,7 +98,8 @@ export class SetComponent implements OnInit, OnDestroy {
 
   filteredBricks: SetBrick[] = [];
   globalFilterValue: string = '';
-  availableOnly = false;
+  brickFilter: BrickFilter = 'all';
+  protected readonly brickFilters: BrickFilter[] = ['all', 'available', 'missing'];
 
   constructor(
     private notificationUtilsService: NotificationUtilsService,
@@ -301,7 +302,7 @@ export class SetComponent implements OnInit, OnDestroy {
 
   /** Kept in a field: the table resets when it is given a new array. */
   applyFilter(): void {
-    this.filteredBricks = BrickUtils.filterList(this.set?.bricks ?? [], this.globalFilterValue, this.availableOnly,
+    this.filteredBricks = BrickUtils.filterList(this.set?.bricks ?? [], this.globalFilterValue, this.brickFilter,
       (key: string) => this.translateService.instant(key));
   }
 

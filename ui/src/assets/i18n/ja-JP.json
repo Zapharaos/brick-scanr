@@ -29,6 +29,7 @@
     }
   },
   "actions": {
+    "back": "戻る",
     "export": "エクスポート",
     "retry": "再試行",
     "reverse-order": "並び順を逆にする",
@@ -40,6 +41,11 @@
   },
   "brick": {
     "available-only": "在庫ありのみ",
+    "filter": {
+      "all": "すべて",
+      "available": "在庫あり",
+      "missing": "見つからない"
+    },
     "alternatives": {
       "basic": "代替:",
       "matching-designs": "要求されたデザインに一致する次のデザインが見つかりました:",

@@ -29,6 +29,7 @@
     }
   },
   "actions": {
+    "back": "返回",
     "export": "导出",
     "retry": "重试",
     "reverse-order": "反转顺序",
@@ -40,6 +41,11 @@
   },
   "brick": {
     "available-only": "仅显示有货",
+    "filter": {
+      "all": "全部",
+      "available": "有货",
+      "missing": "未找到"
+    },
     "alternatives": {
       "basic": "替代:",
       "matching-designs": "我们找到了以下与所请求设计匹配的设计：",

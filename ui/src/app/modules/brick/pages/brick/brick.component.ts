@@ -391,7 +391,7 @@ export class BrickComponent implements OnInit {
 
   /** Kept in a field: the table resets when it is given a new array. */
   applyFilter(): void {
-    this.filteredAlternates = BrickUtils.filterList(this.alternates, this.globalFilterValue, this.availableOnly,
+    this.filteredAlternates = BrickUtils.filterList(this.alternates, this.globalFilterValue, this.availableOnly ? 'available' : 'all',
       (key: string) => this.translateService.instant(key));
   }
 

@@ -5,6 +5,7 @@ import {InputText} from "primeng/inputtext";
 import {ProgressSpinner} from "primeng/progressspinner";
 import {TranslatePipe} from "@ngx-translate/core";
 import {NotificationUtilsService} from '@shared/services/notification-utils.service';
+import {Location} from '@angular/common';
 import {ActivatedRoute, Router} from '@angular/router';
 import {Subscription} from 'rxjs';
 import {parseSearchType, SearchService, SearchType} from '@shared/services/search.service';
@@ -29,6 +30,8 @@ export class SearchbarComponent implements OnInit, OnDestroy {
   @Input() autoNavigate: boolean = true;
   /** Lets the user choose between everything, sets and bricks. */
   @Input() showTypes: boolean = false;
+  /** Shows a button to the previous page. */
+  @Input() showBack: boolean = false;
   @Output() searchStart = new EventEmitter<string>();
   @Output() loadingChange = new EventEmitter<boolean>();
 
@@ -45,6 +48,7 @@ export class SearchbarComponent implements OnInit, OnDestroy {
   private searchSubscription?: Subscription;
   /** Set to true after the first WS error to prevent infinite retry loops */
   private wsRetried: boolean = false;
+  private destroyed = false;
 
   constructor(
     private toastService: NotificationUtilsService,
@@ -53,6 +57,7 @@ export class SearchbarComponent implements OnInit, OnDestroy {
     private router: Router,
     private localeService: LocaleService,
     private analytics: AnalyticsService,
+    private location: Location,
   ) { }
 
   ngOnInit() {
@@ -68,9 +73,22 @@ export class SearchbarComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
+    this.destroyed = true;
     this.cancelSearch();
     // Do NOT disconnect/cancel the WS here - the service owns it and must keep it
     // alive across navigation so that batch packets are not lost.
+  }
+
+  /** Previous page of this site; the home page when there is none (shared link, new tab). */
+  goBack(): void {
+    // The Navigation API only counts this site's pages and survives a reload; older browsers use the router's counter
+    const canGoBack = (window as {navigation?: {canGoBack: boolean}}).navigation?.canGoBack
+      ?? history.state?.navigationId > 1;
+    if (canGoBack) {
+      this.location.back();
+    } else {
+      this.router.navigate([this.localeService.getUrlPath()]);
+    }
   }
 
   private cancelSearch(): void {
@@ -156,6 +174,10 @@ export class SearchbarComponent implements OnInit, OnDestroy {
         this.loadingChange.emit(false);
       },
       onError: err => {
+        // Neither on the page the search started from nor on its results: the user moved on
+        if (this.destroyed && this.router.parseUrl(this.router.url).queryParams['q'] !== query) {
+          return;
+        }
         if (!this.wsRetried) {
           this.wsRetried = true;
           console.warn('[Search WS] Connection failed - retrying search for:', query);

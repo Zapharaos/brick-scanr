@@ -243,7 +243,7 @@ export class HomeComponent implements OnInit, AfterViewInit {
   }
 
   isDisplayAllResults(): boolean {
-    return this.status() === SEARCH_STATUS.MULTIPLE;
+    return this.isDisplayMinimal(); // a single result shows when coming back from its page
   }
 
   ngAfterViewInit(): void {

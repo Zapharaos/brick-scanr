@@ -29,6 +29,7 @@
     }
   },
   "actions": {
+    "back": "Tilbage",
     "export": "Eksport",
     "retry": "Prøv igen",
     "reverse-order": "Vend rækkefølgen",
@@ -40,6 +41,11 @@
   },
   "brick": {
     "available-only": "Kun tilgængelige",
+    "filter": {
+      "all": "Alle",
+      "available": "Tilgængelige",
+      "missing": "Ikke fundet"
+    },
     "alternatives": {
       "basic": "Alternativer:",
       "matching-designs": "Vi har fundet følgende designs, der matcher det ønskede design:",

@@ -10,7 +10,7 @@
 
   <div class="flex-1 items-center justify-end gap-7 container mx-auto px-6 py-8 flex flex-col search-container query-mode">
 
-    <app-searchbar/>
+    <app-searchbar [showBack]="true"/>
 
     @if (errorKey) {
       <div role="alert" class="flex-1 flex flex-col items-center justify-center gap-4 text-center">
@@ -24,7 +24,7 @@
           <p-skeleton width="360px" height="270px" styleClass="max-w-full"/>
         </div>
         <div class="flex flex-col gap-4 md:gap-6 lg:gap-8 max-w-xl">
-          <div class="flex flex-col md:flex-row justify-between gap-8 md:gap-24 lg:gap-48">
+          <div class="flex flex-col lg:flex-row justify-between gap-8 lg:gap-16 xl:gap-48">
             <div class="flex flex-col gap-1 md:gap-2">
               <p-skeleton width="5rem" borderRadius="16px" />
               <p-skeleton width="20rem" height="3rem" borderRadius="16px" styleClass="max-w-full" />
@@ -33,7 +33,7 @@
                 <p-skeleton width="5rem" borderRadius="16px" />
               </div>
             </div>
-            <div class="flex flex-col md:place-items-end gap-2">
+            <div class="flex flex-col lg:place-items-end gap-2">
               <p-skeleton width="4rem" height="2rem" borderRadius="16px" />
               <p-skeleton width="6rem" height="3rem" borderRadius="16px" />
             </div>
@@ -62,7 +62,7 @@
         }
 
         <div class="flex flex-col gap-4 md:gap-6 lg:gap-8 max-w-xl">
-          <div class="flex flex-col md:flex-row justify-between gap-8 md:gap-24 lg:gap-48">
+          <div class="flex flex-col lg:flex-row justify-between gap-8 lg:gap-16 xl:gap-48">
             <div class="flex flex-col gap-2">
 
               <!-- ID & Name -->
@@ -91,11 +91,11 @@
             </div>
 
             <!-- Status & Price -->
-            <div class="flex flex-col md:place-items-end gap-2">
+            <div class="flex flex-col lg:place-items-end gap-2">
               @if (getSet()?.status) {
                 <p-tag class="w-fit" [severity]="SetUtils.getStatusSeverity(getSet())" value="{{SetUtils.getStatusLabelKey(getSet()) | translate}}" />
               }
-              <p class="text-xl font-bold text-left md:text-right ">
+              <p class="text-xl font-bold text-left lg:text-right ">
                 {{ PriceUtils.hasPrice(getSet()?.price) ? formatPrice(getSet()?.price) : ('shared.price-unavailable' | translate) }}
               </p>
             </div>
@@ -138,20 +138,16 @@
             }
           </div>
 
-          <!-- MOBILE : Loading status tag -->
-          @if (isLoading() && getStateLabel() !== '') {
-            <p-tag class="block sm:hidden w-fit" [value]="getStateLabel()" />
-          }
-
-          <!-- MOBILE : Throttling / ETA status pill -->
-          <span class="block sm:hidden w-fit">
+          <!-- Loading status : keeps its height so that nothing moves when loading ends -->
+          <div class="flex flex-wrap items-center gap-2 min-h-7">
+            @if (isLoading() && getStateLabel() !== '') {
+              <p-tag [value]="getStateLabel()" />
+            }
             <ng-container [ngTemplateOutlet]="statusPill"></ng-container>
-          </span>
-
-          <!-- MOBILE : Export : Loading status tag -->
-          @if (exportLoading) {
-            <p-tag class="block sm:hidden w-fit" [value]="'set.export.loading' | translate" />
-          }
+            @if (exportLoading) {
+              <p-tag [value]="'set.export.loading' | translate" />
+            }
+          </div>
         </div>
       </div>
     }
@@ -165,10 +161,10 @@
                  sortMode="multiple" [multiSortMeta]="[{field: 'index', order: 1}]"
                  [tableStyle]="{ 'min-width': '50rem' }" [scrollable]="true">
           <ng-template pTemplate="caption">
-            <div class="flex justify-between gap-2 pb-4">
+            <div class="flex flex-wrap justify-between items-center gap-x-2 gap-y-3 sm:gap-x-5 pb-4">
 
               <!-- Search bar -->
-              <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+              <div class="flex-1 min-w-40 max-w-80">
                 <p-iconfield iconPosition="left" styleClass="flex h-fit">
                   <p-inputicon>
                     <i class="pi pi-search"></i>
@@ -177,37 +173,21 @@
                     pInputText
                     type="text"
                     (input)="onGlobalFilter($event)"
-                    class="w-full sm:w-80"
+                    class="w-full"
                     placeholder="{{'brick.search-placeholder.set' | translate}}"
                     [attr.aria-label]="'actions.search' | translate"
                   />
                 </p-iconfield>
-                <label class="flex items-center gap-2 cursor-pointer text-nowrap">
-                  <p-checkbox [binary]="true" [(ngModel)]="availableOnly" (ngModelChange)="applyFilter()"/>
-                  {{ 'brick.available-only' | translate }}
-                </label>
               </div>
 
-              <div class="flex justify-between items-start sm:items-center gap-4">
+              <!-- Availability filter : own row on small screens -->
+              <p-selectbutton class="order-last w-full md:order-none md:w-auto md:mr-auto" [options]="brickFilters" [allowEmpty]="false"
+                              [(ngModel)]="brickFilter" (ngModelChange)="applyFilter()">
+                <ng-template #item let-filter>{{ 'brick.filter.' + filter | translate }}</ng-template>
+              </p-selectbutton>
 
-                <!-- NON MOBILE : Throttling / ETA status pill (next to the loading tag) -->
-                <span class="hidden sm:inline-flex">
-                  <ng-container [ngTemplateOutlet]="statusPill"></ng-container>
-                </span>
-
-                <!-- NON MOBILE : Loading status tag -->
-                @if (isLoading() && getStateLabel() !== '') {
-                  <p-tag class="hidden sm:block" [value]="getStateLabel()" />
-                }
-
-                <!-- NON MOBILE : Export : Loading status tag -->
-                @if (exportLoading) {
-                  <p-tag class="hidden sm:block" [value]="'set.export.loading' | translate" />
-                }
-
-                <!-- Export button -->
-                <p-button icon="pi pi-download" label="{{'actions.export'|translate}}" (click)="onExportClick()" [disabled]="!getSet() || exportLoading || (isLoading() && getStateLabel() !== '')"/>
-              </div>
+              <!-- Export button -->
+              <p-button icon="pi pi-download" label="{{'actions.export'|translate}}" (click)="onExportClick()" [disabled]="!getSet() || exportLoading || (isLoading() && getStateLabel() !== '')"/>
             </div>
 
             <app-table-sort [table]="dt" [options]="sortOptions"/>
@@ -377,7 +357,7 @@
           </ng-template>
           <ng-template #emptymessage>
             <tr>
-              <td colspan="8" class="text-center">{{ (globalFilterValue || availableOnly ? 'home.search.no-results' : 'set.empty-inventory') | translate }}</td>
+              <td colspan="8" class="text-center">{{ (globalFilterValue || brickFilter !== 'all' ? 'home.search.no-results' : 'set.empty-inventory') | translate }}</td>
             </tr>
           </ng-template>
         </p-table>

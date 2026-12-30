@@ -238,6 +238,9 @@ export class SearchService {
     const accumulated: any[] = [];
     let expectedTotal = 0;
     let navigatedEarly = false;
+    // The user may have opened another page since: results must not pull them back
+    const startUrl = this.router.url;
+    const canNavigate = () => autoNavigate && this.router.url === startUrl;
 
     this.activeWsSubscription = this.connectSearchWebSocket(websocketId).subscribe({
       next: packet => {
@@ -254,7 +257,7 @@ export class SearchService {
                 : SEARCH_STATUS.MULTIPLE;
               // Not cached: a reload during the stream would restore an empty list.
               this.searchSubject.next({ status, results: [], query, type });
-              if (autoNavigate) {
+              if (canNavigate()) {
                 this.handleSearchNavigation(status, [], query, type);
               }
             }
@@ -272,7 +275,7 @@ export class SearchService {
             this.wsProgress.set({ query, type, done: batchPacket.done ?? 0, total: batchPacket.total ?? 0 });
 
             if (expectedTotal === 1 && accumulated.length >= 1) {
-              if (autoNavigate) {
+              if (canNavigate()) {
                 this.handleSearchNavigation(SEARCH_STATUS.SINGLE, accumulated, query, type);
               }
               this.emitSearchResult({ status: SEARCH_STATUS.SINGLE, results: accumulated, query, type });
@@ -284,7 +287,7 @@ export class SearchService {
 
           case SearchruntimePacketType.PacketTypeComplete: {
             if (!navigatedEarly) {
-              this._finaliseWsResults(accumulated, query, type, autoNavigate);
+              this._finaliseWsResults(accumulated, query, type, canNavigate());
             } else {
               const finalStatus = accumulated.length === 0
                 ? SEARCH_STATUS.NO_RESULTS
