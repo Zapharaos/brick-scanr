@@ -29,3 +29,17 @@ func TestRedisRecoversByItself(t *testing.T) {
 		t.Error("still unhealthy after Redis came back")
 	}
 }
+
+func TestOutdatedPricesSurviveInRedis(t *testing.T) {
+	viper.SetConfigFile("../../config/config.yaml")
+	if err := viper.ReadInConfig(); err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(viper.Reset)
+
+	for _, kind := range []string{"set", "brick"} {
+		if viper.GetInt("redis.ttls."+kind) <= viper.GetInt("redis.ttls."+kind+"_price_freshness") {
+			t.Errorf("%s: keys expire before their price is outdated", kind)
+		}
+	}
+}

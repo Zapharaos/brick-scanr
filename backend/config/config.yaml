@@ -36,14 +36,10 @@ redis:
 
   ttls:
 
-    # Time to live for set metadata in seconds (design doesn't change often)
-    # Default value: 2592000 (30 days)
-    set: 2592000
-
-    # Physical storage TTL for set price data in seconds (how long the key survives in Redis)
-    # Keep long so stale-while-revalidate can serve cached data while refreshing in background
+    # Physical storage TTL for set data in seconds (how long the keys survive in Redis)
+    # Must exceed set_price_freshness, so that outdated prices are served while they are refreshed
     # Default value: 5184000 (60 days)
-    set_price: 5184000
+    set: 5184000
 
     # Logical freshness window for set prices in seconds
     # After this delay, the price is considered stale: served immediately from cache, refreshed in background via WebSocket
@@ -51,13 +47,10 @@ redis:
     # Default value: 2592000 (30 days)
     set_price_freshness: 2592000
 
-    # Time to live for brick metadata in seconds (design rarely changes)
-    # Default value: 2592000 (30 days)
-    brick: 2592000
-
-    # Physical storage TTL for brick price data in seconds (how long the key survives in Redis)
+    # Physical storage TTL for brick data in seconds (how long the keys survive in Redis)
+    # Must exceed brick_price_freshness, see above
     # Default value: 5184000 (60 days)
-    brick_price: 5184000
+    brick: 5184000
 
     # Logical freshness window for brick prices in seconds
     # Default value: 2592000 (30 days)
