@@ -17,7 +17,7 @@ func TestErrorsAreSentAsJSON(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 	if got := resp.Header.Get("Content-Type"); resp.StatusCode != http.StatusNotFound || got != "application/json" {
 		t.Errorf("got %d %q, want 404 application/json", resp.StatusCode, got)
 	}
