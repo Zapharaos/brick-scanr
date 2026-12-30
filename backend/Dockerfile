@@ -24,6 +24,9 @@ FROM alpine:latest
 
 WORKDIR /root/
 
+# Timezone data, required by the `timezone` config key
+RUN apk --no-cache add tzdata
+
 # Create logs directory
 RUN mkdir -p /root/logs
 

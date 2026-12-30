@@ -1,11 +1,9 @@
-**Frontend:** [brick-scout-ui](https://github.com/Zapharaos/brick-scout-ui)
+**Frontend:** [ui](../ui)
 
-![GitHub Release](https://img.shields.io/github/v/release/Zapharaos/brick-scanr-backend)
-![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/Zapharaos/brick-scanr-backend/golang.yml)
-[![codecov](https://codecov.io/gh/Zapharaos/brick-scanr-backend/graph/badge.svg?token=BL7YP0GTK9)](https://codecov.io/gh/Zapharaos/brick-scanr-backend)
+![GitHub Release](https://img.shields.io/github/v/release/Zapharaos/brick-scanr)
+![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/Zapharaos/brick-scanr/golang.yml)
 
-![GitHub License](https://img.shields.io/github/license/Zapharaos/brick-scanr-backend)
-[![Go Report Card](https://goreportcard.com/badge/github.com/Zapharaos/brick-scanr-backend)](https://goreportcard.com/report/github.com/Zapharaos/brick-scanr-backend)
+![GitHub License](https://img.shields.io/github/license/Zapharaos/brick-scanr)
 
 # BrickScanr Backend
 
@@ -57,8 +55,8 @@ Built with modern Go technologies and best practices:
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/Zapharaos/brick-scanr-backend.git
-cd brick-scanr-backend
+git clone https://github.com/Zapharaos/brick-scanr.git
+cd brick-scanr/backend
 ```
 
 2. Install Go dependencies:
@@ -79,40 +77,30 @@ go install github.com/swaggo/swag/cmd/swag@latest
 
 4. Configure environment:
 ```bash
-# Copy example environment file
+# From the repository root: copy the example, then set the Redis password and API key
 cp .env.example .env
-
-# Edit .env with your configuration
-# Set COMPOSE_FILE, APP_ENV, ports, and Redis password
 ```
 
 ## 💻 Development
 
-### Production (with Docker)
+### With Docker
 
 This project uses Docker. Get started [here](https://www.docker.com/get-started).
 
-#### Build
-
-To build the project:
-```bash
-make build
-```
-
 #### Start
 
-To start the whole project:
+From the repository root, to start the API and Redis:
 ```bash
 docker compose up
 # add -d to run in detached mode
 # add --build to rebuild the images
 ```
 
-**Configuration:** Set your environment in `.env` file (see `.env.example`).
+**Configuration:** Set your environment in `.env` file (see `.env.example`), at the repository root.
 
 ---
 
-### Development (without Docker)
+### Without Docker
 
 #### IDE - GoLand (recommended)
 
@@ -121,10 +109,9 @@ We recommend using GoLand for debugging. See [Run/debug configuration](https://w
 - Create a new `Go build` configuration
 - Set `Package path` to `github.com/Zapharaos/brick-scanr-backend`
 - Enable `Run after build`
-- Set `Working directory` to the root of the project `brick-scanr-backend`
+- Set `Working directory` to the `backend` folder
 - Add `Environment variables` to override any config variables you need
   - If using local Redis: `BRICK_SCANR_REDIS_HOST=localhost`
-  - For production mode: `APP_ENV=prod`
   - Any other overrides: `BRICK_SCANR_*`
 
 #### Command line (not recommended)
@@ -142,38 +129,17 @@ go run .
 # Build executable
 make build
 
-# Run in development (default)
+# Run it
 ./bin/brick-scanr-backend
-
-# Run in production
-APP_ENV=prod ./bin/brick-scanr-backend
 ```
 
 ---
 
 ### Configuration
 
-**Configuration Files:**
-- **`config/config.yaml`** - Default configuration (development)
-- **`config/config.prod.yaml`** - Production overrides (loaded when `APP_ENV=prod`)
-
-**Docker Compose Files:**
-- **`docker-compose.dev.yml`** - Development setup
-- **`docker-compose.prod.yml`** - Production setup with VPS network
-
-**Environment Variables (in .env):**
-- `COMPOSE_FILE` - Which docker-compose file to use (`docker-compose.dev.yml` or `docker-compose.prod.yml`)
-- `APP_ENV` - Set to `prod` for production, leave empty for development
-- `BACKEND_PORT` - Backend port (3000 for dev, 3002 for prod)
-- `REDIS_PORT` - Redis port (6379 for dev, 6380 for prod)
-- `BRICK_SCANR_*` - Any config overrides
-
-**Port Reference:**
-
-| Environment | COMPOSE_FILE | APP_ENV | BACKEND_PORT | REDIS_PORT |
-|-------------|--------------|---------|--------------|------------|
-| **Development** | `docker-compose.dev.yml` | _(empty)_ | 3000 | 6379 |
-| **Production** | `docker-compose.prod.yml` | `prod` | 3002 | 6380 |
+- **`config/config.yaml`** - Default configuration
+- **`BRICK_SCANR_*`** - Environment variables overriding any key, e.g. `BRICK_SCANR_LOGGER_LEVEL=info`. Lists are space-separated.
+- **`../.env`** - Variables read by Docker Compose
 
 ---
 
@@ -184,20 +150,6 @@ Generate the swagger file (reused by frontend):
 ```bash
 make swagger
 ```
-
-## 🔧 Configuration Files
-
-| File | Purpose |
-|------|---------|
-| `config/config.yaml` | Base configuration (development defaults) |
-| `config/config.prod.yaml` | Production-specific overrides |
-| `.env` | Environment variables for Docker Compose |
-| `.env.example` | Example environment configuration |
-| `docker-compose.dev.yml` | Development Docker setup |
-| `docker-compose.prod.yml` | Production Docker setup with VPS network |
-| `Dockerfile` | Container image definition |
-| `Makefile` | Build automation scripts |
-| `go.mod` | Go module dependencies |
 
 ## 📜 Scripts
 
@@ -244,7 +196,7 @@ go test -cover ./...
 
 ## 📄 License
 
-This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the **MIT License** - see the [LICENSE](../LICENSE) file for details.
 
 Copyright (c) 2026 Matthieu FREITAG
 

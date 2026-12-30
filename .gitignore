@@ -1,0 +1,7 @@
+# Secrets and production deployment stay out of this public repository
+.env
+.env.*
+!.env.example
+docker-compose.prod.yml
+
+.idea/

@@ -16,7 +16,7 @@ GO_OPT=GOPROXY=$(GOPROXY) GOINSECURE=$(GOINSECURE) GONOSUMDB=$(GONOSUMDB) GOSUMD
 
 # Docker
 DOCKER_COMPOSE = docker compose
-DOCKER_FILE = docker-compose.yml
+DOCKER_FILE = ../docker-compose.yml
 DOCKER_IMAGE ?= $(APP):$(TAG)
 
 # Swagger
@@ -82,8 +82,7 @@ help:
 	@echo "  make docker-ps           \- List services"
 	@echo ""
 	@echo "Configuration:"
-	@echo "  Set COMPOSE_FILE in .env (docker-compose.dev.yml or docker-compose.prod.yml)"
-	@echo "  Or override: DOCKER_FILE=docker-compose.prod.yml make docker-up"
+	@echo "  Set your values in ../.env (see ../.env.example)"
 	@echo ""
 	@echo "Swagger Commands:"
 	@echo "  make swagger             \- Generate and serve Swagger documentation"
