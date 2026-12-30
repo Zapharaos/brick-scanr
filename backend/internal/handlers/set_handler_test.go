@@ -2,6 +2,7 @@ package handlers
 
 import (
 	"context"
+	"encoding/json"
 	"net/http"
 	"net/http/httptest"
 	"strconv"
@@ -16,6 +17,7 @@ import (
 	"github.com/Zapharaos/brick-scanr-backend/internal/setruntime"
 	"github.com/Zapharaos/brick-scanr-backend/internal/utils"
 	"github.com/alicebob/miniredis/v2"
+	"github.com/go-chi/chi/v5"
 	"github.com/google/uuid"
 	"github.com/spf13/viper"
 	"golang.org/x/text/language"
@@ -34,6 +36,28 @@ func useTestRedis(t *testing.T) {
 	viper.Set("redis.ttls.brick_price_freshness", 3600)
 	t.Cleanup(viper.Reset)
 	database.DB().SetRedis(database.NewRedisDB())
+}
+
+func TestExportRefusesIncompleteSet(t *testing.T) {
+	useTestRedis(t)
+
+	// The inventory is there, but the prices are still being fetched
+	s := set.Locale{Core: set.Core{ID: uuid.New(), InventoryStatus: set.FetchStatusCompleted}}
+	if err := set.RedisSetLocale(context.Background(), s, utils.GetLocale(), true, true); err != nil {
+		t.Fatal(err)
+	}
+
+	r := chi.NewRouter()
+	r.Post("/export/{id}", ExportSet)
+	w := httptest.NewRecorder()
+	r.ServeHTTP(w, httptest.NewRequest(http.MethodPost, "/export/"+s.ID.String(), nil))
+
+	if w.Code != http.StatusInternalServerError {
+		t.Errorf("status %d, want 500", w.Code)
+	}
+	if !json.Valid(w.Body.Bytes()) {
+		t.Errorf("the answer is not just the error: %q", w.Body.String())
+	}
 }
 
 func TestConcurrentRequestsShareOneFetch(t *testing.T) {

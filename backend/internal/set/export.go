@@ -66,8 +66,8 @@ func ExportBuildTable(set Locale, localizer interface{}, tag language.Tag) *spit
 		rowData["name"] = b.Name
 		if b.ID != nil {
 			rowData["element"] = b.ID.ElementID
+			rowData["design"] = b.ID.DesignID
 		}
-		rowData["design"] = b.ID.DesignID
 		rowData["quantity"] = b.Quantity
 		rowData["unit-price"] = b.Price.Formatted(tag)
 		rowData["total-price"] = b.TotalPrice.Formatted(tag)

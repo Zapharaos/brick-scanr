@@ -295,8 +295,9 @@ func ExportSet(w http.ResponseWriter, r *http.Request) {
 	}
 
 	// Check if the set data is complete enough for export
-	if sLocale.InventoryStatus != set.FetchStatusCompleted && sLocale.FetchStatus != set.FetchStatusCompleted {
+	if sLocale.InventoryStatus != set.FetchStatusCompleted || sLocale.FetchStatus != set.FetchStatusCompleted {
 		render.Error(w, r, fmt.Errorf("set data is not fully available yet"), "Set data is not fully available yet")
+		return
 	}
 
 	// For each brick in the set, retrieve full data from cache, even if outdated
