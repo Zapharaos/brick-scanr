@@ -76,7 +76,7 @@
               </h1>
 
               <!-- URLs -->
-              <div class="flex flex-row gap-4">
+              <div class="flex flex-row flex-wrap gap-4">
                 @if (getSet()?.lego_url) {
                   <p-button class="link button-outlined" rounded outlined
                             icon="pi pi-link" label="{{'set.lego-com' | translate}}"
@@ -86,6 +86,11 @@
                   <p-button class="link button-outlined" rounded outlined
                             icon="pi pi-link" label="{{'set.instructions' | translate}}"
                             (onClick)="openUrl(getSet()?.instructions_url)"/>
+                }
+                @for (link of getMarketplaceLinks(); track link.name) {
+                  <p-button class="link button-outlined" rounded outlined
+                            icon="pi pi-link" [label]="link.name"
+                            (onClick)="openUrl(link.url)"/>
                 }
               </div>
             </div>
