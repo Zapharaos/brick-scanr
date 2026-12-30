@@ -62,6 +62,9 @@ export class SetComponent implements OnInit, OnDestroy {
   ws: string = '';
   setId: string = '';
   exportLoading: boolean = false;
+  /** Translation key of the message shown instead of the page when loading failed. */
+  errorKey?: string;
+  private failureSubscription?: Subscription;
   private setSubscription?: Subscription;
   private throttleSubscription?: Subscription;
   private etaSubscription?: Subscription;
@@ -106,6 +109,10 @@ export class SetComponent implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit(): void {
+    this.failureSubscription = this.wsSetService.failures$.subscribe(({wsId, errorKey}) => {
+      if (wsId === this.ws) this.errorKey = errorKey;
+    });
+
     // Subscribe to route params to handle navigation to different sets
     this.route.paramMap.subscribe(params => {
       const slug = params.get('slug') || '';
@@ -115,23 +122,7 @@ export class SetComponent implements OnInit, OnDestroy {
 
       // Clear the set data when navigating to a different set
       if (newSetId !== this.setId && idFromState !== this.setId) {
-        this.set = undefined;
-        // Disconnect previous WebSocket session
-        if (this.ws) {
-          this.wsSetService.disconnect(this.ws);
-        }
-        // Unsubscribe from previous set observable
-        if (this.setSubscription) {
-          this.setSubscription.unsubscribe();
-        }
-        if (this.throttleSubscription) {
-          this.throttleSubscription.unsubscribe();
-        }
-        if (this.etaSubscription) {
-          this.etaSubscription.unsubscribe();
-        }
-        this.clearThrottle();
-        this.etaSeconds = undefined;
+        this.clearData();
       }
       this.setId = newSetId;
       if (this.setId) {
@@ -141,21 +132,30 @@ export class SetComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    // Clean up WebSocket connection when component is destroyed
+    this.failureSubscription?.unsubscribe();
+    this.clearData();
+  }
+
+  retry(): void {
+    this.clearData();
+    this.globalFilterValue = ''; // the filter field was removed with the table
+    this.fetchDetails(this.setId);
+  }
+
+  /** Drops the set on display and its live session. */
+  private clearData(): void {
+    this.set = undefined;
+    this.filteredBricks = undefined;
     if (this.ws) {
       this.wsSetService.disconnect(this.ws);
+      this.ws = '';
     }
-    // Unsubscribe from set observable
-    if (this.setSubscription) {
-      this.setSubscription.unsubscribe();
-    }
-    if (this.throttleSubscription) {
-      this.throttleSubscription.unsubscribe();
-    }
-    if (this.etaSubscription) {
-      this.etaSubscription.unsubscribe();
-    }
+    this.setSubscription?.unsubscribe();
+    this.throttleSubscription?.unsubscribe();
+    this.etaSubscription?.unsubscribe();
+    this.throttle = {state: ThrottleState.StateNormal};
     this.clearThrottle();
+    this.etaSeconds = undefined;
   }
 
   getSet(): SetExternal | undefined {
@@ -179,6 +179,7 @@ export class SetComponent implements OnInit, OnDestroy {
   }
 
   fetchDetails(set: string): void {
+    this.errorKey = undefined;
     this.setService.fetchSetDetails(set).subscribe({
       next: (res: SetDetailsResponse)  => {
         // Set details fetching completed
@@ -227,10 +228,10 @@ export class SetComponent implements OnInit, OnDestroy {
             this.router.navigate([this.localeService.getUrlPath()]);
             break;
           case 429:
-            this.toastService.showToastErrorWithTranslate('shared.errors.too-many-requests');
+            this.errorKey = 'shared.errors.too-many-requests';
             break;
           default:
-            this.toastService.showToastErrorWithTranslate('home.search.errors.set-failed', error);
+            this.errorKey = 'home.search.errors.set-failed';
             break;
         }
       }
