@@ -168,21 +168,27 @@
             <div class="flex justify-between gap-2 pb-4">
 
               <!-- Search bar -->
-              <p-iconfield iconPosition="left" styleClass="flex h-fit">
-                <p-inputicon>
-                  <i class="pi pi-search"></i>
-                </p-inputicon>
-                <input
-                  pInputText
-                  type="text"
-                  (input)="onGlobalFilter($event)"
-                  class="w-full sm:w-80"
-                  placeholder="{{'brick.search-placeholder.set' | translate}}"
-                  [attr.aria-label]="'actions.search' | translate"
-                />
-              </p-iconfield>
+              <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+                <p-iconfield iconPosition="left" styleClass="flex h-fit">
+                  <p-inputicon>
+                    <i class="pi pi-search"></i>
+                  </p-inputicon>
+                  <input
+                    pInputText
+                    type="text"
+                    (input)="onGlobalFilter($event)"
+                    class="w-full sm:w-80"
+                    placeholder="{{'brick.search-placeholder.set' | translate}}"
+                    [attr.aria-label]="'actions.search' | translate"
+                  />
+                </p-iconfield>
+                <label class="flex items-center gap-2 cursor-pointer text-nowrap">
+                  <p-checkbox [binary]="true" [(ngModel)]="availableOnly" (ngModelChange)="applyFilter()"/>
+                  {{ 'brick.available-only' | translate }}
+                </label>
+              </div>
 
-              <div class="flex justify-between items-center gap-4">
+              <div class="flex justify-between items-start sm:items-center gap-4">
 
                 <!-- NON MOBILE : Throttling / ETA status pill (next to the loading tag) -->
                 <span class="hidden sm:inline-flex">
@@ -371,7 +377,7 @@
           </ng-template>
           <ng-template #emptymessage>
             <tr>
-              <td colspan="8" class="text-center">{{ (globalFilterValue ? 'home.search.no-results' : 'set.empty-inventory') | translate }}</td>
+              <td colspan="8" class="text-center">{{ (globalFilterValue || availableOnly ? 'home.search.no-results' : 'set.empty-inventory') | translate }}</td>
             </tr>
           </ng-template>
         </p-table>

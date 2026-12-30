@@ -21,3 +21,14 @@
   </button>
 </div>
 
+@if (showTypes) {
+  <div class="types" [class.chosen]="chosen" role="radiogroup" [attr.aria-label]="'home.search.type.label' | translate">
+    @for (option of typeOptions; track option.value) {
+      <label class="type">
+        <input type="radio" name="search-type" class="sr-only" [value]="option.value"
+               [checked]="(type ?? 'all') === option.value" (change)="onTypeChange(option.value)"/>
+        <span class="brick">{{ option.label | translate }}</span>
+      </label>
+    }
+  </div>
+}

@@ -1,11 +1,10 @@
-import {AfterViewInit, Component, ViewChild, inject, signal, OnInit} from '@angular/core';
+import {AfterViewInit, Component, ViewChild, computed, inject, signal, OnInit} from '@angular/core';
 import {BasicLayoutComponent} from '@shared/layouts/basic-layout/basic-layout.component';
 import {FormsModule} from '@angular/forms';
-import {take} from 'rxjs';
 import {ActivatedRoute, Router, RouterLink} from '@angular/router';
 import {TableModule} from 'primeng/table';
 import {SearchbarComponent} from '@shared/components/search/search.component';
-import {SearchService, SEARCH_STATUS, DataviewLayoutOptions} from '@shared/services/search.service';
+import {SearchService, SearchType, parseSearchType, SEARCH_STATUS, DataviewLayoutOptions} from '@shared/services/search.service';
 import {DataView} from 'primeng/dataview';
 import {NgClass, NgForOf} from '@angular/common';
 import {Divider} from 'primeng/divider';
@@ -24,6 +23,9 @@ import {SelectItem} from 'primeng/api';
 import {Select} from 'primeng/select';
 import {ScrollToTopComponent} from '@shared/components/scroll-to-top/scroll-to-top.component';
 import {Tag} from 'primeng/tag';
+import {Button} from 'primeng/button';
+import {Checkbox} from 'primeng/checkbox';
+import {PriceUtils} from '@shared/utils/price';
 import {compareResults} from '@shared/utils/search';
 
 @Component({
@@ -48,6 +50,8 @@ import {compareResults} from '@shared/utils/search';
     SearchGridBrickComponent,
     ScrollToTopComponent,
     Tag,
+    Button,
+    Checkbox,
     RouterLink,
   ],
   templateUrl: './home.component.html',
@@ -60,15 +64,17 @@ export class HomeComponent implements OnInit, AfterViewInit {
   results = signal<any[]>([]);
   loading = signal<boolean>(false);
   searchQuery = signal<string>('');
+  searchType = signal<SearchType | undefined>(undefined);
 
   sortOptions!: SelectItem[];
   sortKey: string = 'a-z';
 
-  filterOptions!: SelectItem[];
-  filterValue: string | number = 'all';
-
   protected readonly layoutOptions: string[] = [DataviewLayoutOptions.GRID, DataviewLayoutOptions.LIST];
   layout: DataviewLayoutOptions = DataviewLayoutOptions.GRID;
+
+  pricedOnly = false;
+  /** Bricks have no price of their own here (it depends on the color): the filter would hide them all. */
+  hasPricedResults = computed(() => this.results().some(result => PriceUtils.hasPrice(result.item?.price)));
 
   // Computed signal for filtered and sorted results
   filteredResults = signal<any[]>([]);
@@ -86,8 +92,6 @@ export class HomeComponent implements OnInit, AfterViewInit {
   ) {
     // Initialize layout from saved preference
     this.layout = this.searchService.getSavedLayout();
-    // Initialize filter from saved preference
-    this.filterValue = this.searchService.getSavedFilter() as any;
     // Initialize sort from saved preference
     this.sortKey = this.searchService.getSavedSort();
   }
@@ -106,13 +110,6 @@ export class HomeComponent implements OnInit, AfterViewInit {
     this.analytics.track('sort-change', { sort: this.sortKey });
   }
 
-  onFilterChange(event: any): void {
-    this.filterValue = event.value;
-    this.searchService.saveFilter(this.filterValue);
-    this.applyFilterAndSort();
-    this.analytics.track('filter-change', { filter: String(this.filterValue) });
-  }
-
   /** Maps a search-result type to a stable analytics label. */
   private resultTypeLabel(type: unknown): string {
     switch (type) {
@@ -129,21 +126,17 @@ export class HomeComponent implements OnInit, AfterViewInit {
     return `home.search.results-found.${isOne ? 'one' : 'other'}`;
   }
 
-  private applyFilterAndSort(): void {
+  applyFilterAndSort(): void {
     let processed = [...this.results()];
 
-    // Apply filter
-    if (this.filterValue !== 'all') {
-      if (this.filterValue === HandlersSearchResponseType.SearchResponseTypeSet) {
-        // Show only sets
-        processed = processed.filter(item => item.type === HandlersSearchResponseType.SearchResponseTypeSet);
-      } else if (this.filterValue === 'bricks') {
-        // Show all brick types (element and design)
-        processed = processed.filter(item =>
-          item.type === HandlersSearchResponseType.SearchResponseTypeBrickElement ||
-          item.type === HandlersSearchResponseType.SearchResponseTypeBrickDesign
-        );
-      }
+    // The API already filters by type. Kept for an API that does not know the parameter yet.
+    const type = this.searchType();
+    if (type) {
+      processed = processed.filter(item => (item.type === HandlersSearchResponseType.SearchResponseTypeSet) === (type === 'set'));
+    }
+
+    if (this.pricedOnly && this.hasPricedResults()) {
+      processed = processed.filter(item => PriceUtils.hasPrice(item.item?.price));
     }
 
     // Apply sort
@@ -173,6 +166,7 @@ export class HomeComponent implements OnInit, AfterViewInit {
       this.results.set(state.searchResults);
       this.status.set(state.searchStatus || SEARCH_STATUS.MULTIPLE);
       this.searchQuery.set(state.searchQuery || '');
+      this.searchType.set(parseSearchType(this.route.snapshot.queryParams['type']));
       this.applyFilterAndSort();
     }
 
@@ -191,6 +185,7 @@ export class HomeComponent implements OnInit, AfterViewInit {
       this.results.set(result.results);
       this.status.set(result.status);
       this.searchQuery.set(result.query);
+      this.searchType.set(result.type);
       // Only clear loading when NOT in an active WS stream -
       // during streaming the search bar owns the loading state via loadingChange.
       if (!this.wsProgress()) {
@@ -211,14 +206,8 @@ export class HomeComponent implements OnInit, AfterViewInit {
       'home.search.sort.id'
     ];
 
-    const filterKeys = [
-      'home.search.filter.all',
-      'home.search.filter.sets-only',
-      'home.search.filter.bricks-only'
-    ];
-
     // Wait for translations to be ready
-    this.translateService.stream([...sortKeys, ...filterKeys]).subscribe(() => {
+    this.translateService.stream([...sortKeys]).subscribe(() => {
       // Initialize sort options with i18n translation keys
       this.sortOptions = [
         { label: this.translateService.instant('home.search.sort.a-z'), value: 'a-z' },
@@ -227,21 +216,17 @@ export class HomeComponent implements OnInit, AfterViewInit {
         { label: this.translateService.instant('home.search.sort.price-high-low'), value: 'price_high_low' },
         { label: this.translateService.instant('home.search.sort.id'), value: 'id' }
       ];
-
-      // Initialize filter options with numeric values (0 for Set, 1 for Brick)
-      this.filterOptions = [
-        { label: this.translateService.instant('home.search.filter.all'), value: 'all' },
-        { label: this.translateService.instant('home.search.filter.sets-only'), value: HandlersSearchResponseType.SearchResponseTypeSet },
-        { label: this.translateService.instant('home.search.filter.bricks-only'), value: 'bricks' }
-      ];
     });
   }
 
   private resetSearchState(): void {
+    // Results still on their way would bring the search back
+    this.searchService.disconnectSearchWebSocket();
     this.status.set(SEARCH_STATUS.DEFAULT);
     this.results.set([]);
     this.loading.set(false);
     this.searchQuery.set('');
+    this.searchType.set(undefined);
     this.filteredResults.set([]);
   }
 
@@ -262,27 +247,34 @@ export class HomeComponent implements OnInit, AfterViewInit {
   }
 
   ngAfterViewInit(): void {
-    // Read initial query param once and trigger search if present
-    this.route.queryParams.pipe(take(1)).subscribe(params => {
-      const q = params['q'];
+    // First load, or back and forward between searches
+    let first = true;
+    this.route.queryParams.subscribe(params => {
+      const q = params['q']?.trim();
+      const type = parseSearchType(params['type']);
+      const isShown = q === this.searchQuery() && type === this.searchType() && (!first || this.results().length > 0);
+      first = false;
       // A search started from another page may still be streaming its results here.
-      if (q && !this.results().length && this.wsProgress()?.query !== q) {
-        // On page reload the Angular router state is lost. Before triggering a fresh
-        // HTTP/WebSocket search (which may fail for an expired WS session), try to
-        // restore the last completed result for this query from sessionStorage.
-        const cached = this.searchService.getCachedSearchResult(q);
-        if (cached) {
-          this.results.set(cached.results);
-          this.status.set(cached.status);
-          this.searchQuery.set(cached.query);
-          this.applyFilterAndSort();
-          return;
-        }
-
-        // No cached result - trigger a fresh search.
-        // Loading state will be managed by searchbar component.
-        this.searchbarComponent.onSearch(q);
+      const progress = this.wsProgress();
+      const isStreaming = progress !== null && progress.query === q && progress.type === type;
+      if (!q || isShown || isStreaming) {
+        return;
       }
+
+      // Restore the last completed result before a fresh search: on page reload the
+      // router state is lost, and a new search costs requests to the providers.
+      const cached = this.searchService.getCachedSearchResult(q, type);
+      if (cached) {
+        this.results.set(cached.results);
+        this.status.set(cached.status);
+        this.searchQuery.set(q);
+        this.searchType.set(type);
+        this.applyFilterAndSort();
+        return;
+      }
+
+      // Loading state will be managed by searchbar component.
+      this.searchbarComponent.onSearch(q);
     });
   }
 

@@ -30,12 +30,14 @@ import {InputIcon} from 'primeng/inputicon';
 import {InputText} from 'primeng/inputtext';
 import {ProgressBar} from 'primeng/progressbar';
 import {ScrollToTopComponent} from '@shared/components/scroll-to-top/scroll-to-top.component';
+import {Checkbox} from 'primeng/checkbox';
 import {TableSortComponent} from '@shared/components/table-sort/table-sort.component';
 import {ThemeUtils} from '@shared/utils/theme';
 
 @Component({
   selector: 'app-brick',
   imports: [
+    Checkbox,
     BasicLayoutComponent,
     SearchbarComponent,
     Button,
@@ -70,6 +72,7 @@ export class BrickComponent implements OnInit {
   alternates: any[] = [];
   filteredAlternates: any[] = [];
   globalFilterValue: string = '';
+  availableOnly = false;
   mapDesigns: {[p: string]: BrickDesignWithBricks} = {};
   listDesigns: BrickDesignWithBricks[] = [];
 
@@ -115,6 +118,7 @@ export class BrickComponent implements OnInit {
     this.errorKey = undefined;
     this.brick = undefined;
     this.alternates = [];
+    this.filteredAlternates = [];
     this.mapDesigns = {};
     this.listDesigns = [];
   }
@@ -138,6 +142,7 @@ export class BrickComponent implements OnInit {
         this.alternates = this.listDesigns
           .flatMap(design => design.bricks || [])
           .sort((a, b) => (a.id?.design_id || '').localeCompare(b.id?.design_id || ''));
+        this.applyFilter();
 
         this.brick = response.brick;
         this.brickLocaleSpecific = true
@@ -175,7 +180,7 @@ export class BrickComponent implements OnInit {
         this.alternates = this.listDesigns
           .flatMap(design => design.bricks || [])
           .sort((a, b) => (a.id?.design_id || '').localeCompare(b.id?.design_id || ''));
-        this.filteredAlternates = this.alternates;
+        this.applyFilter();
 
         // Set the best image and name for the brick
         this.setBestBrickImageAndName();
@@ -380,24 +385,18 @@ export class BrickComponent implements OnInit {
   }
 
   onGlobalFilter(event: Event): void {
-    const value = (event.target as HTMLInputElement).value;
-    this.globalFilterValue = value;
+    this.globalFilterValue = (event.target as HTMLInputElement).value;
+    this.applyFilter();
+  }
 
-    if (!value || value.trim() === '') {
-      this.filteredAlternates = this.alternates;
-      return;
-    }
-
-    this.filteredAlternates = this.alternates.filter(brick =>
-      BrickUtils.customFilter(brick, value, (key: string) => this.translateService.instant(key))
-    );
+  /** Kept in a field: the table resets when it is given a new array. */
+  applyFilter(): void {
+    this.filteredAlternates = BrickUtils.filterList(this.alternates, this.globalFilterValue, this.availableOnly,
+      (key: string) => this.translateService.instant(key));
   }
 
   getAlternates(): any[] {
-    if (this.globalFilterValue && this.globalFilterValue.trim() !== '') {
-      return this.filteredAlternates;
-    }
-    return this.alternates;
+    return this.filteredAlternates;
   }
 
   protected readonly sortOptions = [

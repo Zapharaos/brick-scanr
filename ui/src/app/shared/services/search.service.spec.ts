@@ -18,16 +18,17 @@ describe('SearchService streaming', () => {
     const service = TestBed.inject(SearchService);
     const packets = new Subject<any>();
     spyOn(service, 'connectSearchWebSocket').and.returnValue(packets);
-    service.runSearchWebSocket('id', 'falcon', false, {onLoadingDone: () => undefined, onError: () => undefined});
+    service.runSearchWebSocket('id', 'falcon', 'set', false, {onLoadingDone: () => undefined, onError: () => undefined});
 
     packets.next({type: SearchruntimePacketType.PacketTypeInit, total: 2});
-    expect(service.wsProgress()).toEqual({query: 'falcon', done: 0, total: 2});
-    expect(service.getCachedSearchResult('falcon')).toBeNull();
+    expect(service.wsProgress()).toEqual({query: 'falcon', type: 'set', done: 0, total: 2});
+    expect(service.getCachedSearchResult('falcon', 'set')).toBeNull();
 
     packets.next({type: SearchruntimePacketType.PacketTypeBatch, done: 2, total: 2, items: [{type: 'set', item: {}}, {type: 'set', item: {}}]});
     packets.next({type: SearchruntimePacketType.PacketTypeComplete});
     expect(service.wsProgress()).toBeNull();
-    expect(service.getCachedSearchResult('falcon')?.results.length).toBe(2);
+    expect(service.getCachedSearchResult('falcon', 'set')?.results.length).toBe(2);
+    expect(service.getCachedSearchResult('falcon')).withContext('another type').toBeNull();
     sessionStorage.clear();
   });
 });

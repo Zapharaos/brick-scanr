@@ -39,6 +39,7 @@
     "author": "Matthieu Freitag"
   },
   "brick": {
+    "available-only": "在庫ありのみ",
     "alternatives": {
       "basic": "代替:",
       "matching-designs": "要求されたデザインに一致する次のデザインが見つかりました:",
@@ -86,13 +87,6 @@
         "set-failed": "セットの読み込みに失敗しました。後で再試行してください。",
         "set-not-found": "セットが見つかりません。"
       },
-      "filter": {
-        "all": "すべて",
-        "bricks-only": "ブロックのみ",
-        "label": "フィルター:",
-        "placeholder": "タイプでフィルター",
-        "sets-only": "セットのみ"
-      },
       "loading": {
         "bricks": "ブロックを読み込み中...",
         "default": "読み込み中...",
@@ -102,6 +96,7 @@
       "no-results": "検索結果が見つかりません。",
       "no-results-hint": "スペルを確認するか、セット番号またはエレメント番号でお試しください。",
       "placeholder": "LEGO® のセットまたはブロックを検索",
+      "priced-only": "価格ありのみ",
       "results-found": {
         "one": "{{count}} 件の結果",
         "other": "{{count}} 件の結果"
@@ -114,6 +109,13 @@
         "price-high-low": "価格: 高い順",
         "price-low-high": "価格: 安い順",
         "status": "ステータス"
+      },
+      "type": {
+        "all": "すべて",
+        "bricks": "ブロック",
+        "label": "検索対象",
+        "search-all": "すべてを検索",
+        "sets": "セット"
       }
     }
   },

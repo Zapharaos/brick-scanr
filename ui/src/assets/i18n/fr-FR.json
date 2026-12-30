@@ -39,6 +39,7 @@
     "author": "Matthieu Freitag"
   },
   "brick": {
+    "available-only": "Disponibles seulement",
     "alternatives": {
       "basic": "Alternatives:",
       "matching-designs": "Nous avons trouvé les designs suivants qui correspondent au design demandé :",
@@ -86,12 +87,6 @@
         "set-failed": "Échec du chargement du set. Veuillez réessayer plus tard.",
         "set-not-found": "Set introuvable."
       },
-      "filter": {
-        "all": "Tous",
-        "bricks-only": "Briques uniquement",
-        "label": "Filtrer par :",
-        "sets-only": "Sets uniquement"
-      },
       "loading": {
         "bricks": "Chargement des briques...",
         "default": "Chargement...",
@@ -101,6 +96,7 @@
       "no-results": "Aucun résultat pour votre recherche.",
       "no-results-hint": "Vérifiez l'orthographe ou essayez un numéro de set ou d'élément.",
       "placeholder": "Rechercher un set ou une brique LEGO®",
+      "priced-only": "Avec un prix seulement",
       "results-found": {
         "one": "{{count}} résultat",
         "other": "{{count}} résultats"
@@ -112,6 +108,13 @@
         "price-high-low": "Prix : Du plus élevé au plus bas",
         "price-low-high": "Prix : Du plus bas au plus élevé",
         "status": "Statut"
+      },
+      "type": {
+        "all": "Tout",
+        "bricks": "Briques",
+        "label": "Type de recherche",
+        "search-all": "Chercher partout",
+        "sets": "Sets"
       }
     }
   },

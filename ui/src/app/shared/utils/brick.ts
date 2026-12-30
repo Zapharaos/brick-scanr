@@ -143,6 +143,12 @@ export class BrickUtils {
     return ids;
   }
 
+  /** Bricks matching the search text and, on demand, only those on sale now. */
+  static filterList<T extends SetBrick>(bricks: T[], filterValue: string, availableOnly: boolean, translateFn: (key: string) => string): T[] {
+    return bricks.filter(brick =>
+      (!availableOnly || brick.status === UtilsStatus.StatusAvailable) && this.customFilter(brick, filterValue, translateFn));
+  }
+
   /**
    * Custom filter function for brick tables that handles:
    * - Standard fields (name, color, IDs)

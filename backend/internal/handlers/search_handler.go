@@ -22,6 +22,12 @@ const (
 	SearchResponseTypeBrickDesign
 )
 
+// Values of the search "type" query parameter
+const (
+	searchTypeSet   = "set"
+	searchTypeBrick = "brick"
+)
+
 type SearchResponseItem struct {
 	Type SearchResponseType `json:"type"`
 	Item interface{}        `json:"item"`
@@ -44,6 +50,7 @@ type SearchResponse struct {
 //	@Tags			Set, Brick
 //	@Produce		json
 //	@Param			query	path		string				true	"Search query"
+//	@Param			type	query		string				false	"Only search for this type of items, all types by default"	Enums(set, brick)
 //	@Security		Bearer
 //	@Success		200	{object}	SearchResponse			"Search results (or websocket_id for async mode)"
 //	@Failure		400	{object}	render.ErrorResponse	"Bad Request"
@@ -63,6 +70,12 @@ func (h *Handler) Search(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	itemType := r.URL.Query().Get("type")
+	if itemType != "" && itemType != searchTypeSet && itemType != searchTypeBrick {
+		render.BadRequest(w, r, fmt.Errorf("type must be %q or %q", searchTypeSet, searchTypeBrick))
+		return
+	}
+
 	locale := GetLanguageFromContext(r)
 
 	// Execute the BrickLink search – always required to know the result count
@@ -73,6 +86,14 @@ func (h *Handler) Search(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	// Dropped before processing: each item left costs requests to the rate limited providers
+	switch itemType {
+	case searchTypeSet:
+		bricklinkBricks = nil
+	case searchTypeBrick:
+		bricklinkSets = nil
+	}
+
 	totalResults := len(bricklinkSets) + len(bricklinkBricks)
 
 	// ---- WebSocket path (above threshold) ----
@@ -80,6 +101,7 @@ func (h *Handler) Search(w http.ResponseWriter, r *http.Request) {
 		rt := h.srch.RunSearch(
 			r.Context(),
 			query,
+			itemType,
 			locale,
 			totalResults,
 			func(rt *searchruntime.Runtime) {

@@ -15,7 +15,7 @@ import (
 // Handler manages all active search runtimes
 type Handler struct {
 	runtimes map[uuid.UUID]*Runtime
-	// byKey maps "query_locale" → runtime, so we can reuse a healthy one
+	// byKey maps "query_type_locale" → runtime, so we can reuse a healthy one
 	byKey    map[string]*Runtime
 	Upgrader *websocket.Upgrader
 
@@ -47,10 +47,12 @@ func (h *Handler) NeedsWebSocket(totalResults int) bool {
 }
 
 // RunSearch creates (or reuses) a Runtime for the given query and starts processing in the background.
+// itemType is the kind of items searched for, empty for all.
 // The caller must have already performed the BrickLink search and passes the raw results in.
 func (h *Handler) RunSearch(
 	ctx context.Context,
 	query string,
+	itemType string,
 	locale language.Tag,
 	totalResults int,
 	processFunc func(rt *Runtime),
@@ -58,9 +60,9 @@ func (h *Handler) RunSearch(
 	h.mutex.Lock()
 	defer h.mutex.Unlock()
 
-	key := buildKey(query, locale)
+	key := buildKey(query, itemType, locale)
 
-	// Reuse a running or just finished runtime for the same query+locale
+	// Reuse a running or just finished runtime for the same query+type+locale
 	if rt, ok := h.byKey[key]; ok {
 		if rt.IsReusable() {
 			zap.L().Info("Reusing existing search runtime",
@@ -74,6 +76,7 @@ func (h *Handler) RunSearch(
 	}
 
 	rt := NewRuntime(query, locale, totalResults, h.wg, h.onRuntimeEnd)
+	rt.key = key
 	rt.Start()
 
 	h.runtimes[rt.ID] = rt
@@ -123,7 +126,7 @@ func (h *Handler) removeRuntimeLocked(id uuid.UUID) {
 	if !ok {
 		return
 	}
-	key := buildKey(rt.Query, rt.Locale)
+	key := rt.key
 	delete(h.runtimes, id)
 	// Only remove the byKey entry if it still points to this runtime
 	if existing, ok := h.byKey[key]; ok && existing.ID == id {
@@ -135,6 +138,6 @@ func (h *Handler) removeRuntimeLocked(id uuid.UUID) {
 	)
 }
 
-func buildKey(query string, locale language.Tag) string {
-	return query + "_" + locale.String()
+func buildKey(query, itemType string, locale language.Tag) string {
+	return query + "_" + itemType + "_" + locale.String()
 }
