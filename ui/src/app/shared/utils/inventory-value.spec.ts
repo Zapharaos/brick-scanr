@@ -129,7 +129,9 @@ describe('Inventory value', () => {
   });
 
   it('draws the known prices of an item, and nothing with less than two', () => {
-    expect(sparkline([null, 2, null, 4, 3])).toEqual({path: 'M0,100L66.66666666666666,0L100,50', first: 2, last: 3});
+    const {path, points} = sparkline([null, 2, null, 4, 3])!;
+    expect(path).toBe('M0,100L66.66666666666666,0L100,50');
+    expect(points.map(({day, price}) => [day, price])).toEqual([[1, 2], [3, 4], [4, 3]]);
     expect(sparkline([5, 5])!.path).toBe('M0,50L100,50');
     expect(sparkline([null, 2])).toBeUndefined();
     expect(sparkline(undefined)).toBeUndefined();

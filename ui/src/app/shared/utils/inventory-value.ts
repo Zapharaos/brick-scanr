@@ -149,13 +149,14 @@ export const differenceClass = (amount?: number): string =>
   !amount ? '' : amount > 0 ? 'text-green-700 dark:text-green-400' : 'text-red-700 dark:text-red-400';
 
 /** Curve of the known prices in a 100 x 100 box, undefined when there are less than two. It skips the days without a price. */
-export function sparkline(prices: (number | null)[] = []): { path: string; first: number; last: number } | undefined {
+export function sparkline(prices: (number | null)[] = []): { path: string; points: { x: number; y: number; price: number; day: number }[] } | undefined {
   const known = prices.flatMap((price, day) => price === null ? [] : [{price, day}]);
   if (known.length < 2) return undefined;
   const [first, last] = [known[0], known[known.length - 1]];
   const low = Math.min(...known.map(({price}) => price));
   const range = Math.max(...known.map(({price}) => price)) - low;
-  const points = known.map(({price, day}) =>
-    `${(day - first.day) / (last.day - first.day) * 100},${range ? 100 - (price - low) / range * 100 : 50}`);
-  return {path: 'M' + points.join('L'), first: first.price, last: last.price};
+  const points = known.map(({price, day}) => ({
+    price, day, x: (day - first.day) / (last.day - first.day) * 100, y: range ? 100 - (price - low) / range * 100 : 50,
+  }));
+  return {path: 'M' + points.map(({x, y}) => `${x},${y}`).join('L'), points};
 }

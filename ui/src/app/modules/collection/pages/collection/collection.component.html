@@ -5,21 +5,29 @@
         <h1 class="text-3xl font-extrabold">{{ 'collection.title' | translate }}</h1>
         <p-button class="sm:hidden -mr-3" severity="secondary" [text]="true" [rounded]="true" icon="pi pi-ellipsis-v" styleClass="!w-11 !h-11"
                   [disabled]="!loaded()" [ariaLabel]="'collection.more' | translate" (onClick)="openPageMenu($event, menu, file)"/>
+        <div class="hidden sm:flex gap-3">
+          <p-button class="button-outlined" [outlined]="true" icon="pi pi-upload" [label]="'collection.import.label' | translate"
+                    [disabled]="!loaded()" (onClick)="file.click()"/>
+          <p-button icon="pi pi-download" [label]="'actions.export' | translate" [disabled]="all().length === 0" (onClick)="exportFile()"/>
+          <input #file type="file" accept=".json,application/json" class="hidden" (change)="importFile(file)"/>
+        </div>
       </div>
       <p class="text-light sm:hidden">{{ 'collection.local-only-short' | translate }}</p>
       <p class="text-light max-w-prose hidden sm:block">{{ 'collection.local-only' | translate }}</p>
     </div>
 
+    <!-- What the whole page shows -->
     <div class="flex flex-wrap items-center gap-3">
       <p-selectbutton class="w-full sm:w-auto [&>*]:flex-1 sm:[&>*]:flex-none" [options]="lists" [allowEmpty]="false" [ngModel]="current()" (ngModelChange)="show($event, kind())">
         <ng-template pTemplate="item" let-option>{{ 'collection.' + option | translate }}</ng-template>
       </p-selectbutton>
-      <div class="hidden sm:flex gap-3 ml-auto">
-        <p-button class="button-outlined" [outlined]="true" icon="pi pi-upload" [label]="'collection.import.label' | translate"
-                  [disabled]="!loaded()" (onClick)="file.click()"/>
-        <p-button icon="pi pi-download" [label]="'actions.export' | translate" [disabled]="all().length === 0" (onClick)="exportFile()"/>
-        <input #file type="file" accept=".json,application/json" class="hidden" (change)="importFile(file)"/>
-      </div>
+      @if (hasKinds()) {
+        <p-selectbutton class="w-full sm:w-auto [&>*]:flex-1 sm:[&>*]:flex-none" [options]="[
+                          { value: 'all', label: 'home.search.type.all' | translate },
+                          { value: 'set', label: 'home.search.type.sets' | translate },
+                          { value: 'brick', label: 'home.search.type.bricks' | translate },
+                        ]" optionValue="value" optionLabel="label" [allowEmpty]="false" [ngModel]="kind()" (ngModelChange)="show(current(), $event)"/>
+      }
     </div>
 
     @if (!isEmpty()) {
@@ -29,24 +37,9 @@
         } @else {
           <app-comparison-totals label="compare.title" [totals]="sourceTotals()" [market]="market" legoLabel="LEGO.com" page="collection"/>
         }
-      }
-
-      <div class="flex flex-wrap items-center justify-between gap-x-3 sm:gap-x-6 gap-y-3">
-        <p-iconfield iconPosition="left" class="flex-1 min-w-0 sm:flex-none sm:w-80">
-          <p-inputicon><i class="pi pi-search"></i></p-inputicon>
-          <input pInputText type="text" class="w-full text-ellipsis" [ngModel]="search()" (ngModelChange)="onSearch($event)"
-                 [placeholder]="'brick.search-placeholder.set' | translate" [attr.aria-label]="'actions.search' | translate"/>
-        </p-iconfield>
-        @let kinds = [
-          { value: 'all', label: 'home.search.type.all' | translate },
-          { value: 'set', label: 'home.search.type.sets' | translate },
-          { value: 'brick', label: 'home.search.type.bricks' | translate },
-        ];
-        <p-select class="sm:hidden" [class.filter-active]="kind() !== 'all'" [options]="kinds" optionValue="value" optionLabel="label" [ngModel]="kind()"
-                  [ariaLabel]="'home.search.type.label' | translate" (ngModelChange)="show(current(), $event)"/>
-        <p-selectbutton class="hidden sm:inline-flex mr-auto" [options]="kinds" optionValue="value" optionLabel="label" [allowEmpty]="false" [ngModel]="kind()" (ngModelChange)="show(current(), $event)"/>
-        @if (current() === 'inventory' && !market()) {
-          <div class="w-full sm:w-auto flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+      } @else {
+        @if (current() === 'inventory') {
+          <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
             @if (totals().length > 0) {
               <p class="font-bold">
                 {{ 'collection.total-paid' | translate }}
@@ -60,12 +53,23 @@
             }
           </div>
         }
-        @if (comparable()) {
-          <p-button class="w-full sm:w-auto" styleClass="w-full" severity="secondary" [outlined]="true" icon="pi pi-chart-bar" [loading]="comparing()"
-                    [label]="((current() === 'inventory' ? 'collection.value.' : 'compare.') + (market() ? 'hide' : 'show')) | translate" (onClick)="toggleComparison()"/>
+        @if (comparing()) {
+          <p-skeleton height="9rem"/>
+        } @else if (failed()) {
+          <div class="flex flex-wrap items-center gap-3" role="status">
+            <p>{{ 'marketplace.unavailable' | translate }}</p>
+            <p-button severity="secondary" [outlined]="true" icon="pi pi-refresh" [label]="'actions.retry' | translate" (onClick)="loadMarket()"/>
+          </div>
         }
-      </div>
+      }
 
+      @if (searchable()) {
+        <p-iconfield iconPosition="left" class="w-full sm:w-80">
+          <p-inputicon><i class="pi pi-search"></i></p-inputicon>
+          <input pInputText type="text" class="w-full text-ellipsis" [ngModel]="search()" (ngModelChange)="onSearch($event)"
+                 [placeholder]="'brick.search-placeholder.set' | translate" [attr.aria-label]="'actions.search' | translate"/>
+        </p-iconfield>
+      }
     }
 
     @if (loaded()) {
@@ -129,10 +133,11 @@
                         }
                       </div>
                       @if (trends().get(item.id); as trend) {
-                        <svg class="w-28 h-9 overflow-visible" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" role="img" [attr.aria-label]="trend.label">
-                          <title>{{ trend.label }}</title>
-                          <path [attr.d]="trend.path" class="stroke-[color:var(--text-primary-color)]" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
-                        </svg>
+                        <app-chart-hover class="w-28 h-9" [points]="trend.points" [describe]="trend.describe">
+                          <svg class="block w-full h-full overflow-visible" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" role="img" [attr.aria-label]="trend.label">
+                            <path [attr.d]="trend.path" class="stroke-[color:var(--text-primary-color)]" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+                          </svg>
+                        </app-chart-hover>
                       }
                     </div>
                   } @else if (comparisons().get(item.id); as comparison) {

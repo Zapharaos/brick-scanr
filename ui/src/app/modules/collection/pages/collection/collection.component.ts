@@ -1,4 +1,4 @@
-import {Component, computed, DestroyRef, inject, OnInit, signal} from '@angular/core';
+import {Component, computed, DestroyRef, effect, inject, OnInit, signal, untracked} from '@angular/core';
 import {takeUntilDestroyed, toObservable, toSignal} from '@angular/core/rxjs-interop';
 import {FormsModule} from '@angular/forms';
 import {ActivatedRoute, Router, RouterLink} from '@angular/router';
@@ -11,13 +11,14 @@ import {InputIcon} from 'primeng/inputicon';
 import {InputNumber} from 'primeng/inputnumber';
 import {InputText} from 'primeng/inputtext';
 import {Menu} from 'primeng/menu';
-import {Select} from 'primeng/select';
 import {SelectButton} from 'primeng/selectbutton';
+import {Skeleton} from 'primeng/skeleton';
 import {MenuItem, PrimeTemplate} from 'primeng/api';
 import {filter, map, Subscription, switchMap, take, timeout} from 'rxjs';
-import {BrickService, UtilsPrice} from '@core/api';
+import {BrickowlQuery, BrickService, UtilsPrice} from '@core/api';
 import {AnalyticsService} from '@core/services/analytics.service';
 import {LocaleService} from '@core/services/locale.service';
+import {ChartHoverComponent} from '@shared/components/chart-hover/chart-hover.component';
 import {ComparisonTotalsComponent} from '@shared/components/comparison-totals/comparison-totals.component';
 import {CollectionDialogComponent} from '@shared/components/collection-dialog/collection-dialog.component';
 import {HistoryState, InventoryValueComponent} from '@shared/components/inventory-value/inventory-value.component';
@@ -34,11 +35,14 @@ import {differenceClass, EntryValue, entryValue, itemQueries, sparkline} from '@
 /** Like the server, takes a LEGO.com price for unknown after 30 days. */
 const LEGO_PRICE_MAX_AGE = 30 * 24 * 3600 * 1000;
 
+/** A shorter list can be read at a glance. */
+const SEARCH_FROM = 6;
+
 @Component({
   selector: 'app-collection',
   imports: [
-    BasicLayoutComponent, Button, CollectionDialogComponent, ComparisonTotalsComponent, ConfirmDialog, DataView, FormsModule, IconField, InputIcon,
-    InputNumber, InputText, InventoryValueComponent, ItemImageComponent, Menu, PrimeTemplate, RouterLink, Select, SelectButton, TranslatePipe,
+    BasicLayoutComponent, Button, ChartHoverComponent, CollectionDialogComponent, ComparisonTotalsComponent, ConfirmDialog, DataView, FormsModule, IconField, InputIcon,
+    InputNumber, InputText, InventoryValueComponent, ItemImageComponent, Menu, PrimeTemplate, RouterLink, SelectButton, Skeleton, TranslatePipe,
   ],
   templateUrl: './collection.component.html',
 })
@@ -74,6 +78,9 @@ export class CollectionComponent implements OnInit {
   protected readonly all = this.collection.items;
   private readonly inList = computed(() => this.all().filter(({list}) => list === this.current()));
   protected readonly isEmpty = computed(() => this.inList().length === 0);
+  protected readonly searchable = computed(() => this.inList().length >= SEARCH_FROM || this.search() !== '');
+  /** Only useful with sets and bricks in the list. */
+  protected readonly hasKinds = computed(() => this.kind() !== 'all' || new Set(this.inList().map(({kind}) => kind)).size > 1);
   protected readonly listed = computed(() => this.inList().filter(({kind}) => this.kind() === 'all' || kind === this.kind()));
   protected readonly found = computed(() => {
     const search = this.search().trim().toLowerCase();
@@ -91,9 +98,8 @@ export class CollectionComponent implements OnInit {
   /** Asked once there is an item to compare. */
   private readonly hasPrices = toSignal(toObservable(computed(() => this.queries().length > 0)).pipe(
     filter(Boolean), take(1), switchMap(() => this.prices.isAvailable())), {initialValue: false});
-  protected readonly comparable = computed(() => this.queries().length > 0 && this.hasPrices());
   protected readonly comparing = signal(false);
-  /** Only asked for on demand: the numbers of the items are then sent to the server. */
+  protected readonly failed = signal(false);
   protected readonly market = signal<Market | undefined>(undefined);
   private readonly loadedHistory = signal<HistoryState>('idle');
   private readonly inventoryQueries = computed(() => distinctQueries(this.all().filter(({list}) => list === 'inventory').flatMap(itemQueries)));
@@ -102,6 +108,9 @@ export class CollectionComponent implements OnInit {
     const history = this.loadedHistory();
     return typeof history !== 'string' && this.inventoryQueries().some(query => !history.prices.has(queryKey(query))) ? 'idle' : history;
   });
+  /** Items already asked for, whatever the answer. */
+  private askedPrices = new Set<string>();
+  private askedHistory = new Set<string>();
   private marketRequest?: Subscription;
   private historyRequest?: Subscription;
   protected readonly comparisons = computed(() => {
@@ -129,11 +138,27 @@ export class CollectionComponent implements OnInit {
     return new Map(this.listed().flatMap(item => {
       const [query] = itemQueries(item);
       const trend = query && item.condition && sparkline(history.prices.get(queryKey(query))?.[item.condition]);
-      return trend ? [[item.id!, {path: trend.path, label: this.translate.instant('collection.value.trend', {
-        first: this.formatValue(trend.first, false), last: this.formatValue(trend.last, false),
-      })}] as const] : [];
+      if (!trend) return [];
+      const {path, points} = trend;
+      const price = (point: number) => this.formatValue(points[point].price, this.market()!.approximate);
+      return [[item.id!, {
+        path, points: points.map(({x, y}) => ({x, y: [y]})),
+        label: this.translate.instant('collection.value.trend', {first: price(0), last: price(points.length - 1)}) as string,
+        describe: (point: number) => ({title: this.formatDate(history.dates[points[point].day]), rows: [['Brick Owl', price(point)]] as [string, string][]}),
+      }] as const];
     }));
   });
+
+  constructor() {
+    // At first, then when an item joins the collection or the inventory
+    const isNew = (queries: BrickowlQuery[], asked: Set<string>) => queries.some(query => !asked.has(queryKey(query)));
+    effect(() => {
+      if (this.hasPrices() && isNew(this.queries(), this.askedPrices)) untracked(() => this.loadMarket());
+    });
+    effect(() => {
+      if (this.market() && this.current() === 'inventory' && isNew(this.inventoryQueries(), this.askedHistory)) untracked(() => this.loadHistory());
+    });
+  }
 
   ngOnInit(): void {
     this.collection.load().catch(() => this.showError()).finally(() => this.loaded.set(true));
@@ -148,39 +173,25 @@ export class CollectionComponent implements OnInit {
     });
   }
 
-  protected toggleComparison(): void {
-    if (this.market()) {
-      this.clearMarket();
-      return;
-    }
-    const withHistory = this.current() === 'inventory';
+  protected loadMarket(): void {
     this.marketRequest?.unsubscribe();
+    this.askedPrices = new Set(this.queries().map(queryKey));
+    this.failed.set(false);
     this.comparing.set(true);
     this.marketRequest = this.prices.load(this.queries()).pipe(takeUntilDestroyed(this.destroyRef)).subscribe(market => {
       this.comparing.set(false);
       this.market.set(market);
-      if (!market) {
-        this.toast.showToastErrorWithTranslate('marketplace.unavailable');
-      } else if (withHistory) {
-        this.loadHistory();
-      }
+      this.failed.set(!market);
     });
   }
 
   /** Much slower than the prices, which do not wait for it. */
   protected loadHistory(): void {
     this.historyRequest?.unsubscribe();
+    this.askedHistory = new Set(this.inventoryQueries().map(queryKey));
     this.loadedHistory.set('loading');
     this.historyRequest = this.prices.loadHistory(this.inventoryQueries()).pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(history => this.loadedHistory.set(history ?? 'failed'));
-  }
-
-  private clearMarket(): void {
-    this.marketRequest?.unsubscribe();
-    this.historyRequest?.unsubscribe();
-    this.comparing.set(false);
-    this.market.set(undefined);
-    this.loadedHistory.set('idle');
   }
 
   protected onSearch(search: string): void {
@@ -245,7 +256,6 @@ export class CollectionComponent implements OnInit {
       return;
     }
 
-    this.clearMarket(); // it does not have the prices of the new items
     const replace = () => this.collection.replaceAll(items).then(
       () => this.toast.showToastSuccessWithTranslate('collection.import.done'),
       () => this.showError());

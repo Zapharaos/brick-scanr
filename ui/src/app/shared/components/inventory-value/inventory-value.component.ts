@@ -1,8 +1,9 @@
 import {Component, computed, inject, input, output} from '@angular/core';
-import {TranslatePipe} from '@ngx-translate/core';
+import {TranslatePipe, TranslateService} from '@ngx-translate/core';
 import {Button} from 'primeng/button';
 import {AnalyticsService} from '@core/services/analytics.service';
 import {LocaleService} from '@core/services/locale.service';
+import {ChartHoverComponent} from '@shared/components/chart-hover/chart-hover.component';
 import {InfoComponent} from '@shared/components/info/info.component';
 import {Market, PriceComparisonService, PriceHistory} from '@shared/services/price-comparison.service';
 import {axisTicks, differenceClass, EntryValue, totalOf, valueChart} from '@shared/utils/inventory-value';
@@ -12,7 +13,7 @@ export type HistoryState = PriceHistory | 'idle' | 'loading' | 'failed';
 /** Estimated value of the inventory, compared with what was paid, now and over time. */
 @Component({
   selector: 'app-inventory-value',
-  imports: [Button, InfoComponent, TranslatePipe],
+  imports: [Button, ChartHoverComponent, InfoComponent, TranslatePipe],
   templateUrl: './inventory-value.component.html',
 })
 export class InventoryValueComponent {
@@ -24,6 +25,7 @@ export class InventoryValueComponent {
 
   protected readonly prices = inject(PriceComparisonService);
   protected readonly analytics = inject(AnalyticsService);
+  private readonly translate = inject(TranslateService);
   private readonly localeService = inject(LocaleService);
 
   protected readonly differenceClass = differenceClass;
@@ -75,6 +77,11 @@ export class InventoryValueComponent {
       ticks: ticks.map(tick => ({y: y(tick), label: this.formatTick(tick, ticks[1] - low < 1)})),
       paid: {line: line(paid), dots: dots(paid)},
       value: {line: line(values), dots: dots(values)},
+      hover: points.map(({value, paid}, day) => ({x: x(day), y: [value === undefined ? undefined : y(value), y(paid)]})),
+      describe: (day: number) => ({title: this.formatDate(points[day].date), rows: [
+        [this.translate.instant('collection.value.value'), this.formatAmount(points[day].value, this.market().approximate) ?? this.translate.instant('collection.value.gap')],
+        [this.translate.instant('collection.value.paid'), this.formatAmount(points[day].paid, entries.some(({converted}) => converted))!],
+      ] as [string, string][]}),
       first: points[0], middle: points.length > 4 ? points[Math.floor(points.length / 2)] : undefined, last: points[points.length - 1],
     };
   });

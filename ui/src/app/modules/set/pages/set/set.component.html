@@ -72,7 +72,7 @@
           <div class="self-center w-[240px] h-[240px] md:w-[360px] md:h-[360px] lg:w-[480px] lg:h-[380px] rounded-border flex items-center justify-center">
             <img [src]="getSet()?.image_url || ''" [alt]="getSet()?.name || ''"
                  (error)="$any($event.target).onerror=null; $any($event.target).src=getSet()?.fallback_image_url"
-                 class="max-w-full max-h-full object-contain"/>
+                 class="max-w-full max-h-full object-contain rounded-xl"/>
           </div>
         }
 

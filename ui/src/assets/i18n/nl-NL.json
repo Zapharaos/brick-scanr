@@ -96,8 +96,6 @@
     "not-comparable": "Deze totalen zijn niet vergelijkbaar: ze bevatten niet alle regels.",
     "other-currency": "De prijzen van Brick Owl tellen niet mee in de vergelijking: ze zijn in {{market}} en hun wisselkoers naar {{currency}} is onbekend.",
     "shipping": "Verzendkosten en minimale bestelbedragen van winkels zijn niet inbegrepen.",
-    "show": "Prijzen vergelijken",
-    "hide": "Vergelijking verbergen",
     "no-price": "{{count}} zonder prijs",
     "average": "De bedragen van Brick Owl zijn de gemiddelde vraagprijzen van de winkels.",
     "filters": "Filters",
@@ -181,7 +179,7 @@
     },
     "cookies": {
       "description": "BrickScanr gebruikt geen cookies - ook ons bezoekersmetingshulpmiddel is cookievrij.",
-      "local-storage": "Uw weergavevoorkeuren en recente zoekopdrachten worden opgeslagen in uw browser, op dit apparaat. U kunt uw recente zoekopdrachten op elk moment wissen via het zoekveld. Uw collectie (inventaris, verlanglijst en aankoopgegevens) wordt daar ook opgeslagen en wordt niet naar onze servers verzonden, met één uitzondering: wanneer u de waarde en de prijsvergelijking van uw collectie opvraagt, worden de nummers van de sets en stenen verzonden om hun huidige prijzen en, voor de inventaris, hun vroegere prijzen op te halen, zonder andere gegevens, en niet opgeslagen of gelogd. U kunt de items verwijderen of exporteren via de collectiepagina.",
+      "local-storage": "Uw weergavevoorkeuren en recente zoekopdrachten worden opgeslagen in uw browser, op dit apparaat. U kunt uw recente zoekopdrachten op elk moment wissen via het zoekveld. Uw collectie (inventaris, verlanglijst en aankoopgegevens) wordt daar ook opgeslagen en wordt niet naar onze servers verzonden, met één uitzondering: wanneer u uw collectie opent, worden de nummers van de sets en stenen verzonden om hun huidige prijzen en, voor de inventaris, hun vroegere prijzen op te halen, zonder andere gegevens, en niet opgeslagen of gelogd. U kunt de items verwijderen of exporteren via de collectiepagina.",
       "title": "2. GEBRUIKEN WE COOKIES?"
     },
     "external-links": {
@@ -206,7 +204,7 @@
       },
       "title": "1. WELKE INFORMATIE VERZAMELEN WE?"
     },
-    "last-updated": "Laatst bijgewerkt op 30 december 2026",
+    "last-updated": "Laatst bijgewerkt op 1 januari 2027",
     "policy-updates": {
       "description": "We kunnen deze privacyverklaring van tijd tot tijd bijwerken. De bijgewerkte versie wordt aangegeven door een bijgewerkte \"Revised\"-datum bovenaan deze privacyverklaring. We raden u aan deze verklaring regelmatig te lezen.",
       "title": "6. UPDATEN WE DEZE VERKLARING?"
@@ -448,8 +446,6 @@
     "unpriced": "Items zonder prijs: {{count}}",
     "value": {
       "title": "Geschatte waarde",
-      "show": "Waarde tonen",
-      "hide": "Waarde verbergen",
       "estimate": "Deze schatting gebruikt de gemiddelde vraagprijzen van de Brick Owl-winkels voor de staat van elk item. Het is geen verkoopprijs.",
       "left-out": "Items niet meegeteld in het verschil: {{count}}",
       "paid": "Betaald",

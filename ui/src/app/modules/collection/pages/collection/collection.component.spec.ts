@@ -35,46 +35,68 @@ describe('CollectionComponent', () => {
     return {component, items, params, prices, market$, history$};
   };
 
-  it('shows the prices without waiting for the history, asked for the inventory only', () => {
+  it('loads the prices alone, and the history of the inventory without waiting for it', () => {
     const {component, items, prices, market$, history$} = setup();
-    component.toggleComparison();
+    TestBed.tick();
+    expect([prices.load.calls.count(), component.comparing()]).toEqual([1, true]);
     market$.next(market);
+    TestBed.tick();
     expect([component.market(), component.comparing(), component.history()]).toEqual([market, false, 'loading']);
     expect(prices.loadHistory).toHaveBeenCalledOnceWith([{type: 'part', id: '1'}]);
 
     history$.next(undefined);
-    expect(component.history()).toBe('failed');
-    expect(component.market()).toBe(market);
+    TestBed.tick();
+    expect([component.history(), component.market(), prices.loadHistory.calls.count()]).toEqual(['failed', market, 1]);
 
     component.loadHistory();
     const history = {currency: 'EUR', dates: [], prices: new Map([['part:1', {}]])};
     history$.next(history);
     expect(component.history()).toBe(history);
-    items.set([part(1, 'inventory'), part(2, 'inventory')]); // moved from the wishlist: its history is not known
-    expect(component.history()).toBe('idle');
+
+    items.set([part(1, 'inventory'), part(2, 'inventory')]); // moved from the wishlist: only its history is not known
+    TestBed.tick();
+    expect([prices.load.calls.count(), prices.loadHistory.calls.count(), component.history()]).toEqual([1, 3, 'loading']);
+    history$.next(history); // still without the new item: not asked for again and again
+    TestBed.tick();
+    expect([component.history(), prices.loadHistory.calls.count()]).toEqual(['idle', 3]);
+
+    items.set([part(1, 'inventory'), part(3, 'wishlist')]); // imported
+    TestBed.tick();
+    expect(prices.load.calls.count()).toBe(2);
   });
 
-  it('does not ask for the history from the wishlist', () => {
-    const {component, params, prices, market$} = setup('wishlist');
-    component.toggleComparison();
-    params.next(convertToParamMap({})); // the inventory is shown before the answer
+  it('asks for the history once the inventory is shown', () => {
+    const {params, prices, market$} = setup('wishlist');
+    TestBed.tick();
     market$.next(market);
+    TestBed.tick();
     expect(prices.loadHistory).not.toHaveBeenCalled();
-    expect(component.history()).toBe('idle');
+    params.next(convertToParamMap({}));
+    TestBed.tick();
+    expect(prices.loadHistory).toHaveBeenCalledTimes(1);
   });
 
-  it('drops the pending answers when the prices are hidden or the page is left', () => {
-    const {component, market$, history$} = setup();
-    component.toggleComparison();
-    market$.next(market);
-    component.toggleComparison();
-    expect(history$.observed).toBeFalse();
-    expect([component.market(), component.history()]).toEqual([undefined, 'idle']);
+  it('says when the prices could not be loaded, and does not insist', () => {
+    const {component, prices, market$} = setup();
+    TestBed.tick();
+    market$.next(undefined);
+    TestBed.tick();
+    expect([component.failed(), component.comparing(), prices.load.calls.count()]).toEqual([true, false, 1]);
+  });
 
-    component.toggleComparison();
-    component.toggleComparison();
-    expect(market$.observers.length).toBe(1);
+  it('offers the search and the kinds only when they help', () => {
+    const {component, items} = setup();
+    expect([component.searchable(), component.hasKinds()]).toEqual([false, false]);
+    items.set([...[1, 2, 3, 4, 5].map(id => part(id, 'inventory')), {...part(6, 'inventory'), kind: 'set', number: '6'}]);
+    expect([component.searchable(), component.hasKinds()]).toEqual([true, true]);
+  });
+
+  it('drops the pending answers when the page is left', () => {
+    const {market$, history$} = setup();
+    TestBed.tick();
     market$.next(market);
+    TestBed.tick();
+    expect([market$.observed, history$.observed]).toEqual([true, true]);
     TestBed.resetTestingModule();
     expect([market$.observed, history$.observed]).toEqual([false, false]);
   });

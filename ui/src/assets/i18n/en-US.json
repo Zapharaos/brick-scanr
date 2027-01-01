@@ -96,8 +96,6 @@
     "not-comparable": "These totals cannot be compared: they do not include all the lines.",
     "other-currency": "The Brick Owl prices are left out of the comparison: they are in {{market}}, and their exchange rate to {{currency}} is unknown.",
     "shipping": "Shipping and store minimums are not included.",
-    "show": "Compare prices",
-    "hide": "Hide the comparison",
     "no-price": "{{count}} without a price",
     "average": "Brick Owl amounts are the average asking prices of its stores.",
     "filters": "Filters",
@@ -181,7 +179,7 @@
     },
     "cookies": {
       "description": "BrickScanr does not use cookies - including our audience-measurement tool, which is cookieless.",
-      "local-storage": "Your display preferences and recent searches are saved in your browser, on this device. You can delete your recent searches from the search field at any time. Your collection (inventory, wishlist and purchase details) is also saved there and is not sent to our servers, with one exception: when you ask for the value and the price comparison of your collection, the numbers of its sets and bricks are sent to get their current prices and, for the inventory, their past prices, without any other detail, and are neither stored nor logged. You can delete its entries or export them from the collection page.",
+      "local-storage": "Your display preferences and recent searches are saved in your browser, on this device. You can delete your recent searches from the search field at any time. Your collection (inventory, wishlist and purchase details) is also saved there and is not sent to our servers, with one exception: when you open your collection, the numbers of its sets and bricks are sent to get their current prices and, for the inventory, their past prices, without any other detail, and are neither stored nor logged. You can delete its entries or export them from the collection page.",
       "title": "2. DO WE USE COOKIES?"
     },
     "external-links": {
@@ -206,7 +204,7 @@
       },
       "title": "1. WHAT INFORMATION DO WE COLLECT?"
     },
-    "last-updated": "Last updated December 30, 2026",
+    "last-updated": "Last updated January 1, 2027",
     "policy-updates": {
       "description": "We may update this Privacy Notice from time to time. The updated version will be indicated by an updated \"Revised\" date at the top of this Privacy Notice. We encourage you to review this Privacy Notice frequently to be informed of how we are protecting your information.",
       "title": "6. DO WE MAKE UPDATES TO THIS NOTICE?"
@@ -485,8 +483,6 @@
     "unpriced": "Entries without a price: {{count}}",
     "value": {
       "title": "Estimated value",
-      "show": "Show the value",
-      "hide": "Hide the value",
       "estimate": "This estimate uses the average asking prices of the Brick Owl stores for the condition of each entry. It is not a selling price.",
       "left-out": "Entries left out of the difference: {{count}}",
       "paid": "Paid",

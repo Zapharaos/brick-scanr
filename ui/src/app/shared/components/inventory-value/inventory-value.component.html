@@ -115,7 +115,8 @@
             }
           </div>
           <div class="flex-1 min-w-0">
-            <svg class="w-full h-36 overflow-visible" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" role="img" [attr.aria-label]="'collection.value.chart-summary' | translate:{
+            <app-chart-hover class="h-36" [points]="chart.hover" [describe]="chart.describe">
+            <svg class="block w-full h-full overflow-visible" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" role="img" [attr.aria-label]="'collection.value.chart-summary' | translate:{
               from: formatDate(chart.first.date), to: formatDate(chart.last.date),
               paidFrom: formatAmount(chart.first.paid, chart.converted), paidTo: formatAmount(chart.last.paid, chart.converted),
               valueFrom: formatAmount(chart.first.value, marketApproximate) ?? ('brick.status.unknown' | translate),
@@ -133,6 +134,7 @@
                 <path [attr.d]="chart.value.dots" stroke-width="8" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
               </g>
             </svg>
+            </app-chart-hover>
             <div class="flex pt-2 text-light tabular-nums justify-between" aria-hidden="true">
               <span>{{ formatDate(chart.first.date) }}</span>
               @if (chart.middle; as middle) {

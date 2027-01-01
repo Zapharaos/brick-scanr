@@ -96,8 +96,6 @@
     "not-comparable": "Estos totales no se pueden comparar: no incluyen todas las líneas.",
     "other-currency": "Los precios de Brick Owl se excluyen de la comparación: están en {{market}} y se desconoce su tipo de cambio a {{currency}}.",
     "shipping": "Los gastos de envío y los pedidos mínimos de las tiendas no están incluidos.",
-    "show": "Comparar precios",
-    "hide": "Ocultar la comparación",
     "no-price": "{{count}} sin precio",
     "average": "Los importes de Brick Owl son los precios medios que piden sus tiendas.",
     "filters": "Filtros",
@@ -181,7 +179,7 @@
     },
     "cookies": {
       "description": "BrickScanr no utiliza cookies - incluida nuestra herramienta de medición de audiencia, que funciona sin cookies.",
-      "local-storage": "Sus preferencias de visualización y sus búsquedas recientes se guardan en su navegador, en este dispositivo. Puede borrar sus búsquedas recientes desde el campo de búsqueda en cualquier momento. Su colección (inventario, lista de deseos y datos de compra) también se guarda allí y no se envía a nuestros servidores, con una excepción: cuando solicita el valor y la comparación de precios de su colección, los números de sus sets y piezas se envían para obtener sus precios actuales y, para el inventario, sus precios pasados, sin ningún otro dato, y no se almacenan ni se registran. Puede eliminar sus entradas o exportarlas desde la página de la colección.",
+      "local-storage": "Sus preferencias de visualización y sus búsquedas recientes se guardan en su navegador, en este dispositivo. Puede borrar sus búsquedas recientes desde el campo de búsqueda en cualquier momento. Su colección (inventario, lista de deseos y datos de compra) también se guarda allí y no se envía a nuestros servidores, con una excepción: cuando abre su colección, los números de sus sets y piezas se envían para obtener sus precios actuales y, para el inventario, sus precios pasados, sin ningún otro dato, y no se almacenan ni se registran. Puede eliminar sus entradas o exportarlas desde la página de la colección.",
       "title": "2. ¿UTILIZAMOS COOKIES?"
     },
     "external-links": {
@@ -206,7 +204,7 @@
       },
       "title": "1. ¿QUÉ INFORMACIÓN RECOPILAMOS?"
     },
-    "last-updated": "Última actualización: 30 de diciembre de 2026",
+    "last-updated": "Última actualización: 1 de enero de 2027",
     "policy-updates": {
       "description": "Podemos actualizar este Aviso de Privacidad de vez en cuando. La versión actualizada se marcará con una fecha \"Revised\" actualizada en la parte superior de este Aviso. Le recomendamos revisar este Aviso con frecuencia.",
       "title": "6. ¿ACTUALIZAMOS ESTE AVISO?"
@@ -448,8 +446,6 @@
     "unpriced": "Entradas sin precio: {{count}}",
     "value": {
       "title": "Valor estimado",
-      "show": "Mostrar el valor",
-      "hide": "Ocultar el valor",
       "estimate": "Esta estimación utiliza los precios medios que piden las tiendas de Brick Owl según el estado de cada entrada. No es un precio de venta.",
       "left-out": "Entradas excluidas de la diferencia: {{count}}",
       "paid": "Pagado",
