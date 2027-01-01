@@ -457,7 +457,7 @@
       "no-rate": "Items betaald in een valuta zonder bekende wisselkoers: {{count}}",
       "no-condition": "Items zonder staat (nieuw of gebruikt), waarvan de waarde onbekend is: {{count}}",
       "no-market-price": "Items zonder marktprijs: {{count}}",
-      "chart": "Betaald en waarde in de loop van de tijd",
+      "chart": "Waarde in de loop van de tijd",
       "chart-summary": "Van {{from}} tot {{to}}. Betaald: eerst {{paidFrom}}, aan het einde {{paidTo}}. Waarde: eerst {{valueFrom}}, aan het einde {{valueTo}}.",
       "value": "Waarde",
       "table": "Bedragen per dag tonen",

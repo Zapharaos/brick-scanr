@@ -457,7 +457,7 @@
       "no-rate": "Poster betalt i en valuta uden kendt kurs: {{count}}",
       "no-condition": "Poster uden stand (ny eller brugt), hvis værdi er ukendt: {{count}}",
       "no-market-price": "Poster uden markedspris: {{count}}",
-      "chart": "Betalt og værdi over tid",
+      "chart": "Værdi over tid",
       "chart-summary": "Fra {{from}} til {{to}}. Betalt: {{paidFrom}} først, {{paidTo}} til sidst. Værdi: {{valueFrom}} først, {{valueTo}} til sidst.",
       "value": "Værdi",
       "table": "Vis beløbene pr. dag",

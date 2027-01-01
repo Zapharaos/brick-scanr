@@ -131,6 +131,8 @@ export class SetComponent implements OnInit, OnDestroy {
   brickFilter: BrickFilter = 'all';
   protected readonly conditions = ['new', 'used'] as const;
   protected readonly brickFilters: BrickFilter[] = ['all', 'available', 'missing'];
+  /** Lines each availability would show, with the search and the other filters. */
+  protected counts: Record<BrickFilter, string> = {all: '0', available: '0', missing: '0'};
 
   constructor(
     private notificationUtilsService: NotificationUtilsService,
@@ -394,15 +396,24 @@ export class SetComponent implements OnInit, OnDestroy {
     if (!this.market) {
       const {total_price, missing_parts} = this.set ?? {};
       this.totals = [{source: 'lego', ...legoOffer(total_price), missing: missing_parts ?? 0, otherCurrency: 0}];
-      this.filteredBricks = BrickUtils.filterList(this.set?.bricks ?? [], this.globalFilterValue, this.brickFilter, translate);
+      this.showLines(availability => BrickUtils.filterList(this.set?.bricks ?? [], this.globalFilterValue, availability, translate));
       return;
     }
-    const filters: OfferFilters = {
-      availability: this.brickFilter, source: this.source, min: this.min, max: this.max,
+    const filters: Omit<OfferFilters, 'availability'> = {
+      source: this.source, min: this.min, max: this.max,
       condition: this.source === 'lego' ? 'all' : this.condition, // everything is new there
     };
-    const lines = this.lines.filter(({comparison}) => matchesFilters(comparison, filters, this.currency));
-    this.filteredBricks = BrickUtils.filterList(lines, this.globalFilterValue, 'all', translate);
+    const searched = BrickUtils.filterList(this.lines, this.globalFilterValue, 'all', translate);
+    this.showLines(availability => searched.filter(({comparison}) => matchesFilters(comparison, {...filters, availability}, this.currency)));
+  }
+
+  private showLines(linesOf: (availability: BrickFilter) => typeof this.filteredBricks): void {
+    const format = new Intl.NumberFormat(this.xLocale);
+    for (const availability of this.brickFilters) {
+      const lines = linesOf(availability);
+      this.counts[availability] = format.format(lines.length);
+      if (availability === this.brickFilter) this.filteredBricks = lines;
+    }
   }
 
   get filterCount(): number {

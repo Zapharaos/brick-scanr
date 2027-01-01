@@ -494,7 +494,7 @@
       "no-rate": "Entries paid in a currency without a known exchange rate: {{count}}",
       "no-condition": "Entries without a condition (new or used), whose value is unknown: {{count}}",
       "no-market-price": "Entries without a market price: {{count}}",
-      "chart": "Paid and value over time",
+      "chart": "Value over time",
       "chart-summary": "From {{from}} to {{to}}. Paid: {{paidFrom}} at first, {{paidTo}} at the end. Value: {{valueFrom}} at first, {{valueTo}} at the end.",
       "value": "Value",
       "table": "Show the amounts by day",

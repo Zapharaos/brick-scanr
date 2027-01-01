@@ -10,7 +10,7 @@ describe('SetComponent', () => {
     const route = {paramMap: new Subject<any>()};
     const prices = {load: jasmine.createSpy().and.returnValue(of(undefined))};
     const component = new SetComponent({} as any, {} as any, api, ws as any, {} as any, route as any,
-      {getCurrentLocaleConfig: () => getLocaleConfig(locale), getCurrency: () => 'USD'} as any, {} as any, {} as any, {setEntityName: () => {}} as any, prices as any);
+      {getCurrentLocaleConfig: () => getLocaleConfig(locale), getCurrency: () => 'USD', getXLocale: () => 'en-US'} as any, {instant: (key: string) => key} as any, {} as any, {setEntityName: () => {}} as any, prices as any);
     component.ngOnInit();
     component.setId = '75375';
     return {api, ws, prices, component};
@@ -57,6 +57,22 @@ describe('SetComponent', () => {
     state.next(SetState.COMPLETED);
     expect(prices.load).toHaveBeenCalledOnceWith([{type: 'part', id: '1'}, {type: 'part', id: '2'}]);
     expect(component.getBricks().map(({comparison}) => comparison?.cheapest)).toEqual(['used', undefined]);
+  });
+
+  it('counts the lines of each availability, with the search', () => {
+    const {component} = setup();
+    const brick = (i: number) => ({id: {element_id: `${i}`}, name: i % 2 ? 'Plate' : 'Tooth', price: i < 4 ? {cent_amount: 8} : undefined, status: i < 4 ? 1 : 0});
+    component.set = {bricks: Array.from({length: 10000}, (_, i) => brick(i))} as any;
+    component.applyFilter();
+    const {all, available, missing} = (component as any).counts;
+    expect(all).toBe('10,000');
+    for (const [filter, count] of [['available', available], ['missing', missing], ['all', all]]) {
+      component.brickFilter = filter;
+      component.applyFilter();
+      expect(component.getBricks().length.toLocaleString('en-US')).toBe(count);
+    }
+    component.onGlobalFilter({target: {value: 'tooth'}} as any);
+    expect((component as any).counts.all).toBe('5,000');
   });
 
   it('ignores the late answers for the previous set', () => {

@@ -55,7 +55,8 @@ export class InventoryValueComponent {
     if (typeof history === 'string' || history.currency !== this.market().currency) return undefined;
 
     const {points, entries, leftOut, later, carried} = valueChart(this.entries(), history);
-    const ticks = axisTicks(points.flatMap(({paid, value}) => value === undefined ? [paid] : [paid, value]));
+    // Fits the value alone: with the amount paid, often far from it, its variations would be flat
+    const ticks = axisTicks(points.flatMap(({value}) => value ?? []));
     const [low, high] = [ticks[0], ticks[ticks.length - 1]];
     const y = (amount: number) => 100 - (amount - low) / (high - low) * 100;
     const x = (day: number) => points.length === 1 ? 50 : day / (points.length - 1) * 100;
@@ -66,7 +67,6 @@ export class InventoryValueComponent {
       amount !== undefined && amounts[day + 1] === undefined && (day === amounts.length - 1 || amounts[day - 1] === undefined)
         ? `M${x(day)},${y(amount)}h.001` : '').join('');
     const values = points.map(({value}) => value);
-    const paid = points.map(point => point.paid);
     return {
       points, leftOut, later, carried,
       count: entries.length,
@@ -75,9 +75,8 @@ export class InventoryValueComponent {
       converted: entries.some(({converted}) => converted),
       hasGaps: values.includes(undefined),
       ticks: ticks.map(tick => ({y: y(tick), label: this.formatTick(tick, ticks[1] - low < 1)})),
-      paid: {line: line(paid), dots: dots(paid)},
       value: {line: line(values), dots: dots(values)},
-      hover: points.map(({value, paid}, day) => ({x: x(day), y: [value === undefined ? undefined : y(value), y(paid)]})),
+      hover: points.map(({value}, day) => ({x: x(day), y: [value === undefined ? undefined : y(value)]})),
       describe: (day: number) => ({title: this.formatDate(points[day].date), rows: [
         [this.translate.instant('collection.value.value'), this.formatAmount(points[day].value, this.market().approximate) ?? this.translate.instant('collection.value.gap')],
         [this.translate.instant('collection.value.paid'), this.formatAmount(points[day].paid, entries.some(({converted}) => converted))!],

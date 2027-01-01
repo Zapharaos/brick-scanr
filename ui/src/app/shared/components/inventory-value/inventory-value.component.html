@@ -45,66 +45,52 @@
 
   @if (chart(); as chart) {
     <div class="min-w-0 flex flex-col gap-2">
-      <div class="flex flex-wrap items-center gap-x-5">
-        <div class="flex items-center gap-1 mr-auto">
-          <h3 class="text-light">{{ 'collection.value.chart' | translate }}</h3>
-          <app-info [label]="'collection.value.chart' | translate">
-            @if (totals().value.amount; as value) {
-              <p>{{ 'collection.value.coverage' | translate:{
-                entries: chart.count, all: entries().length,
-                value: formatAmount(chart.covered, marketApproximate), total: formatAmount(value, marketApproximate),
-              } }}</p>
-            }
-            @if (chart.carried) {
-              <p>{{ 'collection.value.carried' | translate }}</p>
-            }
-            @if (chart.hasGaps) {
-              <p>{{ 'collection.value.gaps-note' | translate }}</p>
-            }
-            @if (chart.leftOut > 0) {
-              <p>{{ 'collection.value.chart-left-out' | translate:{ count: chart.leftOut } }}</p>
-            }
-            @if (chart.later > 0) {
-              <p>{{ 'collection.value.later' | translate:{ count: chart.later } }}</p>
-            }
-            @if (chart.undated > 0) {
-              <p>{{ 'collection.value.undated' | translate:{ count: chart.undated } }}</p>
-            }
-            @if (chart.points.length > 0) {
-              <table>
-                <caption class="sr-only">{{ 'collection.value.table' | translate }}</caption>
-                <thead>
-                  <tr class="text-light">
-                    <th scope="col" class="text-left font-normal">{{ 'collection.value.date' | translate }}</th>
-                    <th scope="col" class="pl-4 text-right font-normal">{{ 'collection.value.paid' | translate }}</th>
-                    <th scope="col" class="pl-4 text-right font-normal">{{ 'collection.value.value' | translate }}</th>
+      <div class="flex items-center gap-1">
+        <h3 class="text-light">{{ 'collection.value.chart' | translate }}</h3>
+        <app-info [label]="'collection.value.chart' | translate">
+          @if (totals().value.amount; as value) {
+            <p>{{ 'collection.value.coverage' | translate:{
+              entries: chart.count, all: entries().length,
+              value: formatAmount(chart.covered, marketApproximate), total: formatAmount(value, marketApproximate),
+            } }}</p>
+          }
+          @if (chart.carried) {
+            <p>{{ 'collection.value.carried' | translate }}</p>
+          }
+          @if (chart.hasGaps) {
+            <p>{{ 'collection.value.gaps-note' | translate }}</p>
+          }
+          @if (chart.leftOut > 0) {
+            <p>{{ 'collection.value.chart-left-out' | translate:{ count: chart.leftOut } }}</p>
+          }
+          @if (chart.later > 0) {
+            <p>{{ 'collection.value.later' | translate:{ count: chart.later } }}</p>
+          }
+          @if (chart.undated > 0) {
+            <p>{{ 'collection.value.undated' | translate:{ count: chart.undated } }}</p>
+          }
+          @if (chart.points.length > 0) {
+            <table>
+              <caption class="sr-only">{{ 'collection.value.table' | translate }}</caption>
+              <thead>
+                <tr class="text-light">
+                  <th scope="col" class="text-left font-normal">{{ 'collection.value.date' | translate }}</th>
+                  <th scope="col" class="pl-4 text-right font-normal">{{ 'collection.value.paid' | translate }}</th>
+                  <th scope="col" class="pl-4 text-right font-normal">{{ 'collection.value.value' | translate }}</th>
+                </tr>
+              </thead>
+              <tbody class="tabular-nums">
+                @for (point of chart.points; track point.date) {
+                  <tr>
+                    <th scope="row" class="text-left font-normal">{{ formatDate(point.date) }}</th>
+                    <td class="pl-4 text-right">{{ formatAmount(point.paid, chart.converted) }}</td>
+                    <td class="pl-4 text-right">{{ formatAmount(point.value, marketApproximate) ?? ('collection.value.gap' | translate) }}</td>
                   </tr>
-                </thead>
-                <tbody class="tabular-nums">
-                  @for (point of chart.points; track point.date) {
-                    <tr>
-                      <th scope="row" class="text-left font-normal">{{ formatDate(point.date) }}</th>
-                      <td class="pl-4 text-right">{{ formatAmount(point.paid, chart.converted) }}</td>
-                      <td class="pl-4 text-right">{{ formatAmount(point.value, marketApproximate) ?? ('collection.value.gap' | translate) }}</td>
-                    </tr>
-                  }
-                </tbody>
-              </table>
-            }
-          </app-info>
-        </div>
-        @if (chart.points.length > 1) {
-          <ul class="flex flex-wrap gap-x-5">
-            <li class="flex items-center gap-2">
-              <svg class="w-6 h-3" viewBox="0 0 24 12" aria-hidden="true"><path d="M0,6H24" class="stroke-[color:var(--text-primary-color)]" stroke-width="3"/></svg>
-              {{ 'collection.value.value' | translate }}
-            </li>
-            <li class="flex items-center gap-2">
-              <svg class="w-6 h-3" viewBox="0 0 24 12" aria-hidden="true"><path d="M0,6H24" class="stroke-[color:var(--p-text-color)]" stroke-width="2" stroke-dasharray="6 3"/></svg>
-              {{ 'collection.value.paid' | translate }}
-            </li>
-          </ul>
-        }
+                }
+              </tbody>
+            </table>
+          }
+        </app-info>
       </div>
       @if (chart.points.length > 1) {
         <div class="flex gap-2 pt-2">
@@ -125,10 +111,6 @@
               @for (tick of chart.ticks; track tick.y) {
                 <path [attr.d]="'M0,' + tick.y + 'H100'" class="stroke-surface-200 dark:stroke-surface-700" stroke-width="1" vector-effect="non-scaling-stroke"/>
               }
-              <g class="stroke-[color:var(--p-text-color)]">
-                <path [attr.d]="chart.paid.line" stroke-width="2" stroke-dasharray="6 4" vector-effect="non-scaling-stroke"/>
-                <path [attr.d]="chart.paid.dots" stroke-width="8" stroke-linecap="square" vector-effect="non-scaling-stroke"/>
-              </g>
               <g class="stroke-[color:var(--text-primary-color)]" stroke-linejoin="round">
                 <path [attr.d]="chart.value.line" stroke-width="3" vector-effect="non-scaling-stroke"/>
                 <path [attr.d]="chart.value.dots" stroke-width="8" stroke-linecap="round" vector-effect="non-scaling-stroke"/>

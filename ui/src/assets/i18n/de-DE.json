@@ -457,7 +457,7 @@
       "no-rate": "Einträge, die in einer Währung ohne bekannten Wechselkurs bezahlt wurden: {{count}}",
       "no-condition": "Einträge ohne Zustand (neu oder gebraucht), deren Wert unbekannt ist: {{count}}",
       "no-market-price": "Einträge ohne Marktpreis: {{count}}",
-      "chart": "Bezahlt und Wert im Zeitverlauf",
+      "chart": "Wert im Zeitverlauf",
       "chart-summary": "Vom {{from}} bis {{to}}. Bezahlt: anfangs {{paidFrom}}, am Ende {{paidTo}}. Wert: anfangs {{valueFrom}}, am Ende {{valueTo}}.",
       "value": "Wert",
       "table": "Beträge pro Tag anzeigen",

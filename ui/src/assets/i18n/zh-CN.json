@@ -457,7 +457,7 @@
       "no-rate": "以汇率未知的货币支付的条目：{{count}}",
       "no-condition": "未填写状况（全新或二手）、价值未知的条目：{{count}}",
       "no-market-price": "没有市场价格的条目：{{count}}",
-      "chart": "支付金额与价值的变化",
+      "chart": "价值的变化",
       "chart-summary": "从 {{from}} 到 {{to}}。已支付：最初 {{paidFrom}}，最后 {{paidTo}}。价值：最初 {{valueFrom}}，最后 {{valueTo}}。",
       "value": "价值",
       "table": "显示每日金额",

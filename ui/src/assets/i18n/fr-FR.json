@@ -493,7 +493,7 @@
       "no-rate": "Entrées payées dans une devise sans taux de change connu : {{count}}",
       "no-condition": "Entrées sans état (neuf ou occasion), dont la valeur est inconnue : {{count}}",
       "no-market-price": "Entrées sans prix de marché : {{count}}",
-      "chart": "Payé et valeur au fil du temps",
+      "chart": "Valeur au fil du temps",
       "chart-summary": "Du {{from}} au {{to}}. Payé : {{paidFrom}} au début, {{paidTo}} à la fin. Valeur : {{valueFrom}} au début, {{valueTo}} à la fin.",
       "value": "Valeur",
       "table": "Afficher les montants par jour",

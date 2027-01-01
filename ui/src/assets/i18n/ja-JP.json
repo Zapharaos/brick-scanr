@@ -457,7 +457,7 @@
       "no-rate": "為替レートが不明な通貨で支払った項目: {{count}}",
       "no-condition": "状態（新品・中古）が未入力で価値が不明な項目: {{count}}",
       "no-market-price": "市場価格のない項目: {{count}}",
-      "chart": "支払額と価値の推移",
+      "chart": "価値の推移",
       "chart-summary": "{{from}}から{{to}}まで。支払額: 最初は{{paidFrom}}、最後は{{paidTo}}。価値: 最初は{{valueFrom}}、最後は{{valueTo}}。",
       "value": "価値",
       "table": "日ごとの金額を表示",
