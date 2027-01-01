@@ -47,8 +47,9 @@
     "available-only": "Kun tilgængelige",
     "filter": {
       "all": "Alle",
-      "available": "Tilgængelige",
-      "missing": "Ikke fundet"
+      "available": "Til salg",
+      "missing": "Ikke fundet",
+      "label": "Dele, der vises"
     },
     "alternatives": {
       "basic": "Alternativer:",
@@ -77,9 +78,32 @@
     },
     "status": {
       "available": "Tilgængelig",
-      "label": "Status",
+      "label": "LEGO-status",
       "out-of-stock": "Udsolgt",
       "unknown": "Ukendt"
+    },
+    "per-unit": " /stk.",
+    "all-colors": "Denne del i alle farver",
+    "current": "Denne side",
+    "ids": {
+      "title": "Hvad numrene betyder",
+      "design": "Design: nummeret på formen, det samme i alle farver.",
+      "element": "Element: nummeret på formen i én bestemt farve, som bruges til at bestille delen."
+    },
+    "families": {
+      "26": "Sort",
+      "1": "Hvid",
+      "194": "Grå",
+      "21": "Rød",
+      "24": "Gul, beige",
+      "192": "Brun",
+      "23": "Blå",
+      "28": "Grøn",
+      "106": "Orange",
+      "221": "Lilla, lyserød",
+      "268": "Syrenlilla",
+      "346": "Metallisk",
+      "30": "Flerfarvet"
     }
   },
   "compare": {
@@ -130,13 +154,13 @@
       "priced-only": "Kun med pris",
       "results-found": {
         "one": "{{count}} resultat",
-        "other": "{{count}} resultater"
+        "other": "{{count}} resultater",
+        "partial": "{{count}} af {{total}} resultater. Præciser søgningen for at se de andre."
       },
       "sort": {
         "a-z": "A-Z",
         "id": "Identifikator",
         "label": "Sorter efter:",
-        "placeholder": "Sorter efter",
         "price-high-low": "Pris: høj til lav",
         "price-low-high": "Pris: lav til høj",
         "status": "Status",
@@ -162,8 +186,7 @@
     "minimum": "Minimum",
     "title": "Markedspladspriser",
     "unavailable": "Markedspladspriser er ikke tilgængelige",
-    "set": "Komplet sæt",
-    "from": "fra {{price}}"
+    "set": "Komplet sæt"
   },
   "privacy": {
     "agreement": {
@@ -270,7 +293,9 @@
     },
     "total-parts": "Samlede dele:",
     "parts-prices": "Enkelte dele",
-    "search-on": "Søg på"
+    "search-on": "Søg på",
+    "last-price": "Seneste pris på LEGO.com",
+    "parts-list": "Sættets dele"
   },
   "shared": {
     "errors": {
@@ -288,7 +313,7 @@
     },
     "price-unavailable": "Pris ikke tilgængelig",
     "settings-dialog": {
-      "locale": "Sprog",
+      "locale": "Sprog og region",
       "theme": "Tema",
       "title": "Indstillinger",
       "light": "Lyst",
@@ -398,6 +423,43 @@
         "usage": "Rebrickable® er en tredjepartstjeneste og et varemærke tilhørende Rebrickable Pty Ltd. En del af katalogdataene og billederne på Tjenesterne (især visse billeder af dele og sæt) stammer fra Rebrickable og bruges i overensstemmelse med Rebrickable API's brugsbetingelser."
       },
       "title": "2. Tredjepartskilder & overholdelse"
+    },
+    "last-updated": "Senest opdateret 1. januar 2027",
+    "services": {
+      "description": "BrickScanr er et personligt, ikke-kommercielt websted med værktøjer til at søge efter LEGO®-sæt, vise samlede oplysninger og sammenligne visse priser.",
+      "data-source": "BrickScanr skaber, ejer eller kontrollerer ikke de underliggende data, der vises i Tjenesterne. Alle sætoplysninger, beholdninger, deloplysninger, billeder og prisdata stammer fra tredjepartskilder, herunder blandt andet BrickLink, LEGO®, Rebrickable og Brick Owl.",
+      "purpose": "Tjenesterne leveres udelukkende til orientering.",
+      "title": "1. Vores tjenester"
+    },
+    "license": {
+      "grant": "I henhold til disse Vilkår giver BrickScanr dig en begrænset, ikke-eksklusiv, ikke-overdragelig og tilbagekaldelig licens til at tilgå og bruge Tjenesterne udelukkende til personlige, ikke-kommercielle formål.",
+      "restrictions-intro": "Du må ikke:",
+      "restrictions": {
+        "exploit": "gengive, videredistribuere eller kommercielt udnytte Tjenesterne eller deres indhold,",
+        "extract": "udtrække eller genbruge data i større mængder,",
+        "circumvent": "omgå tekniske beskyttelsesforanstaltninger,",
+        "claim": "gøre krav på ejerskab til tredjepartsdata, der tilgås via Tjenesterne."
+      },
+      "title": "4. Licenstilknyttelse"
+    },
+    "no-professional-advice": {
+      "description": "Alle oplysninger, der gives via Tjenesterne, leveres, som de er, og udelukkende til generel orientering. Intet på BrickScanr udgør juridisk, økonomisk, kommerciel eller professionel rådgivning.",
+      "title": "6. Ingen professionel rådgivning"
+    },
+    "privacy": {
+      "description": "BrickScanr indsamler ikke personoplysninger, tilbyder ikke brugerkonti og bruger ikke sporings- eller reklamecookies. Besøgsmåling foretages med et selvhostet, cookiefrit og anonymt analyseværktøj. Dine indstillinger (såsom tema, sprog eller valuta), dine seneste søgninger og din samling gemmes i din browser på din enhed.",
+      "refer": "Du kan finde flere oplysninger her:",
+      "title": "9. Fortrolighed"
+    },
+    "modifications": {
+      "description": "BrickScanr forbeholder sig retten til når som helst og uden varsel at ændre, suspendere eller indstille Tjenesterne. Disse Vilkår kan også blive opdateret fra tid til anden. Fortsat brug af Tjenesterne, efter at ændringer er offentliggjort, udgør en accept af de reviderede Vilkår.",
+      "title": "10. Ændringer til tjenesterne & vilkår"
+    },
+    "law": {
+      "governing": "Disse Vilkår er underlagt fransk lovgivning.",
+      "consumer": "Hvis du er forbruger med bopæl i Den Europæiske Union, kan du også være omfattet af ufravigelige forbrugerbeskyttelsesregler i dit bopælsland.",
+      "disputes": "Eventuelle tvister i forbindelse med disse Vilkår hører under de kompetente franske domstole.",
+      "title": "11. Gældende lov & værneting"
     }
   },
   "legal": {
@@ -443,7 +505,8 @@
     "condition": {
       "label": "Stand",
       "new": "Ny",
-      "used": "Brugt"
+      "used": "Brugt",
+      "help": "Nødvendig for at vurdere værdien."
     },
     "save": "Gem",
     "cancel": "Annuller",
@@ -481,7 +544,12 @@
       "approximate": "Omtrentligt: omregnet til den aktuelle kurs, også tidligere beløb",
       "first-day": "De første priser blev registreret {{date}}. Diagrammet vises fra den anden dag.",
       "no-chart": "Ingen af disse poster kan vises i diagrammet endnu.",
-      "trend": "Brick Owl-pris siden første registrering: fra {{first}} til {{last}}"
+      "trend": "Brick Owl-pris siden første registrering: fra {{first}} til {{last}}",
+      "reason": {
+        "condition": "Angiv stand",
+        "color": "Ukendt værdi uden farve",
+        "price": "Ingen markedspris"
+      }
     },
     "empty": {
       "inventory": "Din beholdning er tom. Tilføj et sæt eller en klods fra dens side.",
@@ -499,7 +567,13 @@
     "error": "Din browser kunne ikke læse eller gemme din samling.",
     "local-only-short": "Gemmes kun i denne browser",
     "edit-quantity": "Ændr antal",
-    "more": "Flere muligheder"
+    "more": "Flere muligheder",
+    "bought": "Købt",
+    "sort": {
+      "added": "Senest tilføjet",
+      "name": "Navn"
+    },
+    "color-help": "Værdien afhænger af farven. For at følge den skal du tilføje delen fra siden for dens farve, på listen på delens side."
   },
   "modal": {
     "delete": {
@@ -511,5 +585,16 @@
   "messages": {
     "yes": "Ja",
     "no": "Nej"
+  },
+  "primeng": {
+    "aria": {
+      "close": "Luk",
+      "pageLabel": "Side {page}",
+      "firstPageLabel": "Første side",
+      "lastPageLabel": "Sidste side",
+      "nextPageLabel": "Næste side",
+      "prevPageLabel": "Forrige side",
+      "listLabel": "Valgmuligheder"
+    }
   }
 }

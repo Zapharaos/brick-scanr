@@ -20,6 +20,7 @@
   // The yellow focus indicators are invisible (1.3:1) on the cream background
   --p-focus-ring-width: 2px;
   --p-focus-ring-color: var(--text-primary-color);
+  --p-button-text-primary-color: var(--text-primary-color); // the yellow is invisible on the cream background
   --p-button-primary-focus-ring-color: var(--text-primary-color);
   --p-form-field-focus-border-color: var(--text-primary-color);
 

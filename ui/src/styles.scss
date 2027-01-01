@@ -146,3 +146,7 @@ a:focus-visible {
 .bg-light-icon {
   background-color: var(--text-primary-color);
 }
+
+.p-toast {
+  max-width: calc(100vw - 2rem);
+}

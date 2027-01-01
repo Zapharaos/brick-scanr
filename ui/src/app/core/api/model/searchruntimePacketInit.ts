@@ -12,6 +12,10 @@ import { SearchruntimePacketType } from './searchruntimePacketType';
 
 export interface SearchruntimePacketInit { 
     /**
+     * items BrickLink found in all: only the first ones are sent
+     */
+    found?: number;
+    /**
      * total number of BrickLink results (sets + bricks)
      */
     total?: number;

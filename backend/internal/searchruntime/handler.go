@@ -55,6 +55,7 @@ func (h *Handler) RunSearch(
 	itemType string,
 	locale language.Tag,
 	totalResults int,
+	found int,
 	processFunc func(rt *Runtime),
 ) *Runtime {
 	h.mutex.Lock()
@@ -75,7 +76,7 @@ func (h *Handler) RunSearch(
 		h.removeRuntimeLocked(rt.ID)
 	}
 
-	rt := NewRuntime(query, locale, totalResults, h.wg, h.onRuntimeEnd)
+	rt := NewRuntime(query, locale, totalResults, found, h.wg, h.onRuntimeEnd)
 	rt.key = key
 	rt.Start()
 

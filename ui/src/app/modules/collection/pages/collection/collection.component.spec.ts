@@ -29,7 +29,8 @@ describe('CollectionComponent', () => {
       {provide: CollectionService, useValue: {items}}, {provide: PriceComparisonService, useValue: prices},
       {provide: ActivatedRoute, useValue: {queryParamMap: params}}, {provide: LocaleService, useValue: {getCurrency: () => 'EUR'}},
       {provide: NotificationUtilsService, useValue: {showToastErrorWithTranslate: () => {}}},
-      ...[AnalyticsService, Router, SearchService, TranslateService].map(provide => ({provide, useValue: {}})),
+      {provide: TranslateService, useValue: {stream: () => of({})}},
+      ...[AnalyticsService, Router, SearchService].map(provide => ({provide, useValue: {}})),
     ]});
     const component = TestBed.runInInjectionContext(() => new CollectionComponent()) as any;
     return {component, items, params, prices, market$, history$};
@@ -89,6 +90,24 @@ describe('CollectionComponent', () => {
     expect([component.searchable(), component.hasKinds()]).toEqual([false, false]);
     items.set([...[1, 2, 3, 4, 5].map(id => part(id, 'inventory')), {...part(6, 'inventory'), kind: 'set', number: '6'}]);
     expect([component.searchable(), component.hasKinds()]).toEqual([true, true]);
+  });
+
+  it('sorts the list, the unknown values last, and compares no price of a retired set', () => {
+    const {component, items, params, market$} = setup();
+    const price = (cent_amount: number) => ({lego_price: {cent_amount, currency_code: 'EUR'}, lego_date: new Date().toISOString().slice(0, 10)});
+    items.set([
+      {...part(1, 'inventory'), name: 'B', condition: 'new'}, {...part(2, 'inventory'), name: 'C', date: '2026-01-02'},
+      {...part(3, 'inventory'), name: 'A', condition: 'new', quantity: 3, date: '2026-05-01'},
+      {...part(4, 'wishlist'), ...price(900)}, {...part(5, 'wishlist'), ...price(9900), lego_retired: true}, {...part(6, 'wishlist'), ...price(1000)},
+    ]);
+    TestBed.tick();
+    market$.next({...market, prices: new Map([['part:1', {avg_new: 4}], ['part:3', {avg_new: 2}]])});
+    const sorted = (by: string) => { component.sort.set(by); return component.found().map(({id}: any) => id); };
+    expect([sorted('added'), sorted('name'), sorted('date'), sorted('value')]).toEqual([[1, 2, 3], [3, 1, 2], [3, 2, 1], [3, 1, 2]]);
+
+    params.next(convertToParamMap({list: 'wishlist'}));
+    expect(sorted('value')).toEqual([6, 4, 5]);
+    expect(component.sourceTotals()[0]).toEqual(jasmine.objectContaining({amount: 19, missing: 1}));
   });
 
   it('drops the pending answers when the page is left', () => {

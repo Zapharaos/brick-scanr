@@ -22,6 +22,13 @@ type SearchItem struct {
 	StrPCC          *string `json:"strPCC"`
 }
 
+// SearchResults holds the first page of the search, and how many items BrickLink found in all
+type SearchResults struct {
+	Sets  []SearchItem
+	Parts []SearchItem
+	Count struct{ Sets, Parts int }
+}
+
 type searchTypeList struct {
 	Type  string       `json:"type"`
 	Count int          `json:"count"`

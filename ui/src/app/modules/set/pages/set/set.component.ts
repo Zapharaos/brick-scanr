@@ -12,13 +12,14 @@ import {Tag} from "primeng/tag";
 import {TranslatePipe, TranslateService} from "@ngx-translate/core";
 import {BrickFilter, BrickUtils} from "@shared/utils/brick";
 import {PriceUtils} from '@shared/utils/price';
-import {SetDetailsResponse, SetExternal, SetBrick, SetFetchStatus, SetService, UtilsPrice} from '@core/api';
+import {SetDetailsResponse, SetExternal, SetBrick, SetFetchStatus, SetService, UtilsPrice, UtilsStatus} from '@core/api';
 import {NotificationUtilsService} from '@shared/services/notification-utils.service';
 import {SetService as WsSetService, ThrottleStatus} from '@modules/set/services/set.service';
 import {ThrottleState} from '@core/api';
 import {BasicLayoutComponent} from '@shared/layouts/basic-layout/basic-layout.component';
 import {SearchbarComponent} from '@shared/components/search/search.component';
 import {filter, finalize, map, Observable, of, Subscription, switchMap, take, timeout} from 'rxjs';
+import {InfoComponent} from '@shared/components/info/info.component';
 import {Skeleton} from 'primeng/skeleton';
 import {NgForOf, NgTemplateOutlet} from '@angular/common';
 import {environment} from '../../../../../environments/environment';
@@ -86,6 +87,7 @@ const toAmount = (text: string): number | undefined => {
     CollectionActionsComponent,
     MarketplacePricesComponent,
     ComparisonTotalsComponent,
+    InfoComponent,
   ],
   templateUrl: './set.component.html',
   styleUrl: './set.component.scss'
@@ -135,6 +137,10 @@ export class SetComponent implements OnInit, OnDestroy {
   protected min = '';
   protected max = '';
 
+  /** Large sets have hundreds of lines: all at once, each key typed in the filter would take seconds. */
+  protected readonly rows = 100;
+  protected first = 0;
+  private filterTimer?: ReturnType<typeof setTimeout>;
   filteredBricks: (SetBrick & { comparison?: Comparison })[] = [];
   globalFilterValue: string = '';
   brickFilter: BrickFilter = 'all';
@@ -146,7 +152,6 @@ export class SetComponent implements OnInit, OnDestroy {
 
   constructor(
     private notificationUtilsService: NotificationUtilsService,
-    private toastService: NotificationUtilsService,
     private setService: SetService,
     protected wsSetService: WsSetService,
     private router: Router,
@@ -192,8 +197,8 @@ export class SetComponent implements OnInit, OnDestroy {
   private findAgain(): void {
     const number = this.slug.match(/\d+$/)?.[0];
     const notFound = () => {
-      this.toastService.showToastErrorWithTranslate('home.search.errors.set-not-found');
-      this.router.navigate([this.localeService.getUrlPath()]);
+      this.router.navigate(['/' + this.localeService.getUrlPath(), 'not-found'],
+        {skipLocationChange: true, state: {notFound: 'home.search.errors.set-not-found'}});
     };
     if (!number) return notFound();
     this.detailsSubscription = this.searchService.findSet(number).pipe(timeout(20_000)).subscribe({
@@ -215,6 +220,8 @@ export class SetComponent implements OnInit, OnDestroy {
   /** Drops the set on display and its live session. */
   private clearData(): void {
     this.set = undefined;
+    this.first = 0;
+    clearTimeout(this.filterTimer);
     this.expanded.clear();
     this.filteredBricks = [];
     if (this.ws) {
@@ -417,12 +424,24 @@ export class SetComponent implements OnInit, OnDestroy {
 
   onGlobalFilter(event: Event): void {
     this.globalFilterValue = (event.target as HTMLInputElement).value;
+    this.filterSoon();
+  }
+
+  /** Not at each key. */
+  filterSoon(): void {
+    clearTimeout(this.filterTimer);
+    this.filterTimer = setTimeout(() => this.filter(), 200);
+  }
+
+  /** On the user's demand: back to the first page, unlike when new parts arrive. */
+  filter(): void {
+    this.first = 0;
     this.applyFilter();
   }
 
   /** Kept in a field: the table resets when it is given a new array. */
   applyFilter(): void {
-    const translate = (key: string) => this.translateService.instant(key);
+    const {translate} = this;
     if (!this.market) {
       const {total_price, missing_parts} = this.set ?? {};
       this.totals = [{source: 'lego', ...legoOffer(total_price), missing: missing_parts ?? 0, otherCurrency: 0}];
@@ -440,7 +459,7 @@ export class SetComponent implements OnInit, OnDestroy {
 
   toggleSource(source: PriceSource): void {
     this.cheapest = this.cheapest === source ? undefined : source;
-    this.applyFilter();
+    this.filter();
   }
 
   private showLines(linesOf: (availability: BrickFilter) => typeof this.filteredBricks): void {
@@ -463,7 +482,7 @@ export class SetComponent implements OnInit, OnDestroy {
   resetFilters(): void {
     this.cheapest = undefined;
     this.min = this.max = '';
-    this.applyFilter();
+    this.filter();
   }
 
   lineTotal(offer: Offer, quantity = 0): Offer {
@@ -624,5 +643,7 @@ export class SetComponent implements OnInit, OnDestroy {
 
   protected readonly BrickUtils = BrickUtils;
   protected readonly SetUtils = SetUtils;
+  protected readonly UtilsStatus = UtilsStatus;
+  protected readonly translate = (key: string): string => this.translateService.instant(key);
   protected readonly PriceUtils = PriceUtils;
 }

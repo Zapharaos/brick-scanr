@@ -16,3 +16,9 @@ it('filterList combines the text and the availability or the missing references'
   expect(names('', 'missing')).toEqual(['PLATE 2X2']);
   expect(names('tile', 'missing')).toEqual([]);
 });
+
+it('finds a color in the language of the page too', () => {
+  const bricks = [{name: 'PLATE', color: {name: 'Black', family_key: '26'}}, {name: 'TILE', color: {name: 'White', family_key: '999'}}, {name: 'BEAM'}];
+  const found = (text: string) => BrickUtils.filterList(bricks, text, 'all', key => key === 'brick.families.26' ? 'Noir' : key).map(b => b.name);
+  expect([found('noir'), found('black'), found('families')]).toEqual([['PLATE'], ['PLATE'], []]);
+});

@@ -45,7 +45,11 @@
 
                     <span role="status" class="text-light">
                       @if (!loading() && !isWsLoading()) {
-                        {{ resultsFoundKey(filteredResults().length) | translate:{ count: filteredResults().length} }}
+                        @if (found(); as total) {
+                          {{ 'home.search.results-found.partial' | translate:{ count: filteredResults().length, total: formatNumber(total) } }}
+                        } @else {
+                          {{ resultsFoundKey(filteredResults().length) | translate:{ count: filteredResults().length} }}
+                        }
                       }
                     </span>
                   </div>

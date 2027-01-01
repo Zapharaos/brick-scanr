@@ -2,6 +2,7 @@
   [(visible)]="visible"
   (onHide)="onDialogHide()"
   [draggable]="false"
+  [closeAriaLabel]="'primeng.aria.close' | translate"
   [modal]="true"
   [style]="{ width: 'min(25rem, calc(100vw - 2rem))' }"
   header="{{ 'shared.settings-dialog.title' | translate }}">
@@ -27,19 +28,20 @@
     </div>
 
     <!-- Locale Selector (Language + Region + Currency) -->
-    <div class="flex items-center justify-between">
-      <label for="localeSelect" class="font-bold mr-4">
+    <div class="flex flex-col gap-2">
+      <label id="localeLabel" for="localeSelect" class="font-bold">
         {{ 'shared.settings-dialog.locale' | translate }}
       </label>
       <p-select
         inputId="localeSelect"
+        ariaLabelledBy="localeLabel localeSelect"
         [options]="availableLocales"
         [(ngModel)]="selectedLocale"
         (onChange)="changeLocale($event.value)"
         appendTo="body"
         optionLabel="label"
         optionValue="code"
-        class="ml-4 min-w-[10rem]">
+        class="w-full">
         <ng-template let-locale pTemplate="item">
           <div class="flex items-center gap-2">
             <span>{{ locale.label }}</span>

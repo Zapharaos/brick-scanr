@@ -47,8 +47,9 @@
     "available-only": "Solo disponibles",
     "filter": {
       "all": "Todas",
-      "available": "Disponibles",
-      "missing": "No encontradas"
+      "available": "A la venta",
+      "missing": "No encontradas",
+      "label": "Piezas que mostrar"
     },
     "alternatives": {
       "basic": "Alternativas:",
@@ -77,9 +78,32 @@
     },
     "status": {
       "available": "Disponible",
-      "label": "Estado",
+      "label": "Estado en LEGO",
       "out-of-stock": "Agotado",
       "unknown": "Desconocido"
+    },
+    "per-unit": " /ud.",
+    "all-colors": "Esta pieza en todos sus colores",
+    "current": "Esta página",
+    "ids": {
+      "title": "Qué significan los números",
+      "design": "Diseño: número de la forma, igual en todos los colores.",
+      "element": "Elemento: número de la forma en un color concreto, el que sirve para pedir la pieza."
+    },
+    "families": {
+      "26": "Negro",
+      "1": "Blanco",
+      "194": "Gris",
+      "21": "Rojo",
+      "24": "Amarillo, beige",
+      "192": "Marrón",
+      "23": "Azul",
+      "28": "Verde",
+      "106": "Naranja",
+      "221": "Morado, rosa",
+      "268": "Lila",
+      "346": "Metalizado",
+      "30": "Multicolor"
     }
   },
   "compare": {
@@ -130,13 +154,13 @@
       "priced-only": "Solo con precio",
       "results-found": {
         "one": "{{count}} resultado",
-        "other": "{{count}} resultados"
+        "other": "{{count}} resultados",
+        "partial": "{{count}} resultados de {{total}}. Precise la búsqueda para ver los demás."
       },
       "sort": {
         "a-z": "A-Z",
         "id": "Identificador",
         "label": "Ordenar por:",
-        "placeholder": "Ordenar por",
         "price-high-low": "Precio: alto a bajo",
         "price-low-high": "Precio: bajo a alto",
         "status": "Estado",
@@ -162,8 +186,7 @@
     "minimum": "Mínimo",
     "title": "Precios del marketplace",
     "unavailable": "Precios del marketplace no disponibles",
-    "set": "Set completo",
-    "from": "desde {{price}}"
+    "set": "Set completo"
   },
   "privacy": {
     "agreement": {
@@ -270,7 +293,9 @@
     },
     "total-parts": "Total de piezas:",
     "parts-prices": "Piezas por separado",
-    "search-on": "Buscar en"
+    "search-on": "Buscar en",
+    "last-price": "Último precio en LEGO.com",
+    "parts-list": "Piezas del set"
   },
   "shared": {
     "errors": {
@@ -288,7 +313,7 @@
     },
     "price-unavailable": "Precio no disponible",
     "settings-dialog": {
-      "locale": "Idioma",
+      "locale": "Idioma y región",
       "theme": "Tema",
       "title": "Ajustes",
       "light": "Claro",
@@ -398,6 +423,43 @@
         "usage": "Rebrickable® es un servicio de terceros y una marca de Rebrickable Pty Ltd. Parte de los datos de catálogo y las imágenes mostradas en los Servicios (en particular ciertas imágenes de piezas y sets) proviene de Rebrickable y se utiliza de acuerdo con los términos de uso de la API de Rebrickable."
       },
       "title": "2. Fuentes de datos de terceros y cumplimiento"
+    },
+    "last-updated": "Última actualización: 1 de enero de 2027",
+    "services": {
+      "description": "BrickScanr es un sitio web personal y no comercial que ofrece herramientas para buscar sets LEGO®, mostrar información agregada y comparar ciertos precios.",
+      "data-source": "BrickScanr no crea, posee ni controla los datos subyacentes mostrados en los Servicios. Toda la información de los sets, los inventarios, los detalles de las piezas, las imágenes y los precios proceden de fuentes de terceros, entre ellas BrickLink, LEGO®, Rebrickable y Brick Owl.",
+      "purpose": "Los Servicios se ofrecen únicamente con fines informativos.",
+      "title": "1. Nuestros servicios"
+    },
+    "license": {
+      "grant": "Con sujeción a estos Términos, BrickScanr le concede una licencia limitada, no exclusiva, intransferible y revocable para acceder a los Servicios y utilizarlos únicamente con fines personales y no comerciales.",
+      "restrictions-intro": "Usted no puede:",
+      "restrictions": {
+        "exploit": "reproducir, redistribuir o explotar comercialmente los Servicios o su contenido,",
+        "extract": "extraer o reutilizar datos de forma masiva,",
+        "circumvent": "eludir las medidas técnicas de protección,",
+        "claim": "reclamar la propiedad de datos de terceros a los que se accede a través de los Servicios."
+      },
+      "title": "4. Licencia"
+    },
+    "no-professional-advice": {
+      "description": "Toda la información ofrecida a través de los Servicios se proporciona tal cual y únicamente con fines informativos generales. Nada de lo contenido en BrickScanr constituye asesoramiento jurídico, financiero, comercial o profesional.",
+      "title": "6. Sin asesoramiento profesional"
+    },
+    "privacy": {
+      "description": "BrickScanr no recopila datos personales, no ofrece cuentas de usuario y no utiliza cookies de seguimiento ni de publicidad. La medición de audiencia se realiza con una herramienta de análisis autoalojada, sin cookies y anónima. Sus preferencias (como el tema, el idioma o la moneda), sus búsquedas recientes y su colección se guardan en su navegador, en su dispositivo.",
+      "refer": "Para más información, consulte:",
+      "title": "9. Privacidad"
+    },
+    "modifications": {
+      "description": "BrickScanr se reserva el derecho de modificar, suspender o interrumpir los Servicios en cualquier momento y sin previo aviso. Estos Términos también pueden actualizarse periódicamente. El uso continuado de los Servicios tras la publicación de los cambios constituye la aceptación de los Términos revisados.",
+      "title": "10. Modificaciones a los servicios y términos"
+    },
+    "law": {
+      "governing": "Estos Términos se rigen por la legislación francesa.",
+      "consumer": "Si usted es un consumidor residente en la Unión Europea, también puede acogerse a las disposiciones imperativas de protección del consumidor aplicables en su país de residencia.",
+      "disputes": "Cualquier controversia relacionada con estos Términos será competencia de los tribunales franceses competentes.",
+      "title": "11. Ley aplicable y jurisdicción"
     }
   },
   "legal": {
@@ -443,7 +505,8 @@
     "condition": {
       "label": "Estado",
       "new": "Nuevo",
-      "used": "Usado"
+      "used": "Usado",
+      "help": "Necesario para estimar el valor."
     },
     "save": "Guardar",
     "cancel": "Cancelar",
@@ -481,7 +544,12 @@
       "approximate": "Aproximado: convertido al tipo de cambio actual, incluidos los importes pasados",
       "first-day": "Primeros precios registrados el {{date}}. El gráfico aparece a partir del segundo día.",
       "no-chart": "Ninguna de estas entradas puede aparecer aún en el gráfico.",
-      "trend": "Precio de Brick Owl desde su primer registro: de {{first}} a {{last}}"
+      "trend": "Precio de Brick Owl desde su primer registro: de {{first}} a {{last}}",
+      "reason": {
+        "condition": "Indicar el estado",
+        "color": "Valor desconocido sin color",
+        "price": "Sin precio de mercado"
+      }
     },
     "empty": {
       "inventory": "Su inventario está vacío. Añada un set o una pieza desde su página.",
@@ -499,7 +567,13 @@
     "error": "Su navegador no ha podido leer o guardar su colección.",
     "local-only-short": "Guardada solo en este navegador",
     "edit-quantity": "Cambiar la cantidad",
-    "more": "Más opciones"
+    "more": "Más opciones",
+    "bought": "Comprado",
+    "sort": {
+      "added": "Añadidos recientemente",
+      "name": "Nombre"
+    },
+    "color-help": "El valor depende del color. Para seguirlo, añada la pieza desde la página de su color, en la lista de la página de la pieza."
   },
   "modal": {
     "delete": {
@@ -511,5 +585,16 @@
   "messages": {
     "yes": "Sí",
     "no": "No"
+  },
+  "primeng": {
+    "aria": {
+      "close": "Cerrar",
+      "pageLabel": "Página {page}",
+      "firstPageLabel": "Primera página",
+      "lastPageLabel": "Última página",
+      "nextPageLabel": "Página siguiente",
+      "prevPageLabel": "Página anterior",
+      "listLabel": "Opciones"
+    }
   }
 }

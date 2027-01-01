@@ -11,6 +11,7 @@ import {InputIcon} from 'primeng/inputicon';
 import {InputNumber} from 'primeng/inputnumber';
 import {InputText} from 'primeng/inputtext';
 import {Menu} from 'primeng/menu';
+import {Select} from 'primeng/select';
 import {SelectButton} from 'primeng/selectbutton';
 import {Skeleton} from 'primeng/skeleton';
 import {SearchService} from '@shared/services/search.service';
@@ -36,6 +37,8 @@ import {differenceClass, EntryValue, entryValue, itemQueries, sparkline} from '@
 /** Like the server, takes a LEGO.com price for unknown after 30 days. */
 const LEGO_PRICE_MAX_AGE = 30 * 24 * 3600 * 1000;
 
+type Sort = 'added' | 'value' | 'name' | 'date';
+
 /** A shorter list can be read at a glance. */
 const SEARCH_FROM = 6;
 
@@ -43,7 +46,7 @@ const SEARCH_FROM = 6;
   selector: 'app-collection',
   imports: [
     BasicLayoutComponent, Button, ChartHoverComponent, CollectionDialogComponent, ComparisonTotalsComponent, ConfirmDialog, DataView, FormsModule, IconField, InputIcon,
-    ButtonDirective, InputNumber, InputText, InventoryValueComponent, ItemImageComponent, Menu, PrimeTemplate, RouterLink, SelectButton, Skeleton, TranslatePipe,
+    ButtonDirective, InputNumber, InputText, InventoryValueComponent, ItemImageComponent, Menu, PrimeTemplate, RouterLink, Select, SelectButton, Skeleton, TranslatePipe,
   ],
   templateUrl: './collection.component.html',
 })
@@ -68,6 +71,7 @@ export class CollectionComponent implements OnInit {
     map(params => parseSearchType(params.get('type')) ?? 'all')), {requireSync: true});
   protected readonly loaded = signal(false);
   protected readonly search = signal('');
+  protected readonly sort = signal<Sort>('added');
   private readonly page = signal(0);
   /** Set whose page is being looked up. */
   protected readonly opening = signal<number | undefined>(undefined);
@@ -80,13 +84,27 @@ export class CollectionComponent implements OnInit {
   private readonly inList = computed(() => this.all().filter(({list}) => list === this.current()));
   protected readonly isEmpty = computed(() => this.inList().length === 0);
   protected readonly searchable = computed(() => this.inList().length >= SEARCH_FROM || this.search() !== '');
+  protected readonly sortable = computed(() => this.inList().length > 1);
   /** Only useful with sets and bricks in the list. */
   protected readonly hasKinds = computed(() => this.kind() !== 'all' || new Set(this.inList().map(({kind}) => kind)).size > 1);
   protected readonly listed = computed(() => this.inList().filter(({kind}) => this.kind() === 'all' || kind === this.kind()));
   protected readonly found = computed(() => {
     const search = this.search().trim().toLowerCase();
-    return this.listed().filter(({name, number, element_id, design_id, color}) =>
+    const found = this.listed().filter(({name, number, element_id, design_id, color}) =>
       [name, number, element_id, design_id, color].some(text => text?.toLowerCase().includes(search)));
+    const sort = this.sort();
+    if (sort === 'name') return found.sort((a, b) => a.name.localeCompare(b.name));
+    if (sort === 'date') return found.sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
+    if (sort === 'value') return found.sort((a, b) => this.amount(b) - this.amount(a));
+    return found;
+  });
+  private readonly sortLabels = toSignal(this.translate.stream(
+    ['collection.sort.added', 'collection.sort.name', 'collection.value.value', 'collection.date']), {initialValue: {} as Record<string, string>});
+  protected readonly sortOptions = computed(() => {
+    const options: {value: Sort; label: string}[] = [{value: 'added', label: 'collection.sort.added'}, {value: 'name', label: 'collection.sort.name'}];
+    if (this.market()) options.push({value: 'value', label: 'collection.value.value'});
+    if (this.current() === 'inventory') options.push({value: 'date', label: 'collection.date'});
+    return options.map(({value, label}) => ({value, label: this.sortLabels()[label]}));
   });
   /** Stays on an existing page when the list gets shorter. */
   protected readonly first = computed(() =>
@@ -118,7 +136,7 @@ export class CollectionComponent implements OnInit {
     const market = this.market();
     return new Map(market && this.listed().map((item): [number, Comparison] => {
       const recent = item.lego_date && Date.now() - Date.parse(item.lego_date) < LEGO_PRICE_MAX_AGE;
-      return [item.id!, comparePrices(legoOffer(recent ? item.lego_price : undefined), itemQueries(item), market, this.localeService.getCurrency())];
+      return [item.id!, comparePrices(legoOffer(recent && !item.lego_retired ? item.lego_price : undefined), itemQueries(item), market, this.localeService.getCurrency())];
     }));
   });
   protected readonly sourceTotals = computed(() =>
@@ -150,6 +168,12 @@ export class CollectionComponent implements OnInit {
     }));
   });
 
+  /** Value in the inventory, lowest price in the wishlist. The unknown ones come last. */
+  private amount({id}: CollectionItem): number {
+    const comparison = this.comparisons().get(id!);
+    return (this.current() === 'inventory' ? this.values().get(id!)?.value : comparison?.cheapest && comparison.offers[comparison.cheapest].amount) ?? -1;
+  }
+
   constructor() {
     // At first, then when an item joins the collection or the inventory
     const isNew = (queries: BrickowlQuery[], asked: Set<string>) => queries.some(query => !asked.has(queryKey(query)));
@@ -168,6 +192,7 @@ export class CollectionComponent implements OnInit {
   protected show(list: CollectionList, kind: string): void {
     this.cancelLookup();
     this.page.set(0);
+    if (list !== this.current()) this.sort.set('added');
     this.router.navigate([], {
       queryParams: {list: list === 'wishlist' ? list : null, type: kind === 'all' ? null : kind},
       replaceUrl: true,
@@ -200,6 +225,11 @@ export class CollectionComponent implements OnInit {
     this.search.set(search);
   }
 
+  protected onSort(sort: Sort): void {
+    this.page.set(0);
+    this.sort.set(sort);
+  }
+
   protected onPage(first: number): void {
     this.page.set(first / this.rows);
   }
@@ -210,10 +240,11 @@ export class CollectionComponent implements OnInit {
     }
   }
 
-  protected remove(item: CollectionItem): void {
+  /** `opener` gets the focus back when the user gives up. */
+  protected remove(item: CollectionItem, opener = document.activeElement as HTMLElement | null): void {
     this.toast.showDeleteConfirmation(
       () => this.collection.remove(item).catch(() => this.showError()),
-      undefined,
+      () => setTimeout(() => opener?.focus()), // once the dialog is closed
       this.translate.instant('collection.remove-message', {name: item.name}),
     );
   }
@@ -227,9 +258,10 @@ export class CollectionComponent implements OnInit {
   }
 
   protected openWishMenu(event: Event, menu: Menu, item: CollectionItem, dialog: CollectionDialogComponent): void {
+    const opener = event.currentTarget as HTMLElement;
     this.menuItems = [
       {label: this.translate.instant('collection.edit-quantity'), icon: 'pi pi-pencil', command: () => dialog.open(item, true)},
-      {label: this.translate.instant('collection.remove'), icon: 'pi pi-trash', command: () => this.remove(item)},
+      {label: this.translate.instant('collection.remove'), icon: 'pi pi-trash', command: () => this.remove(item, opener)},
     ];
     menu.toggle(event);
   }

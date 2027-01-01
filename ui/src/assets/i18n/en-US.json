@@ -47,8 +47,9 @@
     "available-only": "Available only",
     "filter": {
       "all": "All",
-      "available": "Available",
-      "missing": "Not found"
+      "available": "For sale",
+      "missing": "Not found",
+      "label": "Parts to show"
     },
     "alternatives": {
       "basic": "Alternatives:",
@@ -77,9 +78,32 @@
     },
     "status": {
       "available": "Available",
-      "label": "Status",
+      "label": "LEGO status",
       "out-of-stock": "Out of Stock",
       "unknown": "Unknown"
+    },
+    "per-unit": " each",
+    "all-colors": "This part in all its colors",
+    "current": "This page",
+    "ids": {
+      "title": "What the numbers mean",
+      "design": "Design: number of the shape, the same in every color.",
+      "element": "Element: number of the shape in one color, the one to use to order the part."
+    },
+    "families": {
+      "26": "Black",
+      "1": "White",
+      "194": "Grey, gray",
+      "21": "Red",
+      "24": "Yellow, beige",
+      "192": "Brown",
+      "23": "Blue",
+      "28": "Green",
+      "106": "Orange",
+      "221": "Purple, pink",
+      "268": "Lilac",
+      "346": "Metallic",
+      "30": "Multicolored"
     }
   },
   "compare": {
@@ -130,13 +154,13 @@
       "priced-only": "With a price only",
       "results-found": {
         "one": "{{count}} result",
-        "other": "{{count}} results"
+        "other": "{{count}} results",
+        "partial": "{{count}} results out of {{total}}. Refine the search to see the others."
       },
       "sort": {
         "a-z": "A-Z",
         "id": "Identifier",
         "label": "Sort by:",
-        "placeholder": "Sort By",
         "price-high-low": "Price: High to Low",
         "price-low-high": "Price: Low to High",
         "status": "Status",
@@ -162,8 +186,7 @@
     "minimum": "Minimum",
     "title": "Marketplace prices",
     "unavailable": "Marketplace prices unavailable",
-    "set": "Complete set",
-    "from": "from {{price}}"
+    "set": "Complete set"
   },
   "privacy": {
     "agreement": {
@@ -270,7 +293,9 @@
     },
     "total-parts": "Total parts:",
     "parts-prices": "Parts bought separately",
-    "search-on": "Search on"
+    "search-on": "Search on",
+    "last-price": "Last LEGO.com price",
+    "parts-list": "Parts of the set"
   },
   "shared": {
     "errors": {
@@ -288,7 +313,7 @@
     },
     "price-unavailable": "Price unavailable",
     "settings-dialog": {
-      "locale": "Locale",
+      "locale": "Language and region",
       "theme": "Theme",
       "title": "Settings",
       "light": "Light",
@@ -360,7 +385,7 @@
       },
       "title": "3. Intellectual property"
     },
-    "last-updated": "Last updated December 30, 2026",
+    "last-updated": "Last updated January 1, 2027",
     "law": {
       "consumer": "If you are a consumer residing in the European Union, you may also benefit from mandatory consumer protection provisions applicable in your country of residence.",
       "disputes": "Any disputes arising in connection with these Terms shall fall under the jurisdiction of the competent French courts.",
@@ -387,7 +412,7 @@
       "title": "6. No professional advice"
     },
     "privacy": {
-      "description": "BrickScanr does not collect personal data, does not provide user accounts, and does not use tracking or advertising cookies. Audience measurement is performed with a self-hosted, cookieless, and anonymous analytics tool. Limited browser local storage may be used solely to store user preferences (such as theme, language, or currency).",
+      "description": "BrickScanr does not collect personal data, does not provide user accounts, and does not use tracking or advertising cookies. Audience measurement is performed with a self-hosted, cookieless, and anonymous analytics tool. Your preferences (such as theme, language, or currency), your recent searches, and your collection are stored in your browser, on your device.",
       "refer": "For more information, please refer to:",
       "title": "9. Privacy"
     },
@@ -480,7 +505,8 @@
     "condition": {
       "label": "Condition",
       "new": "New",
-      "used": "Used"
+      "used": "Used",
+      "help": "Needed to estimate the value."
     },
     "save": "Save",
     "cancel": "Cancel",
@@ -518,7 +544,12 @@
       "approximate": "Approximate: converted at the current exchange rate, past amounts included",
       "first-day": "First prices recorded on {{date}}. The chart appears from the second day.",
       "no-chart": "None of these entries can be on the chart yet.",
-      "trend": "Brick Owl price since it is recorded: from {{first}} to {{last}}"
+      "trend": "Brick Owl price since it is recorded: from {{first}} to {{last}}",
+      "reason": {
+        "condition": "Set the condition",
+        "color": "Value unknown without a color",
+        "price": "No market price"
+      }
     },
     "empty": {
       "inventory": "Your inventory is empty. Add a set or a brick from its page.",
@@ -536,7 +567,13 @@
     "error": "Your browser could not read or save your collection.",
     "local-only-short": "Saved in this browser only",
     "edit-quantity": "Change quantity",
-    "more": "More options"
+    "more": "More options",
+    "bought": "Bought",
+    "sort": {
+      "added": "Recently added",
+      "name": "Name"
+    },
+    "color-help": "The value depends on the color. To follow it, add this part from the page of its color, in the list of the part page."
   },
   "modal": {
     "delete": {
@@ -548,5 +585,16 @@
   "messages": {
     "yes": "Yes",
     "no": "No"
+  },
+  "primeng": {
+    "aria": {
+      "close": "Close",
+      "pageLabel": "Page {page}",
+      "firstPageLabel": "First page",
+      "lastPageLabel": "Last page",
+      "nextPageLabel": "Next page",
+      "prevPageLabel": "Previous page",
+      "listLabel": "Options"
+    }
   }
 }

@@ -21,7 +21,7 @@ describe('SearchService streaming', () => {
     spyOn(service, 'connectSearchWebSocket').and.returnValue(packets);
     service.runSearchWebSocket('id', 'falcon', 'set', false, {onLoadingDone: () => undefined, onError: () => undefined});
 
-    packets.next({type: SearchruntimePacketType.PacketTypeInit, total: 2});
+    packets.next({type: SearchruntimePacketType.PacketTypeInit, total: 2, found: 40});
     expect(service.wsProgress()).toEqual({query: 'falcon', type: 'set', done: 0, total: 2});
     expect(service.getCachedSearchResult('falcon', 'set')).toBeNull();
 
@@ -29,6 +29,7 @@ describe('SearchService streaming', () => {
     packets.next({type: SearchruntimePacketType.PacketTypeComplete});
     expect(service.wsProgress()).toBeNull();
     expect(service.getCachedSearchResult('falcon', 'set')?.results.length).toBe(2);
+    expect(service.getCachedSearchResult('falcon', 'set')?.found).toBe(40);
     expect(service.getCachedSearchResult('falcon')).withContext('another type').toBeNull();
     sessionStorage.clear();
   });

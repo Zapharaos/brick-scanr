@@ -17,12 +17,12 @@ describe('MarketplacePricesComponent', () => {
   };
   const cells = (element: Element) => [...element.querySelectorAll('td')].map(cell => cell.textContent);
 
-  it('shows the lowest prices with their credit, the others on demand, and never an unknown price as 0', () => {
+  it('shows the average prices with their credit, the others on demand, and never an unknown price as 0', () => {
     const {api, element, fixture} = render(of({available: true, currency: 'USD', approximate: true, prices: [
       {type: 'part', id: '300121', min_new: 0.0042, avg_new: 1.5, lots_new: 3, lots_used: 0, date: '2026-01-02', url: 'https://www.brickowl.com/boid/1-2'},
     ]}));
     expect(api.fetchMarketplacePrices).toHaveBeenCalledOnceWith({items: [{type: 'part', id: '300121'}]});
-    expect([...element.querySelectorAll('dd')].map(price => price.textContent!.trim())).toEqual(['marketplace.from', 'brick.status.unknown']);
+    expect([...element.querySelectorAll('dd')].map(price => price.textContent!.trim())).toEqual(['≈ $1.50', 'brick.status.unknown']);
     expect(element.querySelector('a')!.href).toBe('https://www.brickowl.com/boid/1-2');
 
     element.querySelector<HTMLElement>('app-info button')!.click();

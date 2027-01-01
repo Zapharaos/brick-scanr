@@ -34,6 +34,9 @@ export class ThemeUtils {
   static loadAndApply(): void {
     const theme = this.get();
     this.apply(theme);
+    if (this.hasWindow) {
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => this.apply(this.get()));
+    }
   }
 
   static setAndApply(theme: string): void {

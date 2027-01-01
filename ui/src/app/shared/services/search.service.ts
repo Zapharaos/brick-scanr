@@ -39,6 +39,8 @@ export interface SearchResult {
   results: any[];
   query: string;
   type?: SearchType;
+  /** Items found in all, when only the first ones were sent. */
+  found?: number;
 }
 
 // Add dataview layout enum and storage helpers
@@ -254,6 +256,7 @@ export class SearchService {
 
     const accumulated: any[] = [];
     let expectedTotal = 0;
+    let found: number | undefined;
     let navigatedEarly = false;
     // The user may have opened another page since: results must not pull them back
     const startUrl = this.router.url;
@@ -265,6 +268,7 @@ export class SearchService {
           case SearchruntimePacketType.PacketTypeInit: {
             const initPacket = packet as SearchruntimePacketInit;
             expectedTotal = initPacket.total ?? 0;
+            found = (initPacket.found ?? 0) > expectedTotal ? initPacket.found : undefined;
             this.wsProgress.set({ query, type, done: 0, total: expectedTotal });
 
             if (expectedTotal !== 1) {
@@ -309,7 +313,7 @@ export class SearchService {
               const finalStatus = accumulated.length === 0
                 ? SEARCH_STATUS.NO_RESULTS
                 : SEARCH_STATUS.MULTIPLE;
-              this.emitSearchResult({ status: finalStatus, results: accumulated, query, type });
+              this.emitSearchResult({ status: finalStatus, results: accumulated, query, type, found });
               this.trackSearch(finalStatus, accumulated.length, query);
             }
             this.wsProgress.set(null);

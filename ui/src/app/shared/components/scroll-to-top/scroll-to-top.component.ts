@@ -13,6 +13,7 @@ import {TranslatePipe} from '@ngx-translate/core';
 export class ScrollToTopComponent implements OnInit, AfterViewInit, OnDestroy {
   isVisible = false;
   private scrollContainer: HTMLElement | null = null;
+  private lastScrollTop = 0;
   private boundOnScroll: () => void;
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
@@ -48,8 +49,10 @@ export class ScrollToTopComponent implements OnInit, AfterViewInit, OnDestroy {
 
   private onScroll() {
     if (this.scrollContainer) {
-      // Show button after scrolling down 300px
-      const newVisibility = this.scrollContainer.scrollTop > 300;
+      // Only on the way up, and not over the footer: it would hide what is being read
+      const {scrollTop, scrollHeight, clientHeight} = this.scrollContainer;
+      const newVisibility = scrollTop > 300 && scrollTop < this.lastScrollTop && scrollHeight - clientHeight - scrollTop > 150;
+      this.lastScrollTop = scrollTop;
       if (this.isVisible !== newVisibility) {
         this.isVisible = newVisibility;
         this.cdr.detectChanges();

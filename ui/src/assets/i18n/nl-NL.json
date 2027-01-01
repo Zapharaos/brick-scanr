@@ -47,8 +47,9 @@
     "available-only": "Alleen beschikbaar",
     "filter": {
       "all": "Alle",
-      "available": "Beschikbaar",
-      "missing": "Niet gevonden"
+      "available": "Te koop",
+      "missing": "Niet gevonden",
+      "label": "Te tonen onderdelen"
     },
     "alternatives": {
       "basic": "Alternatieven:",
@@ -77,9 +78,32 @@
     },
     "status": {
       "available": "Beschikbaar",
-      "label": "Status",
+      "label": "LEGO-status",
       "out-of-stock": "Niet op voorraad",
       "unknown": "Onbekend"
+    },
+    "per-unit": " /st.",
+    "all-colors": "Dit onderdeel in alle kleuren",
+    "current": "Deze pagina",
+    "ids": {
+      "title": "Wat de nummers betekenen",
+      "design": "Ontwerp: nummer van de vorm, hetzelfde in elke kleur.",
+      "element": "Element: nummer van de vorm in één kleur, waarmee u het onderdeel bestelt."
+    },
+    "families": {
+      "26": "Zwart",
+      "1": "Wit",
+      "194": "Grijs",
+      "21": "Rood",
+      "24": "Geel, beige",
+      "192": "Bruin",
+      "23": "Blauw",
+      "28": "Groen",
+      "106": "Oranje",
+      "221": "Paars, roze",
+      "268": "Lila",
+      "346": "Metallic",
+      "30": "Meerkleurig"
     }
   },
   "compare": {
@@ -130,13 +154,13 @@
       "priced-only": "Alleen met prijs",
       "results-found": {
         "one": "{{count}} resultaat",
-        "other": "{{count}} resultaten"
+        "other": "{{count}} resultaten",
+        "partial": "{{count}} van {{total}} resultaten. Verfijn de zoekopdracht om de andere te zien."
       },
       "sort": {
         "a-z": "A-Z",
         "id": "Identificatie",
         "label": "Sorteren op:",
-        "placeholder": "Sorteer op",
         "price-high-low": "Prijs: Hoog naar Laag",
         "price-low-high": "Prijs: Laag naar Hoog",
         "status": "Status",
@@ -162,8 +186,7 @@
     "minimum": "Minimum",
     "title": "Marketplaceprijzen",
     "unavailable": "Marketplaceprijzen niet beschikbaar",
-    "set": "Complete set",
-    "from": "vanaf {{price}}"
+    "set": "Complete set"
   },
   "privacy": {
     "agreement": {
@@ -270,7 +293,9 @@
     },
     "total-parts": "Totaal aantal onderdelen:",
     "parts-prices": "Losse onderdelen",
-    "search-on": "Zoeken op"
+    "search-on": "Zoeken op",
+    "last-price": "Laatste prijs op LEGO.com",
+    "parts-list": "Onderdelen van de set"
   },
   "shared": {
     "errors": {
@@ -288,7 +313,7 @@
     },
     "price-unavailable": "Prijs niet beschikbaar",
     "settings-dialog": {
-      "locale": "Taal",
+      "locale": "Taal en regio",
       "theme": "Thema",
       "title": "Instellingen",
       "light": "Licht",
@@ -398,6 +423,43 @@
         "usage": "Rebrickable® is een derde partij service en handelsmerk van Rebrickable Pty Ltd. Een deel van de catalogusgegevens en afbeeldingen op de Diensten (met name bepaalde onderdeel- en setafbeeldingen) is afkomstig van Rebrickable en wordt gebruikt in overeenstemming met de Rebrickable API gebruiksvoorwaarden."
       },
       "title": "2. Derdepartijbronnen & naleving"
+    },
+    "last-updated": "Laatst bijgewerkt op 1 januari 2027",
+    "services": {
+      "description": "BrickScanr is een persoonlijke, niet-commerciële website met hulpmiddelen om LEGO®-sets te zoeken, samengevoegde informatie te tonen en bepaalde prijzen te vergelijken.",
+      "data-source": "BrickScanr maakt, bezit of beheert de onderliggende gegevens die in de Diensten worden getoond niet. Alle setinformatie, inventarissen, onderdeelgegevens, afbeeldingen en prijsgegevens zijn afkomstig van derden, waaronder BrickLink, LEGO®, Rebrickable en Brick Owl.",
+      "purpose": "De Diensten worden uitsluitend ter informatie aangeboden.",
+      "title": "1. Onze diensten"
+    },
+    "license": {
+      "grant": "Onder deze Voorwaarden verleent BrickScanr u een beperkte, niet-exclusieve, niet-overdraagbare en herroepbare licentie om de Diensten uitsluitend voor persoonlijke, niet-commerciële doeleinden te openen en te gebruiken.",
+      "restrictions-intro": "Het is u niet toegestaan om:",
+      "restrictions": {
+        "exploit": "de Diensten of de inhoud ervan te reproduceren, te verspreiden of commercieel te exploiteren,",
+        "extract": "gegevens in bulk te extraheren of te hergebruiken,",
+        "circumvent": "technische beveiligingen te omzeilen,",
+        "claim": "eigendom te claimen van gegevens van derden die via de Diensten toegankelijk zijn."
+      },
+      "title": "4. Licentie"
+    },
+    "no-professional-advice": {
+      "description": "Alle informatie die via de Diensten wordt verstrekt, wordt aangeboden zoals ze is en uitsluitend voor algemene informatiedoeleinden. Niets op BrickScanr vormt juridisch, financieel, commercieel of professioneel advies.",
+      "title": "6. Geen professioneel advies"
+    },
+    "privacy": {
+      "description": "BrickScanr verzamelt geen persoonsgegevens, biedt geen gebruikersaccounts aan en gebruikt geen tracking- of advertentiecookies. De bezoekersmeting gebeurt met een zelf gehoste, cookievrije en anonieme analysetool. Uw voorkeuren (zoals thema, taal of valuta), uw recente zoekopdrachten en uw collectie worden opgeslagen in uw browser, op uw apparaat.",
+      "refer": "Zie voor meer informatie:",
+      "title": "9. Privacy"
+    },
+    "modifications": {
+      "description": "BrickScanr behoudt zich het recht voor om de Diensten op elk moment zonder kennisgeving te wijzigen, op te schorten of stop te zetten. Ook deze Voorwaarden kunnen van tijd tot tijd worden bijgewerkt. Als u de Diensten blijft gebruiken nadat wijzigingen zijn gepubliceerd, aanvaardt u de herziene Voorwaarden.",
+      "title": "10. Wijzigingen aan diensten & voorwaarden"
+    },
+    "law": {
+      "governing": "Op deze Voorwaarden is het Franse recht van toepassing.",
+      "consumer": "Als u een consument bent die in de Europese Unie woont, kunt u ook een beroep doen op de dwingende bepalingen inzake consumentenbescherming die in uw woonland gelden.",
+      "disputes": "Geschillen in verband met deze Voorwaarden vallen onder de bevoegdheid van de bevoegde Franse rechtbanken.",
+      "title": "11. Toepasselijk recht & forum"
     }
   },
   "legal": {
@@ -443,7 +505,8 @@
     "condition": {
       "label": "Staat",
       "new": "Nieuw",
-      "used": "Gebruikt"
+      "used": "Gebruikt",
+      "help": "Nodig om de waarde te schatten."
     },
     "save": "Opslaan",
     "cancel": "Annuleren",
@@ -481,7 +544,12 @@
       "approximate": "Bij benadering: omgerekend tegen de huidige wisselkoers, ook bedragen uit het verleden",
       "first-day": "Eerste prijzen vastgelegd op {{date}}. De grafiek verschijnt vanaf de tweede dag.",
       "no-chart": "Geen van deze items kan al in de grafiek staan.",
-      "trend": "Brick Owl-prijs sinds de eerste registratie: van {{first}} naar {{last}}"
+      "trend": "Brick Owl-prijs sinds de eerste registratie: van {{first}} naar {{last}}",
+      "reason": {
+        "condition": "Staat opgeven",
+        "color": "Waarde onbekend zonder kleur",
+        "price": "Geen marktprijs"
+      }
     },
     "empty": {
       "inventory": "Uw inventaris is leeg. Voeg een set of steen toe via de pagina ervan.",
@@ -499,7 +567,13 @@
     "error": "Uw browser kon uw collectie niet lezen of opslaan.",
     "local-only-short": "Alleen opgeslagen in deze browser",
     "edit-quantity": "Aantal wijzigen",
-    "more": "Meer opties"
+    "more": "Meer opties",
+    "bought": "Gekocht",
+    "sort": {
+      "added": "Recent toegevoegd",
+      "name": "Naam"
+    },
+    "color-help": "De waarde hangt af van de kleur. Om die te volgen, voegt u het onderdeel toe vanaf de pagina van zijn kleur, in de lijst op de onderdeelpagina."
   },
   "modal": {
     "delete": {
@@ -511,5 +585,16 @@
   "messages": {
     "yes": "Ja",
     "no": "Nee"
+  },
+  "primeng": {
+    "aria": {
+      "close": "Sluiten",
+      "pageLabel": "Pagina {page}",
+      "firstPageLabel": "Eerste pagina",
+      "lastPageLabel": "Laatste pagina",
+      "nextPageLabel": "Volgende pagina",
+      "prevPageLabel": "Vorige pagina",
+      "listLabel": "Opties"
+    }
   }
 }

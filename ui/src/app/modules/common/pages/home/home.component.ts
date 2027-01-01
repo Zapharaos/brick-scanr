@@ -64,6 +64,8 @@ export class HomeComponent implements OnInit, AfterViewInit {
   results = signal<any[]>([]);
   loading = signal<boolean>(false);
   searchQuery = signal<string>('');
+  /** Items found in all, when only the first ones are here. */
+  found = signal<number | undefined>(undefined);
   searchType = signal<SearchType | undefined>(undefined);
 
   sortOptions!: SelectItem[];
@@ -126,6 +128,10 @@ export class HomeComponent implements OnInit, AfterViewInit {
     return `home.search.results-found.${isOne ? 'one' : 'other'}`;
   }
 
+  formatNumber(value: number): string {
+    return new Intl.NumberFormat(this.localeService.getXLocale()).format(value);
+  }
+
   applyFilterAndSort(): void {
     let processed = [...this.results()];
 
@@ -185,6 +191,7 @@ export class HomeComponent implements OnInit, AfterViewInit {
       this.results.set(result.results);
       this.status.set(result.status);
       this.searchQuery.set(result.query);
+      this.found.set(result.found);
       this.searchType.set(result.type);
       // Only clear loading when NOT in an active WS stream -
       // during streaming the search bar owns the loading state via loadingChange.
@@ -228,6 +235,7 @@ export class HomeComponent implements OnInit, AfterViewInit {
     this.results.set([]);
     this.loading.set(false);
     this.searchQuery.set('');
+    this.found.set(undefined);
     this.searchType.set(undefined);
     this.filteredResults.set([]);
   }
@@ -269,6 +277,7 @@ export class HomeComponent implements OnInit, AfterViewInit {
       if (cached) {
         this.results.set(cached.results);
         this.status.set(cached.status);
+        this.found.set(cached.found);
         this.searchQuery.set(q);
         this.searchType.set(type);
         this.applyFilterAndSort();

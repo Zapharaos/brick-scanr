@@ -28,14 +28,16 @@ export class AppComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.translateService.get('primeng').subscribe(res => this.config.setTranslation(res));
-
     // Load and apply theme on app initialization
     ThemeUtils.loadAndApply()
 
     // Set initial translation language based on current locale config
     const translationFile = this.localeService.getTranslationFile();
     this.translateService.use(translationFile);
+
+    // setTranslation would drop the labels which are not in our files
+    this.translateService.stream('primeng').subscribe(({aria}) => aria
+      && this.config.setTranslation({aria: {...this.config.translation.aria, ...aria}}));
 
     if (this.isBrowser) this.scroll.init();
 

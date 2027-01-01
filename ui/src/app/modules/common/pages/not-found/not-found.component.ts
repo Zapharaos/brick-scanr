@@ -22,10 +22,15 @@ import {LocaleService} from '@core/services/locale.service';
 export class NotFoundComponent {
   protected readonly logoPath = "assets/img/logo_404.svg";
 
+  /** Translation key: a page may say what was not found. */
+  protected readonly message: string;
+
   constructor(
     private router: Router,
     private localeService: LocaleService,
-  ) { }
+  ) {
+    this.message = router.getCurrentNavigation()?.extras.state?.['notFound'] ?? 'shared.not-found.message';
+  }
 
   home() {
     this.router.navigate([this.localeService.getUrlPath()]);

@@ -47,8 +47,9 @@
     "available-only": "구매 가능만",
     "filter": {
       "all": "전체",
-      "available": "구매 가능",
-      "missing": "찾을 수 없음"
+      "available": "판매 중",
+      "missing": "찾을 수 없음",
+      "label": "표시할 부품"
     },
     "alternatives": {
       "basic": "대체품:",
@@ -77,9 +78,32 @@
     },
     "status": {
       "available": "사용 가능",
-      "label": "상태",
+      "label": "LEGO 상태",
       "out-of-stock": "재고 없음",
       "unknown": "알 수 없음"
+    },
+    "per-unit": " /개",
+    "all-colors": "이 부품의 모든 색상",
+    "current": "현재 페이지",
+    "ids": {
+      "title": "번호의 의미",
+      "design": "디자인: 모양의 번호로, 모든 색상에서 같습니다.",
+      "element": "요소: 특정 색상인 모양의 번호로, 부품을 주문할 때 사용합니다."
+    },
+    "families": {
+      "26": "검은색",
+      "1": "흰색",
+      "194": "회색",
+      "21": "빨간색",
+      "24": "노란색, 베이지색",
+      "192": "갈색",
+      "23": "파란색",
+      "28": "초록색",
+      "106": "주황색",
+      "221": "보라색, 분홍색",
+      "268": "연보라색",
+      "346": "메탈릭",
+      "30": "여러 색상"
     }
   },
   "compare": {
@@ -130,13 +154,13 @@
       "priced-only": "가격 있는 항목만",
       "results-found": {
         "one": "{{count}}개 결과",
-        "other": "{{count}}개 결과"
+        "other": "{{count}}개 결과",
+        "partial": "결과 {{total}}개 중 {{count}}개. 나머지를 보려면 검색어를 더 구체적으로 입력하세요."
       },
       "sort": {
         "a-z": "A-Z",
         "id": "식별자",
         "label": "정렬 기준:",
-        "placeholder": "정렬 기준",
         "price-high-low": "가격: 높은순",
         "price-low-high": "가격: 낮은순",
         "status": "상태",
@@ -162,8 +186,7 @@
     "minimum": "최저가",
     "title": "마켓플레이스 가격",
     "unavailable": "마켓플레이스 가격을 사용할 수 없습니다",
-    "set": "전체 세트",
-    "from": "{{price}}부터"
+    "set": "전체 세트"
   },
   "privacy": {
     "agreement": {
@@ -270,7 +293,9 @@
     },
     "total-parts": "총 부품 수:",
     "parts-prices": "개별 부품",
-    "search-on": "검색:"
+    "search-on": "검색:",
+    "last-price": "LEGO.com 마지막 가격",
+    "parts-list": "세트 부품"
   },
   "shared": {
     "errors": {
@@ -288,7 +313,7 @@
     },
     "price-unavailable": "가격 정보 없음",
     "settings-dialog": {
-      "locale": "언어",
+      "locale": "언어 및 지역",
       "theme": "테마",
       "title": "설정",
       "light": "라이트",
@@ -398,6 +423,43 @@
         "usage": "Rebrickable®은 제3자 서비스이자 Rebrickable Pty Ltd의 상표입니다. 서비스에 표시되는 카탈로그 데이터와 이미지 중 일부(특히 일부 부품 및 세트 이미지)는 Rebrickable에서 제공되며 Rebrickable API 사용 약관에 따라 사용됩니다."
       },
       "title": "2. 제3자 출처 및 준수"
+    },
+    "last-updated": "최종 업데이트: 2027년 1월 1일",
+    "services": {
+      "description": "BrickScanr는 LEGO® 세트를 검색하고, 통합된 정보를 표시하며, 일부 가격을 비교하는 도구를 제공하는 개인 비상업적 웹사이트입니다.",
+      "data-source": "BrickScanr는 서비스에 표시되는 기초 데이터를 생성, 소유 또는 관리하지 않습니다. 모든 세트 정보, 인벤토리, 부품 세부 정보, 이미지 및 가격 데이터는 BrickLink, LEGO®, Rebrickable, Brick Owl 등을 포함한 제3자 출처에서 제공됩니다.",
+      "purpose": "서비스는 정보 제공 목적으로만 제공됩니다.",
+      "title": "1. 당사의 서비스"
+    },
+    "license": {
+      "grant": "본 약관에 따라 BrickScanr는 귀하에게 개인적이고 비상업적인 목적으로만 서비스에 접근하고 이를 이용할 수 있는 제한적이고 비독점적이며 양도 불가능하고 취소 가능한 라이선스를 부여합니다.",
+      "restrictions-intro": "귀하는 다음 행위를 할 수 없습니다.",
+      "restrictions": {
+        "exploit": "서비스 또는 그 콘텐츠를 복제, 재배포하거나 상업적으로 이용하는 행위,",
+        "extract": "데이터를 대량으로 추출하거나 재사용하는 행위,",
+        "circumvent": "기술적 보호 조치를 우회하는 행위,",
+        "claim": "서비스를 통해 접근한 제3자 데이터에 대한 소유권을 주장하는 행위."
+      },
+      "title": "4. 라이선스"
+    },
+    "no-professional-advice": {
+      "description": "서비스를 통해 제공되는 모든 정보는 있는 그대로, 일반적인 정보 제공 목적으로만 제공됩니다. BrickScanr의 어떤 내용도 법률, 재무, 상업 또는 전문적인 조언에 해당하지 않습니다.",
+      "title": "6. 전문가의 조언 금지"
+    },
+    "privacy": {
+      "description": "BrickScanr는 개인정보를 수집하지 않고, 사용자 계정을 제공하지 않으며, 추적 또는 광고 쿠키를 사용하지 않습니다. 방문자 측정은 자체 호스팅되고 쿠키를 사용하지 않는 익명 분석 도구로 수행됩니다. 환경설정(테마, 언어, 통화 등), 최근 검색 및 컬렉션은 귀하의 기기에 있는 브라우저에 저장됩니다.",
+      "refer": "자세한 내용은 다음을 참조하세요.",
+      "title": "9. 개인정보"
+    },
+    "modifications": {
+      "description": "BrickScanr는 사전 통지 없이 언제든지 서비스를 수정, 중단 또는 종료할 권리를 보유합니다. 본 약관 또한 수시로 업데이트될 수 있습니다. 변경 사항이 게시된 후 서비스를 계속 이용하면 개정된 약관에 동의하는 것으로 간주됩니다.",
+      "title": "10. 서비스 및 약관의 변경"
+    },
+    "law": {
+      "governing": "본 약관은 프랑스 법률의 적용을 받습니다.",
+      "consumer": "귀하가 유럽연합에 거주하는 소비자인 경우, 거주 국가에서 적용되는 강행적 소비자 보호 규정의 혜택도 받을 수 있습니다.",
+      "disputes": "본 약관과 관련하여 발생하는 모든 분쟁은 관할권이 있는 프랑스 법원의 관할에 속합니다.",
+      "title": "11. 준거법 및 관할권"
     }
   },
   "legal": {
@@ -443,7 +505,8 @@
     "condition": {
       "label": "상태",
       "new": "새 제품",
-      "used": "중고"
+      "used": "중고",
+      "help": "가치를 추정하는 데 필요합니다."
     },
     "save": "저장",
     "cancel": "취소",
@@ -481,7 +544,12 @@
       "approximate": "대략적인 금액: 과거 금액을 포함해 현재 환율로 환산",
       "first-day": "첫 가격은 {{date}}에 기록되었습니다. 차트는 둘째 날부터 표시됩니다.",
       "no-chart": "아직 차트에 표시할 수 있는 항목이 없습니다.",
-      "trend": "기록 시작 이후 Brick Owl 가격: {{first}}에서 {{last}}"
+      "trend": "기록 시작 이후 Brick Owl 가격: {{first}}에서 {{last}}",
+      "reason": {
+        "condition": "상태 지정",
+        "color": "색상이 없어 가치를 알 수 없음",
+        "price": "시장 가격 없음"
+      }
     },
     "empty": {
       "inventory": "보유 목록이 비어 있습니다. 세트나 브릭 페이지에서 추가하세요.",
@@ -499,7 +567,13 @@
     "error": "브라우저에서 컬렉션을 읽거나 저장하지 못했습니다.",
     "local-only-short": "이 브라우저에만 저장됩니다",
     "edit-quantity": "수량 변경",
-    "more": "더보기"
+    "more": "더보기",
+    "bought": "구매함",
+    "sort": {
+      "added": "최근 추가순",
+      "name": "이름"
+    },
+    "color-help": "가치는 색상에 따라 다릅니다. 가치를 추적하려면 부품 페이지 목록에서 해당 색상의 페이지를 열어 추가하세요."
   },
   "modal": {
     "delete": {
@@ -511,5 +585,16 @@
   "messages": {
     "yes": "예",
     "no": "아니요"
+  },
+  "primeng": {
+    "aria": {
+      "close": "닫기",
+      "pageLabel": "{page}페이지",
+      "firstPageLabel": "첫 페이지",
+      "lastPageLabel": "마지막 페이지",
+      "nextPageLabel": "다음 페이지",
+      "prevPageLabel": "이전 페이지",
+      "listLabel": "옵션"
+    }
   }
 }

@@ -47,8 +47,9 @@
     "available-only": "仅显示有货",
     "filter": {
       "all": "全部",
-      "available": "有货",
-      "missing": "未找到"
+      "available": "在售",
+      "missing": "未找到",
+      "label": "要显示的零件"
     },
     "alternatives": {
       "basic": "替代:",
@@ -77,9 +78,32 @@
     },
     "status": {
       "available": "有货",
-      "label": "状态",
+      "label": "LEGO 状态",
       "out-of-stock": "无货",
       "unknown": "未知"
+    },
+    "per-unit": " /个",
+    "all-colors": "此零件的所有颜色",
+    "current": "当前页面",
+    "ids": {
+      "title": "编号的含义",
+      "design": "设计：形状编号，所有颜色都相同。",
+      "element": "元件：某一颜色的形状编号，订购零件时使用此编号。"
+    },
+    "families": {
+      "26": "黑色",
+      "1": "白色",
+      "194": "灰色",
+      "21": "红色",
+      "24": "黄色、米色",
+      "192": "棕色",
+      "23": "蓝色",
+      "28": "绿色",
+      "106": "橙色",
+      "221": "紫色、粉色",
+      "268": "淡紫色",
+      "346": "金属色",
+      "30": "多色"
     }
   },
   "compare": {
@@ -130,13 +154,13 @@
       "priced-only": "仅显示有价格",
       "results-found": {
         "one": "找到 {{count}} 个结果",
-        "other": "找到 {{count}} 个结果"
+        "other": "找到 {{count}} 个结果",
+        "partial": "共 {{total}} 条结果，显示 {{count}} 条。请缩小搜索范围以查看其他结果。"
       },
       "sort": {
         "a-z": "A-Z",
         "id": "标识符",
         "label": "排序：",
-        "placeholder": "排序依据",
         "price-high-low": "价格：高到低",
         "price-low-high": "价格：低到高",
         "status": "状态",
@@ -162,8 +186,7 @@
     "minimum": "最低价",
     "title": "交易平台价格",
     "unavailable": "交易平台价格不可用",
-    "set": "整套",
-    "from": "{{price}} 起"
+    "set": "整套"
   },
   "privacy": {
     "agreement": {
@@ -270,7 +293,9 @@
     },
     "total-parts": "总部件数：",
     "parts-prices": "单独购买零件",
-    "search-on": "搜索："
+    "search-on": "搜索：",
+    "last-price": "LEGO.com 最后价格",
+    "parts-list": "套装零件"
   },
   "shared": {
     "errors": {
@@ -288,7 +313,7 @@
     },
     "price-unavailable": "暂无价格",
     "settings-dialog": {
-      "locale": "语言",
+      "locale": "语言和地区",
       "theme": "主题",
       "title": "设置",
       "light": "浅色",
@@ -398,6 +423,43 @@
         "usage": "Rebrickable® 是第三方服务，为 Rebrickable Pty Ltd 的商标。服务中显示的部分目录数据和图像（特别是某些零件和套装图像）来自 Rebrickable，并根据 Rebrickable API 的使用条款使用。"
       },
       "title": "2. 第三方数据来源与合规性"
+    },
+    "last-updated": "最后更新：2027年1月1日",
+    "services": {
+      "description": "BrickScanr 是一个个人非商业网站，提供搜索 LEGO® 套装、显示汇总信息以及比较部分价格的工具。",
+      "data-source": "BrickScanr 不创建、不拥有也不控制服务中显示的基础数据。所有套装信息、清单、零件详情、图片和价格数据均来自第三方来源，包括但不限于 BrickLink、LEGO®、Rebrickable 和 Brick Owl。",
+      "purpose": "服务仅供参考。",
+      "title": "1. 我们的服务"
+    },
+    "license": {
+      "grant": "在遵守本条款的前提下，BrickScanr 授予您一项有限的、非排他的、不可转让的、可撤销的许可，仅限您出于个人非商业目的访问和使用服务。",
+      "restrictions-intro": "您不得：",
+      "restrictions": {
+        "exploit": "复制、再分发或商业利用服务或其内容，",
+        "extract": "批量提取或重复使用数据，",
+        "circumvent": "规避技术保护措施，",
+        "claim": "对通过服务访问的第三方数据主张所有权。"
+      },
+      "title": "4. 许可"
+    },
+    "no-professional-advice": {
+      "description": "通过服务提供的所有信息均按原样提供，仅供一般参考。BrickScanr 上的任何内容均不构成法律、财务、商业或专业建议。",
+      "title": "6. 非专业建议"
+    },
+    "privacy": {
+      "description": "BrickScanr 不收集个人数据，不提供用户账户，也不使用跟踪或广告 Cookie。访问量统计由自托管、无 Cookie 的匿名分析工具完成。您的偏好设置（如主题、语言或货币）、最近搜索和收藏保存在您设备的浏览器中。",
+      "refer": "更多信息请参阅：",
+      "title": "9. 隐私"
+    },
+    "modifications": {
+      "description": "BrickScanr 保留随时修改、暂停或终止服务的权利，恕不另行通知。本条款也可能不时更新。变更发布后继续使用服务即表示接受修订后的条款。",
+      "title": "10. 服务和条款的修改"
+    },
+    "law": {
+      "governing": "本条款受法国法律管辖。",
+      "consumer": "如果您是居住在欧盟的消费者，您还可能受益于居住国适用的强制性消费者保护规定。",
+      "disputes": "因本条款引起的任何争议均由有管辖权的法国法院管辖。",
+      "title": "11. 适用法律和管辖权"
     }
   },
   "legal": {
@@ -443,7 +505,8 @@
     "condition": {
       "label": "状况",
       "new": "全新",
-      "used": "二手"
+      "used": "二手",
+      "help": "估算价值时需要。"
     },
     "save": "保存",
     "cancel": "取消",
@@ -481,7 +544,12 @@
       "approximate": "近似金额：按当前汇率换算，包括过去的金额",
       "first-day": "首批价格记录于 {{date}}。图表从第二天开始显示。",
       "no-chart": "这些条目暂时都无法显示在图表中。",
-      "trend": "自首次记录以来的 Brick Owl 价格：从 {{first}} 到 {{last}}"
+      "trend": "自首次记录以来的 Brick Owl 价格：从 {{first}} 到 {{last}}",
+      "reason": {
+        "condition": "设置状况",
+        "color": "无颜色，价值未知",
+        "price": "无市场价格"
+      }
     },
     "empty": {
       "inventory": "您的库存为空。请从套装或积木页面添加。",
@@ -499,7 +567,13 @@
     "error": "您的浏览器无法读取或保存您的收藏。",
     "local-only-short": "仅保存在此浏览器中",
     "edit-quantity": "修改数量",
-    "more": "更多选项"
+    "more": "更多选项",
+    "bought": "已购买",
+    "sort": {
+      "added": "最近添加",
+      "name": "名称"
+    },
+    "color-help": "价值取决于颜色。如需跟踪价值，请在零件页面的列表中打开对应颜色的页面再添加。"
   },
   "modal": {
     "delete": {
@@ -511,5 +585,16 @@
   "messages": {
     "yes": "是",
     "no": "否"
+  },
+  "primeng": {
+    "aria": {
+      "close": "关闭",
+      "pageLabel": "第 {page} 页",
+      "firstPageLabel": "第一页",
+      "lastPageLabel": "最后一页",
+      "nextPageLabel": "下一页",
+      "prevPageLabel": "上一页",
+      "listLabel": "选项"
+    }
   }
 }

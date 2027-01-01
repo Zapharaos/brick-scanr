@@ -117,6 +117,9 @@
                 <p-tag class="w-fit" [severity]="SetUtils.getStatusSeverity(getSet())" value="{{SetUtils.getStatusLabelKey(getSet()) | translate}}" />
               }
               <p class="text-xl font-bold text-left lg:text-right ">
+                @if (getSet()?.status === UtilsStatus.StatusRetired && PriceUtils.hasPrice(getSet()?.price)) {
+                  <span class="block text-light text-sm font-normal">{{ 'set.last-price' | translate }}</span>
+                }
                 {{ PriceUtils.hasPrice(getSet()?.price) ? formatPrice(getSet()?.price) : ('shared.price-unavailable' | translate) }}
               </p>
             </div>
@@ -164,10 +167,18 @@
     }
 
     @if (!errorKey) {
-      <div class="table-wrapper parts-table">
+      <div #parts class="table-wrapper parts-table">
+        <div class="flex items-center gap-1 pb-4">
+          <h2 class="text-xl font-bold">{{ 'set.parts-list' | translate }}</h2>
+          <app-info [label]="'brick.ids.title' | translate">
+            <p>{{ 'brick.ids.design' | translate }}</p>
+            <p>{{ 'brick.ids.element' | translate }}</p>
+          </app-info>
+        </div>
         <p-table #dt
                  [loading]="isLoading() || !getSet()" [showLoader]="false"
                  [value]="getBricks()"
+                 [paginator]="getBricks().length > rows" [rows]="rows" [(first)]="first" (onPage)="parts.scrollIntoView()"
                  [rowHover]="true"
                  sortMode="multiple" [multiSortMeta]="[{field: 'index', order: 1}]"
                  [tableStyle]="{ 'min-width': market ? '60rem' : '50rem' }" [scrollable]="true">
@@ -192,9 +203,9 @@
               </div>
 
               <!-- Availability filter : own row on small screens -->
-              <p-selectbutton class="hidden sm:inline-flex order-last w-full md:order-none md:w-auto md:mr-auto" [options]="brickFilters" [allowEmpty]="false"
-                              [(ngModel)]="brickFilter" (ngModelChange)="applyFilter()">
-                <ng-template #item let-filter>{{ 'brick.filter.' + filter | translate }} <span class="text-sm font-normal opacity-70 tabular-nums">{{ $any(counts)[filter] }}</span></ng-template>
+              <p-selectbutton class="hidden lg:inline-flex order-last w-full md:order-none md:w-auto md:mr-auto" [options]="brickFilters" [allowEmpty]="false"
+                              [(ngModel)]="brickFilter" (ngModelChange)="filter()">
+                <ng-template #item let-filter>{{ 'brick.filter.' + filter | translate }} <span class="text-sm font-normal tabular-nums">{{ $any(counts)[filter] }}</span></ng-template>
               </p-selectbutton>
 
               <!-- Export button -->
@@ -208,7 +219,7 @@
                   @for (item of sources; track item.source) {
                     <button type="button" class="filter-chip" [attr.aria-pressed]="cheapest === item.source" (click)="toggleSource(item.source)">
                       {{ item.source === 'lego' ? 'Pick-a-Brick' : ('compare.' + item.source | translate) }}
-                      <span class="text-sm opacity-70 tabular-nums">{{ item.count }}</span>
+                      <span class="text-sm font-normal tabular-nums">{{ item.count }}</span>
                     </button>
                   }
                 </div>
@@ -220,9 +231,9 @@
                   @if (filterCount) {
                     <p-button class="max-sm:order-last" severity="secondary" [text]="true" icon="pi pi-times" [ariaLabel]="'compare.reset' | translate" (onClick)="resetFilters()"/>
                   }
-                  <input pInputText type="text" inputmode="decimal" class="flex-1 min-w-0 sm:flex-none sm:w-36 text-ellipsis" [(ngModel)]="min" (ngModelChange)="applyFilter()"
+                  <input pInputText type="text" inputmode="decimal" class="flex-1 min-w-0 sm:flex-none sm:w-36 text-ellipsis" [(ngModel)]="min" (ngModelChange)="filterSoon()"
                          [placeholder]="'compare.min' | translate:{ currency }" [attr.aria-label]="'compare.min' | translate:{ currency }"/>
-                  <input pInputText type="text" inputmode="decimal" class="flex-1 min-w-0 sm:flex-none sm:w-36 text-ellipsis" [(ngModel)]="max" (ngModelChange)="applyFilter()"
+                  <input pInputText type="text" inputmode="decimal" class="flex-1 min-w-0 sm:flex-none sm:w-36 text-ellipsis" [(ngModel)]="max" (ngModelChange)="filterSoon()"
                          [placeholder]="'compare.max' | translate:{ currency }" [attr.aria-label]="'compare.max' | translate:{ currency }"/>
                 </div>
               </div>
@@ -235,7 +246,7 @@
                           { value: 'available', label: ('brick.filter.available' | translate) + ' (' + counts.available + ')' },
                           { value: 'missing', label: ('brick.filter.missing' | translate) + ' (' + counts.missing + ')' },
                         ]" optionValue="value" optionLabel="label"
-                        [ariaLabel]="'brick.status.label' | translate" [(ngModel)]="brickFilter" (ngModelChange)="applyFilter()">
+                        [ariaLabel]="'brick.filter.label' | translate" [(ngModel)]="brickFilter" (ngModelChange)="filter()">
                 <!-- Without the count, which would leave no room for the sort -->
                 <ng-template #selectedItem>{{ 'brick.filter.' + brickFilter | translate }}</ng-template>
               </p-select>
@@ -348,6 +359,9 @@
                   }
                   <span>{{ item.color?.name }}</span>
                 </div>
+                @if (BrickUtils.colorFamily(item, translate); as family) {
+                  <span class="color-family text-light text-sm">{{ family }}</span>
+                }
               </td>
 
               <!-- Column : Brick -->
@@ -384,7 +398,7 @@
               <td class="cell-quantity cell-number">{{ item.quantity }}</td>
 
               <!-- Columns : price at each source, linked as Brick Owl requires -->
-              <td class="cell-lego cell-number" data-label="Pick-a-Brick">
+              <td class="cell-lego cell-number" data-label="Pick-a-Brick" [attr.data-unit]="'brick.per-unit' | translate">
                 <ng-container *ngTemplateOutlet="offer; context: {
                   price: PriceUtils.hasPrice(item.price) ? formatPrice(item.price) : undefined,
                   total: PriceUtils.hasPrice(item.total_price) ? formatPrice(item.total_price) : undefined,
@@ -393,7 +407,7 @@
               </td>
               @if (item.comparison; as comparison) {
                 @for (condition of conditions; track condition) {
-                  <td class="cell-number" [class]="'cell-' + condition" [attr.data-label]="'compare.' + condition | translate">
+                  <td class="cell-number" [class]="'cell-' + condition" [attr.data-label]="'compare.' + condition | translate" [attr.data-unit]="'brick.per-unit' | translate">
                     <ng-container *ngTemplateOutlet="offer; context: {
                       price: prices.format(comparison.offers[condition]),
                       total: prices.format(lineTotal(comparison.offers[condition], item.quantity)),

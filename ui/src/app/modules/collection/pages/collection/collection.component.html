@@ -63,12 +63,22 @@
         }
       }
 
-      @if (searchable()) {
+      @if (sortable()) {
+        <div class="flex flex-wrap gap-3">
+        @if (searchable()) {
         <p-iconfield iconPosition="left" class="w-full sm:w-80">
           <p-inputicon><i class="pi pi-search"></i></p-inputicon>
           <input pInputText type="text" class="w-full text-ellipsis" [ngModel]="search()" (ngModelChange)="onSearch($event)"
                  [placeholder]="'brick.search-placeholder.set' | translate" [attr.aria-label]="'actions.search' | translate"/>
         </p-iconfield>
+        }
+          <p-select class="w-full sm:w-auto" [options]="sortOptions()" optionValue="value" optionLabel="label" [ngModel]="sort()" (ngModelChange)="onSort($event)"
+                    [ariaLabel]="'home.search.sort.label' | translate">
+            <ng-template #selectedItem let-option>
+              <span class="text-light">{{ 'home.search.sort.label' | translate }}&ngsp;</span><span class="font-bold">{{ option.label }}</span>
+            </ng-template>
+          </p-select>
+        </div>
       }
     }
 
@@ -88,7 +98,7 @@
         <ng-template #list let-items>
           <ul>
             @for (item of items; track item.id) {
-              <li class="flex items-center gap-3 sm:gap-4 py-3 sm:py-4 border-b border-surface-200 dark:border-surface-700">
+              <li class="flex items-center gap-3 max-sm:flex-wrap sm:gap-4 py-3 sm:py-4 border-b border-surface-200 dark:border-surface-700">
                 <div class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 relative overflow-hidden rounded-border" [class.dark:bg-white]="item.kind === 'brick'">
                   <app-item-image [src]="item.image_url" [fallbackSrc]="item.fallback_image_url"/>
                 </div>
@@ -125,9 +135,17 @@
                   @if (values().get(item.id); as entry) {
                     <div class="flex items-center gap-6 max-sm:justify-between">
                       <div class="sm:text-right sm:min-w-32 sm:order-last tabular-nums">
-                        <p class="text-lg font-bold">
+                        <p [class]="entry.value === undefined ? 'text-light' : 'text-lg font-bold'">
                           <span class="sr-only">{{ 'collection.value.current' | translate }}</span>
-                          @if (comparisons().get(item.id)?.url; as url) {
+                          @if (entry.value === undefined) {
+                            @if (item.kind === 'brick' && !item.element_id) {
+                              {{ 'collection.value.reason.color' | translate }}
+                            } @else if (!item.condition) {
+                              <button type="button" class="underline cursor-pointer min-h-6" (click)="dialog.open(item)">{{ 'collection.value.reason.condition' | translate }}<span class="sr-only"> - {{ item.name }}</span></button>
+                            } @else {
+                              {{ 'collection.value.reason.price' | translate }}
+                            }
+                          } @else if (comparisons().get(item.id)?.url; as url) {
                             <a class="hover:underline" [href]="url" target="_blank" rel="noopener" (click)="analytics.trackOutbound(url, 'collection')">{{ formatValue(entry.value, market()!.approximate) }}</a>
                           } @else {
                             {{ formatValue(entry.value, market()!.approximate) }}
@@ -150,6 +168,12 @@
                     </div>
                   } @else if (comparisons().get(item.id); as comparison) {
                     <dl class="flex flex-wrap gap-x-6 gap-y-1">
+                      @if (item.lego_retired && item.lego_price) {
+                        <div>
+                          <dt class="text-light text-sm">{{ 'set.last-price' | translate }}</dt>
+                          <dd class="text-light tabular-nums" [title]="formatDate(item.lego_date)">{{ formatPrice(item.lego_price) }}</dd>
+                        </div>
+                      }
                       @for (source of sources; track source) {
                         @if (prices.format(comparison.offers[source]); as price) {
                           <div>
@@ -169,13 +193,13 @@
                   }
                 </div>
 
-                <div class="flex items-center gap-1 ml-auto">
+                <div class="flex items-center gap-1 ml-auto" [class.max-sm:w-full]="item.list === 'wishlist'" [class.max-sm:justify-end]="item.list === 'wishlist'">
                   <p-inputnumber class="hidden sm:inline-flex" [ngModel]="item.quantity" (ngModelChange)="setQuantity(item, $event)" [min]="1" [max]="99999"
                                  [allowEmpty]="false" [showButtons]="true" inputStyleClass="w-24"
                                  [ariaLabel]="('brick.quantity' | translate) + ' - ' + item.name"/>
                   @if (item.list === 'wishlist') {
-                    <p-button severity="secondary" [text]="true" [rounded]="true" icon="pi pi-check" styleClass="!w-11 !h-11 max-sm:!text-[color:var(--text-primary-color)] max-sm:!bg-[color-mix(in_srgb,var(--p-primary-color),transparent_80%)]" (onClick)="dialog.open(item)"
-                              [title]="'collection.move' | translate" [ariaLabel]="('collection.move' | translate) + ' - ' + item.name"/>
+                    <p-button severity="secondary" [outlined]="true" icon="pi pi-check" styleClass="min-h-11" [label]="'collection.bought' | translate" (onClick)="dialog.open(item)"
+                              [title]="'collection.move' | translate" [ariaLabel]="('collection.bought' | translate) + ' - ' + item.name"/>
                   } @else {
                     <p-button severity="secondary" [text]="true" [rounded]="true" icon="pi pi-pencil" styleClass="!w-11 !h-11" (onClick)="dialog.open(item)"
                               [title]="'collection.edit' | translate" [ariaLabel]="('collection.edit' | translate) + ' - ' + item.name"/>
@@ -198,4 +222,5 @@
 
 <app-collection-dialog #dialog (removed)="remove($event)"/>
 <p-menu #menu [model]="menuItems" [popup]="true" appendTo="body"/>
-<p-confirmdialog [style]="{ width: 'min(25rem, calc(100vw - 2rem))' }"/>
+<!-- PrimeNG ignores its own closeAriaLabel here -->
+<p-confirmdialog [pt]="{ pcCloseButton: { root: { 'aria-label': 'primeng.aria.close' | translate } } }" [style]="{ width: 'min(25rem, calc(100vw - 2rem))' }"/>

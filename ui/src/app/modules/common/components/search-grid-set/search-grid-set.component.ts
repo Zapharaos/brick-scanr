@@ -2,7 +2,7 @@ import {AfterViewInit, Component, ElementRef, Input, ViewChild, OnInit, signal} 
 import {Tag} from "primeng/tag";
 import {TranslatePipe} from "@ngx-translate/core";
 import {SetUtils} from '@shared/utils/set';
-import {UtilsPrice} from '@core/api';
+import {UtilsPrice, UtilsStatus} from '@core/api';
 import {LocaleService} from '@core/services/locale.service';
 import {PriceUtils} from '@shared/utils/price';
 import {ItemImageComponent} from '@shared/components/item-image/item-image.component';
@@ -56,4 +56,5 @@ export class SearchGridSetComponent implements OnInit, AfterViewInit {
 
   protected readonly PriceUtils = PriceUtils;
   protected readonly SetUtils = SetUtils;
+  protected readonly UtilsStatus = UtilsStatus;
 }

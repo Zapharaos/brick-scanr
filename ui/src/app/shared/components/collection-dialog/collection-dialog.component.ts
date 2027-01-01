@@ -47,6 +47,11 @@ export class CollectionDialogComponent {
     this.visible = true;
   }
 
+  /** The marketplaces price a part by its color. */
+  protected isColorless(): boolean {
+    return this.item()?.kind === 'brick' && !this.item()!.element_id;
+  }
+
   protected title(): string {
     const item = this.item();
     if (this.quantityOnly) return 'collection.edit-quantity';

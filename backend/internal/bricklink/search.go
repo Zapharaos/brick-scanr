@@ -12,7 +12,7 @@ import (
 )
 
 // Search for LEGO elements on BrickLink
-func (c *Client) Search(query string, lang language.Tag) ([]SearchItem, []SearchItem, error) {
+func (c *Client) Search(query string, lang language.Tag) (SearchResults, error) {
 	baseURL := "https://www.bricklink.com/ajax/clone/search/searchproduct.ajax"
 	params := url.Values{}
 	params.Add("q", query)
@@ -43,7 +43,7 @@ func (c *Client) Search(query string, lang language.Tag) ([]SearchItem, []Search
 
 	req, err := http.NewRequest("GET", requestURL, nil)
 	if err != nil {
-		return nil, nil, fmt.Errorf("failed to create request: %w", err)
+		return SearchResults{}, fmt.Errorf("failed to create request: %w", err)
 	}
 
 	req.Header.Set("Accept", "application/json, text/javascript, */*; q=0.01")
@@ -57,7 +57,7 @@ func (c *Client) Search(query string, lang language.Tag) ([]SearchItem, []Search
 	// Execute the request with rate limiting and retry
 	resp, err := c.throttler.DoWithRetry(req.Context(), c.httpClient, req)
 	if err != nil {
-		return nil, nil, fmt.Errorf("failed to fetch data: %w", err)
+		return SearchResults{}, fmt.Errorf("failed to fetch data: %w", err)
 	}
 	defer resp.Body.Close()
 
@@ -65,43 +65,44 @@ func (c *Client) Search(query string, lang language.Tag) ([]SearchItem, []Search
 	c.throttler.LogRateLimitHeaders(resp)
 
 	if resp.StatusCode != http.StatusOK {
-		return nil, nil, fmt.Errorf("unexpected status code: %d", resp.StatusCode)
+		return SearchResults{}, fmt.Errorf("unexpected status code: %d", resp.StatusCode)
 	}
 
 	body, err := io.ReadAll(resp.Body)
 	if err != nil {
-		return nil, nil, fmt.Errorf("failed to read response body: %w", err)
+		return SearchResults{}, fmt.Errorf("failed to read response body: %w", err)
 	}
 
 	var searchResp searchResponse
 	if err := json.Unmarshal(body, &searchResp); err != nil {
-		return nil, nil, fmt.Errorf("failed to parse JSON response: %w", err)
+		return SearchResults{}, fmt.Errorf("failed to parse JSON response: %w", err)
 	}
 
 	if searchResp.ReturnCode != 0 {
-		return nil, nil, fmt.Errorf("search API returned error code %d: %s", searchResp.ReturnCode, searchResp.ReturnMessage)
+		return SearchResults{}, fmt.Errorf("search API returned error code %d: %s", searchResp.ReturnCode, searchResp.ReturnMessage)
 	}
 
-	var sets []SearchItem
-	var parts []SearchItem
+	var results SearchResults
 
 	// Filter for only sets (type "S") and parts (type "P"), ignoring other types like minifigures, instructions, etc.
 	for _, typeList := range searchResp.Result.TypeList {
 
 		// Sets
 		if typeList.Type == "S" {
+			results.Count.Sets = typeList.Count
 			for _, item := range typeList.Items {
 				if item.TypeItem == "S" {
-					sets = append(sets, item)
+					results.Sets = append(results.Sets, item)
 				}
 			}
 		}
 
 		// Parts
 		if typeList.Type == "P" {
+			results.Count.Parts = typeList.Count
 			for _, item := range typeList.Items {
 				if item.TypeItem == "P" {
-					parts = append(parts, item)
+					results.Parts = append(results.Parts, item)
 				}
 			}
 		}
@@ -109,7 +110,7 @@ func (c *Client) Search(query string, lang language.Tag) ([]SearchItem, []Search
 
 	zap.L().Info("Found LEGO sets on BrickLink",
 		zap.String("query", query),
-		zap.Int("set_count", len(sets)))
+		zap.Int("set_count", len(results.Sets)))
 
-	return sets, parts, nil
+	return results, nil
 }

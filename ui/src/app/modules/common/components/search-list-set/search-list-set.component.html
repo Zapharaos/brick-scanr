@@ -29,6 +29,9 @@
     }
     @if (PriceUtils.hasPrice(item.price)) {
       <span class="text-right text-base sm:text-lg md:text-xl font-semibold text-surface-900 dark:text-surface-0">
+        @if (item.status === UtilsStatus.StatusRetired) {
+          <span class="block text-light text-sm font-normal">{{ 'set.last-price' | translate }}</span>
+        }
         {{ formatPrice(item.price) }}
       </span>
     } @else {
