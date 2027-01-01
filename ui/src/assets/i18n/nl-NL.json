@@ -152,10 +152,12 @@
       "no-results-hint": "Controleer de spelling of probeer een set- of elementnummer.",
       "placeholder": "Zoek naar een LEGO®-set of steen",
       "priced-only": "Alleen met prijs",
+      "more": "Meer tonen",
+      "refine": "Verfijn de zoekopdracht om de andere te zien.",
       "results-found": {
         "one": "{{count}} resultaat",
         "other": "{{count}} resultaten",
-        "partial": "{{count}} van {{total}} resultaten. Verfijn de zoekopdracht om de andere te zien."
+        "partial": "{{count}} van {{total}} resultaten"
       },
       "sort": {
         "a-z": "A-Z",

@@ -152,10 +152,12 @@
       "no-results-hint": "Prüfe die Schreibweise oder versuche es mit einer Set- oder Elementnummer.",
       "placeholder": "Suche nach einem LEGO®-Set oder Stein",
       "priced-only": "Nur mit Preis",
+      "more": "Mehr anzeigen",
+      "refine": "Verfeinern Sie die Suche, um die anderen zu sehen.",
       "results-found": {
         "one": "{{count}} Ergebnis",
         "other": "{{count}} Ergebnisse",
-        "partial": "{{count}} von {{total}} Ergebnissen. Verfeinern Sie die Suche, um die anderen zu sehen."
+        "partial": "{{count}} von {{total}} Ergebnissen"
       },
       "sort": {
         "a-z": "A-Z",

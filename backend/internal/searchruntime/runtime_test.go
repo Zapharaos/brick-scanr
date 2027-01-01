@@ -62,7 +62,7 @@ func TestLateClientsReceiveAllResults(t *testing.T) {
 		rt.pushBatchChange(batch(3, "c"))
 		rt.SignalComplete()
 	}
-	rt := h.RunSearch(context.Background(), "falcon", "", language.AmericanEnglish, 3, 40, process)
+	rt := h.RunSearch(context.Background(), "falcon", "", 1, language.AmericanEnglish, 3, 40, true, process)
 
 	if got := connect(t, rt); got != 3 {
 		t.Fatalf("first client got %d items, want 3", got)
@@ -72,7 +72,7 @@ func TestLateClientsReceiveAllResults(t *testing.T) {
 	if h.GetRuntime(rt.ID) == nil {
 		t.Fatal("finished runtime is no longer reachable")
 	}
-	again := h.RunSearch(context.Background(), "falcon", "", language.AmericanEnglish, 3, 40, func(*Runtime) {
+	again := h.RunSearch(context.Background(), "falcon", "", 1, language.AmericanEnglish, 3, 40, true, func(*Runtime) {
 		t.Error("a finished search must be reused, not processed again")
 	})
 	if got := connect(t, again); got != 3 {
@@ -80,12 +80,16 @@ func TestLateClientsReceiveAllResults(t *testing.T) {
 	}
 }
 
-func TestSearchesOfDifferentTypesAreNotShared(t *testing.T) {
+func TestDifferentSearchesAreNotShared(t *testing.T) {
 	h := NewHandler(context.Background())
 	process := func(rt *Runtime) { rt.SignalComplete() }
-	sets := h.RunSearch(context.Background(), "falcon", "set", language.AmericanEnglish, 3, 40, process)
-	bricks := h.RunSearch(context.Background(), "falcon", "brick", language.AmericanEnglish, 3, 40, process)
+	sets := h.RunSearch(context.Background(), "falcon", "set", 1, language.AmericanEnglish, 3, 40, true, process)
+	bricks := h.RunSearch(context.Background(), "falcon", "brick", 1, language.AmericanEnglish, 3, 40, true, process)
 	if sets.ID == bricks.ID {
 		t.Fatal("a brick search reused the results of a set search")
+	}
+	next := h.RunSearch(context.Background(), "falcon", "set", 2, language.AmericanEnglish, 3, 40, false, process)
+	if next.ID == sets.ID {
+		t.Fatal("the second page reused the results of the first one")
 	}
 }

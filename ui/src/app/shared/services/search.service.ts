@@ -39,8 +39,12 @@ export interface SearchResult {
   results: any[];
   query: string;
   type?: SearchType;
-  /** Items found in all, when only the first ones were sent. */
+  /** Items found in all, when they are not all in the results. */
   found?: number;
+  /** Number of pages in the results, the first one only by default. */
+  page?: number;
+  /** Whether other pages follow. */
+  more?: boolean;
 }
 
 // Add dataview layout enum and storage helpers
@@ -240,6 +244,7 @@ export class SearchService {
    * @param type         What was searched for
    * @param autoNavigate Whether to call handleSearchNavigation on results
    * @param callbacks    Hooks so the originating component can update its own UI state
+   * @param previous     Results to add this page to, none for a new search
    */
   runSearchWebSocket(
     websocketId: string,
@@ -249,15 +254,18 @@ export class SearchService {
     callbacks: {
       onLoadingDone: () => void;
       onError: (err: any) => void;
-    }
+    },
+    previous?: SearchResult,
   ): void {
     // Cancel any previous WS run
     this.disconnectSearchWebSocket();
 
-    const accumulated: any[] = [];
+    const accumulated: any[] = [...previous?.results ?? []];
+    const page = previous ? (previous.page ?? 1) + 1 : 1;
     let expectedTotal = 0;
     let found: number | undefined;
-    let navigatedEarly = false;
+    let more = false;
+    let navigatedEarly = !!previous;
     // The user may have opened another page since: results must not pull them back
     const startUrl = this.router.url;
     const canNavigate = () => autoNavigate && this.router.url === startUrl;
@@ -268,10 +276,12 @@ export class SearchService {
           case SearchruntimePacketType.PacketTypeInit: {
             const initPacket = packet as SearchruntimePacketInit;
             expectedTotal = initPacket.total ?? 0;
-            found = (initPacket.found ?? 0) > expectedTotal ? initPacket.found : undefined;
+            more = initPacket.more ?? false;
+            // What the last page cannot show is found too: BrickLink does not give everything
+            found = more || (initPacket.found ?? 0) > accumulated.length + expectedTotal ? initPacket.found : undefined;
             this.wsProgress.set({ query, type, done: 0, total: expectedTotal });
 
-            if (expectedTotal !== 1) {
+            if (!previous && expectedTotal !== 1) {
               navigatedEarly = true;
               const status = expectedTotal === 0
                 ? SEARCH_STATUS.NO_RESULTS
@@ -290,12 +300,15 @@ export class SearchService {
             const mapped = (batchPacket.items ?? []).map((si: any) => ({
               type: this._mapWsItemType(si.type),
               item: si.item,
+              page,
             }));
             accumulated.push(...mapped);
 
             this.wsProgress.set({ query, type, done: batchPacket.done ?? 0, total: batchPacket.total ?? 0 });
 
-            if (expectedTotal === 1 && accumulated.length >= 1) {
+            if (previous) {
+              this.searchSubject.next({ ...previous, results: accumulated });
+            } else if (expectedTotal === 1 && accumulated.length >= 1) {
               if (canNavigate()) {
                 this.handleSearchNavigation(SEARCH_STATUS.SINGLE, accumulated, query, type);
               }
@@ -313,8 +326,10 @@ export class SearchService {
               const finalStatus = accumulated.length === 0
                 ? SEARCH_STATUS.NO_RESULTS
                 : SEARCH_STATUS.MULTIPLE;
-              this.emitSearchResult({ status: finalStatus, results: accumulated, query, type, found });
-              this.trackSearch(finalStatus, accumulated.length, query);
+              this.emitSearchResult({ status: finalStatus, results: accumulated, query, type, found, page, more });
+              if (!previous) {
+                this.trackSearch(finalStatus, accumulated.length, query);
+              }
             }
             this.wsProgress.set(null);
             callbacks.onLoadingDone();
@@ -342,6 +357,33 @@ export class SearchService {
       complete: () => {
         callbacks.onLoadingDone();
       }
+    });
+  }
+
+  /** Adds the next page to the results of a finished search. They stay as they are when it fails. */
+  loadMore(previous: SearchResult, onError: (err: any) => void): void {
+    const {query, type} = previous;
+    const page = (previous.page ?? 1) + 1;
+    const fail = (err: any) => {
+      this.wsProgress.set(null);
+      this.searchSubject.next(previous);
+      onError(err);
+    };
+
+    this.disconnectSearchWebSocket();
+    this.wsProgress.set({ query, type, done: 0, total: 0 });
+    // Kept with the WebSocket: a new search cancels both
+    this.activeWsSubscription = this.brickService.search(query, type, page).subscribe({
+      next: ({items, websocket_id}) => {
+        if (websocket_id) {
+          this.runSearchWebSocket(websocket_id, query, type, false, { onLoadingDone: () => undefined, onError: fail }, previous);
+          return;
+        }
+        this.wsProgress.set(null);
+        const results = [...previous.results, ...(items ?? []).map(item => ({...item, page}))];
+        this.emitSearchResult({ ...previous, results, page, more: false });
+      },
+      error: fail,
     });
   }
 

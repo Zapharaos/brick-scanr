@@ -222,6 +222,15 @@
             }
 
           </p-dataview>
+
+          @if (more()) {
+            <!-- Not disabled while loading: it would lose the focus -->
+            <p-button class="block mt-6 text-center" severity="secondary" [outlined]="true"
+                      [icon]="isWsLoading() ? 'pi pi-spinner pi-spin' : 'pi pi-plus'"
+                      [label]="'home.search.more' | translate" (onClick)="loadMore()"/>
+          } @else if (found() && !loading() && !isWsLoading()) {
+            <p class="mt-6 text-center text-light">{{ 'home.search.refine' | translate }}</p>
+          }
         </div>
       }
     </div>

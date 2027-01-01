@@ -34,6 +34,44 @@ describe('SearchService streaming', () => {
     sessionStorage.clear();
   });
 
+  it('adds the next page, and keeps the results as they were when it fails', () => {
+    sessionStorage.clear();
+    const search = jasmine.createSpy().and.returnValue(of({websocket_id: 'id'}));
+    TestBed.configureTestingModule({
+      providers: [
+        {provide: BrickService, useValue: {search}},
+        {provide: LocaleService, useValue: {getXLocale: () => 'en-US', getUrlPath: () => 'en-us'}},
+        {provide: AnalyticsService, useValue: {track: () => undefined}},
+      ],
+    });
+    const service = TestBed.inject(SearchService);
+    let packets = new Subject<any>();
+    spyOn(service, 'connectSearchWebSocket').and.callFake(() => packets);
+    let shown: any;
+    service.searchResults$.subscribe(result => shown = result);
+    const failed = jasmine.createSpy();
+    const first: any = {status: 'multiple', results: [{item: 'a'}], query: 'falcon', type: 'set', found: 40, more: true};
+    const batch = {type: SearchruntimePacketType.PacketTypeBatch, done: 1, total: 2, items: [{type: 'set', item: 'b'}]};
+
+    service.loadMore(first, failed);
+    expect(search).toHaveBeenCalledOnceWith('falcon', 'set', 2);
+    packets.next({type: SearchruntimePacketType.PacketTypeInit, total: 2, found: 40, more: true});
+    packets.next(batch);
+    packets.next({type: SearchruntimePacketType.PacketTypeError});
+    expect(failed).toHaveBeenCalledTimes(1);
+    expect(shown).toBe(first);
+
+    packets = new Subject<any>();
+    service.loadMore(first, failed);
+    packets.next({type: SearchruntimePacketType.PacketTypeInit, total: 2, found: 40, more: false});
+    packets.next(batch);
+    packets.next({type: SearchruntimePacketType.PacketTypeComplete});
+    expect(shown.results.map((result: any) => result.item)).toEqual(['a', 'b']);
+    expect(shown).toEqual(jasmine.objectContaining({page: 2, more: false, found: 40}));
+    expect(service.wsProgress()).toBeNull();
+    sessionStorage.clear();
+  });
+
   it('opens the results only when the user is still on the page the search started from', () => {
     const router = {url: '/en-us/set/a', navigate: jasmine.createSpy('navigate'), parseUrl: () => ({queryParams: {}})};
     TestBed.configureTestingModule({

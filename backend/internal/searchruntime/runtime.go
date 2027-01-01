@@ -49,6 +49,7 @@ type Runtime struct {
 	// Progress counters (updated atomically by the fetch goroutines)
 	totalResults int // total items expected (sets + bricks from BL search)
 	found        int // items BrickLink found in all, more than it returned
+	more         bool // other pages follow
 }
 
 // batchChange carries a batch of processed items to the runtime loop for broadcasting
@@ -66,7 +67,7 @@ type batchItem struct {
 }
 
 // NewRuntime creates and returns a new search runtime (not yet started)
-func NewRuntime(query string, locale language.Tag, totalResults, found int, wg *sync.WaitGroup, onEnd func(id uuid.UUID)) *Runtime {
+func NewRuntime(query string, locale language.Tag, totalResults, found int, more bool, wg *sync.WaitGroup, onEnd func(id uuid.UUID)) *Runtime {
 	opt := RuntimeOptionsFromConfig()
 	rt := &Runtime{
 		ID:           uuid.New(),
@@ -74,6 +75,7 @@ func NewRuntime(query string, locale language.Tag, totalResults, found int, wg *
 		Locale:       locale,
 		totalResults: totalResults,
 		found:        found,
+		more:         more,
 		clientHolder: newClientHolder(),
 		register:     make(chan Client, opt.ClientChanCap),
 		unregister:   make(chan uuid.UUID, opt.ClientChanCap),
@@ -164,7 +166,7 @@ func (rt *Runtime) run() {
 func (rt *Runtime) handleClientConnect(c Client) {
 	rt.registerClient(c)
 	// Send init packet with total expected results
-	c.SendPacket(NewPacketInit(rt.totalResults, rt.found))
+	c.SendPacket(NewPacketInit(rt.totalResults, rt.found, rt.more))
 
 	// Catch up on what was broadcast before this client connected
 	for i := range rt.received {

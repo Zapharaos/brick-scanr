@@ -29,6 +29,8 @@ describe('compareResults', () => {
     expect(sort('FALCON', old, other, small, big)).toEqual(['75192', '75193', '10039', '60000']);
     expect(sort('10039', big, old)).toEqual(['10039', '75192']);
     expect(sort('cafe', big, other)).toEqual(['60000', '75192']);
+    const nextPage = [{item: big, page: 2}, {item: old}].sort((a, b) => compareResults(a, b, 'relevance', 'falcon'));
+    expect(nextPage[0].item).withContext('pages stay in order').toBe(old);
   });
 
   it('sorts bricks and sets by identifier', () => {

@@ -1,24 +1,58 @@
 package bricklink
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
 	"net/url"
+	"strconv"
+	"strings"
 
+	"github.com/Zapharaos/brick-scanr-backend/internal/database"
+	"github.com/Zapharaos/brick-scanr-backend/internal/redis"
 	"go.uber.org/zap"
 	"golang.org/x/text/language"
 )
 
-// Search for LEGO elements on BrickLink
-func (c *Client) Search(query string, lang language.Tag) (SearchResults, error) {
+// MaxSearchResults is how many items of each kind a search returns at most. They come in one
+// request: BrickLink stops serving the next pages after a depth that varies.
+const MaxSearchResults = 200
+
+// Search for LEGO elements on BrickLink, cache first
+func (c *Client) Search(ctx context.Context, query string, itemType string, lang language.Tag) (SearchResults, error) {
+	key := fmt.Sprintf("search:bricklink:%s:%s:%s", lang, itemType, strings.ToLower(strings.TrimSpace(query)))
+
+	var results SearchResults
+	cached, err := redis.Get(ctx, key)
+	if err == nil && json.Unmarshal([]byte(cached), &results) == nil {
+		return results, nil
+	}
+
+	results, err = c.fetchSearch(ctx, query, itemType, lang)
+	if err != nil {
+		return SearchResults{}, err
+	}
+
+	// Not a critical error, the next search will ask BrickLink again
+	resultsJSON, err := json.Marshal(results)
+	if err == nil {
+		err = redis.Set(ctx, key, resultsJSON, database.DB().Redis().TTLS.Search)
+	}
+	if err != nil {
+		zap.L().Warn("Failed to cache the BrickLink search", zap.Error(err), zap.String("query", query))
+	}
+	return results, nil
+}
+
+func (c *Client) fetchSearch(ctx context.Context, query string, itemType string, lang language.Tag) (SearchResults, error) {
 	baseURL := "https://www.bricklink.com/ajax/clone/search/searchproduct.ajax"
 	params := url.Values{}
 	params.Add("q", query)
 	params.Add("st", "0")
 	params.Add("cond", "")
-	params.Add("type", "")
+	params.Add("type", itemType)
 	params.Add("cat", "")
 	params.Add("yf", "0")
 	params.Add("yt", "0")
@@ -35,13 +69,13 @@ func (c *Client) Search(query string, lang language.Tag) (SearchResults, error) 
 	params.Add("nosuperlot", "1")
 	params.Add("incomplete", "0")
 	params.Add("showempty", "1")
-	params.Add("rpp", "25")
+	params.Add("rpp", strconv.Itoa(MaxSearchResults))
 	params.Add("pi", "1")
 	params.Add("ci", "0")
 
 	requestURL := fmt.Sprintf("%s?%s", baseURL, params.Encode())
 
-	req, err := http.NewRequest("GET", requestURL, nil)
+	req, err := http.NewRequestWithContext(ctx, "GET", requestURL, nil)
 	if err != nil {
 		return SearchResults{}, fmt.Errorf("failed to create request: %w", err)
 	}
@@ -55,7 +89,7 @@ func (c *Client) Search(query string, lang language.Tag) (SearchResults, error) 
 	zap.L().Info("Searching LEGO sets on BrickLink", zap.String("query", query))
 
 	// Execute the request with rate limiting and retry
-	resp, err := c.throttler.DoWithRetry(req.Context(), c.httpClient, req)
+	resp, err := c.throttler.DoWithRetry(ctx, c.httpClient, req)
 	if err != nil {
 		return SearchResults{}, fmt.Errorf("failed to fetch data: %w", err)
 	}

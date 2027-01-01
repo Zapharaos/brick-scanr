@@ -47,6 +47,10 @@ redis:
     # Default value: 900 (15 minutes)
     set_bricklink_min_threshold: 900
 
+    # How long the results of a BrickLink search are reused in seconds
+    # Default value: 600 (10 minutes)
+    search: 600
+
 # Server configuration
 server:
   # Specify the server host

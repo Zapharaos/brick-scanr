@@ -152,10 +152,12 @@
       "no-results-hint": "Tjek stavemåden, eller prøv et sæt- eller elementnummer.",
       "placeholder": "Søg efter et LEGO®-sæt eller en mursten",
       "priced-only": "Kun med pris",
+      "more": "Vis flere",
+      "refine": "Præciser søgningen for at se de andre.",
       "results-found": {
         "one": "{{count}} resultat",
         "other": "{{count}} resultater",
-        "partial": "{{count}} af {{total}} resultater. Præciser søgningen for at se de andre."
+        "partial": "{{count}} af {{total}} resultater"
       },
       "sort": {
         "a-z": "A-Z",

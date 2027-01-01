@@ -152,10 +152,12 @@
       "no-results-hint": "スペルを確認するか、セット番号またはエレメント番号でお試しください。",
       "placeholder": "LEGO® のセットまたはブロックを検索",
       "priced-only": "価格ありのみ",
+      "more": "もっと見る",
+      "refine": "他の結果を見るには検索条件を絞り込んでください。",
       "results-found": {
         "one": "{{count}} 件の結果",
         "other": "{{count}} 件の結果",
-        "partial": "{{total}}件中{{count}}件を表示。他の結果を見るには検索条件を絞り込んでください。"
+        "partial": "{{total}}件中{{count}}件を表示"
       },
       "sort": {
         "a-z": "A-Z",

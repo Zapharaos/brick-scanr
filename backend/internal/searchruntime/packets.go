@@ -43,14 +43,16 @@ func (p *packet) ToJSON() ([]byte, error) {
 type PacketInit struct {
 	packet
 	Total int `json:"total"` // total number of BrickLink results (sets + bricks)
-	Found int `json:"found"` // items BrickLink found in all: only the first ones are sent
+	Found int `json:"found"` // items BrickLink found in all: only one page is sent
+	More  bool `json:"more"` // whether other pages follow
 }
 
-func NewPacketInit(total, found int) *PacketInit {
+func NewPacketInit(total, found int, more bool) *PacketInit {
 	return &PacketInit{
 		packet: packet{Type: PacketTypeInit},
 		Total:  total,
 		Found:  found,
+		More:   more,
 	}
 }
 

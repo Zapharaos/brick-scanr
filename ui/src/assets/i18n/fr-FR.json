@@ -152,10 +152,12 @@
       "no-results-hint": "Vérifiez l'orthographe ou essayez un numéro de set ou d'élément.",
       "placeholder": "Rechercher un set ou une brique LEGO®",
       "priced-only": "Avec un prix seulement",
+      "more": "Voir plus",
+      "refine": "Précisez la recherche pour voir les autres.",
       "results-found": {
         "one": "{{count}} résultat",
         "other": "{{count}} résultats",
-        "partial": "{{count}} résultats sur {{total}}. Précisez la recherche pour voir les autres."
+        "partial": "{{count}} résultats sur {{total}}"
       },
       "sort": {
         "a-z": "A-Z",

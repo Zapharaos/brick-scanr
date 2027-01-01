@@ -152,10 +152,12 @@
       "no-results-hint": "请检查拼写，或尝试输入套装编号或元件编号。",
       "placeholder": "搜索 LEGO® 套装或零件",
       "priced-only": "仅显示有价格",
+      "more": "显示更多",
+      "refine": "请缩小搜索范围以查看其他结果。",
       "results-found": {
         "one": "找到 {{count}} 个结果",
         "other": "找到 {{count}} 个结果",
-        "partial": "共 {{total}} 条结果，显示 {{count}} 条。请缩小搜索范围以查看其他结果。"
+        "partial": "共 {{total}} 条结果，显示 {{count}} 条"
       },
       "sort": {
         "a-z": "A-Z",

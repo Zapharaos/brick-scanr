@@ -152,10 +152,12 @@
       "no-results-hint": "철자를 확인하거나 세트 번호 또는 엘리먼트 번호로 검색해 보세요.",
       "placeholder": "LEGO® 세트 또는 브릭 검색",
       "priced-only": "가격 있는 항목만",
+      "more": "더 보기",
+      "refine": "나머지를 보려면 검색어를 더 구체적으로 입력하세요.",
       "results-found": {
         "one": "{{count}}개 결과",
         "other": "{{count}}개 결과",
-        "partial": "결과 {{total}}개 중 {{count}}개. 나머지를 보려면 검색어를 더 구체적으로 입력하세요."
+        "partial": "결과 {{total}}개 중 {{count}}개"
       },
       "sort": {
         "a-z": "A-Z",

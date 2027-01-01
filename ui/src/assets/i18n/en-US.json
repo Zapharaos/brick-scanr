@@ -152,10 +152,12 @@
       "no-results-hint": "Check the spelling, or try a set or element number.",
       "placeholder": "Search for a LEGO® set or brick",
       "priced-only": "With a price only",
+      "more": "Show more",
+      "refine": "Refine the search to see the others.",
       "results-found": {
         "one": "{{count}} result",
         "other": "{{count}} results",
-        "partial": "{{count}} results out of {{total}}. Refine the search to see the others."
+        "partial": "{{count}} results out of {{total}}"
       },
       "sort": {
         "a-z": "A-Z",

@@ -37,6 +37,9 @@ function relevance({item}: any, query: string): number[] {
 /** Compares two search results. Results without a value (no name, no price...) always come last. */
 export function compareResults(a: any, b: any, sortKey: string, query = ''): number {
   if (sortKey === 'relevance') {
+    // Each page after the previous one: what is already read must not move
+    const pages = (a.page ?? 1) - (b.page ?? 1);
+    if (pages) return pages;
     const scoreB = relevance(b, query);
     return relevance(a, query).map((score, i) => scoreB[i] - score).find(Boolean) ?? 0;
   }
