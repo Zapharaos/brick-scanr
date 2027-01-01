@@ -18,7 +18,7 @@ import {SetService as WsSetService, ThrottleStatus} from '@modules/set/services/
 import {ThrottleState} from '@core/api';
 import {BasicLayoutComponent} from '@shared/layouts/basic-layout/basic-layout.component';
 import {SearchbarComponent} from '@shared/components/search/search.component';
-import {filter, finalize, map, Observable, of, Subscription, switchMap, take} from 'rxjs';
+import {filter, finalize, map, Observable, of, Subscription, switchMap, take, timeout} from 'rxjs';
 import {Skeleton} from 'primeng/skeleton';
 import {NgForOf, NgTemplateOutlet} from '@angular/common';
 import {environment} from '../../../../../environments/environment';
@@ -39,6 +39,7 @@ import {ComparisonTotalsComponent} from '@shared/components/comparison-totals/co
 import {
   comparePrices, Comparison, legoOffer, Market, matchesFilters, Offer, partQueries, PRICE_SOURCES, PriceComparisonService, PriceSource, SourceTotal, totalBySource,
 } from '@shared/services/price-comparison.service';
+import {SearchService} from '@shared/services/search.service';
 import {CollectionActionsComponent} from '@shared/components/collection-actions/collection-actions.component';
 import {ScrollToTopComponent} from '@shared/components/scroll-to-top/scroll-to-top.component';
 
@@ -119,6 +120,11 @@ export class SetComponent implements OnInit, OnDestroy {
   // Cap the displayed countdown to guard against a skewed client clock (5 min)
   private static readonly THROTTLE_COUNTDOWN_CAP = 5 * 60;
 
+  private slug = '';
+  /** Lines opened on phones, which only show the essentials. */
+  protected readonly expanded = new Set<number>();
+  protected priceFilterOpen = false;
+
   /** Marketplace prices of the parts, once their list is complete; undefined when there are none. */
   protected market?: Market;
   private lines: (SetBrick & { comparison: Comparison })[] = [];
@@ -150,6 +156,7 @@ export class SetComponent implements OnInit, OnDestroy {
     protected analytics: AnalyticsService,
     private seo: SeoService,
     protected prices: PriceComparisonService,
+    private searchService: SearchService,
   ) {}
 
   ngOnInit(): void {
@@ -168,6 +175,7 @@ export class SetComponent implements OnInit, OnDestroy {
       if (newSetId !== this.setId && idFromState !== this.setId) {
         this.clearData();
       }
+      this.slug = slug;
       this.setId = newSetId;
       if (this.setId) {
         this.fetchDetails(this.setId);
@@ -180,6 +188,24 @@ export class SetComponent implements OnInit, OnDestroy {
     this.clearData();
   }
 
+  /** The server forgets the addresses of sets nobody opened for a while: a search for the number which ends them brings them back. */
+  private findAgain(): void {
+    const number = this.slug.match(/\d+$/)?.[0];
+    const notFound = () => {
+      this.toastService.showToastErrorWithTranslate('home.search.errors.set-not-found');
+      this.router.navigate([this.localeService.getUrlPath()]);
+    };
+    if (!number) return notFound();
+    this.detailsSubscription = this.searchService.findSet(number).pipe(timeout(20_000)).subscribe({
+      next: slug => {
+        if (!slug) return notFound();
+        this.setId = slug;
+        this.fetchDetails(slug, notFound);
+      },
+      error: error => this.errorKey = error.status === 429 ? 'shared.errors.too-many-requests' : 'home.search.errors.set-failed',
+    });
+  }
+
   retry(): void {
     this.clearData();
     this.globalFilterValue = ''; // the filter field was removed with the table
@@ -189,6 +215,7 @@ export class SetComponent implements OnInit, OnDestroy {
   /** Drops the set on display and its live session. */
   private clearData(): void {
     this.set = undefined;
+    this.expanded.clear();
     this.filteredBricks = [];
     if (this.ws) {
       this.wsSetService.disconnect(this.ws);
@@ -254,7 +281,7 @@ export class SetComponent implements OnInit, OnDestroy {
     return this.ws ? this.wsSetService.getStateLabel(this.ws) : '';
   }
 
-  fetchDetails(set: string): void {
+  fetchDetails(set: string, onNotFound = () => this.findAgain()): void {
     this.errorKey = undefined;
     this.clearMarket();
     this.detailsSubscription?.unsubscribe(); // a late answer for the previous set must not come back
@@ -302,8 +329,7 @@ export class SetComponent implements OnInit, OnDestroy {
       error: error => {
         switch (error.status) {
           case 404:
-            this.toastService.showToastErrorWithTranslate('home.search.errors.set-not-found');
-            this.router.navigate([this.localeService.getUrlPath()]);
+            onNotFound();
             break;
           case 429:
             this.errorKey = 'shared.errors.too-many-requests';
@@ -424,6 +450,10 @@ export class SetComponent implements OnInit, OnDestroy {
       this.counts[availability] = format.format(lines.length);
       if (availability === this.brickFilter) this.filteredBricks = lines;
     }
+  }
+
+  toggleLine(index: number): void {
+    if (!this.expanded.delete(index)) this.expanded.add(index);
   }
 
   get filterCount(): number {

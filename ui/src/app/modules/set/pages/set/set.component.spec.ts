@@ -9,11 +9,13 @@ describe('SetComponent', () => {
     const ws = {failures$: new Subject<any>(), disconnect: () => {}};
     const route = {paramMap: new Subject<any>()};
     const prices = {load: jasmine.createSpy().and.returnValue(of(undefined))};
-    const component = new SetComponent({} as any, {} as any, api, ws as any, {} as any, route as any,
-      {getCurrentLocaleConfig: () => getLocaleConfig(locale), getCurrency: () => 'USD', getXLocale: () => 'en-US'} as any, {instant: (key: string) => key} as any, {} as any, {setEntityName: () => {}} as any, prices as any);
+    const search = jasmine.createSpyObj('search', ['findSet']);
+    const toast = jasmine.createSpyObj('toast', ['showToastErrorWithTranslate']);
+    const component = new SetComponent({} as any, toast, api, ws as any, {navigate: () => {}} as any, route as any,
+      {getCurrentLocaleConfig: () => getLocaleConfig(locale), getCurrency: () => 'USD', getXLocale: () => 'en-US', getUrlPath: () => 'en-us'} as any, {instant: (key: string) => key} as any, {} as any, {setEntityName: () => {}} as any, prices as any, search);
     component.ngOnInit();
     component.setId = '75375';
-    return {api, ws, prices, component};
+    return {api, ws, prices, component, route, search, toast};
   };
 
   it('keeps a visible error when the server fails, and clears it on retry', () => {
@@ -26,6 +28,21 @@ describe('SetComponent', () => {
     component.retry();
     expect(component.errorKey).toBeUndefined();
     expect(component.set?.name).toBe('Falcon');
+  });
+
+  it('finds again a set whose address the server forgot', () => {
+    const {api, component, route, search, toast} = setup();
+    api.fetchSetDetails.and.callFake((slug: string) => slug === 'falcon-75192' ? of({completed: true, set: {name: 'Falcon'}}) : throwError(() => ({status: 404})));
+    search.findSet.and.returnValue(of('falcon-75192'));
+    route.paramMap.next(new Map([['slug', 'old-falcon-75192']]));
+    expect(search.findSet).toHaveBeenCalledOnceWith('75192');
+    expect(component.set?.name).toBe('Falcon');
+    expect(toast.showToastErrorWithTranslate).not.toHaveBeenCalled();
+
+    search.findSet.and.returnValue(of('gone-1')); // found, but still unknown: no loop
+    route.paramMap.next(new Map([['slug', 'gone-1']]));
+    expect(search.findSet).toHaveBeenCalledTimes(2);
+    expect(toast.showToastErrorWithTranslate).toHaveBeenCalledOnceWith('home.search.errors.set-not-found');
   });
 
   it('shows an error when its own live session fails, not another one', () => {

@@ -3,7 +3,7 @@ import {takeUntilDestroyed, toObservable, toSignal} from '@angular/core/rxjs-int
 import {FormsModule} from '@angular/forms';
 import {ActivatedRoute, Router, RouterLink} from '@angular/router';
 import {TranslatePipe, TranslateService} from '@ngx-translate/core';
-import {Button} from 'primeng/button';
+import {Button, ButtonDirective} from 'primeng/button';
 import {ConfirmDialog} from 'primeng/confirmdialog';
 import {DataView} from 'primeng/dataview';
 import {IconField} from 'primeng/iconfield';
@@ -13,9 +13,10 @@ import {InputText} from 'primeng/inputtext';
 import {Menu} from 'primeng/menu';
 import {SelectButton} from 'primeng/selectbutton';
 import {Skeleton} from 'primeng/skeleton';
+import {SearchService} from '@shared/services/search.service';
 import {MenuItem, PrimeTemplate} from 'primeng/api';
 import {filter, map, Subscription, switchMap, take, timeout} from 'rxjs';
-import {BrickowlQuery, BrickService, UtilsPrice} from '@core/api';
+import {BrickowlQuery, UtilsPrice} from '@core/api';
 import {AnalyticsService} from '@core/services/analytics.service';
 import {LocaleService} from '@core/services/locale.service';
 import {ChartHoverComponent} from '@shared/components/chart-hover/chart-hover.component';
@@ -24,7 +25,7 @@ import {CollectionDialogComponent} from '@shared/components/collection-dialog/co
 import {HistoryState, InventoryValueComponent} from '@shared/components/inventory-value/inventory-value.component';
 import {ItemImageComponent} from '@shared/components/item-image/item-image.component';
 import {BasicLayoutComponent} from '@shared/layouts/basic-layout/basic-layout.component';
-import {CollectionItem, CollectionList, CollectionService, findSetSlug, parseBackup, totalPaid} from '@shared/services/collection.service';
+import {CollectionItem, CollectionList, CollectionService, parseBackup, totalPaid} from '@shared/services/collection.service';
 import {NotificationUtilsService} from '@shared/services/notification-utils.service';
 import {comparePrices, Comparison, distinctQueries, legoOffer, Market, PRICE_SOURCES, PriceComparisonService, queryKey, totalBySource} from '@shared/services/price-comparison.service';
 import {parseSearchType} from '@shared/services/search.service';
@@ -42,7 +43,7 @@ const SEARCH_FROM = 6;
   selector: 'app-collection',
   imports: [
     BasicLayoutComponent, Button, ChartHoverComponent, CollectionDialogComponent, ComparisonTotalsComponent, ConfirmDialog, DataView, FormsModule, IconField, InputIcon,
-    InputNumber, InputText, InventoryValueComponent, ItemImageComponent, Menu, PrimeTemplate, RouterLink, SelectButton, Skeleton, TranslatePipe,
+    ButtonDirective, InputNumber, InputText, InventoryValueComponent, ItemImageComponent, Menu, PrimeTemplate, RouterLink, SelectButton, Skeleton, TranslatePipe,
   ],
   templateUrl: './collection.component.html',
 })
@@ -50,10 +51,10 @@ export class CollectionComponent implements OnInit {
   private readonly collection = inject(CollectionService);
   private readonly toast = inject(NotificationUtilsService);
   private readonly translate = inject(TranslateService);
-  private readonly localeService = inject(LocaleService);
+  protected readonly localeService = inject(LocaleService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
-  private readonly api = inject(BrickService);
+  private readonly searchService = inject(SearchService);
   private readonly destroyRef = inject(DestroyRef);
   protected readonly prices = inject(PriceComparisonService);
   protected readonly analytics = inject(AnalyticsService);
@@ -295,8 +296,8 @@ export class CollectionComponent implements OnInit {
         this.router.navigateByUrl(this.searchUrl(item));
       }
     };
-    this.lookup = this.api.search(item.number!, 'set').pipe(timeout(10_000), takeUntilDestroyed(this.destroyRef)).subscribe({
-      next: ({items}) => open(findSetSlug(items, item.number!)),
+    this.lookup = this.searchService.findSet(item.number!).pipe(timeout(10_000), takeUntilDestroyed(this.destroyRef)).subscribe({
+      next: open,
       error: () => open(),
     });
   }

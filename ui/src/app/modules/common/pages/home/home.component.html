@@ -39,7 +39,7 @@
                     <p-selectbutton [(ngModel)]="layout" (ngModelChange)="onLayoutChange($event)" [options]="layoutOptions" [allowEmpty]="false" [disabled]="loading()">
                       <ng-template #item let-option>
                         <i [class]="option === 'list' ? 'pi pi-bars' : 'pi pi-table'" aria-hidden="true"></i>
-                        <span class="sr-only">{{ option }}</span>
+                        <span class="sr-only">{{ 'home.search.layout.' + option | translate }}</span>
                       </ng-template>
                     </p-selectbutton>
 

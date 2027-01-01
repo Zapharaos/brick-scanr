@@ -10,6 +10,9 @@
   --text-secondary-color: var(--p-surface-500);
   --text-secondary-hover-color: var(--p-surface-700);
 
+  // surface-500 is only 4.3:1 on the background of the buttons
+  --p-togglebutton-color: var(--p-surface-600);
+
   // primary-700 is only 2.6:1 on the cream background; this shade passes WCAG AA.
   --text-primary-color: #7D6700;
   --p-tag-primary-color: var(--p-primary-900);
@@ -31,6 +34,7 @@
 
   --text-secondary-color: var(--p-surface-400);
   --text-secondary-hover-color: var(--p-surface-200);
+  --p-togglebutton-color: var(--p-surface-400);
 
   --text-primary-color: var(--p-primary-color);
   --p-tag-primary-color: var(--p-primary-300);

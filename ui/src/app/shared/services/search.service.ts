@@ -1,5 +1,5 @@
 import { Injectable, signal } from '@angular/core';
-import { Observable, Subject, Subscription, finalize, of } from 'rxjs';
+import { Observable, Subject, Subscription, finalize, map, of, switchMap, toArray } from 'rxjs';
 import { Router } from '@angular/router';
 import { LocaleService } from '@core/services/locale.service';
 import { AnalyticsService } from '@core/services/analytics.service';
@@ -16,6 +16,7 @@ import {
   SetExternal,
 } from '@core/api';
 import { WebSocketSubject } from 'rxjs/internal/observable/dom/WebSocketSubject';
+import { findSetSlug } from '@shared/services/collection.service';
 import { SearchHistoryService } from '@shared/services/search-history.service';
 import { environment } from '../../../environments/environment';
 
@@ -135,6 +136,20 @@ export class SearchService {
         }
       });
     });
+  }
+
+  /** Address of the only set with this number, undefined when there is none. The search also puts it back in the server's cache. */
+  findSet(number: string): Observable<string | undefined> {
+    return this.brickService.search(number, 'set').pipe(
+      switchMap(({items, websocket_id}) => websocket_id ? this.connectSearchWebSocket(websocket_id).pipe(
+        toArray(),
+        map(packets => {
+          if (packets.at(-1)?.type !== SearchruntimePacketType.PacketTypeComplete) throw new Error('Search interrupted');
+          return packets.flatMap(packet => (packet as SearchruntimePacketBatch).items ?? []) as HandlersSearchResponseItem[];
+        }),
+      ) : of(items)),
+      map(items => findSetSlug(items, number)),
+    );
   }
 
   private _handleSyncItems(items: any[], query: string, type: SearchType | undefined, observer: any): void {
@@ -508,11 +523,11 @@ export class SearchService {
   getSavedSort(): string {
     try {
       const v = localStorage.getItem(DATAVIEW_SORT_STORAGE_KEY);
-      return v || 'a-z';
+      return v || 'relevance';
     } catch (e) {
       // ignore storage errors and fall back to default
     }
-    return 'a-z';
+    return 'relevance';
   }
 
   /**

@@ -3,7 +3,7 @@
   (onHide)="onDialogHide()"
   [draggable]="false"
   [modal]="true"
-  [style]="{ width: '25rem' }"
+  [style]="{ width: 'min(25rem, calc(100vw - 2rem))' }"
   header="{{ 'shared.settings-dialog.title' | translate }}">
 
   <div class="flex flex-col gap-4 mt-4">
@@ -21,7 +21,7 @@
         optionValue="value">
         <ng-template let-option pTemplate="item">
           <i class="pi" [class]="option.icon" aria-hidden="true"></i>
-          <span class="sr-only">{{ option.label }}</span>
+          <span class="sr-only">{{ option.label | translate }}</span>
         </ng-template>
       </p-selectbutton>
     </div>

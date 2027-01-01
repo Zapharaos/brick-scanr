@@ -95,7 +95,8 @@
     "shipping": "배송비와 상점별 최소 주문 금액은 포함되지 않습니다.",
     "no-price": "가격 없음: {{count}}",
     "average": "Brick Owl 금액은 상점들의 평균 판매 희망 가격입니다.",
-    "reset": "초기화"
+    "reset": "초기화",
+    "filter-price": "가격으로 필터링"
   },
   "footer": {
     "copyright": "© {{year}} BrickScanr",
@@ -138,7 +139,8 @@
         "placeholder": "정렬 기준",
         "price-high-low": "가격: 높은순",
         "price-low-high": "가격: 낮은순",
-        "status": "상태"
+        "status": "상태",
+        "relevance": "관련도"
       },
       "type": {
         "all": "전체",
@@ -146,6 +148,10 @@
         "label": "검색 대상",
         "search-all": "전체 검색",
         "sets": "세트"
+      },
+      "layout": {
+        "grid": "격자",
+        "list": "목록"
       }
     }
   },
@@ -284,7 +290,10 @@
     "settings-dialog": {
       "locale": "언어",
       "theme": "테마",
-      "title": "설정"
+      "title": "설정",
+      "light": "라이트",
+      "dark": "다크",
+      "system": "시스템"
     },
     "websocket": {
       "error": {
@@ -477,7 +486,8 @@
     "empty": {
       "inventory": "보유 목록이 비어 있습니다. 세트나 브릭 페이지에서 추가하세요.",
       "wishlist": "위시리스트가 비어 있습니다. 세트나 브릭 페이지에서 추가하세요.",
-      "search": "이 목록에 검색과 일치하는 항목이 없습니다."
+      "search": "이 목록에 검색과 일치하는 항목이 없습니다.",
+      "find": "세트 검색"
     },
     "import": {
       "label": "가져오기",

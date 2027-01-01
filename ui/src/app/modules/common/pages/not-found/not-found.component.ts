@@ -4,6 +4,7 @@ import {NgOptimizedImage} from '@angular/common';
 import {Button} from 'primeng/button';
 import {TranslatePipe, TranslateService} from '@ngx-translate/core';
 import {Router} from '@angular/router';
+import {SearchbarComponent} from '@shared/components/search/search.component';
 import {LocaleService} from '@core/services/locale.service';
 
 @Component({
@@ -12,6 +13,7 @@ import {LocaleService} from '@core/services/locale.service';
     BasicLayoutComponent,
     NgOptimizedImage,
     Button,
+    SearchbarComponent,
     TranslatePipe
   ],
   templateUrl: './not-found.component.html',

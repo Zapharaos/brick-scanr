@@ -75,7 +75,15 @@
     @if (loaded()) {
       <p-dataview [value]="found()" [paginator]="found().length > rows" [rows]="rows" [first]="first()" (onPage)="onPage($event.first)">
         <ng-template #emptymessage>
-          {{ (!isEmpty() ? 'collection.empty.search' : 'collection.empty.' + current()) | translate }}
+          @if (isEmpty()) {
+            <div class="flex flex-col items-center gap-4 py-8 text-center">
+              <span class="bricks block bg-current text-light h-12 w-12" aria-hidden="true"></span>
+              <p class="text-balance">{{ 'collection.empty.' + current() | translate }}</p>
+              <a pButton [routerLink]="'/' + localeService.getUrlPath()"><i class="pi pi-search" aria-hidden="true"></i>{{ 'collection.empty.find' | translate }}</a>
+            </div>
+          } @else {
+            {{ 'collection.empty.search' | translate }}
+          }
         </ng-template>
         <ng-template #list let-items>
           <ul>
@@ -190,4 +198,4 @@
 
 <app-collection-dialog #dialog (removed)="remove($event)"/>
 <p-menu #menu [model]="menuItems" [popup]="true" appendTo="body"/>
-<p-confirmdialog [style]="{ width: '25rem' }"/>
+<p-confirmdialog [style]="{ width: 'min(25rem, calc(100vw - 2rem))' }"/>

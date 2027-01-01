@@ -95,7 +95,8 @@
     "shipping": "送料とストアの最低注文金額は含まれていません。",
     "no-price": "価格なし：{{count}}",
     "average": "Brick Owlの金額は、各ショップの平均出品価格です。",
-    "reset": "リセット"
+    "reset": "リセット",
+    "filter-price": "価格で絞り込む"
   },
   "footer": {
     "copyright": "© {{year}} BrickScanr",
@@ -138,7 +139,8 @@
         "placeholder": "並べ替え",
         "price-high-low": "価格: 高い順",
         "price-low-high": "価格: 安い順",
-        "status": "ステータス"
+        "status": "ステータス",
+        "relevance": "関連度"
       },
       "type": {
         "all": "すべて",
@@ -146,6 +148,10 @@
         "label": "検索対象",
         "search-all": "すべてを検索",
         "sets": "セット"
+      },
+      "layout": {
+        "grid": "グリッド",
+        "list": "リスト"
       }
     }
   },
@@ -284,7 +290,10 @@
     "settings-dialog": {
       "locale": "言語",
       "theme": "テーマ",
-      "title": "設定"
+      "title": "設定",
+      "light": "ライト",
+      "dark": "ダーク",
+      "system": "システム"
     },
     "websocket": {
       "error": {
@@ -477,7 +486,8 @@
     "empty": {
       "inventory": "所有リストは空です。セットやブロックのページから追加してください。",
       "wishlist": "ウィッシュリストは空です。セットやブロックのページから追加してください。",
-      "search": "このリストに検索条件に一致するものはありません。"
+      "search": "このリストに検索条件に一致するものはありません。",
+      "find": "セットを検索"
     },
     "import": {
       "label": "インポート",

@@ -95,7 +95,8 @@
     "shipping": "不含运费和店铺最低订购额。",
     "no-price": "{{count}} 项无价格",
     "average": "Brick Owl 金额为其店铺的平均要价。",
-    "reset": "重置"
+    "reset": "重置",
+    "filter-price": "按价格筛选"
   },
   "footer": {
     "copyright": "© {{year}} BrickScanr",
@@ -138,7 +139,8 @@
         "placeholder": "排序依据",
         "price-high-low": "价格：高到低",
         "price-low-high": "价格：低到高",
-        "status": "状态"
+        "status": "状态",
+        "relevance": "相关度"
       },
       "type": {
         "all": "全部",
@@ -146,6 +148,10 @@
         "label": "搜索类型",
         "search-all": "搜索全部",
         "sets": "套装"
+      },
+      "layout": {
+        "grid": "网格",
+        "list": "列表"
       }
     }
   },
@@ -284,7 +290,10 @@
     "settings-dialog": {
       "locale": "语言",
       "theme": "主题",
-      "title": "设置"
+      "title": "设置",
+      "light": "浅色",
+      "dark": "深色",
+      "system": "跟随系统"
     },
     "websocket": {
       "error": {
@@ -477,7 +486,8 @@
     "empty": {
       "inventory": "您的库存为空。请从套装或积木页面添加。",
       "wishlist": "您的愿望清单为空。请从套装或积木页面添加。",
-      "search": "此列表中没有与搜索匹配的内容。"
+      "search": "此列表中没有与搜索匹配的内容。",
+      "find": "搜索套装"
     },
     "import": {
       "label": "导入",

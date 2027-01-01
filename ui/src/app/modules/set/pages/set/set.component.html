@@ -12,7 +12,7 @@
     @let text = price ?? ('brick.status.unknown' | translate);
     <span [class.best-price]="cheapest" [class.text-light]="!price" [title]="cheapest ? ('compare.cheapest' | translate) : ''">
       @if (url) {
-        <a class="hover:underline" [href]="url" target="_blank" rel="noopener" (click)="analytics.trackOutbound(url, 'set')">{{ text }}</a>
+        <a class="price-link" [href]="url" target="_blank" rel="noopener" (click)="analytics.trackOutbound(url, 'set')">{{ text }}</a>
       } @else {
         {{ text }}
       }
@@ -212,7 +212,11 @@
                     </button>
                   }
                 </div>
-                <div class="flex items-center gap-2 w-full sm:w-auto">
+                <button type="button" class="flex sm:hidden items-center gap-2 min-h-11 font-bold cursor-pointer" [attr.aria-expanded]="priceFilterOpen" (click)="priceFilterOpen = !priceFilterOpen">
+                  {{ 'compare.filter-price' | translate }}
+                  <i [class]="priceFilterOpen ? 'pi pi-chevron-up' : 'pi pi-chevron-down'" aria-hidden="true"></i>
+                </button>
+                <div class="flex items-center gap-2 w-full sm:w-auto" [class.max-sm:hidden]="!priceFilterOpen">
                   @if (filterCount) {
                     <p-button class="max-sm:order-last" severity="secondary" [text]="true" icon="pi pi-times" [ariaLabel]="'compare.reset' | translate" (onClick)="resetFilters()"/>
                   }
@@ -313,7 +317,7 @@
             </tr>
           </ng-template>
           <ng-template pTemplate="body" #row let-item>
-            <tr class="part-row" [class.compared]="market">
+            <tr class="part-row" [class.expanded]="expanded.has(item.index)">
 
               <!-- Column : Index (hidden when in production) -->
               @if (!hideIndexColumn) {
@@ -348,6 +352,9 @@
 
               <!-- Column : Brick -->
               <td class="cell-name">
+                <button type="button" class="part-toggle" [attr.aria-expanded]="expanded.has(item.index)" [attr.aria-label]="item.name" (click)="toggleLine(item.index)">
+                  <i class="pi pi-chevron-down" aria-hidden="true"></i>
+                </button>
                 <p class="table-brick-name line-clamp-3">{{ item.name }}</p>
                 <p>
                   {{'brick.element' | translate}}:

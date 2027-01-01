@@ -118,14 +118,19 @@ a.link:hover {
   text-decoration: underline;
 }
 
-.clickable-id {
+// 24px touch targets
+.clickable-id,
+.price-link {
   display: inline-block;
-  padding-block: 3px; // 24px touch target
-  color: var(--text-primary-color);
+  padding-block: 2px;
 
   &:hover {
     text-decoration: underline;
   }
+}
+
+.clickable-id {
+  color: var(--text-primary-color);
 }
 
 footer .p-button {

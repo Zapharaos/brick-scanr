@@ -1,6 +1,6 @@
 import {TestBed} from '@angular/core/testing';
 import {Router} from '@angular/router';
-import {Subject} from 'rxjs';
+import {concat, of, Subject} from 'rxjs';
 import {BrickService, SearchruntimePacketType} from '@core/api';
 import {LocaleService} from '@core/services/locale.service';
 import {AnalyticsService} from '@core/services/analytics.service';
@@ -56,5 +56,35 @@ describe('SearchService streaming', () => {
     run();
     packets.next({type: SearchruntimePacketType.PacketTypeInit, total: 2});
     expect(router.navigate).toHaveBeenCalledTimes(1);
+  });
+
+  it('finds the address of a set, whether the results come at once or in batches', () => {
+    const search = jasmine.createSpy();
+    TestBed.configureTestingModule({
+      providers: [
+        {provide: BrickService, useValue: {search}},
+        {provide: LocaleService, useValue: {}},
+        {provide: AnalyticsService, useValue: {}},
+      ],
+    });
+    const service = TestBed.inject(SearchService);
+    const falcon = {type: 'set', item: {number: '75192', slug: 'falcon-75192'}};
+    const found = jasmine.createSpy();
+    const failed = jasmine.createSpy();
+    const find = () => service.findSet('75192').subscribe({next: found, error: failed});
+
+    search.and.returnValue(of({items: [falcon]}));
+    find();
+    expect(found.calls.allArgs()).toEqual([['falcon-75192']]);
+
+    const packets = of({type: SearchruntimePacketType.PacketTypeInit}, {type: SearchruntimePacketType.PacketTypeBatch, items: [falcon]});
+    const connect = spyOn(service, 'connectSearchWebSocket').and.returnValue(packets as any);
+    search.and.returnValue(of({websocket_id: 'id'}));
+    find();
+    expect(failed).withContext('interrupted').toHaveBeenCalledTimes(1);
+
+    connect.and.returnValue(concat(packets, of({type: SearchruntimePacketType.PacketTypeComplete})) as any);
+    find();
+    expect(found.calls.allArgs()).toEqual([['falcon-75192'], ['falcon-75192']]);
   });
 });

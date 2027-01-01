@@ -3,7 +3,7 @@ import {TestBed} from '@angular/core/testing';
 import {ActivatedRoute, convertToParamMap, Router} from '@angular/router';
 import {TranslateService} from '@ngx-translate/core';
 import {BehaviorSubject, of, Subject} from 'rxjs';
-import {BrickService} from '@core/api';
+import {SearchService} from '@shared/services/search.service';
 import {AnalyticsService} from '@core/services/analytics.service';
 import {LocaleService} from '@core/services/locale.service';
 import {CollectionItem, CollectionService} from '@shared/services/collection.service';
@@ -29,7 +29,7 @@ describe('CollectionComponent', () => {
       {provide: CollectionService, useValue: {items}}, {provide: PriceComparisonService, useValue: prices},
       {provide: ActivatedRoute, useValue: {queryParamMap: params}}, {provide: LocaleService, useValue: {getCurrency: () => 'EUR'}},
       {provide: NotificationUtilsService, useValue: {showToastErrorWithTranslate: () => {}}},
-      ...[AnalyticsService, BrickService, Router, TranslateService].map(provide => ({provide, useValue: {}})),
+      ...[AnalyticsService, Router, SearchService, TranslateService].map(provide => ({provide, useValue: {}})),
     ]});
     const component = TestBed.runInInjectionContext(() => new CollectionComponent()) as any;
     return {component, items, params, prices, market$, history$};

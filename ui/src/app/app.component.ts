@@ -5,6 +5,7 @@ import {PrimeNG} from "primeng/config";
 import {TranslateService} from "@ngx-translate/core";
 import {LocaleService} from "@core/services/locale.service";
 import {SeoService} from "@core/services/seo.service";
+import {ScrollService} from "@core/services/scroll.service";
 import {AnalyticsService} from "@core/services/analytics.service";
 import {Toast} from 'primeng/toast';
 import {ThemeUtils} from '@shared/utils/theme';
@@ -22,7 +23,8 @@ export class AppComponent implements OnInit {
               private translateService: TranslateService,
               private localeService: LocaleService,
               private seo: SeoService,
-              private analytics: AnalyticsService) {
+              private analytics: AnalyticsService,
+              private scroll: ScrollService) {
   }
 
   ngOnInit() {
@@ -34,6 +36,8 @@ export class AppComponent implements OnInit {
     // Set initial translation language based on current locale config
     const translationFile = this.localeService.getTranslationFile();
     this.translateService.use(translationFile);
+
+    if (this.isBrowser) this.scroll.init();
 
     // Meta/OG/canonical/hreflang per route (subscribes to navigation).
     this.seo.init();

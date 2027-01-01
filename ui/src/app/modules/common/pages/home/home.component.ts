@@ -67,7 +67,7 @@ export class HomeComponent implements OnInit, AfterViewInit {
   searchType = signal<SearchType | undefined>(undefined);
 
   sortOptions!: SelectItem[];
-  sortKey: string = 'a-z';
+  sortKey: string = 'relevance';
 
   protected readonly layoutOptions: string[] = [DataviewLayoutOptions.GRID, DataviewLayoutOptions.LIST];
   layout: DataviewLayoutOptions = DataviewLayoutOptions.GRID;
@@ -141,7 +141,7 @@ export class HomeComponent implements OnInit, AfterViewInit {
 
     // Apply sort
     if (this.sortKey) {
-      processed.sort((a, b) => compareResults(a, b, this.sortKey));
+      processed.sort((a, b) => compareResults(a, b, this.sortKey, this.searchQuery()));
     }
 
     this.filteredResults.set(processed);
@@ -199,6 +199,7 @@ export class HomeComponent implements OnInit, AfterViewInit {
     // Use stream() instead of instant() to wait for translations to load
     // This ensures translations are available even if called before loading completes
     const sortKeys = [
+      'home.search.sort.relevance',
       'home.search.sort.a-z',
       'home.search.sort.status',
       'home.search.sort.price-low-high',
@@ -210,6 +211,7 @@ export class HomeComponent implements OnInit, AfterViewInit {
     this.translateService.stream([...sortKeys]).subscribe(() => {
       // Initialize sort options with i18n translation keys
       this.sortOptions = [
+        { label: this.translateService.instant('home.search.sort.relevance'), value: 'relevance' },
         { label: this.translateService.instant('home.search.sort.a-z'), value: 'a-z' },
         { label: this.translateService.instant('home.search.sort.status'), value: 'status' },
         { label: this.translateService.instant('home.search.sort.price-low-high'), value: 'price_low_high' },
