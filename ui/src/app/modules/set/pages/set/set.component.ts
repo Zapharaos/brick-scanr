@@ -6,6 +6,7 @@ import {InputIcon} from "primeng/inputicon";
 import {InputNumber} from "primeng/inputnumber";
 import {InputText} from "primeng/inputtext";
 import {PrimeTemplate} from "primeng/api";
+import {Popover} from "primeng/popover";
 import {ProgressBar} from "primeng/progressbar";
 import {Tooltip} from "primeng/tooltip";
 import {TableModule} from "primeng/table";
@@ -38,7 +39,7 @@ import {TableSortComponent} from '@shared/components/table-sort/table-sort.compo
 import {MarketplacePricesComponent} from '@shared/components/marketplace-prices/marketplace-prices.component';
 import {ComparisonTotalsComponent} from '@shared/components/comparison-totals/comparison-totals.component';
 import {
-  comparePrices, Comparison, legoOffer, Market, matchesFilters, OfferFilters, partQueries, PriceComparisonService, SourceTotal, totalBySource,
+  comparePrices, Comparison, legoOffer, Market, matchesFilters, Offer, OfferFilters, partQueries, PriceComparisonService, SourceTotal, totalBySource,
 } from '@shared/services/price-comparison.service';
 import {CollectionActionsComponent} from '@shared/components/collection-actions/collection-actions.component';
 import {ScrollToTopComponent} from '@shared/components/scroll-to-top/scroll-to-top.component';
@@ -64,6 +65,7 @@ const SORT_OPTIONS = [
     InputIcon,
     InputNumber,
     InputText,
+    Popover,
     PrimeTemplate,
     ProgressBar,
     Tooltip,
@@ -356,13 +358,13 @@ export class SetComponent implements OnInit, OnDestroy {
     }
   }
 
-  getMarketplaceLinks(): { name: string; url: string }[] {
+  getMarketplaceLinks(): { name: string; logo: string; url: string }[] {
     // Sellers write 75192, not the 75192-1 variant
     const number = this.set?.number?.replace(/-\d+$/, '');
     if (!number) return [];
     const {region} = this.localeService.getCurrentLocaleConfig();
     return MARKETPLACES.filter(m => m.region === region)
-      .map(m => ({name: m.name, url: m.searchUrl + encodeURIComponent(`LEGO ${number}`)}));
+      .map(m => ({name: m.name, logo: m.logo, url: m.searchUrl + encodeURIComponent(`LEGO ${number}`)}));
   }
 
   formatPrice(price?: UtilsPrice): string {
@@ -390,6 +392,8 @@ export class SetComponent implements OnInit, OnDestroy {
   applyFilter(): void {
     const translate = (key: string) => this.translateService.instant(key);
     if (!this.market) {
+      const {total_price, missing_parts} = this.set ?? {};
+      this.totals = [{source: 'lego', ...legoOffer(total_price), missing: missing_parts ?? 0, otherCurrency: 0}];
       this.filteredBricks = BrickUtils.filterList(this.set?.bricks ?? [], this.globalFilterValue, this.brickFilter, translate);
       return;
     }
@@ -399,6 +403,20 @@ export class SetComponent implements OnInit, OnDestroy {
     };
     const lines = this.lines.filter(({comparison}) => matchesFilters(comparison, filters, this.currency));
     this.filteredBricks = BrickUtils.filterList(lines, this.globalFilterValue, 'all', translate);
+  }
+
+  get filterCount(): number {
+    return [this.source !== 'all', this.condition !== 'all' && this.source !== 'lego', this.min != null || this.max != null].filter(Boolean).length;
+  }
+
+  resetFilters(): void {
+    this.source = this.condition = 'all';
+    this.min = this.max = null;
+    this.applyFilter();
+  }
+
+  lineTotal(offer: Offer, quantity = 0): Offer {
+    return {...offer, amount: offer.amount === undefined ? undefined : offer.amount * quantity};
   }
 
   getBricks(): (SetBrick & { comparison?: Comparison })[] {

@@ -87,11 +87,9 @@
     "source": "来源",
     "all-sources": "所有来源",
     "all-conditions": "全新和二手",
-    "new": "Brick Owl，全新（平均价）",
-    "used": "Brick Owl，二手（平均价）",
+    "new": "Brick Owl 全新",
+    "used": "Brick Owl 二手",
     "cheapest": "最便宜的来源",
-    "total": "合计",
-    "missing": "无价格的行数",
     "other-currency-lines": "其他货币的行数",
     "min": "最低价（{{currency}}）",
     "max": "最高价（{{currency}}）",
@@ -99,7 +97,11 @@
     "other-currency": "Brick Owl 价格未纳入比较：其货币为 {{market}}，兑 {{currency}} 的汇率未知。",
     "shipping": "不含运费和店铺最低订购额。",
     "show": "比较价格",
-    "hide": "隐藏比较"
+    "hide": "隐藏比较",
+    "no-price": "{{count}} 项无价格",
+    "average": "Brick Owl 金额为其店铺的平均要价。",
+    "filters": "筛选",
+    "reset": "重置"
   },
   "footer": {
     "copyright": "© {{year}} BrickScanr",
@@ -159,7 +161,9 @@
     "lots": "在售数量",
     "minimum": "最低价",
     "title": "交易平台价格",
-    "unavailable": "交易平台价格不可用"
+    "unavailable": "交易平台价格不可用",
+    "set": "整套",
+    "from": "{{price}} 起"
   },
   "privacy": {
     "agreement": {
@@ -241,10 +245,8 @@
     },
     "instructions": "说明",
     "lego-com": "Lego.com",
-    "price-pickabrick": "Pick-a-Brick 价格：",
     "eta": "剩余 {{seconds}} 秒",
     "eta-long": "剩余 {{minutes}} 分 {{seconds}} 秒",
-    "references-not-found": "未找到引用：",
     "throttle": {
       "slowed": "LEGO 服务器响应缓慢，正在降低获取速度。一切正常，稍后会恢复。",
       "paused-help": "为遵守服务器限制并避免被封禁而主动暂停。获取将自动恢复。",
@@ -266,7 +268,9 @@
       "retired": "已停产",
       "unknown": "未知"
     },
-    "total-parts": "总部件数："
+    "total-parts": "总部件数：",
+    "parts-prices": "单独购买零件",
+    "search-on": "搜索："
   },
   "shared": {
     "errors": {
@@ -444,10 +448,10 @@
     "unpriced": "未填写价格的条目：{{count}}",
     "value": {
       "title": "估计价值",
-      "show": "价值与价格比较",
-      "hide": "隐藏价值与比较",
+      "show": "显示价值",
+      "hide": "隐藏价值",
       "estimate": "此估计采用 Brick Owl 店铺针对各条目状况的平均要价，并非实际售价。",
-      "left-out": "未计入的条目",
+      "left-out": "未计入差额的条目：{{count}}",
       "paid": "已支付",
       "current": "当前价值",
       "difference": "差额",
@@ -473,7 +477,10 @@
       "later": "在最后记录日之后购买、尚未计入图表的条目：{{count}}",
       "load": "加载图表",
       "loading": "正在加载价格历史…",
-      "approximate": "近似金额：按当前汇率换算，包括过去的金额"
+      "approximate": "近似金额：按当前汇率换算，包括过去的金额",
+      "first-day": "首批价格记录于 {{date}}。图表从第二天开始显示。",
+      "no-chart": "这些条目暂时都无法显示在图表中。",
+      "trend": "自首次记录以来的 Brick Owl 价格：从 {{first}} 到 {{last}}"
     },
     "empty": {
       "inventory": "您的库存为空。请从套装或积木页面添加。",

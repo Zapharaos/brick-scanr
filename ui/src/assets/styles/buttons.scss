@@ -33,6 +33,24 @@
   border-color: var(--button-outlined-hover-border-color);
 }
 
+// In the colors of the marketplace, like the sign-in buttons of other sites
+.marketplace-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.875rem;
+  border: 1px solid #d4d4d4;
+  border-radius: 2rem;
+  background: #fff;
+  color: #1a1a1a;
+  font-weight: 600;
+  transition: background-color 0.15s;
+
+  &:hover {
+    background: #ffede2;
+  }
+}
+
 // Back, My collection
 .pill {
   background: color-mix(in srgb, var(--p-primary-color), transparent 55%);

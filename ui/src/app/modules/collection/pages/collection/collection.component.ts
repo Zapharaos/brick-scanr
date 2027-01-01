@@ -29,7 +29,7 @@ import {comparePrices, Comparison, distinctQueries, legoOffer, Market, PRICE_SOU
 import {parseSearchType} from '@shared/services/search.service';
 import {BrickUtils} from '@shared/utils/brick';
 import {downloadBlob} from '@shared/utils/file';
-import {EntryValue, entryValue, itemQueries} from '@shared/utils/inventory-value';
+import {differenceClass, EntryValue, entryValue, itemQueries, sparkline} from '@shared/utils/inventory-value';
 
 /** Like the server, takes a LEGO.com price for unknown after 30 days. */
 const LEGO_PRICE_MAX_AGE = 30 * 24 * 3600 * 1000;
@@ -120,6 +120,20 @@ export class CollectionComponent implements OnInit {
     return new Map(market && this.listed().map((item): [number, EntryValue] => [item.id!, entryValue(item, market)]));
   });
   protected readonly entryValues = computed(() => [...this.values().values()]);
+
+  protected readonly differenceClass = differenceClass;
+  /** Price of each entry over time, by ID. */
+  protected readonly trends = computed(() => {
+    const history = this.history();
+    if (typeof history === 'string') return new Map();
+    return new Map(this.listed().flatMap(item => {
+      const [query] = itemQueries(item);
+      const trend = query && item.condition && sparkline(history.prices.get(queryKey(query))?.[item.condition]);
+      return trend ? [[item.id!, {path: trend.path, label: this.translate.instant('collection.value.trend', {
+        first: this.formatValue(trend.first, false), last: this.formatValue(trend.last, false),
+      })}] as const] : [];
+    }));
+  });
 
   ngOnInit(): void {
     this.collection.load().catch(() => this.showError()).finally(() => this.loaded.set(true));

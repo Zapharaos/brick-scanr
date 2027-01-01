@@ -87,11 +87,9 @@
     "source": "Fuente",
     "all-sources": "Todas las fuentes",
     "all-conditions": "Nuevo y usado",
-    "new": "Brick Owl, nuevo (media)",
-    "used": "Brick Owl, usado (media)",
+    "new": "Brick Owl nuevo",
+    "used": "Brick Owl usado",
     "cheapest": "Fuente más barata",
-    "total": "Total",
-    "missing": "Líneas sin precio",
     "other-currency-lines": "Líneas en otra moneda",
     "min": "Precio mín. ({{currency}})",
     "max": "Precio máx. ({{currency}})",
@@ -99,7 +97,11 @@
     "other-currency": "Los precios de Brick Owl se excluyen de la comparación: están en {{market}} y se desconoce su tipo de cambio a {{currency}}.",
     "shipping": "Los gastos de envío y los pedidos mínimos de las tiendas no están incluidos.",
     "show": "Comparar precios",
-    "hide": "Ocultar la comparación"
+    "hide": "Ocultar la comparación",
+    "no-price": "{{count}} sin precio",
+    "average": "Los importes de Brick Owl son los precios medios que piden sus tiendas.",
+    "filters": "Filtros",
+    "reset": "Restablecer"
   },
   "footer": {
     "copyright": "© {{year}} BrickScanr por ",
@@ -159,7 +161,9 @@
     "lots": "Lotes",
     "minimum": "Mínimo",
     "title": "Precios del marketplace",
-    "unavailable": "Precios del marketplace no disponibles"
+    "unavailable": "Precios del marketplace no disponibles",
+    "set": "Set completo",
+    "from": "desde {{price}}"
   },
   "privacy": {
     "agreement": {
@@ -241,10 +245,8 @@
     },
     "instructions": "Instrucciones",
     "lego-com": "Lego.com",
-    "price-pickabrick": "Precio Pick-a-Brick:",
     "eta": "{{seconds}} s restantes",
     "eta-long": "{{minutes}} min {{seconds}} s restantes",
-    "references-not-found": "Referencias no encontradas:",
     "throttle": {
       "slowed": "Los servidores de LEGO responden con lentitud, la recuperación se ralentiza. Nada va mal, volverá a acelerarse.",
       "paused-help": "En pausa voluntaria para respetar los límites de los servidores y evitar el bloqueo. La recuperación se reanuda automáticamente.",
@@ -266,7 +268,9 @@
       "retired": "Descatalogado",
       "unknown": "Desconocido"
     },
-    "total-parts": "Total de piezas:"
+    "total-parts": "Total de piezas:",
+    "parts-prices": "Piezas por separado",
+    "search-on": "Buscar en"
   },
   "shared": {
     "errors": {
@@ -444,10 +448,10 @@
     "unpriced": "Entradas sin precio: {{count}}",
     "value": {
       "title": "Valor estimado",
-      "show": "Valor y comparación de precios",
-      "hide": "Ocultar el valor y la comparación",
+      "show": "Mostrar el valor",
+      "hide": "Ocultar el valor",
       "estimate": "Esta estimación utiliza los precios medios que piden las tiendas de Brick Owl según el estado de cada entrada. No es un precio de venta.",
-      "left-out": "Entradas excluidas",
+      "left-out": "Entradas excluidas de la diferencia: {{count}}",
       "paid": "Pagado",
       "current": "Valor actual",
       "difference": "Diferencia",
@@ -473,7 +477,10 @@
       "later": "Entradas compradas después del último día registrado, que aún no están en el gráfico: {{count}}",
       "load": "Cargar el gráfico",
       "loading": "Cargando el historial de precios…",
-      "approximate": "Aproximado: convertido al tipo de cambio actual, incluidos los importes pasados"
+      "approximate": "Aproximado: convertido al tipo de cambio actual, incluidos los importes pasados",
+      "first-day": "Primeros precios registrados el {{date}}. El gráfico aparece a partir del segundo día.",
+      "no-chart": "Ninguna de estas entradas puede aparecer aún en el gráfico.",
+      "trend": "Precio de Brick Owl desde su primer registro: de {{first}} a {{last}}"
     },
     "empty": {
       "inventory": "Su inventario está vacío. Añada un set o una pieza desde su página.",

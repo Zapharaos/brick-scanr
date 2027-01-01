@@ -87,11 +87,9 @@
     "source": "Bron",
     "all-sources": "Alle bronnen",
     "all-conditions": "Nieuw en gebruikt",
-    "new": "Brick Owl, nieuw (gemiddelde)",
-    "used": "Brick Owl, gebruikt (gemiddelde)",
+    "new": "Brick Owl nieuw",
+    "used": "Brick Owl gebruikt",
     "cheapest": "Goedkoopste bron",
-    "total": "Totaal",
-    "missing": "Regels zonder prijs",
     "other-currency-lines": "Regels in een andere valuta",
     "min": "Min. prijs ({{currency}})",
     "max": "Max. prijs ({{currency}})",
@@ -99,7 +97,11 @@
     "other-currency": "De prijzen van Brick Owl tellen niet mee in de vergelijking: ze zijn in {{market}} en hun wisselkoers naar {{currency}} is onbekend.",
     "shipping": "Verzendkosten en minimale bestelbedragen van winkels zijn niet inbegrepen.",
     "show": "Prijzen vergelijken",
-    "hide": "Vergelijking verbergen"
+    "hide": "Vergelijking verbergen",
+    "no-price": "{{count}} zonder prijs",
+    "average": "De bedragen van Brick Owl zijn de gemiddelde vraagprijzen van de winkels.",
+    "filters": "Filters",
+    "reset": "Wissen"
   },
   "footer": {
     "copyright": "© {{year}} BrickScanr door ",
@@ -159,7 +161,9 @@
     "lots": "Partijen",
     "minimum": "Minimum",
     "title": "Marketplaceprijzen",
-    "unavailable": "Marketplaceprijzen niet beschikbaar"
+    "unavailable": "Marketplaceprijzen niet beschikbaar",
+    "set": "Complete set",
+    "from": "vanaf {{price}}"
   },
   "privacy": {
     "agreement": {
@@ -241,10 +245,8 @@
     },
     "instructions": "Instructies",
     "lego-com": "Lego.com",
-    "price-pickabrick": "Pick-a-Brick prijs:",
     "eta": "{{seconds}} s resterend",
     "eta-long": "{{minutes}} min {{seconds}} s resterend",
-    "references-not-found": "Referenties niet gevonden:",
     "throttle": {
       "slowed": "De LEGO-servers reageren traag, het ophalen wordt vertraagd. Er is niets mis — het versnelt weer.",
       "paused-help": "Bewust gepauzeerd om de serverlimieten te respecteren en blokkering te voorkomen. Het ophalen wordt automatisch hervat.",
@@ -266,7 +268,9 @@
       "retired": "Uit productie",
       "unknown": "Onbekend"
     },
-    "total-parts": "Totaal aantal onderdelen:"
+    "total-parts": "Totaal aantal onderdelen:",
+    "parts-prices": "Losse onderdelen",
+    "search-on": "Zoeken op"
   },
   "shared": {
     "errors": {
@@ -444,10 +448,10 @@
     "unpriced": "Items zonder prijs: {{count}}",
     "value": {
       "title": "Geschatte waarde",
-      "show": "Waarde en prijsvergelijking",
-      "hide": "Waarde en vergelijking verbergen",
+      "show": "Waarde tonen",
+      "hide": "Waarde verbergen",
       "estimate": "Deze schatting gebruikt de gemiddelde vraagprijzen van de Brick Owl-winkels voor de staat van elk item. Het is geen verkoopprijs.",
-      "left-out": "Niet meegetelde items",
+      "left-out": "Items niet meegeteld in het verschil: {{count}}",
       "paid": "Betaald",
       "current": "Huidige waarde",
       "difference": "Verschil",
@@ -473,7 +477,10 @@
       "later": "Items gekocht na de laatst vastgelegde dag, nog niet in de grafiek: {{count}}",
       "load": "Grafiek laden",
       "loading": "Prijsgeschiedenis laden…",
-      "approximate": "Bij benadering: omgerekend tegen de huidige wisselkoers, ook bedragen uit het verleden"
+      "approximate": "Bij benadering: omgerekend tegen de huidige wisselkoers, ook bedragen uit het verleden",
+      "first-day": "Eerste prijzen vastgelegd op {{date}}. De grafiek verschijnt vanaf de tweede dag.",
+      "no-chart": "Geen van deze items kan al in de grafiek staan.",
+      "trend": "Brick Owl-prijs sinds de eerste registratie: van {{first}} naar {{last}}"
     },
     "empty": {
       "inventory": "Uw inventaris is leeg. Voeg een set of steen toe via de pagina ervan.",

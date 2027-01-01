@@ -3,15 +3,16 @@ import {TranslatePipe} from '@ngx-translate/core';
 import {Button} from 'primeng/button';
 import {AnalyticsService} from '@core/services/analytics.service';
 import {LocaleService} from '@core/services/locale.service';
+import {InfoComponent} from '@shared/components/info/info.component';
 import {Market, PriceComparisonService, PriceHistory} from '@shared/services/price-comparison.service';
-import {axisTicks, EntryValue, totalOf, valueChart} from '@shared/utils/inventory-value';
+import {axisTicks, differenceClass, EntryValue, totalOf, valueChart} from '@shared/utils/inventory-value';
 
 export type HistoryState = PriceHistory | 'idle' | 'loading' | 'failed';
 
 /** Estimated value of the inventory, compared with what was paid, now and over time. */
 @Component({
   selector: 'app-inventory-value',
-  imports: [Button, TranslatePipe],
+  imports: [Button, InfoComponent, TranslatePipe],
   templateUrl: './inventory-value.component.html',
 })
 export class InventoryValueComponent {
@@ -25,24 +26,19 @@ export class InventoryValueComponent {
   protected readonly analytics = inject(AnalyticsService);
   private readonly localeService = inject(LocaleService);
 
+  protected readonly differenceClass = differenceClass;
   protected readonly converted = computed(() => this.entries().some(({converted, paid}) => converted && paid !== undefined));
-  protected readonly totals = computed(() => {
-    const [paid, value, difference, average6m, average2y] = (['paid', 'value', 'difference', 'average6m', 'average2y'] as const)
-      .map(amount => totalOf(this.entries(), amount));
-    const {approximate} = this.market();
-    return [
-      {label: 'paid', ...paid, approximate: this.converted()},
-      {label: 'current', ...value, approximate},
-      {label: 'difference', ...difference, approximate: approximate || this.converted()},
-      {label: 'average-6m', ...average6m, approximate},
-      {label: 'average-2y', ...average2y, approximate},
-    ];
-  });
+  protected readonly totals = computed(() => ({
+    paid: totalOf(this.entries(), 'paid'),
+    value: totalOf(this.entries(), 'value'),
+    difference: totalOf(this.entries(), 'difference'),
+  }));
+  protected readonly references = computed(() => [
+    {label: 'average-6m', ...totalOf(this.entries(), 'average6m')},
+    {label: 'average-2y', ...totalOf(this.entries(), 'average2y')},
+  ]);
   /** The averages of the last months can be known for fewer entries than the current one. */
-  protected readonly fewerReferences = computed(() => {
-    const [, {missing}, , ...references] = this.totals();
-    return references.some(reference => reference.missing > missing);
-  });
+  protected readonly fewerReferences = computed(() => this.references().some(({missing}) => missing > this.totals().value.missing));
   /** Why entries are left out of the totals, by translation key. */
   protected readonly reasons = computed(() => [
     {label: 'collection.unpriced', count: this.count(({item}) => !item.price)},

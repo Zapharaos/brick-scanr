@@ -87,11 +87,9 @@
     "source": "Source",
     "all-sources": "All sources",
     "all-conditions": "New and used",
-    "new": "Brick Owl, new (average)",
-    "used": "Brick Owl, used (average)",
+    "new": "Brick Owl new",
+    "used": "Brick Owl used",
     "cheapest": "Cheapest source",
-    "total": "Total",
-    "missing": "Lines without a price",
     "other-currency-lines": "Lines in another currency",
     "min": "Min. price ({{currency}})",
     "max": "Max. price ({{currency}})",
@@ -99,7 +97,11 @@
     "other-currency": "The Brick Owl prices are left out of the comparison: they are in {{market}}, and their exchange rate to {{currency}} is unknown.",
     "shipping": "Shipping and store minimums are not included.",
     "show": "Compare prices",
-    "hide": "Hide the comparison"
+    "hide": "Hide the comparison",
+    "no-price": "{{count}} without a price",
+    "average": "Brick Owl amounts are the average asking prices of its stores.",
+    "filters": "Filters",
+    "reset": "Reset"
   },
   "footer": {
     "copyright": "© {{year}} BrickScanr by ",
@@ -159,7 +161,9 @@
     "lots": "Lots",
     "minimum": "Minimum",
     "title": "Marketplace prices",
-    "unavailable": "Marketplace prices unavailable"
+    "unavailable": "Marketplace prices unavailable",
+    "set": "Complete set",
+    "from": "from {{price}}"
   },
   "privacy": {
     "agreement": {
@@ -241,10 +245,8 @@
     },
     "instructions": "Instructions",
     "lego-com": "Lego.com",
-    "price-pickabrick": "Pick-a-Brick Price:",
     "eta": "{{seconds}}s remaining",
     "eta-long": "{{minutes}}min {{seconds}}s remaining",
-    "references-not-found": "References not found:",
     "released": "Released:",
     "throttle": {
       "slowed": "The LEGO servers are responding slowly, retrieval is slowed down. Nothing is wrong — it will speed back up.",
@@ -266,7 +268,9 @@
       "retired": "Retired",
       "unknown": "Unknown"
     },
-    "total-parts": "Total parts:"
+    "total-parts": "Total parts:",
+    "parts-prices": "Parts bought separately",
+    "search-on": "Search on"
   },
   "shared": {
     "errors": {
@@ -481,10 +485,10 @@
     "unpriced": "Entries without a price: {{count}}",
     "value": {
       "title": "Estimated value",
-      "show": "Value and price comparison",
-      "hide": "Hide the value and comparison",
+      "show": "Show the value",
+      "hide": "Hide the value",
       "estimate": "This estimate uses the average asking prices of the Brick Owl stores for the condition of each entry. It is not a selling price.",
-      "left-out": "Entries left out",
+      "left-out": "Entries left out of the difference: {{count}}",
       "paid": "Paid",
       "current": "Current value",
       "difference": "Difference",
@@ -510,7 +514,10 @@
       "later": "Entries purchased after the last recorded day, not on the chart yet: {{count}}",
       "load": "Load the chart",
       "loading": "Loading the price history…",
-      "approximate": "Approximate: converted at the current exchange rate, past amounts included"
+      "approximate": "Approximate: converted at the current exchange rate, past amounts included",
+      "first-day": "First prices recorded on {{date}}. The chart appears from the second day.",
+      "no-chart": "None of these entries can be on the chart yet.",
+      "trend": "Brick Owl price since it is recorded: from {{first}} to {{last}}"
     },
     "empty": {
       "inventory": "Your inventory is empty. Add a set or a brick from its page.",

@@ -23,6 +23,14 @@
     </div>
 
     @if (!isEmpty()) {
+      @if (market(); as market) {
+        @if (current() === 'inventory') {
+          <app-inventory-value [entries]="entryValues()" [market]="market" [history]="history()" (loadHistory)="loadHistory()"/>
+        } @else {
+          <app-comparison-totals label="compare.title" [totals]="sourceTotals()" [market]="market" legoLabel="LEGO.com" page="collection"/>
+        }
+      }
+
       <div class="flex flex-wrap items-center justify-between gap-x-3 sm:gap-x-6 gap-y-3">
         <p-iconfield iconPosition="left" class="flex-1 min-w-0 sm:flex-none sm:w-80">
           <p-inputicon><i class="pi pi-search"></i></p-inputicon>
@@ -37,7 +45,7 @@
         <p-select class="sm:hidden" [class.filter-active]="kind() !== 'all'" [options]="kinds" optionValue="value" optionLabel="label" [ngModel]="kind()"
                   [ariaLabel]="'home.search.type.label' | translate" (ngModelChange)="show(current(), $event)"/>
         <p-selectbutton class="hidden sm:inline-flex mr-auto" [options]="kinds" optionValue="value" optionLabel="label" [allowEmpty]="false" [ngModel]="kind()" (ngModelChange)="show(current(), $event)"/>
-        @if (current() === 'inventory') {
+        @if (current() === 'inventory' && !market()) {
           <div class="w-full sm:w-auto flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
             @if (totals().length > 0) {
               <p class="font-bold">
@@ -58,12 +66,6 @@
         }
       </div>
 
-      @if (market(); as market) {
-        @if (current() === 'inventory') {
-          <app-inventory-value [entries]="entryValues()" [market]="market" [history]="history()" (loadHistory)="loadHistory()"/>
-        }
-        <app-comparison-totals [totals]="sourceTotals()" [market]="market" legoLabel="LEGO.com" page="collection"/>
-      }
     }
 
     @if (loaded()) {
@@ -79,6 +81,7 @@
                   <app-item-image [src]="item.image_url" [fallbackSrc]="item.fallback_image_url"/>
                 </div>
 
+                <div class="flex-1 min-w-0 flex flex-col sm:flex-row sm:items-center gap-x-8 gap-y-2">
                 <div class="flex-1 min-w-0">
                   <p class="text-light">
                     @if (item.number) { #{{ item.number }} } @else { {{ item.element_id ?? item.design_id }} }
@@ -105,31 +108,51 @@
                       <span>{{ 'collection.condition.' + item.condition | translate }}</span>
                     }
                   </p>
+                </div>
+
                   @if (values().get(item.id); as entry) {
-                    <p class="mt-1 flex flex-wrap gap-x-5">
-                      <span>{{ 'collection.value.paid' | translate }}: {{ formatValue(entry.paid, entry.converted) }}</span>
-                      <span>{{ 'collection.value.current' | translate }}: {{ formatValue(entry.value, market()!.approximate) }}</span>
-                      <span>{{ 'collection.value.difference' | translate }}: {{ formatValue(entry.difference, market()!.approximate || entry.converted, 'exceptZero') }}</span>
-                    </p>
-                  }
-                  @if (comparisons().get(item.id); as comparison) {
-                    <ul class="mt-1 sm:flex sm:flex-wrap sm:items-baseline sm:gap-x-5" [attr.aria-label]="'compare.title' | translate">
-                      @for (source of sources; track source) {
-                        <li [class.font-bold]="comparison.cheapest === source">
-                          {{ source === 'lego' ? 'LEGO.com' : ('compare.' + source | translate) }}:
-                          @if (prices.format(comparison.offers[source]); as price) {
-                            @if (source === 'lego') {
-                              {{ price }} ({{ formatDate(item.lego_date) }})
-                            } @else {
-                              <a class="clickable-id" [href]="comparison.url" target="_blank" rel="noopener" (click)="analytics.trackOutbound(comparison.url, 'collection')">{{ price }}</a>
-                            }
+                    <div class="flex items-center gap-6 max-sm:justify-between">
+                      <div class="sm:text-right sm:min-w-32 sm:order-last tabular-nums">
+                        <p class="text-lg font-bold">
+                          <span class="sr-only">{{ 'collection.value.current' | translate }}</span>
+                          @if (comparisons().get(item.id)?.url; as url) {
+                            <a class="hover:underline" [href]="url" target="_blank" rel="noopener" (click)="analytics.trackOutbound(url, 'collection')">{{ formatValue(entry.value, market()!.approximate) }}</a>
                           } @else {
-                            {{ 'brick.status.unknown' | translate }}
+                            {{ formatValue(entry.value, market()!.approximate) }}
                           }
-                          @if (comparison.cheapest === source) { · {{ 'compare.cheapest' | translate }} }
-                        </li>
+                        </p>
+                        @if (entry.difference !== undefined) {
+                          <p [class]="differenceClass(entry.difference)">
+                            <span class="sr-only">{{ 'collection.value.difference' | translate }}</span>
+                            {{ formatValue(entry.difference, market()!.approximate || entry.converted, 'exceptZero') }}
+                          </p>
+                        }
+                      </div>
+                      @if (trends().get(item.id); as trend) {
+                        <svg class="w-28 h-9 overflow-visible" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" role="img" [attr.aria-label]="trend.label">
+                          <title>{{ trend.label }}</title>
+                          <path [attr.d]="trend.path" class="stroke-[color:var(--text-primary-color)]" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+                        </svg>
                       }
-                    </ul>
+                    </div>
+                  } @else if (comparisons().get(item.id); as comparison) {
+                    <dl class="flex flex-wrap gap-x-6 gap-y-1">
+                      @for (source of sources; track source) {
+                        @if (prices.format(comparison.offers[source]); as price) {
+                          <div>
+                            <dt class="text-light text-sm">{{ source === 'lego' ? 'LEGO.com' : ('compare.' + source | translate) }}</dt>
+                            <dd class="tabular-nums" [title]="source === 'lego' ? formatDate(item.lego_date) : ''">
+                              <span [class.best-price]="comparison.cheapest === source" class="!ml-0">
+                                @if (source === 'lego') { {{ price }} } @else {
+                                  <a class="hover:underline" [href]="comparison.url" target="_blank" rel="noopener" (click)="analytics.trackOutbound(comparison.url, 'collection')">{{ price }}</a>
+                                }
+                                @if (comparison.cheapest === source) {<span class="sr-only"> ({{ 'compare.cheapest' | translate }})</span>}
+                              </span>
+                            </dd>
+                          </div>
+                        }
+                      }
+                    </dl>
                   }
                 </div>
 

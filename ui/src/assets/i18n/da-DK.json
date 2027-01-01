@@ -87,11 +87,9 @@
     "source": "Kilde",
     "all-sources": "Alle kilder",
     "all-conditions": "Ny og brugt",
-    "new": "Brick Owl, ny (gennemsnit)",
-    "used": "Brick Owl, brugt (gennemsnit)",
+    "new": "Brick Owl ny",
+    "used": "Brick Owl brugt",
     "cheapest": "Billigste kilde",
-    "total": "I alt",
-    "missing": "Linjer uden pris",
     "other-currency-lines": "Linjer i en anden valuta",
     "min": "Min. pris ({{currency}})",
     "max": "Maks. pris ({{currency}})",
@@ -99,7 +97,11 @@
     "other-currency": "Brick Owl-priserne indgår ikke i sammenligningen: de er i {{market}}, og deres kurs til {{currency}} er ukendt.",
     "shipping": "Fragt og butikkernes minimumsordrer er ikke inkluderet.",
     "show": "Sammenlign priser",
-    "hide": "Skjul sammenligningen"
+    "hide": "Skjul sammenligningen",
+    "no-price": "{{count}} uden pris",
+    "average": "Brick Owl-beløbene er butikkernes gennemsnitlige udbudspriser.",
+    "filters": "Filtre",
+    "reset": "Nulstil"
   },
   "footer": {
     "copyright": "© {{year}} BrickScanr af ",
@@ -159,7 +161,9 @@
     "lots": "Partier",
     "minimum": "Minimum",
     "title": "Markedspladspriser",
-    "unavailable": "Markedspladspriser er ikke tilgængelige"
+    "unavailable": "Markedspladspriser er ikke tilgængelige",
+    "set": "Komplet sæt",
+    "from": "fra {{price}}"
   },
   "privacy": {
     "agreement": {
@@ -241,10 +245,8 @@
     },
     "instructions": "Instruktioner",
     "lego-com": "Lego.com",
-    "price-pickabrick": "Pick-a-Brick pris:",
     "eta": "{{seconds}} s tilbage",
     "eta-long": "{{minutes}} min {{seconds}} s tilbage",
-    "references-not-found": "Referencer ikke fundet:",
     "throttle": {
       "slowed": "LEGO-serverne svarer langsomt, hentningen bremses. Der er intet galt — det speeder op igen.",
       "paused-help": "Bevidst sat på pause for at overholde servernes grænser og undgå at blive blokeret. Hentningen genoptages automatisk.",
@@ -266,7 +268,9 @@
       "retired": "Udkørt",
       "unknown": "Ukendt"
     },
-    "total-parts": "Samlede dele:"
+    "total-parts": "Samlede dele:",
+    "parts-prices": "Enkelte dele",
+    "search-on": "Søg på"
   },
   "shared": {
     "errors": {
@@ -444,10 +448,10 @@
     "unpriced": "Poster uden pris: {{count}}",
     "value": {
       "title": "Anslået værdi",
-      "show": "Værdi og prissammenligning",
-      "hide": "Skjul værdien og sammenligningen",
+      "show": "Vis værdien",
+      "hide": "Skjul værdien",
       "estimate": "Dette skøn bygger på Brick Owl-butikkernes gennemsnitlige udbudspriser for hver posts stand. Det er ikke en salgspris.",
-      "left-out": "Poster, der ikke er medregnet",
+      "left-out": "Poster udeladt af forskellen: {{count}}",
       "paid": "Betalt",
       "current": "Aktuel værdi",
       "difference": "Forskel",
@@ -473,7 +477,10 @@
       "later": "Poster købt efter den sidst registrerede dag, endnu ikke i diagrammet: {{count}}",
       "load": "Indlæs diagrammet",
       "loading": "Indlæser prishistorikken…",
-      "approximate": "Omtrentligt: omregnet til den aktuelle kurs, også tidligere beløb"
+      "approximate": "Omtrentligt: omregnet til den aktuelle kurs, også tidligere beløb",
+      "first-day": "De første priser blev registreret {{date}}. Diagrammet vises fra den anden dag.",
+      "no-chart": "Ingen af disse poster kan vises i diagrammet endnu.",
+      "trend": "Brick Owl-pris siden første registrering: fra {{first}} til {{last}}"
     },
     "empty": {
       "inventory": "Din beholdning er tom. Tilføj et sæt eller en klods fra dens side.",

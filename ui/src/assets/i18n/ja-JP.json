@@ -87,11 +87,9 @@
     "source": "販売元",
     "all-sources": "すべての販売元",
     "all-conditions": "新品と中古",
-    "new": "Brick Owl、新品（平均）",
-    "used": "Brick Owl、中古（平均）",
+    "new": "Brick Owl 新品",
+    "used": "Brick Owl 中古",
     "cheapest": "最安の販売元",
-    "total": "合計",
-    "missing": "価格のない行",
     "other-currency-lines": "別の通貨の行",
     "min": "最低価格（{{currency}}）",
     "max": "最高価格（{{currency}}）",
@@ -99,7 +97,11 @@
     "other-currency": "Brick Owlの価格は比較に含まれていません。{{market}}で表示されており、{{currency}}への為替レートが不明です。",
     "shipping": "送料とストアの最低注文金額は含まれていません。",
     "show": "価格を比較",
-    "hide": "比較を隠す"
+    "hide": "比較を隠す",
+    "no-price": "価格なし：{{count}}",
+    "average": "Brick Owlの金額は、各ショップの平均出品価格です。",
+    "filters": "フィルター",
+    "reset": "リセット"
   },
   "footer": {
     "copyright": "© {{year}} BrickScanr",
@@ -159,7 +161,9 @@
     "lots": "出品数",
     "minimum": "最安値",
     "title": "マーケットプレイス価格",
-    "unavailable": "マーケットプレイス価格は利用できません"
+    "unavailable": "マーケットプレイス価格は利用できません",
+    "set": "セット全体",
+    "from": "{{price}}から"
   },
   "privacy": {
     "agreement": {
@@ -241,10 +245,8 @@
     },
     "instructions": "手順",
     "lego-com": "Lego.com",
-    "price-pickabrick": "Pick-a-Brick 価格:",
     "eta": "残り{{seconds}}秒",
     "eta-long": "残り{{minutes}}分{{seconds}}秒",
-    "references-not-found": "参照が見つかりません:",
     "throttle": {
       "slowed": "LEGOのサーバーの応答が遅く、取得を抑えています。異常ではなく、また速くなります。",
       "paused-help": "サーバーの制限を守り、ブロックを避けるために意図的に一時停止しています。取得は自動的に再開します。",
@@ -266,7 +268,9 @@
       "retired": "販売終了",
       "unknown": "不明"
     },
-    "total-parts": "合計パーツ数:"
+    "total-parts": "合計パーツ数:",
+    "parts-prices": "パーツ単位",
+    "search-on": "検索する："
   },
   "shared": {
     "errors": {
@@ -444,10 +448,10 @@
     "unpriced": "価格未入力の項目: {{count}}",
     "value": {
       "title": "推定価値",
-      "show": "価値と価格の比較",
-      "hide": "価値と比較を隠す",
+      "show": "価値を表示",
+      "hide": "価値を隠す",
       "estimate": "この推定額は、各項目の状態に応じたBrick Owlのショップの平均出品価格に基づいています。売却価格ではありません。",
-      "left-out": "対象外の項目",
+      "left-out": "差額に含まれない項目：{{count}}",
       "paid": "支払額",
       "current": "現在の価値",
       "difference": "差額",
@@ -473,7 +477,10 @@
       "later": "最後の記録日より後に購入し、まだグラフにない項目: {{count}}",
       "load": "グラフを読み込む",
       "loading": "価格の履歴を読み込んでいます…",
-      "approximate": "おおよその金額: 過去の金額も含め、現在の為替レートで換算"
+      "approximate": "おおよその金額: 過去の金額も含め、現在の為替レートで換算",
+      "first-day": "最初の価格は{{date}}に記録されました。グラフは2日目から表示されます。",
+      "no-chart": "グラフに表示できる項目はまだありません。",
+      "trend": "記録開始以降のBrick Owl価格：{{first}}から{{last}}"
     },
     "empty": {
       "inventory": "所有リストは空です。セットやブロックのページから追加してください。",

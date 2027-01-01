@@ -82,7 +82,7 @@ describe('SetComponent', () => {
       component.set = {number};
       return component.getMarketplaceLinks();
     };
-    const expected = [{name: 'leboncoin', url: 'https://www.leboncoin.fr/recherche?text=LEGO%2075192'}];
+    const expected = [{name: 'leboncoin', logo: 'assets/img/leboncoin.webp', url: 'https://www.leboncoin.fr/recherche?text=LEGO%2075192'}];
     expect(links('fr-fr', '75192')).toEqual(expected);
     expect(links('en-fr', '75192-1')).toEqual(expected);
     expect(links('en-us', '75192')).toEqual([]);
