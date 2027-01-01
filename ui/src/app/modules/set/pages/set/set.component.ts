@@ -3,10 +3,8 @@ import {ActivatedRoute, Router, RouterLink} from '@angular/router';
 import {Button} from "primeng/button";
 import {IconField} from "primeng/iconfield";
 import {InputIcon} from "primeng/inputicon";
-import {InputNumber} from "primeng/inputnumber";
 import {InputText} from "primeng/inputtext";
 import {PrimeTemplate} from "primeng/api";
-import {Popover} from "primeng/popover";
 import {ProgressBar} from "primeng/progressbar";
 import {Tooltip} from "primeng/tooltip";
 import {TableModule} from "primeng/table";
@@ -39,7 +37,7 @@ import {TableSortComponent} from '@shared/components/table-sort/table-sort.compo
 import {MarketplacePricesComponent} from '@shared/components/marketplace-prices/marketplace-prices.component';
 import {ComparisonTotalsComponent} from '@shared/components/comparison-totals/comparison-totals.component';
 import {
-  comparePrices, Comparison, legoOffer, Market, matchesFilters, Offer, OfferFilters, partQueries, PriceComparisonService, SourceTotal, totalBySource,
+  comparePrices, Comparison, legoOffer, Market, matchesFilters, Offer, partQueries, PRICE_SOURCES, PriceComparisonService, PriceSource, SourceTotal, totalBySource,
 } from '@shared/services/price-comparison.service';
 import {CollectionActionsComponent} from '@shared/components/collection-actions/collection-actions.component';
 import {ScrollToTopComponent} from '@shared/components/scroll-to-top/scroll-to-top.component';
@@ -54,6 +52,12 @@ const SORT_OPTIONS = [
   {field: 'total_price.cent_amount', label: 'brick.price-total'},
 ];
 
+/** Accepts a decimal comma or point, whatever the language of the browser. */
+const toAmount = (text: string): number | undefined => {
+  const amount = parseFloat(text.replace(',', '.'));
+  return Number.isNaN(amount) ? undefined : amount;
+};
+
 @Component({
   selector: 'app-set',
   imports: [
@@ -63,9 +67,7 @@ const SORT_OPTIONS = [
     Button,
     IconField,
     InputIcon,
-    InputNumber,
     InputText,
-    Popover,
     PrimeTemplate,
     ProgressBar,
     Tooltip,
@@ -121,10 +123,11 @@ export class SetComponent implements OnInit, OnDestroy {
   protected market?: Market;
   private lines: (SetBrick & { comparison: Comparison })[] = [];
   protected totals: SourceTotal[] = [];
-  protected source: OfferFilters['source'] = 'all';
-  protected condition: OfferFilters['condition'] = 'all';
-  protected min: number | null = null;
-  protected max: number | null = null;
+  /** Shows the lines which are the cheapest there. */
+  protected cheapest?: PriceSource;
+  /** As typed. */
+  protected min = '';
+  protected max = '';
 
   filteredBricks: (SetBrick & { comparison?: Comparison })[] = [];
   globalFilterValue: string = '';
@@ -133,6 +136,7 @@ export class SetComponent implements OnInit, OnDestroy {
   protected readonly brickFilters: BrickFilter[] = ['all', 'available', 'missing'];
   /** Lines each availability would show, with the search and the other filters. */
   protected counts: Record<BrickFilter, string> = {all: '0', available: '0', missing: '0'};
+  protected sources: { source: PriceSource; count: string }[] = [];
 
   constructor(
     private notificationUtilsService: NotificationUtilsService,
@@ -399,12 +403,18 @@ export class SetComponent implements OnInit, OnDestroy {
       this.showLines(availability => BrickUtils.filterList(this.set?.bricks ?? [], this.globalFilterValue, availability, translate));
       return;
     }
-    const filters: Omit<OfferFilters, 'availability'> = {
-      source: this.source, min: this.min, max: this.max,
-      condition: this.source === 'lego' ? 'all' : this.condition, // everything is new there
-    };
+    const range = {min: toAmount(this.min), max: toAmount(this.max)};
     const searched = BrickUtils.filterList(this.lines, this.globalFilterValue, 'all', translate);
-    this.showLines(availability => searched.filter(({comparison}) => matchesFilters(comparison, {...filters, availability}, this.currency)));
+    this.showLines(availability => searched.filter(({comparison}) => matchesFilters(comparison, {...range, availability, cheapest: this.cheapest})));
+    const format = new Intl.NumberFormat(this.xLocale);
+    this.sources = PRICE_SOURCES.map(source => ({
+      source, count: format.format(searched.filter(({comparison}) => matchesFilters(comparison, {...range, availability: this.brickFilter, cheapest: source})).length),
+    }));
+  }
+
+  toggleSource(source: PriceSource): void {
+    this.cheapest = this.cheapest === source ? undefined : source;
+    this.applyFilter();
   }
 
   private showLines(linesOf: (availability: BrickFilter) => typeof this.filteredBricks): void {
@@ -417,12 +427,12 @@ export class SetComponent implements OnInit, OnDestroy {
   }
 
   get filterCount(): number {
-    return [this.source !== 'all', this.condition !== 'all' && this.source !== 'lego', this.min != null || this.max != null].filter(Boolean).length;
+    return [this.cheapest, this.min || this.max].filter(Boolean).length;
   }
 
   resetFilters(): void {
-    this.source = this.condition = 'all';
-    this.min = this.max = null;
+    this.cheapest = undefined;
+    this.min = this.max = '';
     this.applyFilter();
   }
 

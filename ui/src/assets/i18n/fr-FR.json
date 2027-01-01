@@ -84,9 +84,6 @@
   },
   "compare": {
     "title": "Comparaison des prix",
-    "source": "Source",
-    "all-sources": "Toutes les sources",
-    "all-conditions": "Neuf et occasion",
     "new": "Brick Owl neuf",
     "used": "Brick Owl occasion",
     "cheapest": "Source la moins chère",
@@ -98,7 +95,6 @@
     "shipping": "Les frais de port et les minimums de commande des boutiques ne sont pas inclus.",
     "no-price": "{{count}} sans prix",
     "average": "Les montants Brick Owl sont les prix moyens demandés par ses boutiques.",
-    "filters": "Filtres",
     "reset": "Réinitialiser"
   },
   "footer": {

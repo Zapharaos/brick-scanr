@@ -84,9 +84,6 @@
   },
   "compare": {
     "title": "価格の比較",
-    "source": "販売元",
-    "all-sources": "すべての販売元",
-    "all-conditions": "新品と中古",
     "new": "Brick Owl 新品",
     "used": "Brick Owl 中古",
     "cheapest": "最安の販売元",
@@ -98,7 +95,6 @@
     "shipping": "送料とストアの最低注文金額は含まれていません。",
     "no-price": "価格なし：{{count}}",
     "average": "Brick Owlの金額は、各ショップの平均出品価格です。",
-    "filters": "フィルター",
     "reset": "リセット"
   },
   "footer": {

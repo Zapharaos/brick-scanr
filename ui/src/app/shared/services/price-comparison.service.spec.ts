@@ -42,25 +42,23 @@ describe('Price comparison', () => {
     expect(totalBySource([offers(5, 'USD'), offers(1, 'EUR')], 'EUR')[0]).toEqual(jasmine.objectContaining({amount: 1, currency: 'EUR', missing: 0, otherCurrency: 1}));
   });
 
-  it('filters on the prices of the chosen source and condition', () => {
-    const kept = (filters: Partial<OfferFilters>, currency?: string) => lines(currency).flatMap(({comparison}, i) =>
-      matchesFilters(comparison, {availability: 'all', source: 'all', condition: 'all', ...filters}, 'EUR') ? [i] : []);
+  it('filters on the cheapest source and its price', () => {
+    const kept = (filters: Partial<OfferFilters>, currency?: string) =>
+      lines(currency).flatMap(({comparison}, i) => matchesFilters(comparison, {availability: 'all', ...filters}) ? [i] : []);
     expect(kept({})).toEqual([0, 1, 2, 3, 4, 5]);
-    expect(kept({source: 'lego'})).toEqual([0, 2, 4, 5]);
-    expect(kept({source: 'brickowl', condition: 'new'})).toEqual([0, 4, 5]);
-    expect(kept({condition: 'used'})).toEqual([0, 1]);
+    expect(kept({cheapest: 'lego'})).toEqual([2, 5]);
+    expect(kept({cheapest: 'new'})).toEqual([0, 4]);
+    expect(kept({cheapest: 'used'})).toEqual([1]);
+    expect(kept({cheapest: 'lego'}, 'GBP')).toEqual([0, 2, 5]);
     expect(kept({availability: 'available'})).toEqual([0, 1, 2, 4, 5]);
-    expect(kept({availability: 'available', source: 'brickowl', condition: 'new'})).toEqual([0, 4]);
-    expect(kept({availability: 'available', source: 'lego'})).toEqual([0, 2, 5]);
     expect(kept({availability: 'missing'})).toEqual([3]);
-    expect(kept({availability: 'missing', source: 'lego'})).toEqual([1, 3]);
-    expect(kept({availability: 'missing', min: 1})).toEqual([3]); // a line without a price has no range
+    expect(kept({availability: 'missing', min: 1})).toEqual([]); // a line without a price has no range
     expect(kept({min: 1, max: 2})).toEqual([1, 2, 5]);
     expect(kept({min: 1, max: 2}, 'GBP')).toEqual([2, 5]);
-    expect(kept({max: 0.2, availability: 'available'})).toEqual([0]); // the others in this range are not in stock
+    expect(kept({min: 1, max: 2, cheapest: 'used'})).toEqual([1]);
 
     const costs = (amount: number, min: number, max: number) => matchesFilters(
-      {offers: {lego: {amount, currency: 'EUR'}, new: {}, used: {}}}, {availability: 'all', source: 'all', condition: 'all', min, max}, 'EUR');
+      {offers: {lego: {amount, currency: 'EUR'}, new: {}, used: {}}, cheapest: 'lego'}, {availability: 'all', min, max});
     expect(costs(0.695, 0.7, 0.7)).toBeTrue(); // shown as 0.70
     expect(costs(1.005, 1.01, 1.01)).toBeTrue();
     expect(costs(0.0123, 0.01, 0.012)).toBeFalse(); // shown as 0.0123

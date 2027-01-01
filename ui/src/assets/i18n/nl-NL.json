@@ -84,9 +84,6 @@
   },
   "compare": {
     "title": "Prijsvergelijking",
-    "source": "Bron",
-    "all-sources": "Alle bronnen",
-    "all-conditions": "Nieuw en gebruikt",
     "new": "Brick Owl nieuw",
     "used": "Brick Owl gebruikt",
     "cheapest": "Goedkoopste bron",
@@ -98,7 +95,6 @@
     "shipping": "Verzendkosten en minimale bestelbedragen van winkels zijn niet inbegrepen.",
     "no-price": "{{count}} zonder prijs",
     "average": "De bedragen van Brick Owl zijn de gemiddelde vraagprijzen van de winkels.",
-    "filters": "Filters",
     "reset": "Wissen"
   },
   "footer": {

@@ -59,10 +59,9 @@ export interface PriceHistory {
 
 export interface OfferFilters {
   availability: BrickFilter;
-  source: 'all' | 'lego' | 'brickowl';
-  condition: 'all' | 'new' | 'used';
-  min?: number | null;
-  max?: number | null;
+  cheapest?: PriceSource;
+  min?: number;
+  max?: number;
 }
 
 const MAX_ITEMS = 1000; // per request
@@ -134,27 +133,20 @@ function displayed(amount: number): number {
   return amount < 0.1 ? precise / 10_000 : Math.round(precise / 100) / 100;
 }
 
-/**
- * Source and condition choose the prices to look at. A line matches when one of them is in the price range and,
- * for `available`, in stock. `missing` keeps the lines without any of these prices, whatever the price range.
- */
-export function matchesFilters({offers}: Comparison, filters: OfferFilters, currency: string): boolean {
-  const {availability, source, condition, min, max} = filters;
-  const chosen = PRICE_SOURCES
-    .filter(offered => source === 'all' || (source === 'lego') === (offered === 'lego'))
-    .filter(offered => condition === 'all' || condition === (offered === 'lego' ? 'new' : offered))
-    .map(offered => offers[offered]);
-  if (availability === 'missing') {
-    return chosen.every(({amount}) => amount === undefined);
+/** The price range applies to the cheapest price, the one that is highlighted. */
+export function matchesFilters({offers, cheapest}: Comparison, filters: OfferFilters): boolean {
+  const {availability, min, max} = filters;
+  const all = PRICE_SOURCES.map(source => offers[source]);
+  if (availability === 'missing' && all.some(({amount}) => amount !== undefined)
+    || availability === 'available' && !all.some(({inStock}) => inStock)
+    || filters.cheapest && filters.cheapest !== cheapest) {
+    return false;
   }
-
-  const ranged = min != null || max != null;
-  if (availability === 'all' && source === 'all' && condition === 'all' && !ranged) {
+  if (min === undefined && max === undefined) {
     return true;
   }
-  return chosen.some(offer => (availability !== 'available' || offer.inStock)
-    && (offer.amount !== undefined || (availability === 'available' && !ranged))
-    && (!ranged || (offer.currency === currency && displayed(offer.amount!) >= (min ?? 0) && displayed(offer.amount!) <= (max ?? Infinity))));
+  const price = cheapest && displayed(offers[cheapest].amount!);
+  return price !== undefined && price >= (min ?? 0) && price <= (max ?? Infinity);
 }
 
 @Injectable({

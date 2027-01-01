@@ -84,9 +84,6 @@
   },
   "compare": {
     "title": "价格比较",
-    "source": "来源",
-    "all-sources": "所有来源",
-    "all-conditions": "全新和二手",
     "new": "Brick Owl 全新",
     "used": "Brick Owl 二手",
     "cheapest": "最便宜的来源",
@@ -98,7 +95,6 @@
     "shipping": "不含运费和店铺最低订购额。",
     "no-price": "{{count}} 项无价格",
     "average": "Brick Owl 金额为其店铺的平均要价。",
-    "filters": "筛选",
     "reset": "重置"
   },
   "footer": {

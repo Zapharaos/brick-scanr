@@ -84,9 +84,6 @@
   },
   "compare": {
     "title": "Prissammenligning",
-    "source": "Kilde",
-    "all-sources": "Alle kilder",
-    "all-conditions": "Ny og brugt",
     "new": "Brick Owl ny",
     "used": "Brick Owl brugt",
     "cheapest": "Billigste kilde",
@@ -98,7 +95,6 @@
     "shipping": "Fragt og butikkernes minimumsordrer er ikke inkluderet.",
     "no-price": "{{count}} uden pris",
     "average": "Brick Owl-beløbene er butikkernes gennemsnitlige udbudspriser.",
-    "filters": "Filtre",
     "reset": "Nulstil"
   },
   "footer": {

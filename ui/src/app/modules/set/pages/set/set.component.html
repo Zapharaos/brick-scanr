@@ -197,39 +197,38 @@
                 <ng-template #item let-filter>{{ 'brick.filter.' + filter | translate }} <span class="text-sm font-normal opacity-70 tabular-nums">{{ $any(counts)[filter] }}</span></ng-template>
               </p-selectbutton>
 
-              @if (market) {
-                <p-button severity="secondary" [outlined]="true" icon="pi pi-filter" styleClass="max-sm:!w-11 max-sm:[&>.p-button-label]:hidden"
-                          [label]="'compare.filters' | translate" [ariaLabel]="('compare.filters' | translate) + (filterCount ? ' (' + filterCount + ')' : '')"
-                          [badge]="filterCount ? '' + filterCount : undefined" (onClick)="filters.toggle($event)"/>
-                <p-popover #filters [ariaLabel]="'compare.filters' | translate">
-                  <!-- Labels are translated here, no item template: p-select also reads them out to screen readers -->
-                  <div class="flex flex-col gap-3 w-80 max-w-[calc(100vw-4rem)]">
-                    <p-select [class.filter-active]="source !== 'all'" styleClass="w-full" [options]="[
-                                { value: 'all', label: 'compare.all-sources' | translate },
-                                { value: 'lego', label: 'Pick-a-Brick' },
-                                { value: 'brickowl', label: 'Brick Owl' },
-                              ]" optionValue="value" optionLabel="label"
-                              [ariaLabel]="'compare.source' | translate" [(ngModel)]="source" (ngModelChange)="applyFilter()"/>
-                    <p-select [class.filter-active]="condition !== 'all' && source !== 'lego'" styleClass="w-full" [options]="[
-                                { value: 'all', label: 'compare.all-conditions' | translate },
-                                { value: 'new', label: 'collection.condition.new' | translate },
-                                { value: 'used', label: 'collection.condition.used' | translate },
-                              ]" optionValue="value" optionLabel="label" [disabled]="source === 'lego'"
-                              [ariaLabel]="'collection.condition.label' | translate" [(ngModel)]="condition" (ngModelChange)="applyFilter()"/>
-                    <div class="flex gap-2">
-                      <p-inputnumber class="flex-1 min-w-0" [(ngModel)]="min" (ngModelChange)="applyFilter()" [disabled]="brickFilter === 'missing'" [min]="0" [maxFractionDigits]="4" [locale]="xLocale" [fluid]="true"
-                                     [placeholder]="'compare.min' | translate:{ currency }" [ariaLabel]="'compare.min' | translate:{ currency }"/>
-                      <p-inputnumber class="flex-1 min-w-0" [(ngModel)]="max" (ngModelChange)="applyFilter()" [disabled]="brickFilter === 'missing'" [min]="0" [maxFractionDigits]="4" [locale]="xLocale" [fluid]="true"
-                                     [placeholder]="'compare.max' | translate:{ currency }" [ariaLabel]="'compare.max' | translate:{ currency }"/>
-                    </div>
-                    <p-button severity="secondary" [text]="true" [label]="'compare.reset' | translate" [disabled]="!filterCount" (onClick)="resetFilters()"/>
-                  </div>
-                </p-popover>
-              }
-
               <!-- Export button -->
               <p-button styleClass="max-sm:!w-11 max-sm:[&>.p-button-label]:hidden" icon="pi pi-download" label="{{'actions.export'|translate}}" [ariaLabel]="'actions.export' | translate" (click)="onExportClick()" [disabled]="!getSet() || exportLoading || (isLoading() && getStateLabel() !== '')"/>
             </div>
+
+            @if (market) {
+              <div class="flex flex-wrap items-center gap-x-5 gap-y-3 pb-4">
+                <div class="flex flex-wrap items-center gap-2 sm:mr-auto" role="group" [attr.aria-label]="'compare.cheapest' | translate">
+                  <span class="text-light max-sm:w-full" aria-hidden="true">{{ 'compare.cheapest' | translate }}</span>
+                  @for (item of sources; track item.source) {
+                    <button type="button" class="filter-chip" [attr.aria-pressed]="cheapest === item.source" (click)="toggleSource(item.source)">
+                      <!-- Not the logo of LEGO, which forbids it on unofficial sites -->
+                      @if (item.source === 'lego') {
+                        <span class="bricks w-4 h-4 bg-current" aria-hidden="true"></span>
+                      } @else {
+                        <i class="pi pi-shop" aria-hidden="true"></i>
+                      }
+                      {{ item.source === 'lego' ? 'Pick-a-Brick' : ('compare.' + item.source | translate) }}
+                      <span class="text-sm opacity-70 tabular-nums">{{ item.count }}</span>
+                    </button>
+                  }
+                </div>
+                <div class="flex items-center gap-2 w-full sm:w-auto">
+                  @if (filterCount) {
+                    <p-button class="max-sm:order-last" severity="secondary" [text]="true" icon="pi pi-times" [ariaLabel]="'compare.reset' | translate" (onClick)="resetFilters()"/>
+                  }
+                  <input pInputText type="text" inputmode="decimal" class="flex-1 min-w-0 sm:flex-none sm:w-36 text-ellipsis" [(ngModel)]="min" (ngModelChange)="applyFilter()"
+                         [placeholder]="'compare.min' | translate:{ currency }" [attr.aria-label]="'compare.min' | translate:{ currency }"/>
+                  <input pInputText type="text" inputmode="decimal" class="flex-1 min-w-0 sm:flex-none sm:w-36 text-ellipsis" [(ngModel)]="max" (ngModelChange)="applyFilter()"
+                         [placeholder]="'compare.max' | translate:{ currency }" [attr.aria-label]="'compare.max' | translate:{ currency }"/>
+                </div>
+              </div>
+            }
 
             <app-table-sort [table]="dt" [options]="sortOptions" [showLabel]="false">
               <!-- Translated labels, no template: p-select also reads them out to screen readers -->

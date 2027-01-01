@@ -84,9 +84,6 @@
   },
   "compare": {
     "title": "가격 비교",
-    "source": "출처",
-    "all-sources": "모든 출처",
-    "all-conditions": "새 제품 및 중고",
     "new": "Brick Owl 새 제품",
     "used": "Brick Owl 중고",
     "cheapest": "가장 저렴한 출처",
@@ -98,7 +95,6 @@
     "shipping": "배송비와 상점별 최소 주문 금액은 포함되지 않습니다.",
     "no-price": "가격 없음: {{count}}",
     "average": "Brick Owl 금액은 상점들의 평균 판매 희망 가격입니다.",
-    "filters": "필터",
     "reset": "초기화"
   },
   "footer": {

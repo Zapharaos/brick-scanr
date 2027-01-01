@@ -51,6 +51,35 @@
   }
 }
 
+// Filter that is on or off
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+  padding-inline: 0.875rem;
+  border: 1px solid var(--p-content-border-color);
+  border-radius: 2rem;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+
+  &:hover {
+    border-color: var(--text-primary-color);
+  }
+
+  &[aria-pressed='true'] {
+    background: var(--p-primary-color);
+    border-color: var(--p-primary-color);
+    color: #1a1a1a;
+    font-weight: 600;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--text-primary-color);
+    outline-offset: 2px;
+  }
+}
+
 // Back, My collection
 .pill {
   background: color-mix(in srgb, var(--p-primary-color), transparent 55%);

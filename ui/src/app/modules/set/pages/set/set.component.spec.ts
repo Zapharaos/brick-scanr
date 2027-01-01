@@ -57,6 +57,18 @@ describe('SetComponent', () => {
     state.next(SetState.COMPLETED);
     expect(prices.load).toHaveBeenCalledOnceWith([{type: 'part', id: '1'}, {type: 'part', id: '2'}]);
     expect(component.getBricks().map(({comparison}) => comparison?.cheapest)).toEqual(['used', undefined]);
+
+    const shown = (fields: object) => {
+      Object.assign(component, {min: '', max: '', ...fields});
+      component.applyFilter();
+      return component.getBricks().length;
+    };
+    expect([shown({min: '2,9'}), shown({min: '3.1'}), shown({max: '3'}), shown({min: ','})]).toEqual([1, 0, 1, 2]);
+    component.resetFilters();
+    component.toggleSource('used');
+    expect([component.getBricks().length, (component as any).sources.map(({count}: any) => count)]).toEqual([1, ['0', '0', '1']]);
+    component.toggleSource('used');
+    expect(component.getBricks().length).toBe(2);
   });
 
   it('counts the lines of each availability, with the search', () => {
