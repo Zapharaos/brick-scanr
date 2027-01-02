@@ -194,7 +194,7 @@
     "agreement": {
       "notice": "Denne fortrolighedserklæring for BrickScanr (\"vi\", \"os\" eller \"vores\") beskriver, hvordan og hvorfor vi behandler personlige oplysninger, når du bruger vores tjenester (\"Tjenester\"), herunder når du:",
       "questions": "<span class=\"font-medium\">Spørgsmål eller bekymringer?</span> Læs denne fortrolighedserklæring for at forstå dine privatlivsrettigheder og muligheder. Vi er ansvarlige for beslutninger om, hvordan dine personlige oplysninger behandles. Hvis du ikke er enig i vores politikker og praksis, bedes du ikke bruge vores tjenester. Hvis du har spørgsmål eller bekymringer, kontakt os på <a href=\"mailto:contact@matthieu-freitag.com\">contact&#64;matthieu-freitag.com</a>.",
-      "title": "SAMTYKKE TIL VORES FORTROLIGHEDSPOLITIK",
+      "title": "Samtykke til vores fortrolighedspolitik",
       "website": "Besøg vores hjemmeside på <a href=\"https://brickscanr.freits.fr\" target=\"_blank\">https://brickscanr.freits.fr</a> eller enhver side af os, der linker til denne fortrolighedserklæring"
     },
     "contact": {
@@ -202,16 +202,16 @@
       "country": "Frankrig",
       "email": "contact&#64;matthieu-freitag.com",
       "intro": "Hvis du har spørgsmål eller kommentarer til denne erklæring, kan du sende os en e-mail:",
-      "title": "7. HVORDAN KAN DU KONTAKTE OS OM DENNE ERKLÆRING?"
+      "title": "7. Hvordan kan du kontakte os om denne erklæring?"
     },
     "cookies": {
       "description": "BrickScanr bruger ikke cookies - heller ikke vores besøgsmålingsværktøj, som er cookiefrit.",
-      "local-storage": "Dine visningsindstillinger og seneste søgninger gemmes i din browser på denne enhed. Du kan slette dine seneste søgninger fra søgefeltet når som helst. Din samling (beholdning, ønskeliste og købsoplysninger) gemmes også dér og sendes ikke til vores servere, med én undtagelse: når du beder om værdien og prissammenligningen af din samling, sendes numrene på dens sæt og klodser for at hente deres nuværende priser og, for beholdningen, deres tidligere priser, uden andre oplysninger, og de hverken gemmes eller logges. Du kan slette eller eksportere posterne fra samlingssiden.",
-      "title": "2. BRUGER VI COOKIES?"
+      "local-storage": "Dine visningsindstillinger og seneste søgninger gemmes i din browser på denne enhed. Du kan slette dine seneste søgninger fra søgefeltet når som helst. Din samling (beholdning, ønskeliste og købsoplysninger) gemmes også dér og sendes ikke til vores servere, med én undtagelse: når du åbner din samling, sendes numrene på dens sæt og klodser for at hente deres nuværende priser og, for beholdningen, deres tidligere priser, uden andre oplysninger, og de hverken gemmes eller logges. Du kan slette eller eksportere posterne fra samlingssiden.",
+      "title": "2. Bruger vi cookies?"
     },
     "external-links": {
       "description": "BrickScanr kan indeholde links til eksterne websites. BrickScanr er ikke ansvarlig for indholdet eller privatlivspraksis på disse sider.",
-      "title": "4. EKSTERNE LINKS"
+      "title": "4. Eksterne links"
     },
     "info-collect": {
       "automatic": {
@@ -229,12 +229,12 @@
         "particular": "Især:",
         "title": "Personlige oplysninger, du giver os"
       },
-      "title": "1. HVILKE OPLYSNINGER INDSAMLER VI?"
+      "title": "1. Hvilke oplysninger indsamler vi?"
     },
-    "last-updated": "Senest opdateret 30. december 2026",
+    "last-updated": "Senest opdateret 1. januar 2027",
     "policy-updates": {
       "description": "Vi kan opdatere denne fortrolighedserklæring fra tid til anden. Den opdaterede version vil være markeret med en opdateret \"Revised\"-dato øverst i denne fortrolighedserklæring. Vi opfordrer dig til at gennemse denne erklæring regelmæssigt.",
-      "title": "6. OPDATERER VI DENNE ERKLÆRING?"
+      "title": "6. Opdaterer vi denne erklæring?"
     },
     "third-party": {
       "bricklink": "BrickLink",
@@ -243,22 +243,22 @@
       "intro": "BrickScanr viser data hentet fra tredjeparts tjenester, herunder:",
       "lego": "LEGO®",
       "rebrickable": "Rebrickable",
-      "title": "3. TREDJEPARTSKILDER"
+      "title": "3. Tredjepartskilder"
     },
-    "title": "FORTROLIGHEDSPOLITIK",
+    "title": "Fortrolighedspolitik",
     "toc": {
-      "contact": "7. HVORDAN KAN DU KONTAKTE OS OM DENNE ERKLÆRING?",
-      "cookies": "2. BRUGER VI COOKIES?",
-      "external-links": "4. EKSTERNE LINKS",
-      "info-collect": "1. HVILKE OPLYSNINGER INDSAMLER VI?",
-      "policy-updates": "6. OPDATERER VI DENNE ERKLÆRING?",
-      "third-party": "3. TREDJEPARTSKILDER",
-      "title": "INDHOLDSFORTEGNELSE",
-      "user-rights": "5. BRUGERRETTIGHEDER"
+      "contact": "7. Hvordan kan du kontakte os om denne erklæring?",
+      "cookies": "2. Bruger vi cookies?",
+      "external-links": "4. Eksterne links",
+      "info-collect": "1. Hvilke oplysninger indsamler vi?",
+      "policy-updates": "6. Opdaterer vi denne erklæring?",
+      "third-party": "3. Tredjepartskilder",
+      "title": "Indholdsfortegnelse",
+      "user-rights": "5. Brugerrettigheder"
     },
     "user-rights": {
       "description": "BrickScanr indsamler eller gemmer ikke persondata, og besøgsmålingen er anonym og kan ikke identificere dig - derfor gælder ingen anmodning om indsigt, berigtigelse eller sletning. Du kan stadig kontakte os om enhver privatlivsbekymring.",
-      "title": "5. BRUGERRETTIGHEDER"
+      "title": "5. Brugerrettigheder"
     }
   },
   "set": {
@@ -340,14 +340,14 @@
         "scraping": "at udføre uautoriseret scraping, crawling eller automatiseret adgang,",
         "violate": "at bruge tjenesterne i strid med gældende love eller forskrifter,"
       },
-      "title": "5. TILLADT BRUG"
+      "title": "5. Tilladt brug"
     },
     "agreement": {
       "binding": "Disse juridiske vilkår udgør en juridisk bindende aftale mellem dig og BrickScanr. Ved at få adgang til tjenesterne bekræfter du, at du har læst, forstået og accepteret disse vilkår. HVIS DU IKKE ER ENIG I DISSE VILKÅR, MÅ DU IKKE BRUGE TJENESTERNE OG SKAL STOPPE MED AT BRUGE DEM MED DET SAMME.",
       "company": "Vi er BrickScanr (\"Selskab\", \"vi\", \"os\", \"vores\").",
       "contact": "Du kan kontakte os via e-mail på <a href=\"mailto:contact@matthieu-freitag.com\">contact&#64;matthieu-freitag.com</a>.",
       "print": "Vi anbefaler, at du udskriver en kopi af disse juridiske vilkår til dine optegnelser.",
-      "title": "ENIGHED MED VORES JURIDISKE VILKÅR",
+      "title": "Enighed med vores juridiske vilkår",
       "website": "Vi driver webstedet https://brickscanr.freits.fr samt relaterede produkter og tjenester, der henviser til disse juridiske vilkår."
     },
     "contact": {
@@ -355,7 +355,7 @@
       "country": "Frankrig",
       "email": "contact&#64;matthieu-freitag.com",
       "intro": "For at løse en klage vedrørende tjenesterne eller få yderligere oplysninger, kontakt os venligst på:",
-      "title": "12. KONTAKT OS"
+      "title": "12. Kontakt os"
     },
     "disclaimer": {
       "as-is": "Tjenesterne leveres \"som beset\" og \"som tilgængelige\", uden garantier af nogen art.",
@@ -366,11 +366,11 @@
         "interruptions": "serviceafbrydelser, forsinkelser eller tekniske fejl,"
       },
       "liability-intro": "I det omfang det er tilladt ved lov, er BrickScanr ikke ansvarlig for:",
-      "title": "8. ANSVARSFRASKRIVELSE & ANSVARSBEGRÆNSNING"
+      "title": "8. Ansvarsfraskrivelse & ansvarsbegrænsning"
     },
     "external-links": {
       "description": "Tjenesterne kan indeholde links til tredjepartswebsteder. BrickScanr kontrollerer ikke disse sider og er ikke ansvarlig for deres indhold eller praksisser.",
-      "title": "7. EKSTERNE LINKS"
+      "title": "7. Eksterne links"
     },
     "ip": {
       "brickscanr": {
@@ -385,23 +385,23 @@
         "description": "BrickScanr gør ikke krav på ejerskab af tredjepartsdata, varemærker, produktnavne, billeder eller andet materiale fra LEGO®, BrickLink®, Rebrickable®, Brick Owl eller andre eksterne kilder.",
         "title": "Tredjepartsindhold"
       },
-      "title": "3. INTELLEKTUEL EJENDOM"
+      "title": "3. Intellektuel ejendom"
     },
-    "title": "VILKÅR",
+    "title": "Vilkår",
     "toc": {
-      "acceptable-use": "5. TILLADT BRUG",
-      "contact": "12. KONTAKT OS",
-      "disclaimer": "8. ANSVARSFRASKRIVELSE & ANSVARSBEGRÆNSNING",
-      "external-links": "7. EKSTERNE LINKS",
-      "ip": "3. INTELLEKTUEL EJENDOM",
-      "law": "11. GÆLDENDE LOV & VÆRNETING",
-      "license": "4. LICENSTILKNYTTELSE",
-      "modifications": "10. ÆNDRINGER TIL TJENESTERNE & VILKÅR",
-      "no-professional-advice": "6. INGEN PROFESSIONEL RÅDGIVNING",
-      "privacy": "9. FORTROLIGHED",
-      "services": "1. VORES TJENESTER",
-      "title": "INDHOLDSFORTEGNELSE",
-      "tpdsc": "2. TREDJEPARTSKILDER & OVERHOLDELSE"
+      "acceptable-use": "5. Tilladt brug",
+      "contact": "12. Kontakt os",
+      "disclaimer": "8. Ansvarsfraskrivelse & ansvarsbegrænsning",
+      "external-links": "7. Eksterne links",
+      "ip": "3. Intellektuel ejendom",
+      "law": "11. Gældende lov & værneting",
+      "license": "4. Licenstilknyttelse",
+      "modifications": "10. Ændringer til tjenesterne & vilkår",
+      "no-professional-advice": "6. Ingen professionel rådgivning",
+      "privacy": "9. Fortrolighed",
+      "services": "1. Vores tjenester",
+      "title": "Indholdsfortegnelse",
+      "tpdsc": "2. Tredjepartskilder & overholdelse"
     },
     "tpdsc": {
       "bricklink": {
@@ -424,7 +424,44 @@
         "title": "Rebrickable®",
         "usage": "Rebrickable® er en tredjepartstjeneste og et varemærke tilhørende Rebrickable Pty Ltd. En del af katalogdataene og billederne på Tjenesterne (især visse billeder af dele og sæt) stammer fra Rebrickable og bruges i overensstemmelse med Rebrickable API's brugsbetingelser."
       },
-      "title": "2. TREDJEPARTSKILDER & OVERHOLDELSE"
+      "title": "2. Tredjepartskilder & overholdelse"
+    },
+    "last-updated": "Senest opdateret 1. januar 2027",
+    "services": {
+      "description": "BrickScanr er et personligt, ikke-kommercielt websted med værktøjer til at søge efter LEGO®-sæt, vise samlede oplysninger og sammenligne visse priser.",
+      "data-source": "BrickScanr skaber, ejer eller kontrollerer ikke de underliggende data, der vises i Tjenesterne. Alle sætoplysninger, beholdninger, deloplysninger, billeder og prisdata stammer fra tredjepartskilder, herunder blandt andet BrickLink, LEGO®, Rebrickable og Brick Owl.",
+      "purpose": "Tjenesterne leveres udelukkende til orientering.",
+      "title": "1. Vores tjenester"
+    },
+    "license": {
+      "grant": "I henhold til disse Vilkår giver BrickScanr dig en begrænset, ikke-eksklusiv, ikke-overdragelig og tilbagekaldelig licens til at tilgå og bruge Tjenesterne udelukkende til personlige, ikke-kommercielle formål.",
+      "restrictions-intro": "Du må ikke:",
+      "restrictions": {
+        "exploit": "gengive, videredistribuere eller kommercielt udnytte Tjenesterne eller deres indhold,",
+        "extract": "udtrække eller genbruge data i større mængder,",
+        "circumvent": "omgå tekniske beskyttelsesforanstaltninger,",
+        "claim": "gøre krav på ejerskab til tredjepartsdata, der tilgås via Tjenesterne."
+      },
+      "title": "4. Licenstilknyttelse"
+    },
+    "no-professional-advice": {
+      "description": "Alle oplysninger, der gives via Tjenesterne, leveres, som de er, og udelukkende til generel orientering. Intet på BrickScanr udgør juridisk, økonomisk, kommerciel eller professionel rådgivning.",
+      "title": "6. Ingen professionel rådgivning"
+    },
+    "privacy": {
+      "description": "BrickScanr indsamler ikke personoplysninger, tilbyder ikke brugerkonti og bruger ikke sporings- eller reklamecookies. Besøgsmåling foretages med et selvhostet, cookiefrit og anonymt analyseværktøj. Dine indstillinger (såsom tema, sprog eller valuta), dine seneste søgninger og din samling gemmes i din browser på din enhed.",
+      "refer": "Du kan finde flere oplysninger her:",
+      "title": "9. Fortrolighed"
+    },
+    "modifications": {
+      "description": "BrickScanr forbeholder sig retten til når som helst og uden varsel at ændre, suspendere eller indstille Tjenesterne. Disse Vilkår kan også blive opdateret fra tid til anden. Fortsat brug af Tjenesterne, efter at ændringer er offentliggjort, udgør en accept af de reviderede Vilkår.",
+      "title": "10. Ændringer til tjenesterne & vilkår"
+    },
+    "law": {
+      "governing": "Disse Vilkår er underlagt fransk lovgivning.",
+      "consumer": "Hvis du er forbruger med bopæl i Den Europæiske Union, kan du også være omfattet af ufravigelige forbrugerbeskyttelsesregler i dit bopælsland.",
+      "disputes": "Eventuelle tvister i forbindelse med disse Vilkår hører under de kompetente franske domstole.",
+      "title": "11. Gældende lov & værneting"
     }
   },
   "legal": {

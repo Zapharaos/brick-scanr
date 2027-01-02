@@ -194,7 +194,7 @@
     "agreement": {
       "notice": "Deze privacyverklaring voor BrickScanr (\"wij\", \"ons\" of \"onze\") beschrijft hoe en waarom we uw persoonlijke informatie kunnen verwerken wanneer u onze diensten gebruikt (\"Diensten\"), inclusief wanneer u:",
       "questions": "<span class=\"font-medium\">Vragen of zorgen?</span> Het lezen van deze privacyverklaring helpt u uw privacyrechten en -keuzes te begrijpen. Wij zijn verantwoordelijk voor beslissingen over hoe uw persoonsgegevens worden verwerkt. Als u het niet eens bent met ons beleid en onze praktijken, gebruik dan onze diensten niet. Als u nog vragen of zorgen heeft, neem dan contact met ons op via <a href=\"mailto:contact@matthieu-freitag.com\">contact&#64;matthieu-freitag.com</a>.",
-      "title": "INSTEMMING MET ONZE PRIVACYVERKLARING",
+      "title": "Instemming met onze privacyverklaring",
       "website": "Bezoek onze website op <a href=\"https://brickscanr.freits.fr\" target=\"_blank\">https://brickscanr.freits.fr</a> of een van onze sites die naar deze privacyverklaring verwijst"
     },
     "contact": {
@@ -202,16 +202,16 @@
       "country": "Frankrijk",
       "email": "contact&#64;matthieu-freitag.com",
       "intro": "Als u vragen of opmerkingen heeft over deze verklaring, kunt u ons e-mailen:",
-      "title": "7. HOE KUNT U CONTACT OPNEMEN OVER DEZE VERKLARING?"
+      "title": "7. Hoe kunt u contact opnemen over deze verklaring?"
     },
     "cookies": {
       "description": "BrickScanr gebruikt geen cookies - ook ons bezoekersmetingshulpmiddel is cookievrij.",
-      "local-storage": "Uw weergavevoorkeuren en recente zoekopdrachten worden opgeslagen in uw browser, op dit apparaat. U kunt uw recente zoekopdrachten op elk moment wissen via het zoekveld. Uw collectie (inventaris, verlanglijst en aankoopgegevens) wordt daar ook opgeslagen en wordt niet naar onze servers verzonden, met één uitzondering: wanneer u de waarde en de prijsvergelijking van uw collectie opvraagt, worden de nummers van de sets en stenen verzonden om hun huidige prijzen en, voor de inventaris, hun vroegere prijzen op te halen, zonder andere gegevens, en niet opgeslagen of gelogd. U kunt de items verwijderen of exporteren via de collectiepagina.",
-      "title": "2. GEBRUIKEN WE COOKIES?"
+      "local-storage": "Uw weergavevoorkeuren en recente zoekopdrachten worden opgeslagen in uw browser, op dit apparaat. U kunt uw recente zoekopdrachten op elk moment wissen via het zoekveld. Uw collectie (inventaris, verlanglijst en aankoopgegevens) wordt daar ook opgeslagen en wordt niet naar onze servers verzonden, met één uitzondering: wanneer u uw collectie opent, worden de nummers van de sets en stenen verzonden om hun huidige prijzen en, voor de inventaris, hun vroegere prijzen op te halen, zonder andere gegevens, en niet opgeslagen of gelogd. U kunt de items verwijderen of exporteren via de collectiepagina.",
+      "title": "2. Gebruiken we cookies?"
     },
     "external-links": {
       "description": "BrickScanr kan links naar externe websites bevatten. BrickScanr is niet verantwoordelijk voor de inhoud of privacypraktijken van die sites.",
-      "title": "4. EXTERNE LINKS"
+      "title": "4. Externe links"
     },
     "info-collect": {
       "automatic": {
@@ -229,12 +229,12 @@
         "particular": "In het bijzonder:",
         "title": "Persoonlijke informatie die u ons verstrekt"
       },
-      "title": "1. WELKE INFORMATIE VERZAMELEN WE?"
+      "title": "1. Welke informatie verzamelen we?"
     },
-    "last-updated": "Laatst bijgewerkt op 30 december 2026",
+    "last-updated": "Laatst bijgewerkt op 1 januari 2027",
     "policy-updates": {
       "description": "We kunnen deze privacyverklaring van tijd tot tijd bijwerken. De bijgewerkte versie wordt aangegeven door een bijgewerkte \"Revised\"-datum bovenaan deze privacyverklaring. We raden u aan deze verklaring regelmatig te lezen.",
-      "title": "6. UPDATEN WE DEZE VERKLARING?"
+      "title": "6. Updaten we deze verklaring?"
     },
     "third-party": {
       "bricklink": "BrickLink",
@@ -243,22 +243,22 @@
       "intro": "BrickScanr toont gegevens die zijn opgehaald bij externe diensten, waaronder:",
       "lego": "LEGO®",
       "rebrickable": "Rebrickable",
-      "title": "3. DERDEPARTIJBRONNEN"
+      "title": "3. Derdepartijbronnen"
     },
-    "title": "PRIVACYBELEID",
+    "title": "Privacybeleid",
     "toc": {
-      "contact": "7. HOE KUNT U CONTACT OPNEMEN OVER DEZE VERKLARING?",
-      "cookies": "2. GEBRUIKEN WE COOKIES?",
-      "external-links": "4. EXTERNE LINKS",
-      "info-collect": "1. WELKE INFORMATIE VERZAMELEN WE?",
-      "policy-updates": "6. UPDATEN WE DEZE VERKLARING?",
-      "third-party": "3. DERDEPARTIJBRONNEN",
-      "title": "INHOUDSOPGAVE",
-      "user-rights": "5. GEBRUIKERSRECHTEN"
+      "contact": "7. Hoe kunt u contact opnemen over deze verklaring?",
+      "cookies": "2. Gebruiken we cookies?",
+      "external-links": "4. Externe links",
+      "info-collect": "1. Welke informatie verzamelen we?",
+      "policy-updates": "6. Updaten we deze verklaring?",
+      "third-party": "3. Derdepartijbronnen",
+      "title": "Inhoudsopgave",
+      "user-rights": "5. Gebruikersrechten"
     },
     "user-rights": {
       "description": "BrickScanr verzamelt of bewaart geen persoonsgegevens, en de bezoekersmeting is anoniem en kan je niet identificeren - er geldt dus geen verzoek om inzage, correctie of verwijdering. Je kunt ons nog steeds contacteren met elke privacyvraag.",
-      "title": "5. GEBRUIKERSRECHTEN"
+      "title": "5. Gebruikersrechten"
     }
   },
   "set": {
@@ -340,14 +340,14 @@
         "scraping": "ongeautoriseerd scraping, crawlen of geautomatiseerde toegang uit te voeren,",
         "violate": "de diensten te gebruiken in strijd met toepasselijke wetten of voorschriften,"
       },
-      "title": "5. TOEGESTANE GEBRUIK"
+      "title": "5. Toegestane gebruik"
     },
     "agreement": {
       "binding": "Deze juridische voorwaarden vormen een juridisch bindende overeenkomst tussen u en BrickScanr. Door toegang te krijgen tot de diensten bevestigt u dat u deze voorwaarden hebt gelezen, begrepen en ermee akkoord gaat. ALS U HET NIET EENS BENT MET DEZE VOORWAARDEN, MAG U DE DIENSTEN NIET GEBRUIKEN EN MOET U HET GEBRUIK ONMIDDELLIJK STOPPEN.",
       "company": "We zijn BrickScanr (\"Bedrijf\", \"we\", \"ons\", \"onze\").",
       "contact": "U kunt contact met ons opnemen via e-mail op <a href=\"mailto:contact@matthieu-freitag.com\">contact&#64;matthieu-freitag.com</a>.",
       "print": "We raden u aan een kopie van deze juridische voorwaarden af te drukken voor uw administratie.",
-      "title": "AKKOORD MET ONZE JURIDISCHE VOORWAARDEN",
+      "title": "Akkoord met onze juridische voorwaarden",
       "website": "We exploiteren de website https://brickscanr.freits.fr en verwante producten en diensten die naar deze juridische voorwaarden verwijzen."
     },
     "contact": {
@@ -355,7 +355,7 @@
       "country": "Frankrijk",
       "email": "contact&#64;matthieu-freitag.com",
       "intro": "Om een klacht over de diensten op te lossen of meer informatie te verkrijgen, neem contact met ons op via:",
-      "title": "12. CONTACT"
+      "title": "12. Contact"
     },
     "disclaimer": {
       "as-is": "De diensten worden geleverd \"zoals gezien\" en \"zoals beschikbaar\", zonder enige garanties.",
@@ -366,11 +366,11 @@
         "interruptions": "serviceonderbrekingen, vertragingen of technische fouten,"
       },
       "liability-intro": "Voor zover toegestaan door de wet is BrickScanr niet aansprakelijk voor:",
-      "title": "8. DISCLAIMER & AANSPRAKELIJKHEIDSBEPERKING"
+      "title": "8. Disclaimer & aansprakelijkheidsbeperking"
     },
     "external-links": {
       "description": "De diensten kunnen links naar websites van derden bevatten. BrickScanr beheert deze inhoud niet en is niet verantwoordelijk voor de nauwkeurigheid of praktijken van die sites.",
-      "title": "7. EXTERNE LINKS"
+      "title": "7. Externe links"
     },
     "ip": {
       "brickscanr": {
@@ -385,23 +385,23 @@
         "description": "BrickScanr claimt geen eigendom over gegevens van derden, handelsmerken, productnamen, afbeeldingen of ander materiaal afkomstig van LEGO®, BrickLink®, Rebrickable®, Brick Owl of andere externe bronnen.",
         "title": "Inhoud van derden"
       },
-      "title": "3. INTELLECTUELE EIGENDOM"
+      "title": "3. Intellectuele eigendom"
     },
-    "title": "VOORWAARDEN",
+    "title": "Voorwaarden",
     "toc": {
-      "acceptable-use": "5. TOEGESTANE GEBRUIK",
-      "contact": "12. CONTACT",
-      "disclaimer": "8. DISCLAIMER & AANSPRAKELIJKHEIDSBEPERKING",
-      "external-links": "7. EXTERNE LINKS",
-      "ip": "3. INTELLECTUELE EIGENDOM",
-      "law": "11. TOEPASSELIJK RECHT & FORUM",
-      "license": "4. LICENTIE",
-      "modifications": "10. WIJZIGINGEN AAN DIENSTEN & VOORWAARDEN",
-      "no-professional-advice": "6. GEEN PROFESSIONEEL ADVIES",
-      "privacy": "9. PRIVACY",
-      "services": "1. ONZE DIENSTEN",
-      "title": "INHOUDSOPGAVE",
-      "tpdsc": "2. DERDEPARTIJBRONNEN & NALEVING"
+      "acceptable-use": "5. Toegestane gebruik",
+      "contact": "12. Contact",
+      "disclaimer": "8. Disclaimer & aansprakelijkheidsbeperking",
+      "external-links": "7. Externe links",
+      "ip": "3. Intellectuele eigendom",
+      "law": "11. Toepasselijk recht & forum",
+      "license": "4. Licentie",
+      "modifications": "10. Wijzigingen aan diensten & voorwaarden",
+      "no-professional-advice": "6. Geen professioneel advies",
+      "privacy": "9. Privacy",
+      "services": "1. Onze diensten",
+      "title": "Inhoudsopgave",
+      "tpdsc": "2. Derdepartijbronnen & naleving"
     },
     "tpdsc": {
       "bricklink": {
@@ -424,7 +424,44 @@
         "title": "Rebrickable®",
         "usage": "Rebrickable® is een derde partij service en handelsmerk van Rebrickable Pty Ltd. Een deel van de catalogusgegevens en afbeeldingen op de Diensten (met name bepaalde onderdeel- en setafbeeldingen) is afkomstig van Rebrickable en wordt gebruikt in overeenstemming met de Rebrickable API gebruiksvoorwaarden."
       },
-      "title": "2. DERDEPARTIJBRONNEN & NALEVING"
+      "title": "2. Derdepartijbronnen & naleving"
+    },
+    "last-updated": "Laatst bijgewerkt op 1 januari 2027",
+    "services": {
+      "description": "BrickScanr is een persoonlijke, niet-commerciële website met hulpmiddelen om LEGO®-sets te zoeken, samengevoegde informatie te tonen en bepaalde prijzen te vergelijken.",
+      "data-source": "BrickScanr maakt, bezit of beheert de onderliggende gegevens die in de Diensten worden getoond niet. Alle setinformatie, inventarissen, onderdeelgegevens, afbeeldingen en prijsgegevens zijn afkomstig van derden, waaronder BrickLink, LEGO®, Rebrickable en Brick Owl.",
+      "purpose": "De Diensten worden uitsluitend ter informatie aangeboden.",
+      "title": "1. Onze diensten"
+    },
+    "license": {
+      "grant": "Onder deze Voorwaarden verleent BrickScanr u een beperkte, niet-exclusieve, niet-overdraagbare en herroepbare licentie om de Diensten uitsluitend voor persoonlijke, niet-commerciële doeleinden te openen en te gebruiken.",
+      "restrictions-intro": "Het is u niet toegestaan om:",
+      "restrictions": {
+        "exploit": "de Diensten of de inhoud ervan te reproduceren, te verspreiden of commercieel te exploiteren,",
+        "extract": "gegevens in bulk te extraheren of te hergebruiken,",
+        "circumvent": "technische beveiligingen te omzeilen,",
+        "claim": "eigendom te claimen van gegevens van derden die via de Diensten toegankelijk zijn."
+      },
+      "title": "4. Licentie"
+    },
+    "no-professional-advice": {
+      "description": "Alle informatie die via de Diensten wordt verstrekt, wordt aangeboden zoals ze is en uitsluitend voor algemene informatiedoeleinden. Niets op BrickScanr vormt juridisch, financieel, commercieel of professioneel advies.",
+      "title": "6. Geen professioneel advies"
+    },
+    "privacy": {
+      "description": "BrickScanr verzamelt geen persoonsgegevens, biedt geen gebruikersaccounts aan en gebruikt geen tracking- of advertentiecookies. De bezoekersmeting gebeurt met een zelf gehoste, cookievrije en anonieme analysetool. Uw voorkeuren (zoals thema, taal of valuta), uw recente zoekopdrachten en uw collectie worden opgeslagen in uw browser, op uw apparaat.",
+      "refer": "Zie voor meer informatie:",
+      "title": "9. Privacy"
+    },
+    "modifications": {
+      "description": "BrickScanr behoudt zich het recht voor om de Diensten op elk moment zonder kennisgeving te wijzigen, op te schorten of stop te zetten. Ook deze Voorwaarden kunnen van tijd tot tijd worden bijgewerkt. Als u de Diensten blijft gebruiken nadat wijzigingen zijn gepubliceerd, aanvaardt u de herziene Voorwaarden.",
+      "title": "10. Wijzigingen aan diensten & voorwaarden"
+    },
+    "law": {
+      "governing": "Op deze Voorwaarden is het Franse recht van toepassing.",
+      "consumer": "Als u een consument bent die in de Europese Unie woont, kunt u ook een beroep doen op de dwingende bepalingen inzake consumentenbescherming die in uw woonland gelden.",
+      "disputes": "Geschillen in verband met deze Voorwaarden vallen onder de bevoegdheid van de bevoegde Franse rechtbanken.",
+      "title": "11. Toepasselijk recht & forum"
     }
   },
   "legal": {

@@ -194,7 +194,7 @@
     "agreement": {
       "notice": "Diese Datenschutzerklärung für BrickScanr (\"wir\", \"uns\" oder \"unser\") beschreibt, wie und warum wir Ihre personenbezogenen Daten verarbeiten können, wenn Sie unsere Dienste nutzen (\"Dienste\"), einschließlich wenn Sie:",
       "questions": "<span class=\"font-medium\">Fragen oder Bedenken?</span> Lesen Sie diese Datenschutzerklärung, um Ihre Datenschutzrechte und -optionen zu verstehen. Wir sind dafür verantwortlich, Entscheidungen darüber zu treffen, wie Ihre personenbezogenen Daten verarbeitet werden. Wenn Sie mit unseren Richtlinien und Praktiken nicht einverstanden sind, nutzen Sie bitte nicht unsere Dienste. Wenn Sie Fragen oder Bedenken haben, kontaktieren Sie uns unter <a href=\"mailto:contact@matthieu-freitag.com\">contact&#64;matthieu-freitag.com</a>.",
-      "title": "ZUSTIMMUNG ZU UNSERER DATENSCHUTZERKLÄRUNG",
+      "title": "Zustimmung zu unserer Datenschutzerklärung",
       "website": "Besuchen Sie unsere Website unter <a href=\"https://brickscanr.freits.fr\" target=\"_blank\">https://brickscanr.freits.fr</a> oder jede Website von uns, die auf diese Datenschutzerklärung verweist"
     },
     "contact": {
@@ -202,16 +202,16 @@
       "country": "Frankreich",
       "email": "contact&#64;matthieu-freitag.com",
       "intro": "Wenn Sie Fragen oder Kommentare zu dieser Erklärung haben, können Sie uns per E-Mail kontaktieren:",
-      "title": "7. WIE KÖNNEN SIE UNS BEZÜGLICH DIESER ERKLÄRUNG KONTAKTIEREN?"
+      "title": "7. Wie können Sie uns bezüglich dieser Erklärung kontaktieren?"
     },
     "cookies": {
       "description": "BrickScanr verwendet keine Cookies - auch unser Tool zur Reichweitenmessung arbeitet cookiefrei.",
-      "local-storage": "Ihre Anzeigeeinstellungen und letzten Suchen werden in Ihrem Browser auf diesem Gerät gespeichert. Sie können Ihre letzten Suchen jederzeit über das Suchfeld löschen. Ihre Sammlung (Bestand, Wunschliste und Kaufdetails) wird ebenfalls dort gespeichert und nicht an unsere Server gesendet, mit einer Ausnahme: Wenn Sie den Wert und den Preisvergleich Ihrer Sammlung abrufen, werden die Nummern ihrer Sets und Steine ohne weitere Angaben gesendet, um ihre aktuellen Preise und, für den Bestand, ihre früheren Preise zu erhalten, und weder gespeichert noch protokolliert. Sie können ihre Einträge auf der Sammlungsseite löschen oder exportieren.",
-      "title": "2. VERWENDEN WIR COOKIES?"
+      "local-storage": "Ihre Anzeigeeinstellungen und letzten Suchen werden in Ihrem Browser auf diesem Gerät gespeichert. Sie können Ihre letzten Suchen jederzeit über das Suchfeld löschen. Ihre Sammlung (Bestand, Wunschliste und Kaufdetails) wird ebenfalls dort gespeichert und nicht an unsere Server gesendet, mit einer Ausnahme: Wenn Sie Ihre Sammlung öffnen, werden die Nummern ihrer Sets und Steine ohne weitere Angaben gesendet, um ihre aktuellen Preise und, für den Bestand, ihre früheren Preise zu erhalten, und weder gespeichert noch protokolliert. Sie können ihre Einträge auf der Sammlungsseite löschen oder exportieren.",
+      "title": "2. Verwenden wir Cookies?"
     },
     "external-links": {
       "description": "BrickScanr kann Links zu externen Websites enthalten. BrickScanr ist nicht verantwortlich für den Inhalt oder die Datenschutzpraktiken dieser Seiten.",
-      "title": "4. EXTERNE LINKS"
+      "title": "4. Externe Links"
     },
     "info-collect": {
       "automatic": {
@@ -229,12 +229,12 @@
         "particular": "Insbesondere:",
         "title": "Personenbezogene Informationen, die Sie uns mitteilen"
       },
-      "title": "1. WELCHE INFORMATIONEN SAMMELN WIR?"
+      "title": "1. Welche Informationen sammeln wir?"
     },
-    "last-updated": "Zuletzt aktualisiert am 30. Dezember 2026",
+    "last-updated": "Zuletzt aktualisiert am 1. Januar 2027",
     "policy-updates": {
       "description": "Wir können diese Datenschutzerklärung von Zeit zu Zeit aktualisieren. Die aktualisierte Version wird durch ein aktualisiertes \"Revised\"-Datum oben in dieser Datenschutzerklärung angezeigt. Wir empfehlen, diese Datenschutzerklärung regelmäßig zu überprüfen.",
-      "title": "6. NEHMEN WIR ÄNDERUNGEN AN DIESER ERKLÄRUNG VOR?"
+      "title": "6. Nehmen wir Änderungen an dieser Erklärung vor?"
     },
     "third-party": {
       "bricklink": "BrickLink",
@@ -243,22 +243,22 @@
       "intro": "BrickScanr zeigt Daten an, die von Drittanbieterdiensten abgerufen wurden, einschließlich:",
       "lego": "LEGO®",
       "rebrickable": "Rebrickable",
-      "title": "3. DATENQUELLEN VON DRITTANBIETERN"
+      "title": "3. Datenquellen von Drittanbietern"
     },
-    "title": "DATENSCHUTZRICHTLINIE",
+    "title": "Datenschutzrichtlinie",
     "toc": {
-      "contact": "7. WIE KÖNNEN SIE UNS BEZÜGLICH DIESER ERKLÄRUNG KONTAKTIEREN?",
-      "cookies": "2. VERWENDEN WIR COOKIES?",
-      "external-links": "4. EXTERNE LINKS",
-      "info-collect": "1. WELCHE INFORMATIONEN SAMMELN WIR?",
-      "policy-updates": "6. NEHMEN WIR ÄNDERUNGEN AN DIESER ERKLÄRUNG VOR?",
-      "third-party": "3. DATENQUELLEN VON DRITTANBIETERN",
-      "title": "INHALTSVERZEICHNIS",
-      "user-rights": "5. BENUTZERRECHTE"
+      "contact": "7. Wie können Sie uns bezüglich dieser Erklärung kontaktieren?",
+      "cookies": "2. Verwenden wir Cookies?",
+      "external-links": "4. Externe Links",
+      "info-collect": "1. Welche Informationen sammeln wir?",
+      "policy-updates": "6. Nehmen wir Änderungen an dieser Erklärung vor?",
+      "third-party": "3. Datenquellen von Drittanbietern",
+      "title": "Inhaltsverzeichnis",
+      "user-rights": "5. Benutzerrechte"
     },
     "user-rights": {
       "description": "BrickScanr erhebt und speichert keine personenbezogenen Daten, und die Reichweitenmessung ist anonym und kann dich nicht identifizieren - daher gilt kein Auskunfts-, Berichtigungs- oder Löschungsersuchen. Bei Datenschutzfragen kannst du uns dennoch kontaktieren.",
-      "title": "5. BENUTZERRECHTE"
+      "title": "5. Benutzerrechte"
     }
   },
   "set": {
@@ -340,14 +340,14 @@
         "scraping": "unauthorisiertes Scraping, Crawling oder automatisierten Zugriff durchzuführen,",
         "violate": "die Dienste in Verletzung geltender Gesetze oder Vorschriften zu nutzen,"
       },
-      "title": "5. ZULÄSSIGE NUTZUNG"
+      "title": "5. Zulässige Nutzung"
     },
     "agreement": {
       "binding": "Diese rechtlichen Bedingungen stellen eine rechtsverbindliche Vereinbarung zwischen Ihnen und BrickScanr dar. Durch den Zugriff auf die Dienste bestätigen Sie, dass Sie diese Bedingungen gelesen und verstanden haben und sich damit einverstanden erklären. WENN SIE NICHT MIT DIESEN RECHTLICHEN BEDINGUNGEN EINVERSTANDEN SIND, DÜRFEN SIE DIE DIENSTE NICHT NUTZEN UND MÜSSEN DIE NUTZUNG SOFORT EINSTELLEN.",
       "company": "Wir sind BrickScanr (\"Unternehmen\", \"wir\", \"uns\", \"unser\").",
       "contact": "Sie können uns per E-Mail unter <a href=\"mailto:contact@matthieu-freitag.com\">contact&#64;matthieu-freitag.com</a> kontaktieren.",
       "print": "Wir empfehlen, eine Kopie dieser rechtlichen Bedingungen für Ihre Unterlagen auszudrucken.",
-      "title": "ZUSTIMMUNG ZU UNSEREN RECHTLICHEN BEDINGUNGEN",
+      "title": "Zustimmung zu unseren rechtlichen Bedingungen",
       "website": "Wir betreiben die Website https://brickscanr.freits.fr sowie weitere damit verbundene Produkte und Dienste, die sich auf diese rechtlichen Bedingungen beziehen."
     },
     "contact": {
@@ -355,7 +355,7 @@
       "country": "Frankreich",
       "email": "contact&#64;matthieu-freitag.com",
       "intro": "Um eine Beschwerde bezüglich der Dienste zu klären oder weitere Informationen zu erhalten, kontaktieren Sie uns bitte unter:",
-      "title": "12. KONTAKTIEREN SIE UNS"
+      "title": "12. Kontaktieren Sie uns"
     },
     "disclaimer": {
       "as-is": "Die Dienste werden \"wie besehen\" und \"wie verfügbar\" bereitgestellt, ohne Gewährleistungen jeglicher Art.",
@@ -366,11 +366,11 @@
         "interruptions": "Serviceunterbrechungen, Verzögerungen oder technische Fehler,"
       },
       "liability-intro": "Soweit gesetzlich zulässig, haftet BrickScanr nicht für:",
-      "title": "8. HAFTUNGSAUSSCHLUSS & HAFTUNGSBESCHRÄNKUNG"
+      "title": "8. Haftungsausschluss & Haftungsbeschränkung"
     },
     "external-links": {
       "description": "Die Dienste können Links zu Websites Dritter enthalten. BrickScanr kontrolliert diese Inhalte nicht und übernimmt keine Verantwortung für deren Genauigkeit oder Praktiken.",
-      "title": "7. EXTERNE LINKS"
+      "title": "7. Externe Links"
     },
     "ip": {
       "brickscanr": {
@@ -385,23 +385,23 @@
         "description": "BrickScanr beansprucht keine Eigentumsrechte an Daten Dritter, Marken, Produktnamen, Bildern oder anderen Materialien, die von LEGO®, BrickLink®, Rebrickable®, Brick Owl oder anderen externen Quellen stammen.",
         "title": "Inhalte Dritter"
       },
-      "title": "3. GEISTIGES EIGENTUM"
+      "title": "3. Geistiges Eigentum"
     },
     "title": "AGB",
     "toc": {
-      "acceptable-use": "5. ZULÄSSIGE NUTZUNG",
-      "contact": "12. KONTAKTIEREN SIE UNS",
-      "disclaimer": "8. HAFTUNGSAUSSCHLUSS & HAFTUNGSBESCHRÄNKUNG",
-      "external-links": "7. EXTERNE LINKS",
-      "ip": "3. GEISTIGES EIGENTUM",
-      "law": "11. ANWENDBARES RECHT & GERICHTSSTAND",
-      "license": "4. NUTZUNGSLIZENZ",
-      "modifications": "10. ÄNDERUNGEN AN DEN DIENSTEN & AGB",
-      "no-professional-advice": "6. KEINE FACHLICHE BERATUNG",
-      "privacy": "9. DATENSCHUTZ",
-      "services": "1. UNSERE DIENSTE",
-      "title": "INHALTSVERZEICHNIS",
-      "tpdsc": "2. DATENQUELLEN VON DRITTANBIETERN & KONFORMITÄT"
+      "acceptable-use": "5. Zulässige Nutzung",
+      "contact": "12. Kontaktieren Sie uns",
+      "disclaimer": "8. Haftungsausschluss & Haftungsbeschränkung",
+      "external-links": "7. Externe Links",
+      "ip": "3. Geistiges Eigentum",
+      "law": "11. Anwendbares Recht & Gerichtsstand",
+      "license": "4. Nutzungslizenz",
+      "modifications": "10. Änderungen an den Diensten & AGB",
+      "no-professional-advice": "6. Keine fachliche Beratung",
+      "privacy": "9. Datenschutz",
+      "services": "1. Unsere Dienste",
+      "title": "Inhaltsverzeichnis",
+      "tpdsc": "2. Datenquellen von Drittanbietern & Konformität"
     },
     "tpdsc": {
       "bricklink": {
@@ -424,7 +424,44 @@
         "title": "Rebrickable®",
         "usage": "Rebrickable® ist ein Dienst Dritter und eine Marke von Rebrickable Pty Ltd. Ein Teil der auf den Diensten angezeigten Katalogdaten und Bilder (insbesondere bestimmte Teile- und Set-Bilder) stammt von Rebrickable und wird in Übereinstimmung mit den Nutzungsbedingungen der Rebrickable-API verwendet."
       },
-      "title": "2. DATENQUELLEN VON DRITTANBIETERN & KONFORMITÄT"
+      "title": "2. Datenquellen von Drittanbietern & Konformität"
+    },
+    "last-updated": "Zuletzt aktualisiert am 1. Januar 2027",
+    "services": {
+      "description": "BrickScanr ist eine persönliche, nicht kommerzielle Website mit Werkzeugen, um LEGO®-Sets zu suchen, zusammengeführte Informationen anzuzeigen und bestimmte Preise zu vergleichen.",
+      "data-source": "BrickScanr erstellt, besitzt oder kontrolliert die den Diensten zugrunde liegenden Daten nicht. Alle Set-Informationen, Inventare, Teiledetails, Bilder und Preisdaten stammen aus Quellen Dritter, darunter insbesondere BrickLink, LEGO®, Rebrickable und Brick Owl.",
+      "purpose": "Die Dienste werden ausschließlich zu Informationszwecken bereitgestellt.",
+      "title": "1. Unsere Dienste"
+    },
+    "license": {
+      "grant": "Vorbehaltlich dieser Bedingungen gewährt Ihnen BrickScanr eine beschränkte, nicht ausschließliche, nicht übertragbare und widerrufliche Lizenz für den Zugang zu den Diensten und ihre Nutzung ausschließlich zu persönlichen, nicht kommerziellen Zwecken.",
+      "restrictions-intro": "Es ist Ihnen nicht gestattet:",
+      "restrictions": {
+        "exploit": "die Dienste oder ihre Inhalte zu vervielfältigen, weiterzuverbreiten oder kommerziell zu verwerten,",
+        "extract": "Daten in großem Umfang zu extrahieren oder weiterzuverwenden,",
+        "circumvent": "technische Schutzmaßnahmen zu umgehen,",
+        "claim": "Eigentum an Daten Dritter zu beanspruchen, auf die über die Dienste zugegriffen wird."
+      },
+      "title": "4. Nutzungslizenz"
+    },
+    "no-professional-advice": {
+      "description": "Alle über die Dienste bereitgestellten Informationen werden ohne Gewähr und nur zu allgemeinen Informationszwecken angeboten. Nichts auf BrickScanr stellt eine rechtliche, finanzielle, kommerzielle oder fachliche Beratung dar.",
+      "title": "6. Keine fachliche Beratung"
+    },
+    "privacy": {
+      "description": "BrickScanr erhebt keine personenbezogenen Daten, bietet keine Benutzerkonten an und verwendet keine Tracking- oder Werbe-Cookies. Die Reichweitenmessung erfolgt mit einem selbst gehosteten, cookiefreien und anonymen Analysewerkzeug. Ihre Einstellungen (wie Design, Sprache oder Währung), Ihre letzten Suchen und Ihre Sammlung werden in Ihrem Browser auf Ihrem Gerät gespeichert.",
+      "refer": "Weitere Informationen finden Sie hier:",
+      "title": "9. Datenschutz"
+    },
+    "modifications": {
+      "description": "BrickScanr behält sich das Recht vor, die Dienste jederzeit ohne Vorankündigung zu ändern, auszusetzen oder einzustellen. Auch diese Bedingungen können von Zeit zu Zeit aktualisiert werden. Die weitere Nutzung der Dienste nach Veröffentlichung der Änderungen gilt als Annahme der überarbeiteten Bedingungen.",
+      "title": "10. Änderungen an den Diensten & AGB"
+    },
+    "law": {
+      "governing": "Diese Bedingungen unterliegen französischem Recht.",
+      "consumer": "Wenn Sie Verbraucher mit Wohnsitz in der Europäischen Union sind, können Sie sich auch auf zwingende Verbraucherschutzvorschriften Ihres Wohnsitzlandes berufen.",
+      "disputes": "Für alle Streitigkeiten im Zusammenhang mit diesen Bedingungen sind die zuständigen französischen Gerichte zuständig.",
+      "title": "11. Anwendbares Recht & Gerichtsstand"
     }
   },
   "legal": {
