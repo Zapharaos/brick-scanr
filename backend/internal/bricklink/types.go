@@ -2,24 +2,38 @@ package bricklink
 
 // SearchItem represents a single item from BrickLink search results
 type SearchItem struct {
-	IDItem          int     `json:"idItem"`
-	TypeItem        string  `json:"typeItem"`
-	StrItemNo       string  `json:"strItemNo"`
-	StrItemName     string  `json:"strItemName"`
-	IDColor         int     `json:"idColor"`
-	IDColorImg      int     `json:"idColorImg"`
-	CItemImgTypeS   string  `json:"cItemImgTypeS"`
-	BHasLargeImg    bool    `json:"bHasLargeImg"`
-	N4NewQty        int     `json:"n4NewQty"`
-	N4NewSellerCnt  int     `json:"n4NewSellerCnt"`
-	MNewMinPrice    string  `json:"mNewMinPrice"`
-	MNewMaxPrice    string  `json:"mNewMaxPrice"`
-	N4UsedQty       int     `json:"n4UsedQty"`
-	N4UsedSellerCnt int     `json:"n4UsedSellerCnt"`
-	MUsedMinPrice   string  `json:"mUsedMinPrice"`
-	MUsedMaxPrice   string  `json:"mUsedMaxPrice"`
-	StrCategory     string  `json:"strCategory"`
-	StrPCC          *string `json:"strPCC"`
+	IDItem      int     `json:"idItem"`
+	TypeItem    string  `json:"typeItem"`
+	StrItemNo   string  `json:"strItemNo"`
+	StrItemName string  `json:"strItemName"`
+	StrPCC      *string `json:"strPCC"`
+
+	N4NewSellerCnt  int `json:"n4NewSellerCnt"`
+	N4UsedSellerCnt int `json:"n4UsedSellerCnt"`
+}
+
+// Kinds of items to search for, all of them by default
+const (
+	ItemTypeAll  = ""
+	ItemTypeSet  = "S"
+	ItemTypePart = "P"
+)
+
+// SearchResults holds the first items of the search, most relevant first, and how many BrickLink found in all
+type SearchResults struct {
+	Sets  []SearchItem
+	Parts []SearchItem
+	Count struct{ Sets, Parts int }
+}
+
+// Page returns up to size sets and size parts, and whether there are others after them.
+// The first page is 1.
+func (r SearchResults) Page(page, size int) (sets, parts []SearchItem, more bool) {
+	slice := func(items []SearchItem) []SearchItem {
+		start := min((page-1)*size, len(items))
+		return items[start:min(start+size, len(items))]
+	}
+	return slice(r.Sets), slice(r.Parts), page*size < max(len(r.Sets), len(r.Parts))
 }
 
 type searchTypeList struct {

@@ -5,12 +5,13 @@ import {catchError, map, of, startWith, switchMap} from 'rxjs';
 import {BrickowlItemType, BrickowlPrices, MarketplaceService} from '@core/api';
 import {AnalyticsService} from '@core/services/analytics.service';
 import {LocaleService} from '@core/services/locale.service';
+import {InfoComponent} from '@shared/components/info/info.component';
 import {PriceUtils} from '@shared/utils/price';
 
 /** Current Brick Owl prices of a set or a part. Shows nothing when the server has no marketplace prices. */
 @Component({
   selector: 'app-marketplace-prices',
-  imports: [TranslatePipe],
+  imports: [InfoComponent, TranslatePipe],
   templateUrl: './marketplace-prices.component.html',
 })
 export class MarketplacePricesComponent {
@@ -43,8 +44,8 @@ export class MarketplacePricesComponent {
       date: price?.date && this.localeService.formatDate(new Date(price.date),
         {year: 'numeric', month: 'numeric', day: 'numeric', timeZone: 'UTC'}),
       rows: [
-        {label: 'collection.condition.new', min: format(price?.min_new), average: format(price?.avg_new), lots: price?.lots_new},
-        {label: 'collection.condition.used', min: format(price?.min_used), average: format(price?.avg_used), lots: price?.lots_used},
+        {source: 'new', min: format(price?.min_new), average: format(price?.avg_new), lots: price?.lots_new},
+        {source: 'used', min: format(price?.min_used), average: format(price?.avg_used), lots: price?.lots_used},
       ],
     };
   }

@@ -6,7 +6,7 @@ import {Select} from 'primeng/select';
 import {Table} from 'primeng/table';
 import {Subscription} from 'rxjs';
 
-/** Sort menu for phones, where the table shows blocks and its header is hidden. Its content shows before the menu. */
+/** Sort menu for phones and tablets, where the table shows blocks and its header is hidden. Its content shows before the menu. */
 @Component({
   selector: 'app-table-sort',
   imports: [FormsModule, TranslatePipe, Button, Select],

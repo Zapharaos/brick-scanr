@@ -19,6 +19,7 @@ function sortValue(result: any, sortKey: string): string | number | undefined {
 
 /** Compares two search results. Results without a value (no name, no price...) always come last. */
 export function compareResults(a: any, b: any, sortKey: string): number {
+  if (sortKey === 'relevance') return 0; // the order of the API
   const valueA = sortValue(a, sortKey);
   const valueB = sortValue(b, sortKey);
   if (valueA === undefined || valueB === undefined) {

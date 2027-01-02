@@ -146,6 +146,13 @@ export class BrickUtils {
     return ids;
   }
 
+  /** LEGO's own color families in the language of the page, undefined for an unknown one or when it only repeats the name. */
+  static colorFamily({color}: SetBrick, translateFn: (key: string) => string): string | undefined {
+    const key = `brick.families.${color?.family_key}`;
+    const family = color?.family_key ? translateFn(key) : key;
+    return family === key || family === color?.name ? undefined : family;
+  }
+
   /** Bricks matching the search text and, on demand, only those on sale now or only those not found (no price, as in `missing_parts`). */
   static filterList<T extends SetBrick>(bricks: T[], filterValue: string, filter: BrickFilter, translateFn: (key: string) => string): T[] {
     return bricks.filter(brick =>
@@ -185,6 +192,12 @@ export class BrickUtils {
       if (field && field.toString().toLowerCase().includes(filterLower)) {
         return true;
       }
+    }
+
+    // LEGO names its colors in English only
+    const family = this.colorFamily(brick, translateFn);
+    if (family?.toLowerCase().includes(filterLower)) {
+      return true;
     }
 
     // Search in status (translate the status label and check)

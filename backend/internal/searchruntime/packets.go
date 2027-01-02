@@ -42,13 +42,19 @@ func (p *packet) ToJSON() ([]byte, error) {
 // PacketInit is sent when a client first connects, providing context about the search
 type PacketInit struct {
 	packet
-	Total int `json:"total"` // total number of BrickLink results (sets + bricks)
+	Items []SearchResult `json:"items"` // results to come, without their details, in the order to show them
+	Total int            `json:"total"` // number of results to come (sets + bricks)
+	Found int            `json:"found"` // items BrickLink found in all: only one page is sent
+	More  bool           `json:"more"`  // whether other pages follow
 }
 
-func NewPacketInit(total int) *PacketInit {
+func NewPacketInit(items []SearchResult, found int, more bool) *PacketInit {
 	return &PacketInit{
 		packet: packet{Type: PacketTypeInit},
-		Total:  total,
+		Items:  items,
+		Total:  len(items),
+		Found:  found,
+		More:   more,
 	}
 }
 

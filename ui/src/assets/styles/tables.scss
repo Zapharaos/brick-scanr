@@ -61,16 +61,65 @@ p-sorticon {
   font-variant-numeric: tabular-nums;
 }
 
-// The three more columns of a comparison must fit without scrolling sideways on a laptop
-@media (min-width: 640px) {
-  .parts-table:has(.compared) :is(th, td) {
-    padding-inline: 0.375rem;
+.best-price {
+  padding: 0.125rem 0.375rem;
+  margin-right: -0.375rem;
+  border-radius: var(--p-border-radius-sm);
+  background: color-mix(in srgb, var(--p-primary-color), transparent 65%);
+  color: var(--p-text-color);
+  font-weight: 700;
+}
+
+.dark .best-price {
+  background: color-mix(in srgb, var(--p-primary-color), transparent 85%);
+  color: var(--p-primary-color);
+}
+
+// A few prices by source
+.price-list {
+  display: grid;
+  grid-template-columns: auto auto;
+  width: fit-content;
+  gap: 0.25rem 1.5rem;
+
+  dd {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    white-space: nowrap;
   }
 }
 
-// Phones: each part becomes a block, so its name and price show without scrolling sideways
-@media (max-width: 639px) {
+// Phones and tablets only, see below
+.part-toggle {
+  display: none;
+}
+
+.color-family {
+  display: block;
+}
+
+.part-row.current {
+  background: var(--p-datatable-row-hover-background);
+}
+
+// All the columns, with room for the names, on the smaller screens
+@media (min-width: 1024px) and (max-width: 1535px) {
   .parts-table {
+    .p-datatable-thead > tr > th,
+    .p-datatable-tbody > tr > td { padding-inline: 0.5rem; }
+
+    .p-datatable-thead > tr > th > div { white-space: normal; }
+  }
+}
+
+// Phones and tablets: each part becomes a block, so its name and price show without scrolling sideways
+@media (max-width: 1023px) {
+  .parts-table {
+    .p-datatable-header {
+      padding-inline: 0;
+    }
+
     .p-datatable-table {
       min-width: 0 !important;
     }
@@ -99,11 +148,11 @@ p-sorticon {
 
     .part-row {
       display: grid;
-      grid-template-columns: 5rem auto auto 1fr auto;
+      grid-template-columns: 5rem repeat(3, 1fr);
       grid-template-areas:
-        "image name name name name"
-        "image color color color status"
-        "image quantity unit total link";
+        "image name name name"
+        "image color color status"
+        "quantity lego new used";
       gap: 0.25rem 0.5rem;
       align-items: center;
       padding: 0.75rem 0;
@@ -120,49 +169,152 @@ p-sorticon {
     .cell-image { grid-area: image; }
     .cell-name { grid-area: name; }
     .cell-color { grid-area: color; }
-    .cell-status { grid-area: status; }
+    .cell-status { grid-area: status; justify-self: end; }
     .cell-quantity { grid-area: quantity; }
     .cell-unit { grid-area: unit; }
-    .cell-total { grid-area: total; font-weight: 700; }
-    .cell-status, .cell-link { justify-self: end; }
-    .cell-link { grid-area: link; }
-
-    .cell-quantity::after { content: ' ×'; }
-    .cell-total:not(:empty)::before { content: '= '; }
-
-    // Prices compared between sources: one line each
-    .part-row.compared {
-      grid-template-areas:
-        "image name name name name"
-        "image color color color status"
-        "image lego lego lego link"
-        "image quantity unit total link"
-        "image new new new new"
-        "image used used used used"
-        "image cheapest cheapest cheapest cheapest";
-
-      &::before {
-        content: 'Pick-a-Brick';
-        grid-area: lego;
-      }
-
-      .cell-image { align-self: start; }
-    }
-
+    .cell-link { grid-area: link; justify-self: end; }
+    .cell-lego { grid-area: lego; }
     .cell-new { grid-area: new; }
     .cell-used { grid-area: used; }
-    .cell-cheapest { grid-area: cheapest; font-weight: 700; }
 
+    .cell-quantity::before { content: '× '; }
+
+    .cell-lego,
     .cell-new,
-    .cell-used,
-    .cell-cheapest {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      column-gap: 0.5rem;
+    .cell-used {
+      align-self: end;
 
-      &::before { content: attr(data-label); }
+      &::before {
+        content: attr(data-label) ' ';
+        display: block;
+        font-size: 0.85rem;
+      }
+    }
+
+    .best-price { margin-left: -0.375rem; }
+  }
+
+  // The essentials on two lines: the rest shows when the line is opened
+  .parts-table:not(.alternates) .part-row {
+    position: relative;
+    grid-template-columns: 3rem 1fr auto;
+    grid-template-areas:
+      "image name name"
+      "image color status"
+      "lego lego lego"
+      "new new new"
+      "used used used";
+
+    .cell-image {
+      align-self: start;
+
+      > div {
+        width: 3rem;
+        height: 3rem;
+      }
+    }
+
+    .cell-name,
+    .cell-status { padding-right: 2rem; }
+
+    .cell-color {
+      margin-left: 2.25rem;
+      font-size: 0.875rem;
+    }
+
+    .cell-status::before {
+      content: 'LEGO';
+      display: block;
+      font-size: 0.75rem;
+    }
+
+    .cell-quantity {
+      grid-area: color;
+      font-weight: 700;
+    }
+
+    // Covers the line, under its links once opened
+    .part-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: end;
+      position: absolute;
+      inset: 0;
+      padding: 0.75rem 0.25rem;
+      cursor: pointer;
+
+      &:focus-visible {
+        outline: 2px solid var(--text-primary-color);
+        outline-offset: -2px;
+      }
+    }
+
+    &.expanded {
+      .part-toggle { align-items: start; }
+
+      .part-toggle .pi { transform: rotate(180deg); }
+
+      a {
+        position: relative;
+        z-index: 1;
+      }
+
+      .cell-lego,
+      .cell-new,
+      .cell-used {
+        display: flex;
+        align-items: baseline;
+        gap: 0.5rem;
+        padding-right: 0.375rem;
+
+        &::before {
+          margin-right: auto;
+          font-size: inherit;
+        }
+
+        // The total, before the unit price
+        &::before { order: -2; }
+        .block { order: -1; }
+
+        .best-price { margin-inline: 0 -0.375rem; }
+      }
+    }
+
+    &:not(.expanded) {
+      grid-template-areas:
+        "image name name"
+        "image color price";
+
+      .cell-name p:not(.table-brick-name),
+      .color-family,
+      .cell-status,
+      .cell-lego > .block,
+      .cell-new > .block,
+      .cell-used > .block {
+        display: none;
+      }
+
+      .cell-name p { -webkit-line-clamp: 1; }
+
+      // Only the best price, LEGO's when there is none
+      .cell-lego,
+      .cell-new,
+      .cell-used {
+        grid-area: price;
+        margin-right: 2rem;
+        text-align: right !important;
+
+        &::before { font-size: 0.75rem; }
+        &:has(.price-link, .best-price)::after { content: attr(data-unit); }
+
+        .best-price { margin-inline: 0; }
+      }
+
+      .cell-new:not(:has(.best-price)),
+      .cell-used:not(:has(.best-price)),
+      &:has(.cell-new .best-price, .cell-used .best-price) .cell-lego {
+        display: none;
+      }
     }
   }
 
@@ -181,6 +333,7 @@ p-sorticon {
   .cell-element::before,
   .cell-design::before {
     content: attr(data-label) ' ';
+    font-size: 0.85rem;
   }
 }
 

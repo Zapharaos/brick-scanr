@@ -74,7 +74,7 @@ export class NotificationUtilsService {
       header: header ?? this.translateService.instant('modal.delete.title'),
       icon: 'pi pi-exclamation-triangle',
       acceptButtonStyleClass: "p-button-danger p-button-text",
-      rejectButtonStyleClass: "p-button-text p-button-text",
+      rejectButtonStyleClass: "p-button-secondary p-button-text",
       acceptIcon: "none",
       rejectIcon: "none",
       acceptLabel: this.translateService.instant('modal.delete.confirm'),
@@ -88,7 +88,7 @@ export class NotificationUtilsService {
     this.confirmationService.confirm({
       message, header,
       icon: 'pi pi-question-circle',
-      acceptButtonStyleClass: "p-button-primary p-button-text",
+      acceptButtonStyleClass: "p-button-primary",
       rejectButtonStyleClass: "p-button-secondary p-button-text",
       acceptIcon: "none",
       rejectIcon: "none",

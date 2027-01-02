@@ -26,7 +26,9 @@
 
     <section>
       <h2>{{ 'legal.host.title' | translate }}</h2>
-      <div class="wrapper" [innerHTML]="'legal.host.description' | translate"></div>
+      <div class="wrapper">
+        <div [innerHTML]="'legal.host.description' | translate"></div>
+      </div>
     </section>
 
     <section>

@@ -21,6 +21,7 @@ type TTLS struct {
 	Brick                    time.Duration // physical Redis TTL (how long the keys survive)
 	BrickPriceFreshness      time.Duration // logical freshness TTL (when a price is considered stale)
 	SetBricklinkMinThreshold time.Duration
+	Search                   time.Duration // how long the results of a BrickLink search are reused
 }
 
 // NewRedisDB creates a new Redis client. It is usable even when Redis is unreachable: the
@@ -56,6 +57,7 @@ func NewRedisDB() RedisDB {
 		Brick:                    viper.GetDuration("redis.ttls.brick") * time.Second,
 		BrickPriceFreshness:      viper.GetDuration("redis.ttls.brick_price_freshness") * time.Second,
 		SetBricklinkMinThreshold: viper.GetDuration("redis.ttls.set_bricklink_min_threshold") * time.Second,
+		Search:                   viper.GetDuration("redis.ttls.search") * time.Second,
 	}
 
 	return RedisDB{
