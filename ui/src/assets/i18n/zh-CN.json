@@ -131,18 +131,21 @@
       "no-results-hint": "请检查拼写，或尝试输入套装编号或元件编号。",
       "placeholder": "搜索 LEGO® 套装或零件",
       "priced-only": "仅显示有价格",
+      "more": "显示更多",
+      "refine": "请缩小搜索范围以查看其他结果。",
       "results-found": {
         "one": "找到 {{count}} 个结果",
-        "other": "找到 {{count}} 个结果"
+        "other": "找到 {{count}} 个结果",
+        "partial": "共 {{total}} 条结果，显示 {{count}} 条"
       },
       "sort": {
         "a-z": "A-Z",
         "id": "标识符",
         "label": "排序：",
-        "placeholder": "排序依据",
         "price-high-low": "价格：高到低",
         "price-low-high": "价格：低到高",
-        "status": "状态"
+        "status": "状态",
+        "relevance": "相关度"
       },
       "type": {
         "all": "全部",
@@ -150,6 +153,10 @@
         "label": "搜索类型",
         "search-all": "搜索全部",
         "sets": "套装"
+      },
+      "layout": {
+        "grid": "网格",
+        "list": "列表"
       }
     }
   },
@@ -266,7 +273,8 @@
       "retired": "已停产",
       "unknown": "未知"
     },
-    "total-parts": "总部件数："
+    "total-parts": "总部件数：",
+    "last-price": "LEGO.com 最后价格"
   },
   "shared": {
     "errors": {

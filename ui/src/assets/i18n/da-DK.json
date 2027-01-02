@@ -131,18 +131,21 @@
       "no-results-hint": "Tjek stavemåden, eller prøv et sæt- eller elementnummer.",
       "placeholder": "Søg efter et LEGO®-sæt eller en mursten",
       "priced-only": "Kun med pris",
+      "more": "Vis flere",
+      "refine": "Præciser søgningen for at se de andre.",
       "results-found": {
         "one": "{{count}} resultat",
-        "other": "{{count}} resultater"
+        "other": "{{count}} resultater",
+        "partial": "{{count}} af {{total}} resultater"
       },
       "sort": {
         "a-z": "A-Z",
         "id": "Identifikator",
         "label": "Sorter efter:",
-        "placeholder": "Sorter efter",
         "price-high-low": "Pris: høj til lav",
         "price-low-high": "Pris: lav til høj",
-        "status": "Status"
+        "status": "Status",
+        "relevance": "Relevans"
       },
       "type": {
         "all": "Alt",
@@ -150,6 +153,10 @@
         "label": "Søg efter",
         "search-all": "Søg i alt",
         "sets": "Sæt"
+      },
+      "layout": {
+        "grid": "Gitter",
+        "list": "Liste"
       }
     }
   },
@@ -266,7 +273,8 @@
       "retired": "Udkørt",
       "unknown": "Ukendt"
     },
-    "total-parts": "Samlede dele:"
+    "total-parts": "Samlede dele:",
+    "last-price": "Seneste pris på LEGO.com"
   },
   "shared": {
     "errors": {

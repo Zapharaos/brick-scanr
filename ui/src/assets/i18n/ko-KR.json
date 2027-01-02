@@ -131,18 +131,21 @@
       "no-results-hint": "철자를 확인하거나 세트 번호 또는 엘리먼트 번호로 검색해 보세요.",
       "placeholder": "LEGO® 세트 또는 브릭 검색",
       "priced-only": "가격 있는 항목만",
+      "more": "더 보기",
+      "refine": "나머지를 보려면 검색어를 더 구체적으로 입력하세요.",
       "results-found": {
         "one": "{{count}}개 결과",
-        "other": "{{count}}개 결과"
+        "other": "{{count}}개 결과",
+        "partial": "결과 {{total}}개 중 {{count}}개"
       },
       "sort": {
         "a-z": "A-Z",
         "id": "식별자",
         "label": "정렬 기준:",
-        "placeholder": "정렬 기준",
         "price-high-low": "가격: 높은순",
         "price-low-high": "가격: 낮은순",
-        "status": "상태"
+        "status": "상태",
+        "relevance": "관련도"
       },
       "type": {
         "all": "전체",
@@ -150,6 +153,10 @@
         "label": "검색 대상",
         "search-all": "전체 검색",
         "sets": "세트"
+      },
+      "layout": {
+        "grid": "격자",
+        "list": "목록"
       }
     }
   },
@@ -266,7 +273,8 @@
       "retired": "단종",
       "unknown": "알 수 없음"
     },
-    "total-parts": "총 부품 수:"
+    "total-parts": "총 부품 수:",
+    "last-price": "LEGO.com 마지막 가격"
   },
   "shared": {
     "errors": {

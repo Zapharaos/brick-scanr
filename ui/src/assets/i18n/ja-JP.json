@@ -131,18 +131,21 @@
       "no-results-hint": "スペルを確認するか、セット番号またはエレメント番号でお試しください。",
       "placeholder": "LEGO® のセットまたはブロックを検索",
       "priced-only": "価格ありのみ",
+      "more": "もっと見る",
+      "refine": "他の結果を見るには検索条件を絞り込んでください。",
       "results-found": {
         "one": "{{count}} 件の結果",
-        "other": "{{count}} 件の結果"
+        "other": "{{count}} 件の結果",
+        "partial": "{{total}}件中{{count}}件を表示"
       },
       "sort": {
         "a-z": "A-Z",
         "id": "識別子",
         "label": "並べ替え:",
-        "placeholder": "並べ替え",
         "price-high-low": "価格: 高い順",
         "price-low-high": "価格: 安い順",
-        "status": "ステータス"
+        "status": "ステータス",
+        "relevance": "関連度"
       },
       "type": {
         "all": "すべて",
@@ -150,6 +153,10 @@
         "label": "検索対象",
         "search-all": "すべてを検索",
         "sets": "セット"
+      },
+      "layout": {
+        "grid": "グリッド",
+        "list": "リスト"
       }
     }
   },
@@ -266,7 +273,8 @@
       "retired": "販売終了",
       "unknown": "不明"
     },
-    "total-parts": "合計パーツ数:"
+    "total-parts": "合計パーツ数:",
+    "last-price": "LEGO.comでの最終価格"
   },
   "shared": {
     "errors": {

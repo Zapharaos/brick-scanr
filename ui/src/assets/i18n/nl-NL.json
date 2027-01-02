@@ -131,18 +131,21 @@
       "no-results-hint": "Controleer de spelling of probeer een set- of elementnummer.",
       "placeholder": "Zoek naar een LEGO®-set of steen",
       "priced-only": "Alleen met prijs",
+      "more": "Meer tonen",
+      "refine": "Verfijn de zoekopdracht om de andere te zien.",
       "results-found": {
         "one": "{{count}} resultaat",
-        "other": "{{count}} resultaten"
+        "other": "{{count}} resultaten",
+        "partial": "{{count}} van {{total}} resultaten"
       },
       "sort": {
         "a-z": "A-Z",
         "id": "Identificatie",
         "label": "Sorteren op:",
-        "placeholder": "Sorteer op",
         "price-high-low": "Prijs: Hoog naar Laag",
         "price-low-high": "Prijs: Laag naar Hoog",
-        "status": "Status"
+        "status": "Status",
+        "relevance": "Relevantie"
       },
       "type": {
         "all": "Alles",
@@ -150,6 +153,10 @@
         "label": "Zoeken naar",
         "search-all": "Overal zoeken",
         "sets": "Sets"
+      },
+      "layout": {
+        "grid": "Raster",
+        "list": "Lijst"
       }
     }
   },
@@ -266,7 +273,8 @@
       "retired": "Uit productie",
       "unknown": "Onbekend"
     },
-    "total-parts": "Totaal aantal onderdelen:"
+    "total-parts": "Totaal aantal onderdelen:",
+    "last-price": "Laatste prijs op LEGO.com"
   },
   "shared": {
     "errors": {

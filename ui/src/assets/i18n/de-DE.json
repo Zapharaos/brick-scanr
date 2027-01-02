@@ -131,18 +131,21 @@
       "no-results-hint": "Prüfe die Schreibweise oder versuche es mit einer Set- oder Elementnummer.",
       "placeholder": "Suche nach einem LEGO®-Set oder Stein",
       "priced-only": "Nur mit Preis",
+      "more": "Mehr anzeigen",
+      "refine": "Verfeinern Sie die Suche, um die anderen zu sehen.",
       "results-found": {
         "one": "{{count}} Ergebnis",
-        "other": "{{count}} Ergebnisse"
+        "other": "{{count}} Ergebnisse",
+        "partial": "{{count}} von {{total}} Ergebnissen"
       },
       "sort": {
         "a-z": "A-Z",
         "id": "Bezeichner",
         "label": "Sortieren nach:",
-        "placeholder": "Sortieren nach",
         "price-high-low": "Preis: Hoch nach Niedrig",
         "price-low-high": "Preis: Niedrig nach Hoch",
-        "status": "Status"
+        "status": "Status",
+        "relevance": "Relevanz"
       },
       "type": {
         "all": "Alles",
@@ -150,6 +153,10 @@
         "label": "Suchbereich",
         "search-all": "Überall suchen",
         "sets": "Sets"
+      },
+      "layout": {
+        "grid": "Raster",
+        "list": "Liste"
       }
     }
   },
@@ -266,7 +273,8 @@
       "retired": "Eingestellt",
       "unknown": "Unbekannt"
     },
-    "total-parts": "Gesamtteile:"
+    "total-parts": "Gesamtteile:",
+    "last-price": "Letzter Preis auf LEGO.com"
   },
   "shared": {
     "errors": {

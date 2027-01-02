@@ -131,18 +131,21 @@
       "no-results-hint": "Revisa la ortografía o prueba con un número de set o de elemento.",
       "placeholder": "Buscar un set o pieza de LEGO®",
       "priced-only": "Solo con precio",
+      "more": "Ver más",
+      "refine": "Precise la búsqueda para ver los demás.",
       "results-found": {
         "one": "{{count}} resultado",
-        "other": "{{count}} resultados"
+        "other": "{{count}} resultados",
+        "partial": "{{count}} resultados de {{total}}"
       },
       "sort": {
         "a-z": "A-Z",
         "id": "Identificador",
         "label": "Ordenar por:",
-        "placeholder": "Ordenar por",
         "price-high-low": "Precio: alto a bajo",
         "price-low-high": "Precio: bajo a alto",
-        "status": "Estado"
+        "status": "Estado",
+        "relevance": "Relevancia"
       },
       "type": {
         "all": "Todo",
@@ -150,6 +153,10 @@
         "label": "Tipo de búsqueda",
         "search-all": "Buscar en todo",
         "sets": "Sets"
+      },
+      "layout": {
+        "grid": "Cuadrícula",
+        "list": "Lista"
       }
     }
   },
@@ -266,7 +273,8 @@
       "retired": "Descatalogado",
       "unknown": "Desconocido"
     },
-    "total-parts": "Total de piezas:"
+    "total-parts": "Total de piezas:",
+    "last-price": "Último precio en LEGO.com"
   },
   "shared": {
     "errors": {
