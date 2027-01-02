@@ -1,3 +1,4 @@
+import {UtilsStatus} from '@core/api';
 import {CollectionItem, CollectionService, findSetSlug, isSameItem, itemFromSet, parseBackup, totalPaid} from './collection.service';
 
 describe('CollectionService', () => {
@@ -70,6 +71,7 @@ describe('CollectionService', () => {
       itemFromSet({number, price: {cent_amount, currency_code: 'EUR', fetchedAt: Date.parse(day + 'T10:00Z')}})!;
     expect(seen('2026-12-25', 100).lego_date).toBe('2026-12-25');
     expect(itemFromSet({number: '1', price: {cent_amount: 100, currency_code: 'EUR'}})!.lego_price).toBeUndefined(); // unknown date
+    expect(itemFromSet({number: '1', status: UtilsStatus.StatusRetired, price: {cent_amount: 100, currency_code: 'EUR', fetchedAt: 1}})!.lego_retired).toBeTrue();
 
     const wished: CollectionItem = {list: 'wishlist', kind: 'set', number: '75192', name: 'Falcon', quantity: 1};
     await service.save(falcon);
@@ -79,7 +81,7 @@ describe('CollectionService', () => {
     expect(content()[2]).toEqual(falcon);
     await service.refreshLegoPrice(seen('2026-12-26', 79999));
     await service.refreshLegoPrice(seen('2026-12-26', 5, '10294')); // not in the collection
-    const price = {lego_price: {cent_amount: 79999, currency_code: 'EUR'}, lego_date: '2026-12-26'};
+    const price = {lego_price: {cent_amount: 79999, currency_code: 'EUR'}, lego_date: '2026-12-26', lego_retired: undefined};
     expect(content()).toEqual([brick, {...wished, ...price}, {...falcon, ...price}]);
   });
 

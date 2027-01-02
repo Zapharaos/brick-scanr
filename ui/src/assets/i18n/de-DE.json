@@ -470,7 +470,8 @@
     "condition": {
       "label": "Zustand",
       "new": "Neu",
-      "used": "Gebraucht"
+      "used": "Gebraucht",
+      "help": "Nötig, um den Wert zu schätzen."
     },
     "save": "Speichern",
     "cancel": "Abbrechen",
@@ -478,10 +479,8 @@
     "unpriced": "Einträge ohne Preis: {{count}}",
     "value": {
       "title": "Geschätzter Wert",
-      "show": "Wert und Preisvergleich",
-      "hide": "Wert und Vergleich ausblenden",
       "estimate": "Diese Schätzung beruht auf den durchschnittlichen Angebotspreisen der Brick-Owl-Shops für den Zustand jedes Eintrags. Sie ist kein Verkaufspreis.",
-      "left-out": "Nicht berücksichtigte Einträge",
+      "left-out": "Nicht in der Differenz enthaltene Einträge: {{count}}",
       "paid": "Bezahlt",
       "current": "Aktueller Wert",
       "difference": "Differenz",
@@ -491,7 +490,7 @@
       "no-rate": "Einträge, die in einer Währung ohne bekannten Wechselkurs bezahlt wurden: {{count}}",
       "no-condition": "Einträge ohne Zustand (neu oder gebraucht), deren Wert unbekannt ist: {{count}}",
       "no-market-price": "Einträge ohne Marktpreis: {{count}}",
-      "chart": "Bezahlt und Wert im Zeitverlauf",
+      "chart": "Wert im Zeitverlauf",
       "chart-summary": "Vom {{from}} bis {{to}}. Bezahlt: anfangs {{paidFrom}}, am Ende {{paidTo}}. Wert: anfangs {{valueFrom}}, am Ende {{valueTo}}.",
       "value": "Wert",
       "table": "Beträge pro Tag anzeigen",
@@ -507,12 +506,21 @@
       "later": "Einträge, die nach dem letzten erfassten Tag gekauft wurden und noch nicht im Diagramm sind: {{count}}",
       "load": "Diagramm laden",
       "loading": "Preisverlauf wird geladen…",
-      "approximate": "Ungefähr: zum aktuellen Wechselkurs umgerechnet, auch frühere Beträge"
+      "approximate": "Ungefähr: zum aktuellen Wechselkurs umgerechnet, auch frühere Beträge",
+      "first-day": "Erste Preise am {{date}} erfasst. Das Diagramm erscheint ab dem zweiten Tag.",
+      "no-chart": "Noch keiner dieser Einträge kann im Diagramm erscheinen.",
+      "trend": "Brick-Owl-Preis seit der ersten Erfassung: von {{first}} auf {{last}}",
+      "reason": {
+        "condition": "Zustand angeben",
+        "color": "Wert ohne Farbe unbekannt",
+        "price": "Kein Marktpreis"
+      }
     },
     "empty": {
       "inventory": "Ihr Bestand ist leer. Fügen Sie ein Set oder einen Stein über die jeweilige Seite hinzu.",
       "wishlist": "Ihre Wunschliste ist leer. Fügen Sie ein Set oder einen Stein über die jeweilige Seite hinzu.",
-      "search": "Nichts in dieser Liste entspricht Ihrer Suche."
+      "search": "Nichts in dieser Liste entspricht Ihrer Suche.",
+      "find": "Set suchen"
     },
     "import": {
       "label": "Importieren",
@@ -524,7 +532,13 @@
     "error": "Ihr Browser konnte Ihre Sammlung nicht lesen oder speichern.",
     "local-only-short": "Nur in diesem Browser gespeichert",
     "edit-quantity": "Menge ändern",
-    "more": "Weitere Optionen"
+    "more": "Weitere Optionen",
+    "bought": "Gekauft",
+    "sort": {
+      "added": "Zuletzt hinzugefügt",
+      "name": "Name"
+    },
+    "color-help": "Der Wert hängt von der Farbe ab. Um ihn zu verfolgen, fügen Sie das Teil über die Seite seiner Farbe hinzu, in der Liste auf der Teileseite."
   },
   "modal": {
     "delete": {

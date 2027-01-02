@@ -470,7 +470,8 @@
     "condition": {
       "label": "Stand",
       "new": "Ny",
-      "used": "Brugt"
+      "used": "Brugt",
+      "help": "Nødvendig for at vurdere værdien."
     },
     "save": "Gem",
     "cancel": "Annuller",
@@ -478,10 +479,8 @@
     "unpriced": "Poster uden pris: {{count}}",
     "value": {
       "title": "Anslået værdi",
-      "show": "Værdi og prissammenligning",
-      "hide": "Skjul værdien og sammenligningen",
       "estimate": "Dette skøn bygger på Brick Owl-butikkernes gennemsnitlige udbudspriser for hver posts stand. Det er ikke en salgspris.",
-      "left-out": "Poster, der ikke er medregnet",
+      "left-out": "Poster udeladt af forskellen: {{count}}",
       "paid": "Betalt",
       "current": "Aktuel værdi",
       "difference": "Forskel",
@@ -491,7 +490,7 @@
       "no-rate": "Poster betalt i en valuta uden kendt kurs: {{count}}",
       "no-condition": "Poster uden stand (ny eller brugt), hvis værdi er ukendt: {{count}}",
       "no-market-price": "Poster uden markedspris: {{count}}",
-      "chart": "Betalt og værdi over tid",
+      "chart": "Værdi over tid",
       "chart-summary": "Fra {{from}} til {{to}}. Betalt: {{paidFrom}} først, {{paidTo}} til sidst. Værdi: {{valueFrom}} først, {{valueTo}} til sidst.",
       "value": "Værdi",
       "table": "Vis beløbene pr. dag",
@@ -507,12 +506,21 @@
       "later": "Poster købt efter den sidst registrerede dag, endnu ikke i diagrammet: {{count}}",
       "load": "Indlæs diagrammet",
       "loading": "Indlæser prishistorikken…",
-      "approximate": "Omtrentligt: omregnet til den aktuelle kurs, også tidligere beløb"
+      "approximate": "Omtrentligt: omregnet til den aktuelle kurs, også tidligere beløb",
+      "first-day": "De første priser blev registreret {{date}}. Diagrammet vises fra den anden dag.",
+      "no-chart": "Ingen af disse poster kan vises i diagrammet endnu.",
+      "trend": "Brick Owl-pris siden første registrering: fra {{first}} til {{last}}",
+      "reason": {
+        "condition": "Angiv stand",
+        "color": "Ukendt værdi uden farve",
+        "price": "Ingen markedspris"
+      }
     },
     "empty": {
       "inventory": "Din beholdning er tom. Tilføj et sæt eller en klods fra dens side.",
       "wishlist": "Din ønskeliste er tom. Tilføj et sæt eller en klods fra dens side.",
-      "search": "Intet på denne liste matcher din søgning."
+      "search": "Intet på denne liste matcher din søgning.",
+      "find": "Søg efter et sæt"
     },
     "import": {
       "label": "Importér",
@@ -524,7 +532,13 @@
     "error": "Din browser kunne ikke læse eller gemme din samling.",
     "local-only-short": "Gemmes kun i denne browser",
     "edit-quantity": "Ændr antal",
-    "more": "Flere muligheder"
+    "more": "Flere muligheder",
+    "bought": "Købt",
+    "sort": {
+      "added": "Senest tilføjet",
+      "name": "Navn"
+    },
+    "color-help": "Værdien afhænger af farven. For at følge den skal du tilføje delen fra siden for dens farve, på listen på delens side."
   },
   "modal": {
     "delete": {

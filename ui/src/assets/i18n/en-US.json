@@ -507,7 +507,8 @@
     "condition": {
       "label": "Condition",
       "new": "New",
-      "used": "Used"
+      "used": "Used",
+      "help": "Needed to estimate the value."
     },
     "save": "Save",
     "cancel": "Cancel",
@@ -515,10 +516,8 @@
     "unpriced": "Entries without a price: {{count}}",
     "value": {
       "title": "Estimated value",
-      "show": "Value and price comparison",
-      "hide": "Hide the value and comparison",
       "estimate": "This estimate uses the average asking prices of the Brick Owl stores for the condition of each entry. It is not a selling price.",
-      "left-out": "Entries left out",
+      "left-out": "Entries left out of the difference: {{count}}",
       "paid": "Paid",
       "current": "Current value",
       "difference": "Difference",
@@ -528,7 +527,7 @@
       "no-rate": "Entries paid in a currency without a known exchange rate: {{count}}",
       "no-condition": "Entries without a condition (new or used), whose value is unknown: {{count}}",
       "no-market-price": "Entries without a market price: {{count}}",
-      "chart": "Paid and value over time",
+      "chart": "Value over time",
       "chart-summary": "From {{from}} to {{to}}. Paid: {{paidFrom}} at first, {{paidTo}} at the end. Value: {{valueFrom}} at first, {{valueTo}} at the end.",
       "value": "Value",
       "table": "Show the amounts by day",
@@ -544,12 +543,21 @@
       "later": "Entries purchased after the last recorded day, not on the chart yet: {{count}}",
       "load": "Load the chart",
       "loading": "Loading the price history…",
-      "approximate": "Approximate: converted at the current exchange rate, past amounts included"
+      "approximate": "Approximate: converted at the current exchange rate, past amounts included",
+      "first-day": "First prices recorded on {{date}}. The chart appears from the second day.",
+      "no-chart": "None of these entries can be on the chart yet.",
+      "trend": "Brick Owl price since it is recorded: from {{first}} to {{last}}",
+      "reason": {
+        "condition": "Set the condition",
+        "color": "Value unknown without a color",
+        "price": "No market price"
+      }
     },
     "empty": {
       "inventory": "Your inventory is empty. Add a set or a brick from its page.",
       "wishlist": "Your wishlist is empty. Add a set or a brick from its page.",
-      "search": "Nothing in this list matches your search."
+      "search": "Nothing in this list matches your search.",
+      "find": "Search for a set"
     },
     "import": {
       "label": "Import",
@@ -561,7 +569,13 @@
     "error": "Your browser could not read or save your collection.",
     "local-only-short": "Saved in this browser only",
     "edit-quantity": "Change quantity",
-    "more": "More options"
+    "more": "More options",
+    "bought": "Bought",
+    "sort": {
+      "added": "Recently added",
+      "name": "Name"
+    },
+    "color-help": "The value depends on the color. To follow it, add this part from the page of its color, in the list of the part page."
   },
   "modal": {
     "delete": {

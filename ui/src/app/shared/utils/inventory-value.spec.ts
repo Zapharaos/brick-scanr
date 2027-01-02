@@ -1,6 +1,6 @@
 import {CollectionItem} from '@shared/services/collection.service';
 import {Market, PriceHistory} from '@shared/services/price-comparison.service';
-import {axisTicks, entryValue, totalOf, valueChart} from './inventory-value';
+import {axisTicks, entryValue, sparkline, totalOf, valueChart} from './inventory-value';
 
 describe('Inventory value', () => {
   const market: Market = {
@@ -126,5 +126,14 @@ describe('Inventory value', () => {
     expect(axisTicks([50])).toEqual([45, 50, 55]);
     expect(axisTicks([0, 0])).toEqual([0, 0.5, 1]);
     expect(axisTicks([100, 100 + 1e-13])).toEqual([90, 100, 110]);
+  });
+
+  it('draws the known prices of an item, and nothing with less than two', () => {
+    const {path, points} = sparkline([null, 2, null, 4, 3])!;
+    expect(path).toBe('M0,100L66.66666666666666,0L100,50');
+    expect(points.map(({day, price}) => [day, price])).toEqual([[1, 2], [3, 4], [4, 3]]);
+    expect(sparkline([5, 5])!.path).toBe('M0,50L100,50');
+    expect(sparkline([null, 2])).toBeUndefined();
+    expect(sparkline(undefined)).toBeUndefined();
   });
 });

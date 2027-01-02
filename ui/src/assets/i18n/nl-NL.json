@@ -470,7 +470,8 @@
     "condition": {
       "label": "Staat",
       "new": "Nieuw",
-      "used": "Gebruikt"
+      "used": "Gebruikt",
+      "help": "Nodig om de waarde te schatten."
     },
     "save": "Opslaan",
     "cancel": "Annuleren",
@@ -478,10 +479,8 @@
     "unpriced": "Items zonder prijs: {{count}}",
     "value": {
       "title": "Geschatte waarde",
-      "show": "Waarde en prijsvergelijking",
-      "hide": "Waarde en vergelijking verbergen",
       "estimate": "Deze schatting gebruikt de gemiddelde vraagprijzen van de Brick Owl-winkels voor de staat van elk item. Het is geen verkoopprijs.",
-      "left-out": "Niet meegetelde items",
+      "left-out": "Items niet meegeteld in het verschil: {{count}}",
       "paid": "Betaald",
       "current": "Huidige waarde",
       "difference": "Verschil",
@@ -491,7 +490,7 @@
       "no-rate": "Items betaald in een valuta zonder bekende wisselkoers: {{count}}",
       "no-condition": "Items zonder staat (nieuw of gebruikt), waarvan de waarde onbekend is: {{count}}",
       "no-market-price": "Items zonder marktprijs: {{count}}",
-      "chart": "Betaald en waarde in de loop van de tijd",
+      "chart": "Waarde in de loop van de tijd",
       "chart-summary": "Van {{from}} tot {{to}}. Betaald: eerst {{paidFrom}}, aan het einde {{paidTo}}. Waarde: eerst {{valueFrom}}, aan het einde {{valueTo}}.",
       "value": "Waarde",
       "table": "Bedragen per dag tonen",
@@ -507,12 +506,21 @@
       "later": "Items gekocht na de laatst vastgelegde dag, nog niet in de grafiek: {{count}}",
       "load": "Grafiek laden",
       "loading": "Prijsgeschiedenis laden…",
-      "approximate": "Bij benadering: omgerekend tegen de huidige wisselkoers, ook bedragen uit het verleden"
+      "approximate": "Bij benadering: omgerekend tegen de huidige wisselkoers, ook bedragen uit het verleden",
+      "first-day": "Eerste prijzen vastgelegd op {{date}}. De grafiek verschijnt vanaf de tweede dag.",
+      "no-chart": "Geen van deze items kan al in de grafiek staan.",
+      "trend": "Brick Owl-prijs sinds de eerste registratie: van {{first}} naar {{last}}",
+      "reason": {
+        "condition": "Staat opgeven",
+        "color": "Waarde onbekend zonder kleur",
+        "price": "Geen marktprijs"
+      }
     },
     "empty": {
       "inventory": "Uw inventaris is leeg. Voeg een set of steen toe via de pagina ervan.",
       "wishlist": "Uw verlanglijst is leeg. Voeg een set of steen toe via de pagina ervan.",
-      "search": "Niets in deze lijst komt overeen met uw zoekopdracht."
+      "search": "Niets in deze lijst komt overeen met uw zoekopdracht.",
+      "find": "Een set zoeken"
     },
     "import": {
       "label": "Importeren",
@@ -524,7 +532,13 @@
     "error": "Uw browser kon uw collectie niet lezen of opslaan.",
     "local-only-short": "Alleen opgeslagen in deze browser",
     "edit-quantity": "Aantal wijzigen",
-    "more": "Meer opties"
+    "more": "Meer opties",
+    "bought": "Gekocht",
+    "sort": {
+      "added": "Recent toegevoegd",
+      "name": "Naam"
+    },
+    "color-help": "De waarde hangt af van de kleur. Om die te volgen, voegt u het onderdeel toe vanaf de pagina van zijn kleur, in de lijst op de onderdeelpagina."
   },
   "modal": {
     "delete": {

@@ -470,7 +470,8 @@
     "condition": {
       "label": "状况",
       "new": "全新",
-      "used": "二手"
+      "used": "二手",
+      "help": "估算价值时需要。"
     },
     "save": "保存",
     "cancel": "取消",
@@ -478,10 +479,8 @@
     "unpriced": "未填写价格的条目：{{count}}",
     "value": {
       "title": "估计价值",
-      "show": "价值与价格比较",
-      "hide": "隐藏价值与比较",
       "estimate": "此估计采用 Brick Owl 店铺针对各条目状况的平均要价，并非实际售价。",
-      "left-out": "未计入的条目",
+      "left-out": "未计入差额的条目：{{count}}",
       "paid": "已支付",
       "current": "当前价值",
       "difference": "差额",
@@ -491,7 +490,7 @@
       "no-rate": "以汇率未知的货币支付的条目：{{count}}",
       "no-condition": "未填写状况（全新或二手）、价值未知的条目：{{count}}",
       "no-market-price": "没有市场价格的条目：{{count}}",
-      "chart": "支付金额与价值的变化",
+      "chart": "价值的变化",
       "chart-summary": "从 {{from}} 到 {{to}}。已支付：最初 {{paidFrom}}，最后 {{paidTo}}。价值：最初 {{valueFrom}}，最后 {{valueTo}}。",
       "value": "价值",
       "table": "显示每日金额",
@@ -507,12 +506,21 @@
       "later": "在最后记录日之后购买、尚未计入图表的条目：{{count}}",
       "load": "加载图表",
       "loading": "正在加载价格历史…",
-      "approximate": "近似金额：按当前汇率换算，包括过去的金额"
+      "approximate": "近似金额：按当前汇率换算，包括过去的金额",
+      "first-day": "首批价格记录于 {{date}}。图表从第二天开始显示。",
+      "no-chart": "这些条目暂时都无法显示在图表中。",
+      "trend": "自首次记录以来的 Brick Owl 价格：从 {{first}} 到 {{last}}",
+      "reason": {
+        "condition": "设置状况",
+        "color": "无颜色，价值未知",
+        "price": "无市场价格"
+      }
     },
     "empty": {
       "inventory": "您的库存为空。请从套装或积木页面添加。",
       "wishlist": "您的愿望清单为空。请从套装或积木页面添加。",
-      "search": "此列表中没有与搜索匹配的内容。"
+      "search": "此列表中没有与搜索匹配的内容。",
+      "find": "搜索套装"
     },
     "import": {
       "label": "导入",
@@ -524,7 +532,13 @@
     "error": "您的浏览器无法读取或保存您的收藏。",
     "local-only-short": "仅保存在此浏览器中",
     "edit-quantity": "修改数量",
-    "more": "更多选项"
+    "more": "更多选项",
+    "bought": "已购买",
+    "sort": {
+      "added": "最近添加",
+      "name": "名称"
+    },
+    "color-help": "价值取决于颜色。如需跟踪价值，请在零件页面的列表中打开对应颜色的页面再添加。"
   },
   "modal": {
     "delete": {

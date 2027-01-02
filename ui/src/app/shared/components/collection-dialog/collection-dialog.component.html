@@ -1,7 +1,8 @@
-<p-dialog [(visible)]="visible" [modal]="true" [draggable]="false" [style]="{ width: '25rem' }" appendTo="body"
-          [header]="item()?.name">
+<p-dialog [(visible)]="visible" [modal]="true" [draggable]="false" [style]="{ width: 'min(25rem, calc(100vw - 2rem))' }" appendTo="body"
+          [closeAriaLabel]="'primeng.aria.close' | translate" [header]="title() | translate">
   @if (item()) {
     <form class="flex flex-col gap-4 mt-1" (ngSubmit)="save()">
+      <p class="text-light">{{ item()?.name }}</p>
       <div class="flex flex-col gap-1">
         <label for="collection-quantity" class="font-bold">{{ 'brick.quantity' | translate }}</label>
         <p-inputnumber inputId="collection-quantity" name="quantity" [(ngModel)]="quantity" [min]="1" [max]="99999"
@@ -22,6 +23,7 @@
           <p-selectbutton ariaLabelledBy="collection-condition" name="condition" [options]="conditions" [(ngModel)]="condition">
             <ng-template pTemplate="item" let-option>{{ 'collection.condition.' + option | translate }}</ng-template>
           </p-selectbutton>
+          <p class="text-light text-sm">{{ (isColorless() ? 'collection.color-help' : 'collection.condition.help') | translate }}</p>
         </div>
       }
       <div class="flex justify-end gap-2">
