@@ -7,6 +7,9 @@ type SearchItem struct {
 	StrItemNo   string  `json:"strItemNo"`
 	StrItemName string  `json:"strItemName"`
 	StrPCC      *string `json:"strPCC"`
+
+	N4NewSellerCnt  int `json:"n4NewSellerCnt"`
+	N4UsedSellerCnt int `json:"n4UsedSellerCnt"`
 }
 
 // Kinds of items to search for, all of them by default
@@ -16,7 +19,7 @@ const (
 	ItemTypePart = "P"
 )
 
-// SearchResults holds the first items of the search, and how many BrickLink found in all
+// SearchResults holds the first items of the search, most relevant first, and how many BrickLink found in all
 type SearchResults struct {
 	Sets  []SearchItem
 	Parts []SearchItem

@@ -58,7 +58,7 @@ type SearchResponse struct {
 //	@Produce		json
 //	@Param			query	path		string				true	"Search query"
 //	@Param			type	query		string				false	"Only search for this type of items, all types by default"	Enums(set, brick)
-//	@Param			page	query		int					false	"Page of results, the first one by default"	minimum(1)	maximum(200)
+//	@Param			page	query		int					false	"Page of results, the first one by default"	minimum(1)	maximum(500)
 //	@Security		Bearer
 //	@Success		200	{object}	SearchResponse			"Search results (or websocket_id for async mode)"
 //	@Failure		400	{object}	render.ErrorResponse	"Bad Request"
@@ -122,7 +122,7 @@ func (h *Handler) Search(w http.ResponseWriter, r *http.Request) {
 			itemType,
 			page,
 			locale,
-			totalResults,
+			searchruntime.NewPreviews(bricklinkSets, bricklinkBricks),
 			found.Count.Sets+found.Count.Parts,
 			more,
 			func(rt *searchruntime.Runtime) {

@@ -6,7 +6,7 @@ import {TableModule} from 'primeng/table';
 import {SearchbarComponent} from '@shared/components/search/search.component';
 import {SearchResult, SearchService, SearchType, parseSearchType, SEARCH_STATUS, DataviewLayoutOptions} from '@shared/services/search.service';
 import {DataView} from 'primeng/dataview';
-import {NgClass, NgForOf} from '@angular/common';
+import {NgClass, NgForOf, NgTemplateOutlet} from '@angular/common';
 import {Divider} from 'primeng/divider';
 import {SelectButton} from 'primeng/selectbutton';
 import {ProgressBar} from 'primeng/progressbar';
@@ -32,6 +32,7 @@ import {NotificationUtilsService} from '@shared/services/notification-utils.serv
 @Component({
   selector: 'app-home',
   imports: [
+    NgTemplateOutlet,
     BasicLayoutComponent,
     FormsModule,
     TableModule,
@@ -151,7 +152,7 @@ export class HomeComponent implements OnInit, AfterViewInit {
 
     // Apply sort
     if (this.sortKey) {
-      processed.sort((a, b) => compareResults(a, b, this.sortKey, this.searchQuery()));
+      processed.sort((a, b) => compareResults(a, b, this.sortKey));
     }
 
     this.filteredResults.set(processed);
@@ -191,20 +192,22 @@ export class HomeComponent implements OnInit, AfterViewInit {
     });
 
     // Subscribe to search results from the search service
-    this.searchService.searchResults$.subscribe(result => {
-      this.results.set(result.results);
-      this.status.set(result.status);
-      this.searchQuery.set(result.query);
-      this.found.set(result.found);
-      this.more.set(result.more ? result : undefined);
-      this.searchType.set(result.type);
-      // Only clear loading when NOT in an active WS stream -
-      // during streaming the search bar owns the loading state via loadingChange.
-      if (!this.wsProgress()) {
-        this.loading.set(false);
-      }
-      this.applyFilterAndSort();
-    });
+    this.searchService.searchResults$.subscribe(result => this.show(result));
+  }
+
+  private show(result: SearchResult): void {
+    this.results.set(result.results);
+    this.status.set(result.status);
+    this.searchQuery.set(result.query);
+    this.found.set(result.found);
+    this.more.set(result.more ? result : undefined);
+    this.searchType.set(result.type);
+    // Only clear loading when NOT in an active WS stream -
+    // during streaming the search bar owns the loading state via loadingChange.
+    if (!this.wsProgress()) {
+      this.loading.set(false);
+    }
+    this.applyFilterAndSort();
   }
 
   private initializeOptions(): void {
@@ -273,6 +276,9 @@ export class HomeComponent implements OnInit, AfterViewInit {
       // A search started from another page may still be streaming its results here.
       const progress = this.wsProgress();
       const isStreaming = progress !== null && progress.query === q && progress.type === type;
+      if (isStreaming && this.searchService.latest) {
+        this.show(this.searchService.latest);
+      }
       if (!q || isShown || isStreaming) {
         return;
       }
@@ -316,9 +322,11 @@ export class HomeComponent implements OnInit, AfterViewInit {
     return this.wsProgress() !== null;
   }
 
-  /** Loading, with nothing to show yet. */
-  isAwaitingResults(): boolean {
-    return (this.loading() || this.isWsLoading()) && this.results().length === 0;
+  private readonly placeholders = Array.from({length: 8}, () => ({pending: true}));
+
+  /** The results, or placeholders while nothing is known of them. */
+  shownResults(): any[] {
+    return (this.loading() || this.isWsLoading()) && this.results().length === 0 ? this.placeholders : this.filteredResults();
   }
 
   onClickResult(item: any): void {

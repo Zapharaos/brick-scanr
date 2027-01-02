@@ -16,11 +16,15 @@ export interface SearchruntimePacketInit {
      */
     found?: number;
     /**
+     * results to come, without their details, in the order to show them
+     */
+    items?: Array<object>;
+    /**
      * whether other pages follow
      */
     more?: boolean;
     /**
-     * total number of BrickLink results (sets + bricks)
+     * number of results to come (sets + bricks)
      */
     total?: number;
     type?: SearchruntimePacketType;

@@ -63,12 +63,16 @@ const SEARCH_RESULT_CACHE_KEY = 'search.last_result';
 export class SearchService {
   private searchSubject = new Subject<SearchResult>();
   public searchResults$ = this.searchSubject.asObservable();
+  /** Last results sent, for a page opened while the search goes on. */
+  latest?: SearchResult;
 
   /** Progress of the running WebSocket search, null otherwise. Lives here because the search bar that started it is destroyed on navigation. */
   readonly wsProgress = signal<{ query: string; type?: SearchType; done: number; total: number } | null>(null);
 
   /** Active search WebSocket (at most one at a time) */
   private activeSearchWs?: WebSocketSubject<any>;
+  /** Takes back the results whose details are still awaited, when the search ends before its time */
+  private dropPending?: () => void;
   /** Internal subscription that keeps the WS alive across navigation */
   private activeWsSubscription?: Subscription;
 
@@ -78,7 +82,9 @@ export class SearchService {
     private localeService: LocaleService,
     private analytics: AnalyticsService,
     private history: SearchHistoryService,
-  ) { }
+  ) {
+    this.searchResults$.subscribe(result => this.latest = result);
+  }
 
   /** Tronque la requête pour le tracking (évite les chaînes anormalement longues). */
   private capQuery(query: string): string {
@@ -223,6 +229,8 @@ export class SearchService {
   /** Close the active search WebSocket (if any) */
   disconnectSearchWebSocket(): void {
     this.wsProgress.set(null);
+    this.dropPending?.();
+    this.dropPending = undefined;
     if (this.activeSearchWs) {
       try {
         this.activeSearchWs.complete();
@@ -260,12 +268,15 @@ export class SearchService {
     // Cancel any previous WS run
     this.disconnectSearchWebSocket();
 
-    const accumulated: any[] = [...previous?.results ?? []];
+    // The awaited ones are marked as pending, and replaced as their details arrive
+    let accumulated: any[] = previous?.results ?? [];
+    const finished = () => accumulated.filter(result => !result.pending);
     const page = previous ? (previous.page ?? 1) + 1 : 1;
     let expectedTotal = 0;
     let found: number | undefined;
     let more = false;
     let navigatedEarly = !!previous;
+    const mapResults = (items: any[] = []) => items.map(({key, type, item}) => ({key, type: this._mapWsItemType(type), item}));
     // The user may have opened another page since: results must not pull them back
     const startUrl = this.router.url;
     const canNavigate = () => autoNavigate && this.router.url === startUrl;
@@ -280,6 +291,8 @@ export class SearchService {
             // What the last page cannot show is found too: BrickLink does not give everything
             found = more || (initPacket.found ?? 0) > accumulated.length + expectedTotal ? initPacket.found : undefined;
             this.wsProgress.set({ query, type, done: 0, total: expectedTotal });
+            this.dropPending = () => this.searchSubject.next(previous ?? { status: SEARCH_STATUS.MULTIPLE, results: finished(), query, type });
+            accumulated = [...accumulated, ...mapResults(initPacket.items).map(result => ({...result, pending: true}))];
 
             if (!previous && expectedTotal !== 1) {
               navigatedEarly = true;
@@ -287,24 +300,25 @@ export class SearchService {
                 ? SEARCH_STATUS.NO_RESULTS
                 : SEARCH_STATUS.MULTIPLE;
               // Not cached: a reload during the stream would restore an empty list.
-              this.searchSubject.next({ status, results: [], query, type });
+              this.searchSubject.next({ status, results: accumulated, query, type });
               if (canNavigate()) {
                 this.handleSearchNavigation(status, [], query, type);
               }
+            } else if (previous) {
+              this.searchSubject.next({ ...previous, results: accumulated });
             }
             break;
           }
 
           case SearchruntimePacketType.PacketTypeBatch: {
             const batchPacket = packet as SearchruntimePacketBatch;
-            const mapped = (batchPacket.items ?? []).map((si: any) => ({
-              type: this._mapWsItemType(si.type),
-              item: si.item,
-              page,
-            }));
-            accumulated.push(...mapped);
+            accumulated = [...accumulated];
+            for (const result of mapResults(batchPacket.items)) {
+              const awaited = accumulated.findIndex(({pending, key}) => pending && key === result.key);
+              accumulated[awaited < 0 ? accumulated.length : awaited] = result;
+            }
 
-            this.wsProgress.set({ query, type, done: batchPacket.done ?? 0, total: batchPacket.total ?? 0 });
+            this.wsProgress.set({ query, type, done: finished().length - (previous?.results.length ?? 0), total: expectedTotal });
 
             if (previous) {
               this.searchSubject.next({ ...previous, results: accumulated });
@@ -320,6 +334,8 @@ export class SearchService {
           }
 
           case SearchruntimePacketType.PacketTypeComplete: {
+            this.dropPending = undefined;
+            accumulated = finished(); // the others could not be loaded
             if (!navigatedEarly) {
               this._finaliseWsResults(accumulated, query, type, canNavigate());
             } else {
@@ -340,7 +356,7 @@ export class SearchService {
             const errPacket = packet as SearchruntimePacketError;
             console.error('[Search WS] error packet:', errPacket.message);
             this.analytics.track('search-error', { query: this.capQuery(query) });
-            this.wsProgress.set(null);
+            this.disconnectSearchWebSocket();
             callbacks.onError(errPacket.message);
             callbacks.onLoadingDone();
             break;
@@ -350,7 +366,7 @@ export class SearchService {
       error: err => {
         console.error('[Search WS] Socket error:', err);
         this.analytics.track('search-error', { query: this.capQuery(query) });
-        this.wsProgress.set(null);
+        this.disconnectSearchWebSocket();
         callbacks.onError(err);
         callbacks.onLoadingDone();
       },
@@ -366,7 +382,6 @@ export class SearchService {
     const page = (previous.page ?? 1) + 1;
     const fail = (err: any) => {
       this.wsProgress.set(null);
-      this.searchSubject.next(previous);
       onError(err);
     };
 
@@ -380,8 +395,7 @@ export class SearchService {
           return;
         }
         this.wsProgress.set(null);
-        const results = [...previous.results, ...(items ?? []).map(item => ({...item, page}))];
-        this.emitSearchResult({ ...previous, results, page, more: false });
+        this.emitSearchResult({ ...previous, results: [...previous.results, ...(items ?? [])], page, more: false });
       },
       error: fail,
     });

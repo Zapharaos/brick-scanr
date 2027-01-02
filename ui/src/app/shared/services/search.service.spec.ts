@@ -34,6 +34,38 @@ describe('SearchService streaming', () => {
     sessionStorage.clear();
   });
 
+  it('shows what is known at once, then the details in the same place', () => {
+    sessionStorage.clear();
+    TestBed.configureTestingModule({
+      providers: [
+        {provide: BrickService, useValue: {}},
+        {provide: LocaleService, useValue: {getXLocale: () => 'en-US', getUrlPath: () => 'en-us'}},
+        {provide: AnalyticsService, useValue: {track: () => undefined}},
+      ],
+    });
+    const service = TestBed.inject(SearchService);
+    const packets = new Subject<any>();
+    spyOn(service, 'connectSearchWebSocket').and.returnValue(packets);
+    const shown = () => service.latest!.results.map(({item, pending}) => item + (pending ? '?' : ''));
+    const run = () => {
+      service.runSearchWebSocket('id', 'falcon', 'set', false, {onLoadingDone: () => undefined, onError: () => undefined});
+      packets.next({type: SearchruntimePacketType.PacketTypeInit, total: 3, items: [1, 2, 3].map(key => ({key, type: 'set', item: 'name' + key}))});
+      packets.next({type: SearchruntimePacketType.PacketTypeBatch, items: [{key: 2, type: 'set', item: 'details2'}]});
+    };
+
+    run();
+    expect(shown()).toEqual(['name1?', 'details2', 'name3?']);
+    expect(service.wsProgress()).toEqual(jasmine.objectContaining({done: 1, total: 3}));
+    packets.next({type: SearchruntimePacketType.PacketTypeBatch, items: [{key: 1, type: 'set', item: 'details1'}]});
+    packets.next({type: SearchruntimePacketType.PacketTypeComplete});
+    expect(shown()).withContext('without the one that failed').toEqual(['details1', 'details2']);
+
+    run();
+    service.disconnectSearchWebSocket();
+    expect(shown()).withContext('interrupted').toEqual(['details2']);
+    sessionStorage.clear();
+  });
+
   it('adds the next page, and keeps the results as they were when it fails', () => {
     sessionStorage.clear();
     const search = jasmine.createSpy().and.returnValue(of({websocket_id: 'id'}));

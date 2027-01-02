@@ -7,21 +7,40 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"slices"
 	"strconv"
 	"strings"
 
 	"github.com/Zapharaos/brick-scanr-backend/internal/database"
 	"github.com/Zapharaos/brick-scanr-backend/internal/redis"
 	"go.uber.org/zap"
+	"golang.org/x/sync/errgroup"
 	"golang.org/x/text/language"
 )
 
 // MaxSearchResults is how many items of each kind a search returns at most. They come in one
 // request: BrickLink stops serving the next pages after a depth that varies.
-const MaxSearchResults = 200
+const MaxSearchResults = 500
 
 // Search for LEGO elements on BrickLink, cache first
 func (c *Client) Search(ctx context.Context, query string, itemType string, lang language.Tag) (SearchResults, error) {
+	// One request per type: each one is reused when only that type is searched for
+	if itemType == ItemTypeAll {
+		var sets, parts SearchResults
+		group, ctx := errgroup.WithContext(ctx)
+		group.Go(func() (err error) {
+			sets, err = c.Search(ctx, query, ItemTypeSet, lang)
+			return err
+		})
+		group.Go(func() (err error) {
+			parts, err = c.Search(ctx, query, ItemTypePart, lang)
+			return err
+		})
+		err := group.Wait()
+		sets.Parts, sets.Count.Parts = parts.Parts, parts.Count.Parts
+		return sets, err
+	}
+
 	key := fmt.Sprintf("search:bricklink:%s:%s:%s", lang, itemType, strings.ToLower(strings.TrimSpace(query)))
 
 	var results SearchResults
@@ -35,6 +54,9 @@ func (c *Client) Search(ctx context.Context, query string, itemType string, lang
 		return SearchResults{}, err
 	}
 
+	sortByRelevance(results.Sets, query)
+	sortByRelevance(results.Parts, query)
+
 	// Not a critical error, the next search will ask BrickLink again
 	resultsJSON, err := json.Marshal(results)
 	if err == nil {
@@ -44,6 +66,36 @@ func (c *Client) Search(ctx context.Context, query string, itemType string, lang
 		zap.L().Warn("Failed to cache the BrickLink search", zap.Error(err), zap.String("query", query))
 	}
 	return results, nil
+}
+
+// sortByRelevance puts the exact number first, then the items most sellers have: BrickLink
+// starts with items nobody sells. Variants of a set (number not ending with -1, such as the
+// days of an advent calendar) come last.
+func sortByRelevance(items []SearchItem, query string) {
+	query = strings.ToLower(strings.TrimSpace(query))
+	rank := func(item SearchItem) (exact, variant bool) {
+		number, suffix, isSet := strings.Cut(strings.ToLower(item.StrItemNo), "-")
+		return number == query || strings.EqualFold(item.StrItemNo, query), isSet && suffix != "1"
+	}
+	slices.SortStableFunc(items, func(a, b SearchItem) int {
+		exactA, variantA := rank(a)
+		exactB, variantB := rank(b)
+		if exactA != exactB {
+			return trueFirst(exactA)
+		}
+		if variantA != variantB {
+			return trueFirst(variantB)
+		}
+		return (b.N4NewSellerCnt + b.N4UsedSellerCnt) - (a.N4NewSellerCnt + a.N4UsedSellerCnt)
+	})
+}
+
+// trueFirst orders two different booleans, given the first one
+func trueFirst(a bool) int {
+	if a {
+		return -1
+	}
+	return 1
 }
 
 func (c *Client) fetchSearch(ctx context.Context, query string, itemType string, lang language.Tag) (SearchResults, error) {

@@ -49,6 +49,7 @@ func (h *Handler) NeedsWebSocket(totalResults int) bool {
 
 // RunSearch creates (or reuses) a Runtime for the given query and starts processing in the background.
 // itemType is the kind of items searched for, empty for all. more tells whether other pages follow.
+// previews are the results before their details are fetched, shown in the meantime.
 // The caller must have already performed the BrickLink search and passes the raw results in.
 func (h *Handler) RunSearch(
 	ctx context.Context,
@@ -56,7 +57,7 @@ func (h *Handler) RunSearch(
 	itemType string,
 	page int,
 	locale language.Tag,
-	totalResults int,
+	previews []SearchResult,
 	found int,
 	more bool,
 	processFunc func(rt *Runtime),
@@ -79,7 +80,7 @@ func (h *Handler) RunSearch(
 		h.removeRuntimeLocked(rt.ID)
 	}
 
-	rt := NewRuntime(query, locale, totalResults, found, more, h.wg, h.onRuntimeEnd)
+	rt := NewRuntime(query, locale, previews, found, more, h.wg, h.onRuntimeEnd)
 	rt.key = key
 	rt.Start()
 
@@ -89,7 +90,7 @@ func (h *Handler) RunSearch(
 	zap.L().Info("Started new search runtime",
 		zap.String("key", key),
 		zap.String("runtime_id", rt.ID.String()),
-		zap.Int("total_results", totalResults),
+		zap.Int("total_results", len(previews)),
 	)
 
 	// Run the processing function in a background goroutine

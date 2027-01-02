@@ -19,18 +19,8 @@ describe('compareResults', () => {
     expect(sort('status')).toEqual([falcon, castle, unnamed]);
   });
 
-  it('sorts by relevance: number, then name, price and size', () => {
-    const sort = (query: string, ...items: any[]) => items.sort((a, b) => compareResults({item: a}, {item: b}, 'relevance', query)).map(({number}) => number);
-    const price = {cent_amount: 999, currency_code: 'EUR'};
-    const old = {number: '10039', bricklink_name: "Black Falcon's Fortress", parts: 400};
-    const small = {number: '75193', name: 'Microfighter Faucon', bricklink_name: 'Falcon Microfighter', price, parts: 92};
-    const big = {number: '75192', name: 'Millennium Falcon', price, parts: 7541};
-    const other = {number: '60000', name: 'Café', price, parts: 9000};
-    expect(sort('FALCON', old, other, small, big)).toEqual(['75192', '75193', '10039', '60000']);
-    expect(sort('10039', big, old)).toEqual(['10039', '75192']);
-    expect(sort('cafe', big, other)).toEqual(['60000', '75192']);
-    const nextPage = [{item: big, page: 2}, {item: old}].sort((a, b) => compareResults(a, b, 'relevance', 'falcon'));
-    expect(nextPage[0].item).withContext('pages stay in order').toBe(old);
+  it('keeps the order of the API by relevance', () => {
+    expect(sort('relevance')).toEqual([unnamed, falcon, castle]);
   });
 
   it('sorts bricks and sets by identifier', () => {

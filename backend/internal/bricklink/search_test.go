@@ -65,6 +65,24 @@ func TestSearchIsReusedUntilItExpires(t *testing.T) {
 	}
 }
 
+func TestSortByRelevance(t *testing.T) {
+	items := []SearchItem{
+		{StrItemNo: "5005704-1", N4NewSellerCnt: 1},
+		{StrItemNo: "75340-14", N4NewSellerCnt: 500},
+		{StrItemNo: "75312-1", N4NewSellerCnt: 100, N4UsedSellerCnt: 242},
+		{StrItemNo: "75316-1", N4NewSellerCnt: 288},
+		{StrItemNo: "7190-1"},
+	}
+	sortByRelevance(items, " 7190")
+	got := ""
+	for _, item := range items {
+		got += item.StrItemNo + " "
+	}
+	if want := "7190-1 75312-1 75316-1 5005704-1 75340-14 "; got != want {
+		t.Errorf("got %s, want %s", got, want)
+	}
+}
+
 func TestPage(t *testing.T) {
 	results := SearchResults{Sets: make([]SearchItem, 30), Parts: make([]SearchItem, 5)}
 	for _, tt := range []struct {
