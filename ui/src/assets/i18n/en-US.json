@@ -284,9 +284,12 @@
     },
     "price-unavailable": "Price unavailable",
     "settings-dialog": {
-      "locale": "Locale",
+      "locale": "Language and region",
       "theme": "Theme",
-      "title": "Settings"
+      "title": "Settings",
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
     },
     "websocket": {
       "error": {
@@ -539,5 +542,16 @@
   "messages": {
     "yes": "Yes",
     "no": "No"
+  },
+  "primeng": {
+    "aria": {
+      "close": "Close",
+      "pageLabel": "Page {page}",
+      "firstPageLabel": "First page",
+      "lastPageLabel": "Last page",
+      "nextPageLabel": "Next page",
+      "prevPageLabel": "Previous page",
+      "listLabel": "Options"
+    }
   }
 }

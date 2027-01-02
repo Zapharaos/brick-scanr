@@ -284,9 +284,12 @@
     },
     "price-unavailable": "Prijs niet beschikbaar",
     "settings-dialog": {
-      "locale": "Taal",
+      "locale": "Taal en regio",
       "theme": "Thema",
-      "title": "Instellingen"
+      "title": "Instellingen",
+      "light": "Licht",
+      "dark": "Donker",
+      "system": "Systeem"
     },
     "websocket": {
       "error": {
@@ -502,5 +505,16 @@
   "messages": {
     "yes": "Ja",
     "no": "Nee"
+  },
+  "primeng": {
+    "aria": {
+      "close": "Sluiten",
+      "pageLabel": "Pagina {page}",
+      "firstPageLabel": "Eerste pagina",
+      "lastPageLabel": "Laatste pagina",
+      "nextPageLabel": "Volgende pagina",
+      "prevPageLabel": "Vorige pagina",
+      "listLabel": "Opties"
+    }
   }
 }

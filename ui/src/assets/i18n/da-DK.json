@@ -284,9 +284,12 @@
     },
     "price-unavailable": "Pris ikke tilgængelig",
     "settings-dialog": {
-      "locale": "Sprog",
+      "locale": "Sprog og region",
       "theme": "Tema",
-      "title": "Indstillinger"
+      "title": "Indstillinger",
+      "light": "Lyst",
+      "dark": "Mørkt",
+      "system": "System"
     },
     "websocket": {
       "error": {
@@ -502,5 +505,16 @@
   "messages": {
     "yes": "Ja",
     "no": "Nej"
+  },
+  "primeng": {
+    "aria": {
+      "close": "Luk",
+      "pageLabel": "Side {page}",
+      "firstPageLabel": "Første side",
+      "lastPageLabel": "Sidste side",
+      "nextPageLabel": "Næste side",
+      "prevPageLabel": "Forrige side",
+      "listLabel": "Valgmuligheder"
+    }
   }
 }

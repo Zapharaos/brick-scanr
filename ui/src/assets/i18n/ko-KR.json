@@ -284,9 +284,12 @@
     },
     "price-unavailable": "가격 정보 없음",
     "settings-dialog": {
-      "locale": "언어",
+      "locale": "언어 및 지역",
       "theme": "테마",
-      "title": "설정"
+      "title": "설정",
+      "light": "라이트",
+      "dark": "다크",
+      "system": "시스템"
     },
     "websocket": {
       "error": {
@@ -502,5 +505,16 @@
   "messages": {
     "yes": "예",
     "no": "아니요"
+  },
+  "primeng": {
+    "aria": {
+      "close": "닫기",
+      "pageLabel": "{page}페이지",
+      "firstPageLabel": "첫 페이지",
+      "lastPageLabel": "마지막 페이지",
+      "nextPageLabel": "다음 페이지",
+      "prevPageLabel": "이전 페이지",
+      "listLabel": "옵션"
+    }
   }
 }

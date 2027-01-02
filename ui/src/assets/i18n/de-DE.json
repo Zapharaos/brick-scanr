@@ -284,9 +284,12 @@
     },
     "price-unavailable": "Preis nicht verfügbar",
     "settings-dialog": {
-      "locale": "Sprache",
+      "locale": "Sprache und Region",
       "theme": "Design",
-      "title": "Einstellungen"
+      "title": "Einstellungen",
+      "light": "Hell",
+      "dark": "Dunkel",
+      "system": "System"
     },
     "websocket": {
       "error": {
@@ -502,5 +505,16 @@
   "messages": {
     "yes": "Ja",
     "no": "Nein"
+  },
+  "primeng": {
+    "aria": {
+      "close": "Schließen",
+      "pageLabel": "Seite {page}",
+      "firstPageLabel": "Erste Seite",
+      "lastPageLabel": "Letzte Seite",
+      "nextPageLabel": "Nächste Seite",
+      "prevPageLabel": "Vorherige Seite",
+      "listLabel": "Optionen"
+    }
   }
 }
