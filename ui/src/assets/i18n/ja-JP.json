@@ -47,8 +47,9 @@
     "available-only": "在庫ありのみ",
     "filter": {
       "all": "すべて",
-      "available": "在庫あり",
-      "missing": "見つからない"
+      "available": "販売中",
+      "missing": "見つからない",
+      "label": "表示するパーツ"
     },
     "alternatives": {
       "basic": "代替:",
@@ -77,29 +78,49 @@
     },
     "status": {
       "available": "利用可能",
-      "label": "ステータス",
+      "label": "LEGOでの状況",
       "out-of-stock": "在庫なし",
       "unknown": "不明"
+    },
+    "per-unit": " /個",
+    "all-colors": "このパーツの全カラー",
+    "current": "このページ",
+    "ids": {
+      "title": "番号の意味",
+      "design": "デザイン：形の番号。どの色でも同じです。",
+      "element": "要素：特定の色の形の番号。パーツの注文にはこの番号を使います。"
+    },
+    "families": {
+      "26": "黒",
+      "1": "白",
+      "194": "グレー",
+      "21": "赤",
+      "24": "黄、ベージュ",
+      "192": "茶",
+      "23": "青",
+      "28": "緑",
+      "106": "オレンジ",
+      "221": "紫、ピンク",
+      "268": "ライラック",
+      "346": "メタリック",
+      "30": "マルチカラー"
     }
   },
   "compare": {
     "title": "価格の比較",
-    "source": "販売元",
-    "all-sources": "すべての販売元",
-    "all-conditions": "新品と中古",
-    "new": "Brick Owl、新品（平均）",
-    "used": "Brick Owl、中古（平均）",
+    "new": "Brick Owl 新品",
+    "used": "Brick Owl 中古",
     "cheapest": "最安の販売元",
-    "total": "合計",
-    "missing": "価格のない行",
     "other-currency-lines": "別の通貨の行",
     "min": "最低価格（{{currency}}）",
     "max": "最高価格（{{currency}}）",
     "not-comparable": "これらの合計は比較できません。すべての行が含まれているわけではありません。",
     "other-currency": "Brick Owlの価格は比較に含まれていません。{{market}}で表示されており、{{currency}}への為替レートが不明です。",
     "shipping": "送料とストアの最低注文金額は含まれていません。",
-    "show": "価格を比較",
-    "hide": "比較を隠す"
+    "no-price": "価格なし：{{count}}",
+    "average": "Brick Owlの金額は、各ショップの平均出品価格です。",
+    "reset": "リセット",
+    "filter-price": "価格で絞り込む"
   },
   "footer": {
     "copyright": "© {{year}} BrickScanr",
@@ -166,7 +187,8 @@
     "lots": "出品数",
     "minimum": "最安値",
     "title": "マーケットプレイス価格",
-    "unavailable": "マーケットプレイス価格は利用できません"
+    "unavailable": "マーケットプレイス価格は利用できません",
+    "set": "セット全体"
   },
   "privacy": {
     "agreement": {
@@ -248,10 +270,8 @@
     },
     "instructions": "手順",
     "lego-com": "Lego.com",
-    "price-pickabrick": "Pick-a-Brick 価格:",
     "eta": "残り{{seconds}}秒",
     "eta-long": "残り{{minutes}}分{{seconds}}秒",
-    "references-not-found": "参照が見つかりません:",
     "throttle": {
       "slowed": "LEGOのサーバーの応答が遅く、取得を抑えています。異常ではなく、また速くなります。",
       "paused-help": "サーバーの制限を守り、ブロックを避けるために意図的に一時停止しています。取得は自動的に再開します。",
@@ -274,7 +294,10 @@
       "unknown": "不明"
     },
     "total-parts": "合計パーツ数:",
-    "last-price": "LEGO.comでの最終価格"
+    "parts-prices": "パーツ単位",
+    "search-on": "検索する：",
+    "last-price": "LEGO.comでの最終価格",
+    "parts-list": "セットのパーツ"
   },
   "shared": {
     "errors": {

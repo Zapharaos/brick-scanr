@@ -3,10 +3,9 @@ import {BrickComponent} from './brick.component';
 
 describe('BrickComponent', () => {
   const setup = () => {
-    const toast = jasmine.createSpyObj('toast', ['showToastErrorWithTranslate']);
     const api = jasmine.createSpyObj('api', ['fetchBrickDetailsByDesign']);
     const router = jasmine.createSpyObj('router', ['navigate']);
-    const component = new BrickComponent(toast, api, router, {} as any, {getUrlPath: () => 'en-us'} as any,
+    const component = new BrickComponent(api, router, {} as any, {getUrlPath: () => 'en-us'} as any,
       {} as any, {} as any, {setEntityName: () => {}} as any);
     return {api, router, component};
   };
@@ -23,11 +22,11 @@ describe('BrickComponent', () => {
     expect(component.errorKey).toBeUndefined();
   });
 
-  it('goes back home when the brick does not exist', () => {
+  it('shows the not-found page, at the same address, when the brick does not exist', () => {
     const {api, router, component} = setup();
     api.fetchBrickDetailsByDesign.and.returnValue(throwError(() => ({status: 404})));
     component.fetchDetailsDesign('nope');
-    expect(router.navigate).toHaveBeenCalledWith(['en-us']);
+    expect(router.navigate).toHaveBeenCalledWith(['/en-us', 'not-found'], jasmine.objectContaining({skipLocationChange: true}));
     expect(component.errorKey).toBeUndefined();
   });
 });

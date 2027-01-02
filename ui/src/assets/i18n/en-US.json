@@ -47,8 +47,9 @@
     "available-only": "Available only",
     "filter": {
       "all": "All",
-      "available": "Available",
-      "missing": "Not found"
+      "available": "For sale",
+      "missing": "Not found",
+      "label": "Parts to show"
     },
     "alternatives": {
       "basic": "Alternatives:",
@@ -77,29 +78,49 @@
     },
     "status": {
       "available": "Available",
-      "label": "Status",
+      "label": "LEGO status",
       "out-of-stock": "Out of Stock",
       "unknown": "Unknown"
+    },
+    "per-unit": " each",
+    "all-colors": "This part in all its colors",
+    "current": "This page",
+    "ids": {
+      "title": "What the numbers mean",
+      "design": "Design: number of the shape, the same in every color.",
+      "element": "Element: number of the shape in one color, the one to use to order the part."
+    },
+    "families": {
+      "26": "Black",
+      "1": "White",
+      "194": "Grey, gray",
+      "21": "Red",
+      "24": "Yellow, beige",
+      "192": "Brown",
+      "23": "Blue",
+      "28": "Green",
+      "106": "Orange",
+      "221": "Purple, pink",
+      "268": "Lilac",
+      "346": "Metallic",
+      "30": "Multicolored"
     }
   },
   "compare": {
     "title": "Price comparison",
-    "source": "Source",
-    "all-sources": "All sources",
-    "all-conditions": "New and used",
-    "new": "Brick Owl, new (average)",
-    "used": "Brick Owl, used (average)",
+    "new": "Brick Owl new",
+    "used": "Brick Owl used",
     "cheapest": "Cheapest source",
-    "total": "Total",
-    "missing": "Lines without a price",
     "other-currency-lines": "Lines in another currency",
     "min": "Min. price ({{currency}})",
     "max": "Max. price ({{currency}})",
     "not-comparable": "These totals cannot be compared: they do not include all the lines.",
     "other-currency": "The Brick Owl prices are left out of the comparison: they are in {{market}}, and their exchange rate to {{currency}} is unknown.",
     "shipping": "Shipping and store minimums are not included.",
-    "show": "Compare prices",
-    "hide": "Hide the comparison"
+    "no-price": "{{count}} without a price",
+    "average": "Brick Owl amounts are the average asking prices of its stores.",
+    "reset": "Reset",
+    "filter-price": "Filter by price"
   },
   "footer": {
     "copyright": "© {{year}} BrickScanr by ",
@@ -166,7 +187,8 @@
     "lots": "Lots",
     "minimum": "Minimum",
     "title": "Marketplace prices",
-    "unavailable": "Marketplace prices unavailable"
+    "unavailable": "Marketplace prices unavailable",
+    "set": "Complete set"
   },
   "privacy": {
     "agreement": {
@@ -248,10 +270,8 @@
     },
     "instructions": "Instructions",
     "lego-com": "Lego.com",
-    "price-pickabrick": "Pick-a-Brick Price:",
     "eta": "{{seconds}}s remaining",
     "eta-long": "{{minutes}}min {{seconds}}s remaining",
-    "references-not-found": "References not found:",
     "released": "Released:",
     "throttle": {
       "slowed": "The LEGO servers are responding slowly, retrieval is slowed down. Nothing is wrong — it will speed back up.",
@@ -274,7 +294,10 @@
       "unknown": "Unknown"
     },
     "total-parts": "Total parts:",
-    "last-price": "Last LEGO.com price"
+    "parts-prices": "Parts bought separately",
+    "search-on": "Search on",
+    "last-price": "Last LEGO.com price",
+    "parts-list": "Parts of the set"
   },
   "shared": {
     "errors": {

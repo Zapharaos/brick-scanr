@@ -47,8 +47,9 @@
     "available-only": "구매 가능만",
     "filter": {
       "all": "전체",
-      "available": "구매 가능",
-      "missing": "찾을 수 없음"
+      "available": "판매 중",
+      "missing": "찾을 수 없음",
+      "label": "표시할 부품"
     },
     "alternatives": {
       "basic": "대체품:",
@@ -77,29 +78,49 @@
     },
     "status": {
       "available": "사용 가능",
-      "label": "상태",
+      "label": "LEGO 상태",
       "out-of-stock": "재고 없음",
       "unknown": "알 수 없음"
+    },
+    "per-unit": " /개",
+    "all-colors": "이 부품의 모든 색상",
+    "current": "현재 페이지",
+    "ids": {
+      "title": "번호의 의미",
+      "design": "디자인: 모양의 번호로, 모든 색상에서 같습니다.",
+      "element": "요소: 특정 색상인 모양의 번호로, 부품을 주문할 때 사용합니다."
+    },
+    "families": {
+      "26": "검은색",
+      "1": "흰색",
+      "194": "회색",
+      "21": "빨간색",
+      "24": "노란색, 베이지색",
+      "192": "갈색",
+      "23": "파란색",
+      "28": "초록색",
+      "106": "주황색",
+      "221": "보라색, 분홍색",
+      "268": "연보라색",
+      "346": "메탈릭",
+      "30": "여러 색상"
     }
   },
   "compare": {
     "title": "가격 비교",
-    "source": "출처",
-    "all-sources": "모든 출처",
-    "all-conditions": "새 제품 및 중고",
-    "new": "Brick Owl, 새 제품 (평균)",
-    "used": "Brick Owl, 중고 (평균)",
+    "new": "Brick Owl 새 제품",
+    "used": "Brick Owl 중고",
     "cheapest": "가장 저렴한 출처",
-    "total": "합계",
-    "missing": "가격이 없는 행",
     "other-currency-lines": "다른 통화로 된 행",
     "min": "최소 가격 ({{currency}})",
     "max": "최대 가격 ({{currency}})",
     "not-comparable": "이 합계는 비교할 수 없습니다. 모든 행이 포함되어 있지 않습니다.",
     "other-currency": "Brick Owl 가격은 비교에서 제외됩니다. {{market}}로 표시되어 있으며 {{currency}} 환율을 알 수 없습니다.",
     "shipping": "배송비와 상점별 최소 주문 금액은 포함되지 않습니다.",
-    "show": "가격 비교하기",
-    "hide": "비교 숨기기"
+    "no-price": "가격 없음: {{count}}",
+    "average": "Brick Owl 금액은 상점들의 평균 판매 희망 가격입니다.",
+    "reset": "초기화",
+    "filter-price": "가격으로 필터링"
   },
   "footer": {
     "copyright": "© {{year}} BrickScanr",
@@ -166,7 +187,8 @@
     "lots": "판매 건수",
     "minimum": "최저가",
     "title": "마켓플레이스 가격",
-    "unavailable": "마켓플레이스 가격을 사용할 수 없습니다"
+    "unavailable": "마켓플레이스 가격을 사용할 수 없습니다",
+    "set": "전체 세트"
   },
   "privacy": {
     "agreement": {
@@ -248,10 +270,8 @@
     },
     "instructions": "지침",
     "lego-com": "Lego.com",
-    "price-pickabrick": "Pick-a-Brick 가격:",
     "eta": "{{seconds}}초 남음",
     "eta-long": "{{minutes}}분 {{seconds}}초 남음",
-    "references-not-found": "참조를 찾을 수 없습니다:",
     "throttle": {
       "slowed": "LEGO 서버 응답이 느려 가져오기 속도를 늦추고 있습니다. 이상이 아니며 곧 다시 빨라집니다.",
       "paused-help": "서버 제한을 준수하고 차단을 피하기 위해 의도적으로 일시 중지했습니다. 가져오기는 자동으로 재개됩니다.",
@@ -274,7 +294,10 @@
       "unknown": "알 수 없음"
     },
     "total-parts": "총 부품 수:",
-    "last-price": "LEGO.com 마지막 가격"
+    "parts-prices": "개별 부품",
+    "search-on": "검색:",
+    "last-price": "LEGO.com 마지막 가격",
+    "parts-list": "세트 부품"
   },
   "shared": {
     "errors": {

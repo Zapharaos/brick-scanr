@@ -47,22 +47,23 @@
     "available-only": "Disponibles seulement",
     "filter": {
       "all": "Toutes",
-      "available": "Disponibles",
-      "missing": "Non trouvées"
+      "available": "En vente",
+      "missing": "Non trouvées",
+      "label": "Pièces à afficher"
     },
     "alternatives": {
-      "basic": "Alternatives:",
+      "basic": "Alternatives :",
       "matching-designs": "Nous avons trouvé les designs suivants qui correspondent au design demandé :",
-      "param": "Alternatives: {{ids_length}}",
+      "param": "Alternatives : {{ids_length}}",
       "results-summary": "Ce qui donne :"
     },
-    "brick": "Brick",
+    "brick": "Brique",
     "color": "Couleur",
     "colors": "Couleurs",
     "colors-param": "{{count}} couleurs",
     "design": "Design",
-    "element": "Elément",
-    "elements": "Eléments",
+    "element": "Élément",
+    "elements": "Éléments",
     "elements-param": "{{count}} éléments",
     "empty-alternatives": "Aucune alternative trouvée.",
     "image": "Image",
@@ -77,29 +78,49 @@
     },
     "status": {
       "available": "Disponible",
-      "label": "Statut",
+      "label": "Statut LEGO",
       "out-of-stock": "Rupture de stock",
       "unknown": "Inconnu"
+    },
+    "per-unit": " /u.",
+    "all-colors": "Cette pièce dans toutes ses couleurs",
+    "current": "Cette page",
+    "ids": {
+      "title": "Signification des numéros",
+      "design": "Design : numéro de la forme, le même dans toutes les couleurs.",
+      "element": "Élément : numéro de la forme dans une couleur précise, celui à utiliser pour commander la pièce."
+    },
+    "families": {
+      "26": "Noir",
+      "1": "Blanc",
+      "194": "Gris",
+      "21": "Rouge",
+      "24": "Jaune, beige",
+      "192": "Marron, brun",
+      "23": "Bleu",
+      "28": "Vert",
+      "106": "Orange",
+      "221": "Violet, rose",
+      "268": "Lilas, mauve",
+      "346": "Métallisé",
+      "30": "Multicolore"
     }
   },
   "compare": {
     "title": "Comparaison des prix",
-    "source": "Source",
-    "all-sources": "Toutes les sources",
-    "all-conditions": "Neuf et occasion",
-    "new": "Brick Owl, neuf (moyenne)",
-    "used": "Brick Owl, occasion (moyenne)",
+    "new": "Brick Owl neuf",
+    "used": "Brick Owl occasion",
     "cheapest": "Source la moins chère",
-    "total": "Total",
-    "missing": "Lignes sans prix",
     "other-currency-lines": "Lignes dans une autre devise",
     "min": "Prix min. ({{currency}})",
     "max": "Prix max. ({{currency}})",
     "not-comparable": "Ces totaux ne sont pas comparables : ils n’incluent pas toutes les lignes.",
     "other-currency": "Les prix Brick Owl sont exclus de la comparaison : ils sont en {{market}}, et leur taux de change vers {{currency}} est inconnu.",
     "shipping": "Les frais de port et les minimums de commande des boutiques ne sont pas inclus.",
-    "show": "Comparer les prix",
-    "hide": "Masquer la comparaison"
+    "no-price": "{{count}} sans prix",
+    "average": "Les montants Brick Owl sont les prix moyens demandés par ses boutiques.",
+    "reset": "Réinitialiser",
+    "filter-price": "Filtrer par prix"
   },
   "footer": {
     "copyright": "© {{year}} BrickScanr par ",
@@ -166,7 +187,8 @@
     "lots": "Lots",
     "minimum": "Minimum",
     "title": "Prix des places de marché",
-    "unavailable": "Prix des places de marché indisponibles"
+    "unavailable": "Prix des places de marché indisponibles",
+    "set": "Set complet"
   },
   "privacy": {
     "agreement": {
@@ -248,10 +270,8 @@
     },
     "instructions": "Instructions",
     "lego-com": "Lego.com",
-    "price-pickabrick": "Prix Pick-a-Brick :",
     "eta": "{{seconds}} s restantes",
     "eta-long": "{{minutes}} min {{seconds}} s restantes",
-    "references-not-found": "Références non trouvées :",
     "throttle": {
       "slowed": "Les serveurs LEGO répondent lentement, récupération ralentie. Rien d'anormal, ça va réaccélérer.",
       "paused-help": "En pause volontaire pour respecter les limites des serveurs et éviter d'être bloqués. La récupération reprend automatiquement.",
@@ -274,7 +294,10 @@
       "unknown": "Inconnu"
     },
     "total-parts": "Nombre de pièces :",
-    "last-price": "Dernier prix LEGO.com"
+    "parts-prices": "Pièces à l’unité",
+    "search-on": "Chercher sur",
+    "last-price": "Dernier prix LEGO.com",
+    "parts-list": "Pièces du set"
   },
   "shared": {
     "errors": {

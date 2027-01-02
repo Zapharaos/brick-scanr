@@ -47,8 +47,9 @@
     "available-only": "仅显示有货",
     "filter": {
       "all": "全部",
-      "available": "有货",
-      "missing": "未找到"
+      "available": "在售",
+      "missing": "未找到",
+      "label": "要显示的零件"
     },
     "alternatives": {
       "basic": "替代:",
@@ -77,29 +78,49 @@
     },
     "status": {
       "available": "有货",
-      "label": "状态",
+      "label": "LEGO 状态",
       "out-of-stock": "无货",
       "unknown": "未知"
+    },
+    "per-unit": " /个",
+    "all-colors": "此零件的所有颜色",
+    "current": "当前页面",
+    "ids": {
+      "title": "编号的含义",
+      "design": "设计：形状编号，所有颜色都相同。",
+      "element": "元件：某一颜色的形状编号，订购零件时使用此编号。"
+    },
+    "families": {
+      "26": "黑色",
+      "1": "白色",
+      "194": "灰色",
+      "21": "红色",
+      "24": "黄色、米色",
+      "192": "棕色",
+      "23": "蓝色",
+      "28": "绿色",
+      "106": "橙色",
+      "221": "紫色、粉色",
+      "268": "淡紫色",
+      "346": "金属色",
+      "30": "多色"
     }
   },
   "compare": {
     "title": "价格比较",
-    "source": "来源",
-    "all-sources": "所有来源",
-    "all-conditions": "全新和二手",
-    "new": "Brick Owl，全新（平均价）",
-    "used": "Brick Owl，二手（平均价）",
+    "new": "Brick Owl 全新",
+    "used": "Brick Owl 二手",
     "cheapest": "最便宜的来源",
-    "total": "合计",
-    "missing": "无价格的行数",
     "other-currency-lines": "其他货币的行数",
     "min": "最低价（{{currency}}）",
     "max": "最高价（{{currency}}）",
     "not-comparable": "这些总价无法比较：它们未包含所有行。",
     "other-currency": "Brick Owl 价格未纳入比较：其货币为 {{market}}，兑 {{currency}} 的汇率未知。",
     "shipping": "不含运费和店铺最低订购额。",
-    "show": "比较价格",
-    "hide": "隐藏比较"
+    "no-price": "{{count}} 项无价格",
+    "average": "Brick Owl 金额为其店铺的平均要价。",
+    "reset": "重置",
+    "filter-price": "按价格筛选"
   },
   "footer": {
     "copyright": "© {{year}} BrickScanr",
@@ -166,7 +187,8 @@
     "lots": "在售数量",
     "minimum": "最低价",
     "title": "交易平台价格",
-    "unavailable": "交易平台价格不可用"
+    "unavailable": "交易平台价格不可用",
+    "set": "整套"
   },
   "privacy": {
     "agreement": {
@@ -248,10 +270,8 @@
     },
     "instructions": "说明",
     "lego-com": "Lego.com",
-    "price-pickabrick": "Pick-a-Brick 价格：",
     "eta": "剩余 {{seconds}} 秒",
     "eta-long": "剩余 {{minutes}} 分 {{seconds}} 秒",
-    "references-not-found": "未找到引用：",
     "throttle": {
       "slowed": "LEGO 服务器响应缓慢，正在降低获取速度。一切正常，稍后会恢复。",
       "paused-help": "为遵守服务器限制并避免被封禁而主动暂停。获取将自动恢复。",
@@ -274,7 +294,10 @@
       "unknown": "未知"
     },
     "total-parts": "总部件数：",
-    "last-price": "LEGO.com 最后价格"
+    "parts-prices": "单独购买零件",
+    "search-on": "搜索：",
+    "last-price": "LEGO.com 最后价格",
+    "parts-list": "套装零件"
   },
   "shared": {
     "errors": {

@@ -33,6 +33,53 @@
   border-color: var(--button-outlined-hover-border-color);
 }
 
+// In the colors of the marketplace, like the sign-in buttons of other sites
+.marketplace-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.875rem;
+  border: 1px solid #d4d4d4;
+  border-radius: 2rem;
+  background: #fff;
+  color: #1a1a1a;
+  font-weight: 600;
+  transition: background-color 0.15s;
+
+  &:hover {
+    background: #ffede2;
+  }
+}
+
+// Filter that is on or off
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+  padding-inline: 0.875rem;
+  border: 1px solid var(--p-content-border-color);
+  border-radius: 2rem;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+
+  &:hover {
+    border-color: var(--text-primary-color);
+  }
+
+  &[aria-pressed='true'] {
+    background: var(--p-primary-color);
+    border-color: var(--p-primary-color);
+    color: #1a1a1a;
+    font-weight: 600;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--text-primary-color);
+    outline-offset: 2px;
+  }
+}
+
 // Back, My collection
 .pill {
   background: color-mix(in srgb, var(--p-primary-color), transparent 55%);
@@ -71,14 +118,19 @@ a.link:hover {
   text-decoration: underline;
 }
 
-.clickable-id {
+// 24px touch targets
+.clickable-id,
+.price-link {
   display: inline-block;
-  padding-block: 3px; // 24px touch target
-  color: var(--text-primary-color);
+  padding-block: 2px;
 
   &:hover {
     text-decoration: underline;
   }
+}
+
+.clickable-id {
+  color: var(--text-primary-color);
 }
 
 footer .p-button {

@@ -47,8 +47,9 @@
     "available-only": "Alleen beschikbaar",
     "filter": {
       "all": "Alle",
-      "available": "Beschikbaar",
-      "missing": "Niet gevonden"
+      "available": "Te koop",
+      "missing": "Niet gevonden",
+      "label": "Te tonen onderdelen"
     },
     "alternatives": {
       "basic": "Alternatieven:",
@@ -77,29 +78,49 @@
     },
     "status": {
       "available": "Beschikbaar",
-      "label": "Status",
+      "label": "LEGO-status",
       "out-of-stock": "Niet op voorraad",
       "unknown": "Onbekend"
+    },
+    "per-unit": " /st.",
+    "all-colors": "Dit onderdeel in alle kleuren",
+    "current": "Deze pagina",
+    "ids": {
+      "title": "Wat de nummers betekenen",
+      "design": "Ontwerp: nummer van de vorm, hetzelfde in elke kleur.",
+      "element": "Element: nummer van de vorm in één kleur, waarmee u het onderdeel bestelt."
+    },
+    "families": {
+      "26": "Zwart",
+      "1": "Wit",
+      "194": "Grijs",
+      "21": "Rood",
+      "24": "Geel, beige",
+      "192": "Bruin",
+      "23": "Blauw",
+      "28": "Groen",
+      "106": "Oranje",
+      "221": "Paars, roze",
+      "268": "Lila",
+      "346": "Metallic",
+      "30": "Meerkleurig"
     }
   },
   "compare": {
     "title": "Prijsvergelijking",
-    "source": "Bron",
-    "all-sources": "Alle bronnen",
-    "all-conditions": "Nieuw en gebruikt",
-    "new": "Brick Owl, nieuw (gemiddelde)",
-    "used": "Brick Owl, gebruikt (gemiddelde)",
+    "new": "Brick Owl nieuw",
+    "used": "Brick Owl gebruikt",
     "cheapest": "Goedkoopste bron",
-    "total": "Totaal",
-    "missing": "Regels zonder prijs",
     "other-currency-lines": "Regels in een andere valuta",
     "min": "Min. prijs ({{currency}})",
     "max": "Max. prijs ({{currency}})",
     "not-comparable": "Deze totalen zijn niet vergelijkbaar: ze bevatten niet alle regels.",
     "other-currency": "De prijzen van Brick Owl tellen niet mee in de vergelijking: ze zijn in {{market}} en hun wisselkoers naar {{currency}} is onbekend.",
     "shipping": "Verzendkosten en minimale bestelbedragen van winkels zijn niet inbegrepen.",
-    "show": "Prijzen vergelijken",
-    "hide": "Vergelijking verbergen"
+    "no-price": "{{count}} zonder prijs",
+    "average": "De bedragen van Brick Owl zijn de gemiddelde vraagprijzen van de winkels.",
+    "reset": "Wissen",
+    "filter-price": "Filteren op prijs"
   },
   "footer": {
     "copyright": "© {{year}} BrickScanr door ",
@@ -166,7 +187,8 @@
     "lots": "Partijen",
     "minimum": "Minimum",
     "title": "Marketplaceprijzen",
-    "unavailable": "Marketplaceprijzen niet beschikbaar"
+    "unavailable": "Marketplaceprijzen niet beschikbaar",
+    "set": "Complete set"
   },
   "privacy": {
     "agreement": {
@@ -248,10 +270,8 @@
     },
     "instructions": "Instructies",
     "lego-com": "Lego.com",
-    "price-pickabrick": "Pick-a-Brick prijs:",
     "eta": "{{seconds}} s resterend",
     "eta-long": "{{minutes}} min {{seconds}} s resterend",
-    "references-not-found": "Referenties niet gevonden:",
     "throttle": {
       "slowed": "De LEGO-servers reageren traag, het ophalen wordt vertraagd. Er is niets mis — het versnelt weer.",
       "paused-help": "Bewust gepauzeerd om de serverlimieten te respecteren en blokkering te voorkomen. Het ophalen wordt automatisch hervat.",
@@ -274,7 +294,10 @@
       "unknown": "Onbekend"
     },
     "total-parts": "Totaal aantal onderdelen:",
-    "last-price": "Laatste prijs op LEGO.com"
+    "parts-prices": "Losse onderdelen",
+    "search-on": "Zoeken op",
+    "last-price": "Laatste prijs op LEGO.com",
+    "parts-list": "Onderdelen van de set"
   },
   "shared": {
     "errors": {

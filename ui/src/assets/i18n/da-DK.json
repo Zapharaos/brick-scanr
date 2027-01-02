@@ -47,8 +47,9 @@
     "available-only": "Kun tilgængelige",
     "filter": {
       "all": "Alle",
-      "available": "Tilgængelige",
-      "missing": "Ikke fundet"
+      "available": "Til salg",
+      "missing": "Ikke fundet",
+      "label": "Dele, der vises"
     },
     "alternatives": {
       "basic": "Alternativer:",
@@ -77,29 +78,49 @@
     },
     "status": {
       "available": "Tilgængelig",
-      "label": "Status",
+      "label": "LEGO-status",
       "out-of-stock": "Udsolgt",
       "unknown": "Ukendt"
+    },
+    "per-unit": " /stk.",
+    "all-colors": "Denne del i alle farver",
+    "current": "Denne side",
+    "ids": {
+      "title": "Hvad numrene betyder",
+      "design": "Design: nummeret på formen, det samme i alle farver.",
+      "element": "Element: nummeret på formen i én bestemt farve, som bruges til at bestille delen."
+    },
+    "families": {
+      "26": "Sort",
+      "1": "Hvid",
+      "194": "Grå",
+      "21": "Rød",
+      "24": "Gul, beige",
+      "192": "Brun",
+      "23": "Blå",
+      "28": "Grøn",
+      "106": "Orange",
+      "221": "Lilla, lyserød",
+      "268": "Syrenlilla",
+      "346": "Metallisk",
+      "30": "Flerfarvet"
     }
   },
   "compare": {
     "title": "Prissammenligning",
-    "source": "Kilde",
-    "all-sources": "Alle kilder",
-    "all-conditions": "Ny og brugt",
-    "new": "Brick Owl, ny (gennemsnit)",
-    "used": "Brick Owl, brugt (gennemsnit)",
+    "new": "Brick Owl ny",
+    "used": "Brick Owl brugt",
     "cheapest": "Billigste kilde",
-    "total": "I alt",
-    "missing": "Linjer uden pris",
     "other-currency-lines": "Linjer i en anden valuta",
     "min": "Min. pris ({{currency}})",
     "max": "Maks. pris ({{currency}})",
     "not-comparable": "Disse totaler kan ikke sammenlignes: de omfatter ikke alle linjer.",
     "other-currency": "Brick Owl-priserne indgår ikke i sammenligningen: de er i {{market}}, og deres kurs til {{currency}} er ukendt.",
     "shipping": "Fragt og butikkernes minimumsordrer er ikke inkluderet.",
-    "show": "Sammenlign priser",
-    "hide": "Skjul sammenligningen"
+    "no-price": "{{count}} uden pris",
+    "average": "Brick Owl-beløbene er butikkernes gennemsnitlige udbudspriser.",
+    "reset": "Nulstil",
+    "filter-price": "Filtrer efter pris"
   },
   "footer": {
     "copyright": "© {{year}} BrickScanr af ",
@@ -166,7 +187,8 @@
     "lots": "Partier",
     "minimum": "Minimum",
     "title": "Markedspladspriser",
-    "unavailable": "Markedspladspriser er ikke tilgængelige"
+    "unavailable": "Markedspladspriser er ikke tilgængelige",
+    "set": "Komplet sæt"
   },
   "privacy": {
     "agreement": {
@@ -248,10 +270,8 @@
     },
     "instructions": "Instruktioner",
     "lego-com": "Lego.com",
-    "price-pickabrick": "Pick-a-Brick pris:",
     "eta": "{{seconds}} s tilbage",
     "eta-long": "{{minutes}} min {{seconds}} s tilbage",
-    "references-not-found": "Referencer ikke fundet:",
     "throttle": {
       "slowed": "LEGO-serverne svarer langsomt, hentningen bremses. Der er intet galt — det speeder op igen.",
       "paused-help": "Bevidst sat på pause for at overholde servernes grænser og undgå at blive blokeret. Hentningen genoptages automatisk.",
@@ -274,7 +294,10 @@
       "unknown": "Ukendt"
     },
     "total-parts": "Samlede dele:",
-    "last-price": "Seneste pris på LEGO.com"
+    "parts-prices": "Enkelte dele",
+    "search-on": "Søg på",
+    "last-price": "Seneste pris på LEGO.com",
+    "parts-list": "Sættets dele"
   },
   "shared": {
     "errors": {
