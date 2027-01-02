@@ -19,6 +19,10 @@ describe('compareResults', () => {
     expect(sort('status')).toEqual([falcon, castle, unnamed]);
   });
 
+  it('keeps the order of the API by relevance', () => {
+    expect(sort('relevance')).toEqual([unnamed, falcon, castle]);
+  });
+
   it('sorts bricks and sets by identifier', () => {
     expect(sort('id')).toEqual([unnamed, castle, falcon]);
   });

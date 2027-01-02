@@ -1,0 +1,36 @@
+<section>
+  <div class="flex items-center gap-1 min-h-8">
+    <h2 class="text-light">{{ label() | translate }}</h2>
+    @if (market(); as market) {
+      <app-info [label]="'compare.title' | translate">
+        @if (market.currency !== localeService.getCurrency()) {
+          <p class="font-bold">{{ 'compare.other-currency' | translate:{ currency: localeService.getCurrency(), market: market.currency } }}</p>
+        }
+        @if (incomplete()) {
+          <p class="font-bold">{{ 'compare.not-comparable' | translate }}</p>
+        }
+        <p>{{ 'compare.average' | translate }}</p>
+        <p>{{ 'compare.shipping' | translate }}</p>
+        <p class="text-light">
+          <a class="underline" href="https://www.brickowl.com" target="_blank" rel="noopener" (click)="analytics.trackOutbound('https://www.brickowl.com', page())">Brick Owl</a>
+          @if (date()) {<span> · {{ date() }}</span>}
+          @if (market.approximate) {<span> · ≈ {{ 'marketplace.approximate' | translate }}</span>}
+        </p>
+      </app-info>
+    }
+  </div>
+  <dl class="price-list">
+    @for (total of totals(); track total.source) {
+      <dt>
+        {{ total.source === 'lego' ? legoLabel() : ('compare.' + total.source | translate) }}
+        @if (total.missing > 0) {
+          <span class="block text-light text-sm">{{ 'compare.no-price' | translate:{ count: total.missing } }}</span>
+        }
+        @if (total.otherCurrency > 0) {
+          <span class="block text-light text-sm">{{ 'compare.other-currency-lines' | translate }}: {{ total.otherCurrency }}</span>
+        }
+      </dt>
+      <dd>{{ prices.format(total) ?? ('brick.status.unknown' | translate) }}</dd>
+    }
+  </dl>
+</section>

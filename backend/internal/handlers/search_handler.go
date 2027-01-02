@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"net/http"
+	"strconv"
 
 	"github.com/Zapharaos/brick-scanr-backend/internal/brick"
 	"github.com/Zapharaos/brick-scanr-backend/internal/bricklink"
@@ -26,6 +27,12 @@ const (
 const (
 	searchTypeSet   = "set"
 	searchTypeBrick = "brick"
+)
+
+// Results per page. The details of each one cost requests to the rate limited providers.
+const (
+	searchPageSize    = 25 // of the type searched for
+	searchPageSizeAll = 12 // of each type, when searching for all of them
 )
 
 type SearchResponseItem struct {
@@ -51,6 +58,7 @@ type SearchResponse struct {
 //	@Produce		json
 //	@Param			query	path		string				true	"Search query"
 //	@Param			type	query		string				false	"Only search for this type of items, all types by default"	Enums(set, brick)
+//	@Param			page	query		int					false	"Page of results, the first one by default"	minimum(1)	maximum(500)
 //	@Security		Bearer
 //	@Success		200	{object}	SearchResponse			"Search results (or websocket_id for async mode)"
 //	@Failure		400	{object}	render.ErrorResponse	"Bad Request"
@@ -76,24 +84,34 @@ func (h *Handler) Search(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	page := 1
+	if value := r.URL.Query().Get("page"); value != "" {
+		var err error
+		if page, err = strconv.Atoi(value); err != nil || page < 1 || page > bricklink.MaxSearchResults {
+			render.BadRequest(w, r, fmt.Errorf("page must be a number between 1 and %d", bricklink.MaxSearchResults))
+			return
+		}
+	}
+
+	bricklinkType, pageSize := bricklink.ItemTypeAll, searchPageSizeAll
+	switch itemType {
+	case searchTypeSet:
+		bricklinkType, pageSize = bricklink.ItemTypeSet, searchPageSize
+	case searchTypeBrick:
+		bricklinkType, pageSize = bricklink.ItemTypePart, searchPageSize
+	}
+
 	locale := GetLanguageFromContext(r)
 
 	// Execute the BrickLink search – always required to know the result count
-	bricklinkSets, bricklinkBricks, err := bricklink.C().Search(query, locale)
+	found, err := bricklink.C().Search(r.Context(), query, bricklinkType, locale)
 	if err != nil {
 		zap.L().Error("Failed to search BrickLink", zap.Error(err), zap.String("query", query))
 		render.Error(w, r, err, "Failed to search BrickLink")
 		return
 	}
 
-	// Dropped before processing: each item left costs requests to the rate limited providers
-	switch itemType {
-	case searchTypeSet:
-		bricklinkBricks = nil
-	case searchTypeBrick:
-		bricklinkSets = nil
-	}
-
+	bricklinkSets, bricklinkBricks, more := found.Page(page, pageSize)
 	totalResults := len(bricklinkSets) + len(bricklinkBricks)
 
 	// ---- WebSocket path (above threshold) ----
@@ -102,8 +120,11 @@ func (h *Handler) Search(w http.ResponseWriter, r *http.Request) {
 			r.Context(),
 			query,
 			itemType,
+			page,
 			locale,
-			totalResults,
+			searchruntime.NewPreviews(bricklinkSets, bricklinkBricks),
+			found.Count.Sets+found.Count.Parts,
+			more,
 			func(rt *searchruntime.Runtime) {
 				searchruntime.ProcessSearchAsync(
 					context.Background(),
@@ -208,7 +229,7 @@ func searchBrickByDesignID(w http.ResponseWriter, r *http.Request, designID bric
 	// Extract data
 	locale := GetLanguageFromContext(r)
 
-	_, bricklinkBricks, err := bricklink.C().Search(string(designID), locale)
+	found, err := bricklink.C().Search(r.Context(), string(designID), bricklink.ItemTypePart, locale)
 	if err != nil {
 		zap.L().Error("Failed to search BrickLink", zap.Error(err), zap.String("query", string(designID)))
 		render.Error(w, r, err, "Failed to search BrickLink")
@@ -216,13 +237,13 @@ func searchBrickByDesignID(w http.ResponseWriter, r *http.Request, designID bric
 	}
 
 	// No results found, or multiple results found, we cannot be sure which one is the correct one, return not found
-	if len(bricklinkBricks) == 0 || len(bricklinkBricks) > 1 {
+	if len(found.Parts) == 0 || len(found.Parts) > 1 {
 		render.NotFound(w, r, fmt.Errorf("design not found on BrickLink"))
 		return brick.DesignWithBricks{}, false
 	}
 
 	// Get the design ID from the BrickLink search item
-	resDesignID := brick.GetDesignIDFromBricklinkSearchItem(bricklinkBricks[0])
+	resDesignID := brick.GetDesignIDFromBricklinkSearchItem(found.Parts[0])
 
 	// Fetch the design details for the main design ID
 	design, ok := searchruntime.GetBrickDesign(r.Context(), resDesignID, locale)
@@ -263,7 +284,7 @@ func searchBrickByElementID(w http.ResponseWriter, r *http.Request, elementID br
 	// Extract locale from context
 	locale := GetLanguageFromContext(r)
 
-	_, bricklinkBricks, err := bricklink.C().Search(string(elementID), locale)
+	found, err := bricklink.C().Search(r.Context(), string(elementID), bricklink.ItemTypePart, locale)
 	if err != nil {
 		zap.L().Error("Failed to search BrickLink", zap.Error(err), zap.String("query", string(elementID)))
 		render.Error(w, r, err, "Failed to search BrickLink")
@@ -271,13 +292,13 @@ func searchBrickByElementID(w http.ResponseWriter, r *http.Request, elementID br
 	}
 
 	// No results found, or multiple results found, we cannot be sure which one is the correct one, return not found
-	if len(bricklinkBricks) == 0 || len(bricklinkBricks) > 1 {
+	if len(found.Parts) == 0 || len(found.Parts) > 1 {
 		render.NotFound(w, r, fmt.Errorf("element not found on BrickLink"))
 		return brick.Locale{}, nil, false
 	}
 
 	// Get the element ID and design ID from the BrickLink search item
-	bsi := bricklinkBricks[0]
+	bsi := found.Parts[0]
 	bsiElementID, bsiDesignID := brick.GetIDsFromBricklinkSearchItem(bsi)
 
 	// If both element ID and design ID are empty, log an error and skip this item

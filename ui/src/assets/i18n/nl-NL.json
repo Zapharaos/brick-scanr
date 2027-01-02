@@ -47,8 +47,9 @@
     "available-only": "Alleen beschikbaar",
     "filter": {
       "all": "Alle",
-      "available": "Beschikbaar",
-      "missing": "Niet gevonden"
+      "available": "Te koop",
+      "missing": "Niet gevonden",
+      "label": "Te tonen onderdelen"
     },
     "alternatives": {
       "basic": "Alternatieven:",
@@ -77,10 +78,49 @@
     },
     "status": {
       "available": "Beschikbaar",
-      "label": "Status",
+      "label": "LEGO-status",
       "out-of-stock": "Niet op voorraad",
       "unknown": "Onbekend"
+    },
+    "per-unit": " /st.",
+    "all-colors": "Dit onderdeel in alle kleuren",
+    "current": "Deze pagina",
+    "ids": {
+      "title": "Wat de nummers betekenen",
+      "design": "Ontwerp: nummer van de vorm, hetzelfde in elke kleur.",
+      "element": "Element: nummer van de vorm in één kleur, waarmee u het onderdeel bestelt."
+    },
+    "families": {
+      "26": "Zwart",
+      "1": "Wit",
+      "194": "Grijs",
+      "21": "Rood",
+      "24": "Geel, beige",
+      "192": "Bruin",
+      "23": "Blauw",
+      "28": "Groen",
+      "106": "Oranje",
+      "221": "Paars, roze",
+      "268": "Lila",
+      "346": "Metallic",
+      "30": "Meerkleurig"
     }
+  },
+  "compare": {
+    "title": "Prijsvergelijking",
+    "new": "Brick Owl nieuw",
+    "used": "Brick Owl gebruikt",
+    "cheapest": "Goedkoopste bron",
+    "other-currency-lines": "Regels in een andere valuta",
+    "min": "Min. prijs ({{currency}})",
+    "max": "Max. prijs ({{currency}})",
+    "not-comparable": "Deze totalen zijn niet vergelijkbaar: ze bevatten niet alle regels.",
+    "other-currency": "De prijzen van Brick Owl tellen niet mee in de vergelijking: ze zijn in {{market}} en hun wisselkoers naar {{currency}} is onbekend.",
+    "shipping": "Verzendkosten en minimale bestelbedragen van winkels zijn niet inbegrepen.",
+    "no-price": "{{count}} zonder prijs",
+    "average": "De bedragen van Brick Owl zijn de gemiddelde vraagprijzen van de winkels.",
+    "reset": "Wissen",
+    "filter-price": "Filteren op prijs"
   },
   "footer": {
     "copyright": "© {{year}} BrickScanr door ",
@@ -112,18 +152,21 @@
       "no-results-hint": "Controleer de spelling of probeer een set- of elementnummer.",
       "placeholder": "Zoek naar een LEGO®-set of steen",
       "priced-only": "Alleen met prijs",
+      "more": "Meer tonen",
+      "refine": "Verfijn de zoekopdracht om de andere te zien.",
       "results-found": {
         "one": "{{count}} resultaat",
-        "other": "{{count}} resultaten"
+        "other": "{{count}} resultaten",
+        "partial": "{{count}} van {{total}} resultaten"
       },
       "sort": {
         "a-z": "A-Z",
         "id": "Identificatie",
         "label": "Sorteren op:",
-        "placeholder": "Sorteer op",
         "price-high-low": "Prijs: Hoog naar Laag",
         "price-low-high": "Prijs: Laag naar Hoog",
-        "status": "Status"
+        "status": "Status",
+        "relevance": "Relevantie"
       },
       "type": {
         "all": "Alles",
@@ -131,14 +174,27 @@
         "label": "Zoeken naar",
         "search-all": "Overal zoeken",
         "sets": "Sets"
+      },
+      "layout": {
+        "grid": "Raster",
+        "list": "Lijst"
       }
     }
+  },
+  "marketplace": {
+    "approximate": "Bedragen bij benadering, omgerekend vanuit GBP",
+    "average": "Gemiddelde",
+    "lots": "Partijen",
+    "minimum": "Minimum",
+    "title": "Marketplaceprijzen",
+    "unavailable": "Marketplaceprijzen niet beschikbaar",
+    "set": "Complete set"
   },
   "privacy": {
     "agreement": {
       "notice": "Deze privacyverklaring voor BrickScanr (\"wij\", \"ons\" of \"onze\") beschrijft hoe en waarom we uw persoonlijke informatie kunnen verwerken wanneer u onze diensten gebruikt (\"Diensten\"), inclusief wanneer u:",
       "questions": "<span class=\"font-medium\">Vragen of zorgen?</span> Het lezen van deze privacyverklaring helpt u uw privacyrechten en -keuzes te begrijpen. Wij zijn verantwoordelijk voor beslissingen over hoe uw persoonsgegevens worden verwerkt. Als u het niet eens bent met ons beleid en onze praktijken, gebruik dan onze diensten niet. Als u nog vragen of zorgen heeft, neem dan contact met ons op via <a href=\"mailto:contact@matthieu-freitag.com\">contact&#64;matthieu-freitag.com</a>.",
-      "title": "INSTEMMING MET ONZE PRIVACYVERKLARING",
+      "title": "Instemming met onze privacyverklaring",
       "website": "Bezoek onze website op <a href=\"https://brickscanr.freits.fr\" target=\"_blank\">https://brickscanr.freits.fr</a> of een van onze sites die naar deze privacyverklaring verwijst"
     },
     "contact": {
@@ -146,16 +202,16 @@
       "country": "Frankrijk",
       "email": "contact&#64;matthieu-freitag.com",
       "intro": "Als u vragen of opmerkingen heeft over deze verklaring, kunt u ons e-mailen:",
-      "title": "7. HOE KUNT U CONTACT OPNEMEN OVER DEZE VERKLARING?"
+      "title": "7. Hoe kunt u contact opnemen over deze verklaring?"
     },
     "cookies": {
       "description": "BrickScanr gebruikt geen cookies - ook ons bezoekersmetingshulpmiddel is cookievrij.",
-      "local-storage": "Uw weergavevoorkeuren en recente zoekopdrachten worden opgeslagen in uw browser, op dit apparaat. U kunt uw recente zoekopdrachten op elk moment wissen via het zoekveld. Uw collectie (inventaris, verlanglijst en aankoopgegevens) wordt daar ook opgeslagen en wordt niet naar onze servers verzonden. U kunt de items verwijderen of exporteren via de collectiepagina.",
-      "title": "2. GEBRUIKEN WE COOKIES?"
+      "local-storage": "Uw weergavevoorkeuren en recente zoekopdrachten worden opgeslagen in uw browser, op dit apparaat. U kunt uw recente zoekopdrachten op elk moment wissen via het zoekveld. Uw collectie (inventaris, verlanglijst en aankoopgegevens) wordt daar ook opgeslagen en wordt niet naar onze servers verzonden, met één uitzondering: wanneer u uw collectie opent, worden de nummers van de sets en stenen verzonden om hun huidige prijzen en, voor de inventaris, hun vroegere prijzen op te halen, zonder andere gegevens, en niet opgeslagen of gelogd. U kunt de items verwijderen of exporteren via de collectiepagina.",
+      "title": "2. Gebruiken we cookies?"
     },
     "external-links": {
       "description": "BrickScanr kan links naar externe websites bevatten. BrickScanr is niet verantwoordelijk voor de inhoud of privacypraktijken van die sites.",
-      "title": "4. EXTERNE LINKS"
+      "title": "4. Externe links"
     },
     "info-collect": {
       "automatic": {
@@ -173,35 +229,36 @@
         "particular": "In het bijzonder:",
         "title": "Persoonlijke informatie die u ons verstrekt"
       },
-      "title": "1. WELKE INFORMATIE VERZAMELEN WE?"
+      "title": "1. Welke informatie verzamelen we?"
     },
-    "last-updated": "Laatst bijgewerkt op 30 december 2026",
+    "last-updated": "Laatst bijgewerkt op 1 januari 2027",
     "policy-updates": {
       "description": "We kunnen deze privacyverklaring van tijd tot tijd bijwerken. De bijgewerkte versie wordt aangegeven door een bijgewerkte \"Revised\"-datum bovenaan deze privacyverklaring. We raden u aan deze verklaring regelmatig te lezen.",
-      "title": "6. UPDATEN WE DEZE VERKLARING?"
+      "title": "6. Updaten we deze verklaring?"
     },
     "third-party": {
       "bricklink": "BrickLink",
+      "brickowl": "Brick Owl (marketplaceprijzen) en de Europese Centrale Bank (wisselkoersen). Hun gegevens worden door onze server gedownload: je browser maakt met geen van beide contact.",
       "disclaimer": "Sommige afbeeldingen kunnen door je browser rechtstreeks van de servers van deze derden worden geladen, die daarbij je IP-adres ontvangen als onderdeel van het normale afbeeldingsverzoek. BrickScanr beheert niet hoe deze derden gegevens verwerken. Gebruikers worden aangemoedigd om hun privacyverklaringen te raadplegen.",
       "intro": "BrickScanr toont gegevens die zijn opgehaald bij externe diensten, waaronder:",
       "lego": "LEGO®",
       "rebrickable": "Rebrickable",
-      "title": "3. DERDEPARTIJBRONNEN"
+      "title": "3. Derdepartijbronnen"
     },
-    "title": "PRIVACYBELEID",
+    "title": "Privacybeleid",
     "toc": {
-      "contact": "7. HOE KUNT U CONTACT OPNEMEN OVER DEZE VERKLARING?",
-      "cookies": "2. GEBRUIKEN WE COOKIES?",
-      "external-links": "4. EXTERNE LINKS",
-      "info-collect": "1. WELKE INFORMATIE VERZAMELEN WE?",
-      "policy-updates": "6. UPDATEN WE DEZE VERKLARING?",
-      "third-party": "3. DERDEPARTIJBRONNEN",
-      "title": "INHOUDSOPGAVE",
-      "user-rights": "5. GEBRUIKERSRECHTEN"
+      "contact": "7. Hoe kunt u contact opnemen over deze verklaring?",
+      "cookies": "2. Gebruiken we cookies?",
+      "external-links": "4. Externe links",
+      "info-collect": "1. Welke informatie verzamelen we?",
+      "policy-updates": "6. Updaten we deze verklaring?",
+      "third-party": "3. Derdepartijbronnen",
+      "title": "Inhoudsopgave",
+      "user-rights": "5. Gebruikersrechten"
     },
     "user-rights": {
       "description": "BrickScanr verzamelt of bewaart geen persoonsgegevens, en de bezoekersmeting is anoniem en kan je niet identificeren - er geldt dus geen verzoek om inzage, correctie of verwijdering. Je kunt ons nog steeds contacteren met elke privacyvraag.",
-      "title": "5. GEBRUIKERSRECHTEN"
+      "title": "5. Gebruikersrechten"
     }
   },
   "set": {
@@ -213,10 +270,8 @@
     },
     "instructions": "Instructies",
     "lego-com": "Lego.com",
-    "price-pickabrick": "Pick-a-Brick prijs:",
     "eta": "{{seconds}} s resterend",
     "eta-long": "{{minutes}} min {{seconds}} s resterend",
-    "references-not-found": "Referenties niet gevonden:",
     "throttle": {
       "slowed": "De LEGO-servers reageren traag, het ophalen wordt vertraagd. Er is niets mis — het versnelt weer.",
       "paused-help": "Bewust gepauzeerd om de serverlimieten te respecteren en blokkering te voorkomen. Het ophalen wordt automatisch hervat.",
@@ -238,7 +293,11 @@
       "retired": "Uit productie",
       "unknown": "Onbekend"
     },
-    "total-parts": "Totaal aantal onderdelen:"
+    "total-parts": "Totaal aantal onderdelen:",
+    "parts-prices": "Losse onderdelen",
+    "search-on": "Zoeken op",
+    "last-price": "Laatste prijs op LEGO.com",
+    "parts-list": "Onderdelen van de set"
   },
   "shared": {
     "errors": {
@@ -256,9 +315,12 @@
     },
     "price-unavailable": "Prijs niet beschikbaar",
     "settings-dialog": {
-      "locale": "Taal",
+      "locale": "Taal en regio",
       "theme": "Thema",
-      "title": "Instellingen"
+      "title": "Instellingen",
+      "light": "Licht",
+      "dark": "Donker",
+      "system": "Systeem"
     },
     "websocket": {
       "error": {
@@ -278,14 +340,14 @@
         "scraping": "ongeautoriseerd scraping, crawlen of geautomatiseerde toegang uit te voeren,",
         "violate": "de diensten te gebruiken in strijd met toepasselijke wetten of voorschriften,"
       },
-      "title": "5. TOEGESTANE GEBRUIK"
+      "title": "5. Toegestane gebruik"
     },
     "agreement": {
       "binding": "Deze juridische voorwaarden vormen een juridisch bindende overeenkomst tussen u en BrickScanr. Door toegang te krijgen tot de diensten bevestigt u dat u deze voorwaarden hebt gelezen, begrepen en ermee akkoord gaat. ALS U HET NIET EENS BENT MET DEZE VOORWAARDEN, MAG U DE DIENSTEN NIET GEBRUIKEN EN MOET U HET GEBRUIK ONMIDDELLIJK STOPPEN.",
       "company": "We zijn BrickScanr (\"Bedrijf\", \"we\", \"ons\", \"onze\").",
       "contact": "U kunt contact met ons opnemen via e-mail op <a href=\"mailto:contact@matthieu-freitag.com\">contact&#64;matthieu-freitag.com</a>.",
       "print": "We raden u aan een kopie van deze juridische voorwaarden af te drukken voor uw administratie.",
-      "title": "AKKOORD MET ONZE JURIDISCHE VOORWAARDEN",
+      "title": "Akkoord met onze juridische voorwaarden",
       "website": "We exploiteren de website https://brickscanr.freits.fr en verwante producten en diensten die naar deze juridische voorwaarden verwijzen."
     },
     "contact": {
@@ -293,7 +355,7 @@
       "country": "Frankrijk",
       "email": "contact&#64;matthieu-freitag.com",
       "intro": "Om een klacht over de diensten op te lossen of meer informatie te verkrijgen, neem contact met ons op via:",
-      "title": "12. CONTACT"
+      "title": "12. Contact"
     },
     "disclaimer": {
       "as-is": "De diensten worden geleverd \"zoals gezien\" en \"zoals beschikbaar\", zonder enige garanties.",
@@ -304,11 +366,11 @@
         "interruptions": "serviceonderbrekingen, vertragingen of technische fouten,"
       },
       "liability-intro": "Voor zover toegestaan door de wet is BrickScanr niet aansprakelijk voor:",
-      "title": "8. DISCLAIMER & AANSPRAKELIJKHEIDSBEPERKING"
+      "title": "8. Disclaimer & aansprakelijkheidsbeperking"
     },
     "external-links": {
       "description": "De diensten kunnen links naar websites van derden bevatten. BrickScanr beheert deze inhoud niet en is niet verantwoordelijk voor de nauwkeurigheid of praktijken van die sites.",
-      "title": "7. EXTERNE LINKS"
+      "title": "7. Externe links"
     },
     "ip": {
       "brickscanr": {
@@ -320,32 +382,37 @@
         "title": "BrickScanr-inhoud"
       },
       "third-party": {
-        "description": "BrickScanr claimt geen eigendom over gegevens van derden, handelsmerken, productnamen, afbeeldingen of ander materiaal afkomstig van LEGO®, BrickLink®, Rebrickable® of andere externe bronnen.",
+        "description": "BrickScanr claimt geen eigendom over gegevens van derden, handelsmerken, productnamen, afbeeldingen of ander materiaal afkomstig van LEGO®, BrickLink®, Rebrickable®, Brick Owl of andere externe bronnen.",
         "title": "Inhoud van derden"
       },
-      "title": "3. INTELLECTUELE EIGENDOM"
+      "title": "3. Intellectuele eigendom"
     },
-    "title": "VOORWAARDEN",
+    "title": "Voorwaarden",
     "toc": {
-      "acceptable-use": "5. TOEGESTANE GEBRUIK",
-      "contact": "12. CONTACT",
-      "disclaimer": "8. DISCLAIMER & AANSPRAKELIJKHEIDSBEPERKING",
-      "external-links": "7. EXTERNE LINKS",
-      "ip": "3. INTELLECTUELE EIGENDOM",
-      "law": "11. TOEPASSELIJK RECHT & FORUM",
-      "license": "4. LICENTIE",
-      "modifications": "10. WIJZIGINGEN AAN DIENSTEN & VOORWAARDEN",
-      "no-professional-advice": "6. GEEN PROFESSIONEEL ADVIES",
-      "privacy": "9. PRIVACY",
-      "services": "1. ONZE DIENSTEN",
-      "title": "INHOUDSOPGAVE",
-      "tpdsc": "2. DERDEPARTIJBRONNEN & NALEVING"
+      "acceptable-use": "5. Toegestane gebruik",
+      "contact": "12. Contact",
+      "disclaimer": "8. Disclaimer & aansprakelijkheidsbeperking",
+      "external-links": "7. Externe links",
+      "ip": "3. Intellectuele eigendom",
+      "law": "11. Toepasselijk recht & forum",
+      "license": "4. Licentie",
+      "modifications": "10. Wijzigingen aan diensten & voorwaarden",
+      "no-professional-advice": "6. Geen professioneel advies",
+      "privacy": "9. Privacy",
+      "services": "1. Onze diensten",
+      "title": "Inhoudsopgave",
+      "tpdsc": "2. Derdepartijbronnen & naleving"
     },
     "tpdsc": {
       "bricklink": {
         "affiliation": "BrickScanr is niet gelieerd aan, goedgekeurd door of gesponsord door BrickLink. Gebruikers zijn onderworpen aan BrickLink's voorwaarden bij gebruik van BrickLink-gegevens.",
         "title": "BrickLink®",
         "usage": "BrickLink® is een derde partij service en handelsmerk. BrickScanr gebruikt BrickLink-gegevens in overeenstemming met de BrickLink API gebruiksvoorwaarden."
+      },
+      "brickowl": {
+        "affiliation": "BrickScanr is niet gelieerd aan, goedgekeurd door of gesponsord door Brick Owl. Gebruikers zijn onderworpen aan de voorwaarden van Brick Owl bij gebruik van gegevens afkomstig van Brick Owl.",
+        "title": "Brick Owl",
+        "usage": "Brick Owl is een marketplace van derden en een merk van de respectieve eigenaar. De marketplaceprijzen op de Diensten zijn afkomstig van de winkels van Brick Owl, via de API. Het zijn dagelijks bijgewerkte gemiddelden en minima, geen koopaanbiedingen. Wanneer ze niet in Britse ponden worden getoond, zijn het bedragen bij benadering, omgerekend met de eurokoersen die de Europese Centrale Bank publiceert."
       },
       "lego": {
         "rights": "Alle LEGO-gerelateerde namen, productvermeldingen en gegevens blijven eigendom van de respectieve eigenaren. Het gebruik van deze gegevens via BrickScanr verleent geen extra rechten.",
@@ -357,12 +424,49 @@
         "title": "Rebrickable®",
         "usage": "Rebrickable® is een derde partij service en handelsmerk van Rebrickable Pty Ltd. Een deel van de catalogusgegevens en afbeeldingen op de Diensten (met name bepaalde onderdeel- en setafbeeldingen) is afkomstig van Rebrickable en wordt gebruikt in overeenstemming met de Rebrickable API gebruiksvoorwaarden."
       },
-      "title": "2. DERDEPARTIJBRONNEN & NALEVING"
+      "title": "2. Derdepartijbronnen & naleving"
+    },
+    "last-updated": "Laatst bijgewerkt op 1 januari 2027",
+    "services": {
+      "description": "BrickScanr is een persoonlijke, niet-commerciële website met hulpmiddelen om LEGO®-sets te zoeken, samengevoegde informatie te tonen en bepaalde prijzen te vergelijken.",
+      "data-source": "BrickScanr maakt, bezit of beheert de onderliggende gegevens die in de Diensten worden getoond niet. Alle setinformatie, inventarissen, onderdeelgegevens, afbeeldingen en prijsgegevens zijn afkomstig van derden, waaronder BrickLink, LEGO®, Rebrickable en Brick Owl.",
+      "purpose": "De Diensten worden uitsluitend ter informatie aangeboden.",
+      "title": "1. Onze diensten"
+    },
+    "license": {
+      "grant": "Onder deze Voorwaarden verleent BrickScanr u een beperkte, niet-exclusieve, niet-overdraagbare en herroepbare licentie om de Diensten uitsluitend voor persoonlijke, niet-commerciële doeleinden te openen en te gebruiken.",
+      "restrictions-intro": "Het is u niet toegestaan om:",
+      "restrictions": {
+        "exploit": "de Diensten of de inhoud ervan te reproduceren, te verspreiden of commercieel te exploiteren,",
+        "extract": "gegevens in bulk te extraheren of te hergebruiken,",
+        "circumvent": "technische beveiligingen te omzeilen,",
+        "claim": "eigendom te claimen van gegevens van derden die via de Diensten toegankelijk zijn."
+      },
+      "title": "4. Licentie"
+    },
+    "no-professional-advice": {
+      "description": "Alle informatie die via de Diensten wordt verstrekt, wordt aangeboden zoals ze is en uitsluitend voor algemene informatiedoeleinden. Niets op BrickScanr vormt juridisch, financieel, commercieel of professioneel advies.",
+      "title": "6. Geen professioneel advies"
+    },
+    "privacy": {
+      "description": "BrickScanr verzamelt geen persoonsgegevens, biedt geen gebruikersaccounts aan en gebruikt geen tracking- of advertentiecookies. De bezoekersmeting gebeurt met een zelf gehoste, cookievrije en anonieme analysetool. Uw voorkeuren (zoals thema, taal of valuta), uw recente zoekopdrachten en uw collectie worden opgeslagen in uw browser, op uw apparaat.",
+      "refer": "Zie voor meer informatie:",
+      "title": "9. Privacy"
+    },
+    "modifications": {
+      "description": "BrickScanr behoudt zich het recht voor om de Diensten op elk moment zonder kennisgeving te wijzigen, op te schorten of stop te zetten. Ook deze Voorwaarden kunnen van tijd tot tijd worden bijgewerkt. Als u de Diensten blijft gebruiken nadat wijzigingen zijn gepubliceerd, aanvaardt u de herziene Voorwaarden.",
+      "title": "10. Wijzigingen aan diensten & voorwaarden"
+    },
+    "law": {
+      "governing": "Op deze Voorwaarden is het Franse recht van toepassing.",
+      "consumer": "Als u een consument bent die in de Europese Unie woont, kunt u ook een beroep doen op de dwingende bepalingen inzake consumentenbescherming die in uw woonland gelden.",
+      "disputes": "Geschillen in verband met deze Voorwaarden vallen onder de bevoegdheid van de bevoegde Franse rechtbanken.",
+      "title": "11. Toepasselijk recht & forum"
     }
   },
   "legal": {
     "title": "Juridische kennisgeving",
-    "last-updated": "Laatst bijgewerkt op 13 juli 2026",
+    "last-updated": "Laatst bijgewerkt op 30 december 2026",
     "editor": {
       "title": "Uitgever van de site",
       "description": "BrickScanr is een persoonlijk, niet-commercieel project uitgegeven door Matthieu Freitag, een particulier gevestigd in Frankrijk. Als particulier die niet beroepsmatig handelt, wordt het postadres van de uitgever hier niet gepubliceerd, conform artikel 6-III van de Franse wet nr. 2004-575 van 21 juni 2004 (LCEN); het is verstrekt aan de onderstaande hostingprovider. Je kunt de uitgever bereiken op"
@@ -377,7 +481,7 @@
     },
     "ip": {
       "title": "Intellectueel eigendom & inhoud",
-      "description": "De naam, het logo en het interfaceontwerp van BrickScanr behoren toe aan de uitgever. BrickScanr is een informatietool die gegevens van derden (LEGO®, BrickLink, Rebrickable) weergeeft; die namen, merken en gegevens behoren toe aan hun respectieve eigenaren, en BrickScanr is niet aan hen gelieerd of door hen goedgekeurd. Getoonde prijzen en beschikbaarheid zijn indicatief en zonder garantie."
+      "description": "De naam, het logo en het interfaceontwerp van BrickScanr behoren toe aan de uitgever. BrickScanr is een informatietool die gegevens van derden (LEGO®, BrickLink, Rebrickable, Brick Owl) weergeeft; die namen, merken en gegevens behoren toe aan hun respectieve eigenaren, en BrickScanr is niet aan hen gelieerd of door hen goedgekeurd. Getoonde prijzen en beschikbaarheid zijn indicatief en zonder garantie."
     },
     "contact": {
       "title": "Contact",
@@ -403,16 +507,57 @@
     "condition": {
       "label": "Staat",
       "new": "Nieuw",
-      "used": "Gebruikt"
+      "used": "Gebruikt",
+      "help": "Nodig om de waarde te schatten."
     },
     "save": "Opslaan",
     "cancel": "Annuleren",
     "total-paid": "Totaal betaald:",
     "unpriced": "Items zonder prijs: {{count}}",
+    "value": {
+      "title": "Geschatte waarde",
+      "estimate": "Deze schatting gebruikt de gemiddelde vraagprijzen van de Brick Owl-winkels voor de staat van elk item. Het is geen verkoopprijs.",
+      "left-out": "Items niet meegeteld in het verschil: {{count}}",
+      "paid": "Betaald",
+      "current": "Huidige waarde",
+      "difference": "Verschil",
+      "average-6m": "Waarde volgens het gemiddelde over 6 maanden",
+      "average-2y": "Waarde volgens het gemiddelde over 2 jaar",
+      "difference-note": "Het verschil telt alleen de items met zowel een betaalde prijs als een huidige waarde. Hetzelfde item kan in meerdere van deze regels meetellen:",
+      "no-rate": "Items betaald in een valuta zonder bekende wisselkoers: {{count}}",
+      "no-condition": "Items zonder staat (nieuw of gebruikt), waarvan de waarde onbekend is: {{count}}",
+      "no-market-price": "Items zonder marktprijs: {{count}}",
+      "chart": "Waarde in de loop van de tijd",
+      "chart-summary": "Van {{from}} tot {{to}}. Betaald: eerst {{paidFrom}}, aan het einde {{paidTo}}. Waarde: eerst {{valueFrom}}, aan het einde {{valueTo}}.",
+      "value": "Waarde",
+      "table": "Bedragen per dag tonen",
+      "date": "Datum",
+      "gap": "Niet vastgelegd",
+      "gaps-note": "Waar de waardelijn onderbroken is, zijn de prijzen van die dag niet vastgelegd, of had een artikel geen recente prijs.",
+      "chart-left-out": "Andere items die niet in de grafiek meetellen: {{count}}. Een item heeft een betaalde prijs, een staat en op minstens 80% van de vastgelegde dagen sinds de aankoop een prijs nodig. Bij in totaal meer dan 20% onderbroken dagen vallen ook de items met de meeste ontbrekende prijzen af.",
+      "undated": "Items zonder aankoopdatum, geteld vanaf de eerste dag van de grafiek: {{count}}",
+      "no-history": "De prijsgeschiedenis is niet beschikbaar.",
+      "averages-note": "De gemiddelden over 6 maanden en 2 jaar zijn niet voor alle items bekend: deze waarden kunnen minder items omvatten dan de huidige waarde.",
+      "coverage": "De grafiek omvat {{entries}} van de {{all}} items, en {{value}} van {{total}} van de huidige waarde.",
+      "carried": "Als een artikel op een dag geen aanbod had, wordt de laatst bekende prijs van de 30 dagen ervoor gebruikt.",
+      "later": "Items gekocht na de laatst vastgelegde dag, nog niet in de grafiek: {{count}}",
+      "load": "Grafiek laden",
+      "loading": "Prijsgeschiedenis laden…",
+      "approximate": "Bij benadering: omgerekend tegen de huidige wisselkoers, ook bedragen uit het verleden",
+      "first-day": "Eerste prijzen vastgelegd op {{date}}. De grafiek verschijnt vanaf de tweede dag.",
+      "no-chart": "Geen van deze items kan al in de grafiek staan.",
+      "trend": "Brick Owl-prijs sinds de eerste registratie: van {{first}} naar {{last}}",
+      "reason": {
+        "condition": "Staat opgeven",
+        "color": "Waarde onbekend zonder kleur",
+        "price": "Geen marktprijs"
+      }
+    },
     "empty": {
       "inventory": "Uw inventaris is leeg. Voeg een set of steen toe via de pagina ervan.",
       "wishlist": "Uw verlanglijst is leeg. Voeg een set of steen toe via de pagina ervan.",
-      "search": "Niets in deze lijst komt overeen met uw zoekopdracht."
+      "search": "Niets in deze lijst komt overeen met uw zoekopdracht.",
+      "find": "Een set zoeken"
     },
     "import": {
       "label": "Importeren",
@@ -424,7 +569,13 @@
     "error": "Uw browser kon uw collectie niet lezen of opslaan.",
     "local-only-short": "Alleen opgeslagen in deze browser",
     "edit-quantity": "Aantal wijzigen",
-    "more": "Meer opties"
+    "more": "Meer opties",
+    "bought": "Gekocht",
+    "sort": {
+      "added": "Recent toegevoegd",
+      "name": "Naam"
+    },
+    "color-help": "De waarde hangt af van de kleur. Om die te volgen, voegt u het onderdeel toe vanaf de pagina van zijn kleur, in de lijst op de onderdeelpagina."
   },
   "modal": {
     "delete": {
@@ -436,5 +587,16 @@
   "messages": {
     "yes": "Ja",
     "no": "Nee"
+  },
+  "primeng": {
+    "aria": {
+      "close": "Sluiten",
+      "pageLabel": "Pagina {page}",
+      "firstPageLabel": "Eerste pagina",
+      "lastPageLabel": "Laatste pagina",
+      "nextPageLabel": "Volgende pagina",
+      "prevPageLabel": "Vorige pagina",
+      "listLabel": "Opties"
+    }
   }
 }

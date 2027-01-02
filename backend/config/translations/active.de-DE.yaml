@@ -1,6 +1,14 @@
 set:
   export:
     sheet: "Set"
+    totals: "Gesamt (Menge × Stückpreis)"
+    missing: "Zeilen ohne Preis"
+
+    notice:
+      shipping: "Versandkosten und Mindestbestellwerte der Shops sind nicht enthalten."
+      not-comparable: "Die Gesamtpreise sind nicht vergleichbar: Bei manchen Quellen fehlt für einige Zeilen der Preis."
+      approximate: "≈ Ungefährer Betrag, umgerechnet aus GBP"
+      other-currency: "Die Brick-Owl-Preise werden nicht verglichen: Sie sind in einer anderen Währung, deren Wechselkurs unbekannt ist."
 
     columns:
       index: "Index"
@@ -11,6 +19,10 @@ set:
       quantity: "Menge"
       price-unit: "Stückpreis"
       price-total: "Gesamtpreis"
+      new-average: "Neu, Durchschnitt"
+      used-average: "Gebraucht, Durchschnitt"
+      cheapest: "Günstigste Quelle"
+      price-date: "Preisdatum"
       url: "Lego.com"
 
 status:

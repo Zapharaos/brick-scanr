@@ -10,6 +10,7 @@ services:
       - "${BACKEND_PORT:-3000}:3000"
     volumes:
       - logs:/root/logs
+      - marketplace-data:/root/data
       - ./backend/config:/root/config
     env_file:
       - .env
@@ -36,4 +37,5 @@ services:
 
 volumes:
   logs:
+  marketplace-data:
   redis-data:

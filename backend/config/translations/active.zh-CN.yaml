@@ -1,6 +1,14 @@
 set:
   export:
     sheet: "套装"
+    totals: "合计（数量 × 单价）"
+    missing: "无价格的行数"
+
+    notice:
+      shipping: "不含运费和店铺最低订购额。"
+      not-comparable: "合计不可比较：部分来源有些行没有价格。"
+      approximate: "≈ 由英镑换算的近似金额"
+      other-currency: "Brick Owl 价格未纳入比较：其货币不同，且汇率未知。"
 
     columns:
       index: "索引"
@@ -11,6 +19,10 @@ set:
       quantity: "数量"
       price-unit: "单价"
       price-total: "总价"
+      new-average: "全新，平均价"
+      used-average: "二手，平均价"
+      cheapest: "最便宜的来源"
+      price-date: "价格日期"
       url: "Lego.com"
 
 status:

@@ -1,5 +1,6 @@
 import { Injectable, inject, PLATFORM_ID } from '@angular/core';
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+import { MARKETPLACES } from '../config/marketplaces.config';
 import { environment } from '../../../environments/environment';
 
 declare global {
@@ -86,7 +87,7 @@ export class AnalyticsService {
 
   /**
    * Enregistre un clic sortant en classant l'URL par revendeur :
-   * `outbound-lego` / `outbound-bricklink` / `outbound-other`.
+   * `outbound-lego` / `outbound-bricklink` / `outbound-brickowl` / `outbound-<marketplace>` / `outbound-other`.
    * @param context d'où vient le clic (ex. 'set', 'brick')
    */
   trackOutbound(url: string | null | undefined, context: string): void {
@@ -96,6 +97,8 @@ export class AnalyticsService {
       const host = new URL(url).hostname;
       if (host.includes('lego')) retailer = 'lego';
       else if (host.includes('bricklink')) retailer = 'bricklink';
+      else if (host.includes('brickowl')) retailer = 'brickowl';
+      else retailer = MARKETPLACES.find(m => url.startsWith(m.searchUrl))?.name ?? 'other';
     } catch {
       // URL invalide → 'other'
     }

@@ -4,6 +4,7 @@ api.base.service.ts
 api.module.ts
 api/api.ts
 api/brick.service.ts
+api/marketplace.service.ts
 api/set.service.ts
 configuration.ts
 encoder.ts
@@ -14,7 +15,14 @@ model/brickDesignStatus.ts
 model/brickDesignWithBricks.ts
 model/brickID.ts
 model/brickLocale.ts
+model/brickowlHistory.ts
+model/brickowlItemHistory.ts
+model/brickowlItemType.ts
+model/brickowlPrice.ts
+model/brickowlPrices.ts
+model/brickowlQuery.ts
 model/handlersBrickByElementIDResponse.ts
+model/handlersMarketplacePricesRequest.ts
 model/handlersSearchResponse.ts
 model/handlersSearchResponseItem.ts
 model/handlersSearchResponseType.ts

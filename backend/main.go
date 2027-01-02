@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/Zapharaos/brick-scanr-backend/internal/app"
+	"github.com/Zapharaos/brick-scanr-backend/internal/brickowl"
 	"github.com/Zapharaos/brick-scanr-backend/internal/router"
 	"github.com/Zapharaos/brick-scanr-backend/internal/searchruntime"
 	"github.com/Zapharaos/brick-scanr-backend/internal/setruntime"
@@ -45,6 +46,7 @@ func main() {
 	ctx, cancel := context.WithCancel(context.Background())
 	setHandler := setruntime.NewHandler(ctx)
 	searchHandler := searchruntime.NewHandler(ctx)
+	stopMarketplace := brickowl.Start(ctx)
 	r := router.New(setHandler, searchHandler)
 
 	// Get server configuration from config
@@ -89,6 +91,7 @@ func main() {
 	setruntime.IH().Shutdown()
 	setHandler.Shutdown()
 	searchHandler.Shutdown()
+	stopMarketplace()
 
 	zap.L().Info("Server shutdown")
 }

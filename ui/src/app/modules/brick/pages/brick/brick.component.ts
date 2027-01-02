@@ -1,6 +1,6 @@
 import {Component, OnInit, ViewChild} from '@angular/core';
 import {SearchbarComponent} from '@shared/components/search/search.component';
-import {NotificationUtilsService} from '@shared/services/notification-utils.service';
+import {InfoComponent} from '@shared/components/info/info.component';
 import {
   BrickDesignWithBricks,
   BrickLocale,
@@ -29,6 +29,7 @@ import {IconField} from 'primeng/iconfield';
 import {InputIcon} from 'primeng/inputicon';
 import {InputText} from 'primeng/inputtext';
 import {ProgressBar} from 'primeng/progressbar';
+import {MarketplacePricesComponent} from '@shared/components/marketplace-prices/marketplace-prices.component';
 import {CollectionActionsComponent} from '@shared/components/collection-actions/collection-actions.component';
 import {ScrollToTopComponent} from '@shared/components/scroll-to-top/scroll-to-top.component';
 import {Checkbox} from 'primeng/checkbox';
@@ -57,6 +58,8 @@ import {ThemeUtils} from '@shared/utils/theme';
     RouterLink,
     TableSortComponent,
     CollectionActionsComponent,
+    MarketplacePricesComponent,
+    InfoComponent,
   ],
   templateUrl: './brick.component.html',
   styleUrl: './brick.component.scss'
@@ -79,7 +82,6 @@ export class BrickComponent implements OnInit {
   listDesigns: BrickDesignWithBricks[] = [];
 
   constructor(
-    private toastService: NotificationUtilsService,
     private brickService: BrickService,
     private router: Router,
     private route: ActivatedRoute,
@@ -286,8 +288,8 @@ export class BrickComponent implements OnInit {
   private handleError(error: { status: any }): void {
     switch (error.status) {
       case 404:
-        this.toastService.showToastErrorWithTranslate('home.search.errors.brick-not-found');
-        this.router.navigate([this.localeService.getUrlPath()]);
+        this.router.navigate(['/' + this.localeService.getUrlPath(), 'not-found'],
+          {skipLocationChange: true, state: {notFound: 'home.search.errors.brick-not-found'}});
         break;
       case 429:
         this.errorKey = 'shared.errors.too-many-requests';
@@ -394,7 +396,7 @@ export class BrickComponent implements OnInit {
   /** Kept in a field: the table resets when it is given a new array. */
   applyFilter(): void {
     this.filteredAlternates = BrickUtils.filterList(this.alternates, this.globalFilterValue, this.availableOnly ? 'available' : 'all',
-      (key: string) => this.translateService.instant(key));
+      this.translate);
   }
 
   getAlternates(): any[] {
@@ -409,5 +411,6 @@ export class BrickComponent implements OnInit {
     {field: 'price.cent_amount', label: 'brick.price-pickabrick'},
   ];
   protected readonly BrickUtils = BrickUtils;
+  protected readonly translate = (key: string): string => this.translateService.instant(key);
   protected readonly PriceUtils = PriceUtils;
 }

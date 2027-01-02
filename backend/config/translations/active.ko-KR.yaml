@@ -1,6 +1,14 @@
 set:
   export:
     sheet: "세트"
+    totals: "합계 (수량 × 단가)"
+    missing: "가격이 없는 행"
+
+    notice:
+      shipping: "배송비와 상점별 최소 주문 금액은 포함되지 않습니다."
+      not-comparable: "합계를 비교할 수 없습니다. 일부 출처에 가격이 없는 행이 있습니다."
+      approximate: "≈ 영국 파운드에서 환산한 대략적인 금액"
+      other-currency: "Brick Owl 가격은 비교에서 제외됩니다. 환율을 알 수 없는 다른 통화로 표시되어 있습니다."
 
     columns:
       index: "인덱스"
@@ -11,6 +19,10 @@ set:
       quantity: "수량"
       price-unit: "단가"
       price-total: "총 가격"
+      new-average: "새 제품, 평균"
+      used-average: "중고, 평균"
+      cheapest: "가장 저렴한 출처"
+      price-date: "가격 날짜"
       url: "Lego.com"
 
 status:

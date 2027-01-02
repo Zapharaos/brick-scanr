@@ -169,14 +169,15 @@ export class BrickService extends BaseService {
      * @endpoint get /api/v1/search/{query}
      * @param query Search query
      * @param type Only search for this type of items, all types by default
+     * @param page Page of results, the first one by default
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      * @param options additional options
      */
-    public search(query: string, type?: 'set' | 'brick', observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HandlersSearchResponse>;
-    public search(query: string, type?: 'set' | 'brick', observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<HandlersSearchResponse>>;
-    public search(query: string, type?: 'set' | 'brick', observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<HandlersSearchResponse>>;
-    public search(query: string, type?: 'set' | 'brick', observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
+    public search(query: string, type?: 'set' | 'brick', page?: number, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HandlersSearchResponse>;
+    public search(query: string, type?: 'set' | 'brick', page?: number, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<HandlersSearchResponse>>;
+    public search(query: string, type?: 'set' | 'brick', page?: number, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<HandlersSearchResponse>>;
+    public search(query: string, type?: 'set' | 'brick', page?: number, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
         if (query === null || query === undefined) {
             throw new Error('Required parameter query was null or undefined when calling search.');
         }
@@ -187,6 +188,14 @@ export class BrickService extends BaseService {
             localVarQueryParameters,
             'type',
             <any>type,
+            QueryParamStyle.Form,
+            true,
+        );
+
+        localVarQueryParameters = this.addToHttpParams(
+            localVarQueryParameters,
+            'page',
+            <any>page,
             QueryParamStyle.Form,
             true,
         );

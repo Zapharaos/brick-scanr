@@ -5,6 +5,8 @@ import (
 	"errors"
 	"fmt"
 	"strconv"
+	"strings"
+	"sync"
 
 	"github.com/Zapharaos/brick-scanr-backend/internal/brick"
 	"github.com/Zapharaos/brick-scanr-backend/internal/bricklink"
@@ -23,8 +25,31 @@ const (
 
 // SearchResult holds a single processed search result ready for the client
 type SearchResult struct {
+	Key  int         `json:"key"`  // BrickLink ID, to find the preview of a result
 	Type string      `json:"type"` // "set", "brickElement", "brickDesign"
 	Item interface{} `json:"item"`
+}
+
+// NewPreviews maps the BrickLink results to what is already known of them, sets first
+func NewPreviews(sets, bricks []bricklink.SearchItem) []SearchResult {
+	previews := make([]SearchResult, 0, len(sets)+len(bricks))
+	for _, bsi := range sets {
+		number, _, _ := strings.Cut(bsi.StrItemNo, "-")
+		previews = append(previews, SearchResult{Key: bsi.IDItem, Type: "set", Item: map[string]string{
+			"number": number, "bricklink_name": bsi.StrItemName,
+		}})
+	}
+	for _, bsi := range bricks {
+		elementID, designID := brick.GetIDsFromBricklinkSearchItem(bsi)
+		resultType := "brickElement"
+		if elementID == "" {
+			resultType = "brickDesign"
+		}
+		previews = append(previews, SearchResult{Key: bsi.IDItem, Type: resultType, Item: brick.Core{
+			ID: &brick.ID{ElementID: elementID, DesignID: designID}, Name: bsi.StrItemName,
+		}})
+	}
+	return previews
 }
 
 // ProcessSearchAsync is the function passed to Handler.RunSearch.
@@ -46,8 +71,11 @@ func ProcessSearchAsync(
 	setsTotal := len(bricklinkSets)
 	bricksTotal := len(bricklinkBricks)
 
-	processSets(ctx, rt, bricklinkSets, setsTotal, locale)
-	processBricks(ctx, rt, bricklinkBricks, bricksTotal, locale)
+	// At the same time: their details mostly come from different providers
+	var wg sync.WaitGroup
+	wg.Go(func() { processSets(ctx, rt, bricklinkSets, setsTotal, locale) })
+	wg.Go(func() { processBricks(ctx, rt, bricklinkBricks, bricksTotal, locale) })
+	wg.Wait()
 
 	rt.SignalComplete()
 }
@@ -63,7 +91,9 @@ func processSets(
 	config := workerpool.NewConfigOptimal(total, 0)
 
 	workerFunc := func(ctx context.Context, bsi bricklink.SearchItem) (SearchResult, error) {
-		return ProcessSetItem(ctx, bsi, locale)
+		result, err := ProcessSetItem(ctx, bsi, locale)
+		result.Key = bsi.IDItem
+		return result, err
 	}
 
 	progress := &batchProgress{done: 0, total: total}
@@ -94,7 +124,9 @@ func processBricks(
 	config := workerpool.NewConfigOptimal(total, 0)
 
 	workerFunc := func(ctx context.Context, bsi bricklink.SearchItem) (SearchResult, error) {
-		return ProcessBrickItem(ctx, bsi, locale)
+		result, err := ProcessBrickItem(ctx, bsi, locale)
+		result.Key = bsi.IDItem
+		return result, err
 	}
 
 	progress := &batchProgress{done: 0, total: total}
@@ -213,6 +245,11 @@ func ProcessBrickItem(ctx context.Context, bsi bricklink.SearchItem, locale lang
 	design, ok := GetBrickDesign(ctx, designID, locale)
 	if !ok {
 		return SearchResult{}, fmt.Errorf("design not found: %s", designID)
+	}
+
+	// Rebrickable does not know every printed part, BrickLink does
+	if design.Name == "" {
+		design.Name = bsi.StrItemName
 	}
 
 	// Design-only result

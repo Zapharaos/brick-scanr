@@ -47,7 +47,7 @@
           <div class="self-center w-[240px] h-[240px] md:w-[360px] md:h-[360px] lg:w-[480px] lg:h-[380px] rounded-border {{ brickLocaleSpecific ? 'dark:bg-white' : '' }} flex items-center justify-center">
             <img [src]="brick?.image_url || ''" [alt]="brick?.name || ''"
                  (error)="$any($event.target).onerror=null; $any($event.target).src=brick?.fallback_image_url"
-                 class="max-w-full max-h-full object-contain"/>
+                 class="max-w-full max-h-full object-contain rounded-xl"/>
           </div>
         }
 
@@ -180,6 +180,10 @@
 
           }
 
+          @if (brickLocaleSpecific && brick?.id?.element_id; as elementId) {
+            <app-marketplace-prices type="part" [id]="elementId"/>
+          }
+
           <app-collection-actions [brick]="brick"/>
         </div>
       </div>
@@ -187,6 +191,13 @@
 
     @if (!errorKey) {
       <div class="table-wrapper parts-table alternates">
+        <div class="flex items-center gap-1 pb-4">
+          <h2 class="text-xl font-bold">{{ 'brick.all-colors' | translate }}</h2>
+          <app-info [label]="'brick.ids.title' | translate">
+            <p>{{ 'brick.ids.design' | translate }}</p>
+            <p>{{ 'brick.ids.element' | translate }}</p>
+          </app-info>
+        </div>
         <p-table #dt
                  [loading]="loading" [showLoader]="false"
                  [value]="getAlternates()"
@@ -278,7 +289,8 @@
             </tr>
           </ng-template>
           <ng-template pTemplate="body" let-item>
-            <tr class="part-row">
+            @let isCurrent = brickLocaleSpecific && item.id.element_id === brick?.id?.element_id;
+            <tr class="part-row" [class.current]="isCurrent" [attr.aria-current]="isCurrent ? 'page' : null">
 
               <!-- Column : Image -->
               <td class="cell-image">
@@ -297,6 +309,12 @@
                   }
                   <span>{{ item.color?.name }}</span>
                 </div>
+                @if (BrickUtils.colorFamily(item, translate); as family) {
+                  <span class="color-family text-light text-sm">{{ family }}</span>
+                }
+                @if (isCurrent) {
+                  <p class="text-sm font-bold">{{ 'brick.current' | translate }}</p>
+                }
               </td>
 
               <!-- Column : Element ID -->

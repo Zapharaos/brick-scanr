@@ -30,9 +30,9 @@ export class SettingsDialogComponent implements OnInit, OnChanges {
 
   themeMode: string = 'system';
   themeOptions = [
-    { label: 'Light', value: 'light', icon: 'pi pi-sun' },
-    { label: 'Dark', value: 'dark', icon: 'pi pi-moon' },
-    { label: 'System', value: 'system', icon: 'pi pi-desktop' }
+    { label: 'shared.settings-dialog.light', value: 'light', icon: 'pi pi-sun' },
+    { label: 'shared.settings-dialog.dark', value: 'dark', icon: 'pi pi-moon' },
+    { label: 'shared.settings-dialog.system', value: 'system', icon: 'pi pi-desktop' }
   ];
   selectedLocale: string = '';
   private pendingLocaleChange: string | null = null;

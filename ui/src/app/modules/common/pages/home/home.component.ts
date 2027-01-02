@@ -4,9 +4,9 @@ import {FormsModule} from '@angular/forms';
 import {ActivatedRoute, Router, RouterLink} from '@angular/router';
 import {TableModule} from 'primeng/table';
 import {SearchbarComponent} from '@shared/components/search/search.component';
-import {SearchService, SearchType, parseSearchType, SEARCH_STATUS, DataviewLayoutOptions} from '@shared/services/search.service';
+import {SearchResult, SearchService, SearchType, parseSearchType, SEARCH_STATUS, DataviewLayoutOptions} from '@shared/services/search.service';
 import {DataView} from 'primeng/dataview';
-import {NgClass, NgForOf} from '@angular/common';
+import {NgClass, NgForOf, NgTemplateOutlet} from '@angular/common';
 import {Divider} from 'primeng/divider';
 import {SelectButton} from 'primeng/selectbutton';
 import {ProgressBar} from 'primeng/progressbar';
@@ -27,10 +27,12 @@ import {Button} from 'primeng/button';
 import {Checkbox} from 'primeng/checkbox';
 import {PriceUtils} from '@shared/utils/price';
 import {compareResults} from '@shared/utils/search';
+import {NotificationUtilsService} from '@shared/services/notification-utils.service';
 
 @Component({
   selector: 'app-home',
   imports: [
+    NgTemplateOutlet,
     BasicLayoutComponent,
     FormsModule,
     TableModule,
@@ -64,10 +66,14 @@ export class HomeComponent implements OnInit, AfterViewInit {
   results = signal<any[]>([]);
   loading = signal<boolean>(false);
   searchQuery = signal<string>('');
+  /** Items found in all, when they are not all here. */
+  found = signal<number | undefined>(undefined);
+  /** The results shown, when others can be added to them. */
+  more = signal<SearchResult | undefined>(undefined);
   searchType = signal<SearchType | undefined>(undefined);
 
   sortOptions!: SelectItem[];
-  sortKey: string = 'a-z';
+  sortKey: string = 'relevance';
 
   protected readonly layoutOptions: string[] = [DataviewLayoutOptions.GRID, DataviewLayoutOptions.LIST];
   layout: DataviewLayoutOptions = DataviewLayoutOptions.GRID;
@@ -89,6 +95,7 @@ export class HomeComponent implements OnInit, AfterViewInit {
     private localeService: LocaleService,
     private translateService: TranslateService,
     private analytics: AnalyticsService,
+    private toastService: NotificationUtilsService,
   ) {
     // Initialize layout from saved preference
     this.layout = this.searchService.getSavedLayout();
@@ -124,6 +131,10 @@ export class HomeComponent implements OnInit, AfterViewInit {
   resultsFoundKey(count: number): string {
     const isOne = new Intl.PluralRules(this.localeService.getXLocale()).select(count) === 'one';
     return `home.search.results-found.${isOne ? 'one' : 'other'}`;
+  }
+
+  formatNumber(value: number): string {
+    return new Intl.NumberFormat(this.localeService.getXLocale()).format(value);
   }
 
   applyFilterAndSort(): void {
@@ -181,24 +192,29 @@ export class HomeComponent implements OnInit, AfterViewInit {
     });
 
     // Subscribe to search results from the search service
-    this.searchService.searchResults$.subscribe(result => {
-      this.results.set(result.results);
-      this.status.set(result.status);
-      this.searchQuery.set(result.query);
-      this.searchType.set(result.type);
-      // Only clear loading when NOT in an active WS stream -
-      // during streaming the search bar owns the loading state via loadingChange.
-      if (!this.wsProgress()) {
-        this.loading.set(false);
-      }
-      this.applyFilterAndSort();
-    });
+    this.searchService.searchResults$.subscribe(result => this.show(result));
+  }
+
+  private show(result: SearchResult): void {
+    this.results.set(result.results);
+    this.status.set(result.status);
+    this.searchQuery.set(result.query);
+    this.found.set(result.found);
+    this.more.set(result.more ? result : undefined);
+    this.searchType.set(result.type);
+    // Only clear loading when NOT in an active WS stream -
+    // during streaming the search bar owns the loading state via loadingChange.
+    if (!this.wsProgress()) {
+      this.loading.set(false);
+    }
+    this.applyFilterAndSort();
   }
 
   private initializeOptions(): void {
     // Use stream() instead of instant() to wait for translations to load
     // This ensures translations are available even if called before loading completes
     const sortKeys = [
+      'home.search.sort.relevance',
       'home.search.sort.a-z',
       'home.search.sort.status',
       'home.search.sort.price-low-high',
@@ -210,6 +226,7 @@ export class HomeComponent implements OnInit, AfterViewInit {
     this.translateService.stream([...sortKeys]).subscribe(() => {
       // Initialize sort options with i18n translation keys
       this.sortOptions = [
+        { label: this.translateService.instant('home.search.sort.relevance'), value: 'relevance' },
         { label: this.translateService.instant('home.search.sort.a-z'), value: 'a-z' },
         { label: this.translateService.instant('home.search.sort.status'), value: 'status' },
         { label: this.translateService.instant('home.search.sort.price-low-high'), value: 'price_low_high' },
@@ -226,6 +243,8 @@ export class HomeComponent implements OnInit, AfterViewInit {
     this.results.set([]);
     this.loading.set(false);
     this.searchQuery.set('');
+    this.found.set(undefined);
+    this.more.set(undefined);
     this.searchType.set(undefined);
     this.filteredResults.set([]);
   }
@@ -257,6 +276,9 @@ export class HomeComponent implements OnInit, AfterViewInit {
       // A search started from another page may still be streaming its results here.
       const progress = this.wsProgress();
       const isStreaming = progress !== null && progress.query === q && progress.type === type;
+      if (isStreaming && this.searchService.latest) {
+        this.show(this.searchService.latest);
+      }
       if (!q || isShown || isStreaming) {
         return;
       }
@@ -267,6 +289,8 @@ export class HomeComponent implements OnInit, AfterViewInit {
       if (cached) {
         this.results.set(cached.results);
         this.status.set(cached.status);
+        this.found.set(cached.found);
+        this.more.set(cached.more ? cached : undefined);
         this.searchQuery.set(q);
         this.searchType.set(type);
         this.applyFilterAndSort();
@@ -285,15 +309,24 @@ export class HomeComponent implements OnInit, AfterViewInit {
     this.loading.set(isLoading);
   }
 
+  loadMore(): void {
+    const shown = this.more();
+    if (shown && !this.isWsLoading()) {
+      this.searchService.loadMore(shown, err => this.toastService.showToastErrorWithTranslate('home.search.errors.failed', err));
+    }
+  }
+
   isWsLoading(): boolean {
     // wsProgress is non-null for the entire duration of a WS stream.
     // The service sets it to null only when the stream ends (complete/error).
     return this.wsProgress() !== null;
   }
 
-  /** Loading, with nothing to show yet. */
-  isAwaitingResults(): boolean {
-    return (this.loading() || this.isWsLoading()) && this.results().length === 0;
+  private readonly placeholders = Array.from({length: 8}, () => ({pending: true}));
+
+  /** The results, or placeholders while nothing is known of them. */
+  shownResults(): any[] {
+    return (this.loading() || this.isWsLoading()) && this.results().length === 0 ? this.placeholders : this.filteredResults();
   }
 
   onClickResult(item: any): void {

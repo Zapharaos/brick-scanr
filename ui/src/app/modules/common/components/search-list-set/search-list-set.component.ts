@@ -3,7 +3,7 @@ import {Tag} from "primeng/tag";
 import {Tooltip} from 'primeng/tooltip';
 import {TranslatePipe} from "@ngx-translate/core";
 import {SetUtils} from "@shared/utils/set";
-import {UtilsPrice} from '@core/api';
+import {UtilsPrice, UtilsStatus} from '@core/api';
 import {PriceUtils} from '@shared/utils/price';
 import {LocaleService} from '@core/services/locale.service';
 import {ItemImageComponent} from '@shared/components/item-image/item-image.component';
@@ -57,4 +57,5 @@ export class SearchListSetComponent implements OnInit, AfterViewInit {
 
   protected readonly PriceUtils = PriceUtils;
   protected readonly SetUtils = SetUtils;
+  protected readonly UtilsStatus = UtilsStatus;
 }

@@ -1,18 +1,18 @@
-import {Component, DestroyRef, Input, OnInit, inject} from '@angular/core';
-import {takeUntilDestroyed} from '@angular/core/rxjs-interop';
+import {Component, Input, OnChanges, OnDestroy, OnInit, SimpleChanges, inject} from '@angular/core';
 import {FormsModule} from '@angular/forms';
 import {TranslatePipe, TranslateService} from '@ngx-translate/core';
 import {Button} from 'primeng/button';
 import {Select} from 'primeng/select';
 import {Table} from 'primeng/table';
+import {Subscription} from 'rxjs';
 
-/** Sort menu for phones, where the table shows blocks and its header is hidden. Its content shows before the menu. */
+/** Sort menu for phones and tablets, where the table shows blocks and its header is hidden. Its content shows before the menu. */
 @Component({
   selector: 'app-table-sort',
   imports: [FormsModule, TranslatePipe, Button, Select],
   templateUrl: './table-sort.component.html',
 })
-export class TableSortComponent implements OnInit {
+export class TableSortComponent implements OnInit, OnChanges, OnDestroy {
   @Input() table!: Table;
   /** `label` is a translation key. */
   @Input() options: { field: string; label: string }[] = [];
@@ -25,12 +25,20 @@ export class TableSortComponent implements OnInit {
   order: 1 | -1 = 1;
 
   private readonly translate = inject(TranslateService);
-  private readonly destroyRef = inject(DestroyRef);
+  private labels?: Subscription;
+
+  ngOnChanges({options}: SimpleChanges): void {
+    if (!options) return;
+    this.labels?.unsubscribe();
+    this.labels = this.translate.stream(this.options.map(option => option.label))
+      .subscribe(labels => this.translatedOptions = this.options.map(option => ({...option, label: labels[option.label]})));
+  }
+
+  ngOnDestroy(): void {
+    this.labels?.unsubscribe();
+  }
 
   ngOnInit(): void {
-    this.translate.stream(this.options.map(option => option.label))
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(labels => this.translatedOptions = this.options.map(option => ({...option, label: labels[option.label]})));
     this.field = this.table.multiSortMeta?.[0]?.field;
   }
 

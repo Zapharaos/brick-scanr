@@ -66,4 +66,11 @@ export class PriceUtils {
       return `${amount.toFixed(2)} ${currencyCode}`;
     }
   }
+
+  /** Marketplace price: small parts cost less than a cent, which must not read as 0. */
+  static formatMarketplacePrice(amount: number, currency: string, locale: string, signDisplay: 'auto' | 'exceptZero' = 'auto'): string {
+    return new Intl.NumberFormat(locale, {
+      style: 'currency', currency, minimumFractionDigits: 2, maximumFractionDigits: Math.abs(amount) < 0.1 ? 4 : 2, signDisplay,
+    }).format(amount);
+  }
 }
