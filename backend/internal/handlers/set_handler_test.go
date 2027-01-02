@@ -72,7 +72,6 @@ func TestConcurrentRequestsShareOneFetch(t *testing.T) {
 		w.WriteHeader(http.StatusNotFound)
 	}))
 	defer api.Close()
-	defer close(release)
 	viper.Set("api_clients.rebrickable.api_base_url", api.URL)
 	viper.Set("api_clients.rebrickable.api_key", "test")
 	viper.Set("api_clients.rebrickable.max_requests", 100)
@@ -90,6 +89,16 @@ func TestConcurrentRequestsShareOneFetch(t *testing.T) {
 	h := NewHandler(setruntime.NewHandler(context.Background()), nil)
 	const n = 20
 	ids := make([]string, n)
+	// The fetch outlives the requests, and uses the global database that the next test replaces
+	defer func() {
+		close(release)
+		for _, id := range ids {
+			runtimeID, _ := uuid.Parse(id)
+			for h.srh.GetRuntimeSet(runtimeID) != nil {
+				time.Sleep(10 * time.Millisecond)
+			}
+		}
+	}()
 	var wg sync.WaitGroup
 	for i := range n {
 		wg.Add(1)
