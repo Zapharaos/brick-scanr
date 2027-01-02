@@ -25,7 +25,7 @@ const (
 
 // Runtime manages a single search WebSocket session
 type Runtime struct {
-	key string // key of the handler's byKey map
+	key    string       // key of the handler's byKey map
 	ID     uuid.UUID    // unique ID used as the websocket session identifier
 	Query  string       // original search query
 	Locale language.Tag // requested locale
@@ -47,7 +47,9 @@ type Runtime struct {
 	opt   RuntimeOptions
 
 	// Progress counters (updated atomically by the fetch goroutines)
-	totalResults int // total items expected (sets + bricks from BL search)
+	previews []SearchResult // items expected, before their details are fetched
+	found    int            // items BrickLink found in all, more than it returned
+	more     bool           // other pages follow
 }
 
 // batchChange carries a batch of processed items to the runtime loop for broadcasting
@@ -65,13 +67,15 @@ type batchItem struct {
 }
 
 // NewRuntime creates and returns a new search runtime (not yet started)
-func NewRuntime(query string, locale language.Tag, totalResults int, wg *sync.WaitGroup, onEnd func(id uuid.UUID)) *Runtime {
+func NewRuntime(query string, locale language.Tag, previews []SearchResult, found int, more bool, wg *sync.WaitGroup, onEnd func(id uuid.UUID)) *Runtime {
 	opt := RuntimeOptionsFromConfig()
 	rt := &Runtime{
 		ID:           uuid.New(),
 		Query:        query,
 		Locale:       locale,
-		totalResults: totalResults,
+		previews:     previews,
+		found:        found,
+		more:         more,
 		clientHolder: newClientHolder(),
 		register:     make(chan Client, opt.ClientChanCap),
 		unregister:   make(chan uuid.UUID, opt.ClientChanCap),
@@ -161,8 +165,8 @@ func (rt *Runtime) run() {
 
 func (rt *Runtime) handleClientConnect(c Client) {
 	rt.registerClient(c)
-	// Send init packet with total expected results
-	c.SendPacket(NewPacketInit(rt.totalResults))
+	// Send init packet with the expected results
+	c.SendPacket(NewPacketInit(rt.previews, rt.found, rt.more))
 
 	// Catch up on what was broadcast before this client connected
 	for i := range rt.received {

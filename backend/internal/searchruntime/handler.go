@@ -2,6 +2,7 @@ package searchruntime
 
 import (
 	"context"
+	"strconv"
 	"sync"
 
 	"github.com/Zapharaos/brick-scanr-backend/internal/wsruntime"
@@ -15,7 +16,7 @@ import (
 // Handler manages all active search runtimes
 type Handler struct {
 	runtimes map[uuid.UUID]*Runtime
-	// byKey maps "query_type_locale" → runtime, so we can reuse a healthy one
+	// byKey maps "query_type_page_locale" → runtime, so we can reuse a healthy one
 	byKey    map[string]*Runtime
 	Upgrader *websocket.Upgrader
 
@@ -47,22 +48,26 @@ func (h *Handler) NeedsWebSocket(totalResults int) bool {
 }
 
 // RunSearch creates (or reuses) a Runtime for the given query and starts processing in the background.
-// itemType is the kind of items searched for, empty for all.
+// itemType is the kind of items searched for, empty for all. more tells whether other pages follow.
+// previews are the results before their details are fetched, shown in the meantime.
 // The caller must have already performed the BrickLink search and passes the raw results in.
 func (h *Handler) RunSearch(
 	ctx context.Context,
 	query string,
 	itemType string,
+	page int,
 	locale language.Tag,
-	totalResults int,
+	previews []SearchResult,
+	found int,
+	more bool,
 	processFunc func(rt *Runtime),
 ) *Runtime {
 	h.mutex.Lock()
 	defer h.mutex.Unlock()
 
-	key := buildKey(query, itemType, locale)
+	key := buildKey(query, itemType, page, locale)
 
-	// Reuse a running or just finished runtime for the same query+type+locale
+	// Reuse a running or just finished runtime for the same query+type+page+locale
 	if rt, ok := h.byKey[key]; ok {
 		if rt.IsReusable() {
 			zap.L().Info("Reusing existing search runtime",
@@ -75,7 +80,7 @@ func (h *Handler) RunSearch(
 		h.removeRuntimeLocked(rt.ID)
 	}
 
-	rt := NewRuntime(query, locale, totalResults, h.wg, h.onRuntimeEnd)
+	rt := NewRuntime(query, locale, previews, found, more, h.wg, h.onRuntimeEnd)
 	rt.key = key
 	rt.Start()
 
@@ -85,7 +90,7 @@ func (h *Handler) RunSearch(
 	zap.L().Info("Started new search runtime",
 		zap.String("key", key),
 		zap.String("runtime_id", rt.ID.String()),
-		zap.Int("total_results", totalResults),
+		zap.Int("total_results", len(previews)),
 	)
 
 	// Run the processing function in a background goroutine
@@ -138,6 +143,6 @@ func (h *Handler) removeRuntimeLocked(id uuid.UUID) {
 	)
 }
 
-func buildKey(query, itemType string, locale language.Tag) string {
-	return query + "_" + itemType + "_" + locale.String()
+func buildKey(query, itemType string, page int, locale language.Tag) string {
+	return query + "_" + itemType + "_" + strconv.Itoa(page) + "_" + locale.String()
 }
